@@ -29,6 +29,9 @@ import { VerifiedFreshnessTag } from './VerifiedFreshnessTag';
 import { AcademicCitationLinks } from './AcademicCitationBadge';
 import { EvidenceLensDrawer } from './EvidenceLensDrawer';
 import { extractVerifiedAcademicLinks } from '../utils/verifiedAcademicLinks';
+import { getContextualRelatedLinksForDisorder } from '../data/clinicalConnections';
+import { resolveRouteFromPath } from '../utils/routeCore';
+import type { NavSection, UserPortalMode } from '../types';
 
 const EN_DISORDER_CATEGORIES: Record<string, string> = {
   Tümü: 'All',
@@ -63,13 +66,15 @@ interface DisordersViewProps {
   bookmarkedIds?: string[];
   onToggleBookmark?: (id: string, type: 'disorder' | 'medication' | 'guideline') => void;
   onOpenConstellation?: (nodeId?: string) => void;
+  onNavigatePortal?: (portal: UserPortalMode, section?: NavSection, targetId?: string) => void;
 }
 
 export const DisordersView: React.FC<DisordersViewProps> = ({
   selectedDisorderId,
   bookmarkedIds = [],
   onToggleBookmark = (_id: string, _type: 'disorder' | 'medication' | 'guideline') => {},
-  onOpenConstellation
+  onOpenConstellation,
+  onNavigatePortal
 }) => {
   const { isEn, lang } = useLanguage();
   const [activeDisorderId, setActiveDisorderId] = useState<string>(
@@ -294,7 +299,7 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
             />
           </div>
 
-          <div className="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto scrollbar-none pb-1 md:pb-0">
+          <div className="flex items-center gap-1.5 overflow-x-auto md:overflow-visible md:flex-wrap w-full md:flex-1 scrollbar-none pb-1 md:pb-0">
             <Filter className="w-3.5 h-3.5 text-[#566A77] shrink-0 hidden sm:block mr-1" />
             {categories.map((cat) => (
               <button
@@ -313,7 +318,7 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
         </div>
 
         {/* A-Z Alphabetical Quick Jumper Bar */}
-        <div className="pt-2.5 border-t border-[#D5DEE7]/75 flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+        <div className="pt-2.5 border-t border-[#D5DEE7]/75 flex items-center gap-1.5 overflow-x-auto md:overflow-visible md:flex-wrap scrollbar-none">
           <span className="text-[11px] font-mono font-semibold tracking-[0.06em] text-[#566A77] uppercase mr-1 shrink-0">
             A–Z
           </span>
@@ -630,7 +635,7 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
           </div>
 
           {/* Tab Navigation */}
-          <div className="flex border-b border-[#D5DEE7] bg-white px-4 sm:px-6 overflow-x-auto scrollbar-none gap-4">
+          <div className="flex border-b border-[#D5DEE7] bg-white px-4 sm:px-6 overflow-x-auto md:overflow-visible md:flex-wrap scrollbar-none gap-4">
             <button
               onClick={() => setActiveTab('criteria')}
               className={`py-3.5 px-1 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap transition-colors cursor-pointer ${
@@ -865,6 +870,39 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
                 </div>
               </div>
             )}
+
+            {(() => {
+              const relatedToolLinks = getContextualRelatedLinksForDisorder(activeDisorder.id, lang);
+              if (relatedToolLinks.length === 0) return null;
+              return (
+                <div className="mt-6 pt-5 border-t border-[#D5DEE7]">
+                  <h4 className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#566A77] mb-3">
+                    {isEn ? 'Related Clinical Tools & Connections' : 'İlgili Klinik Araçlar ve Bağlantılar'}
+                  </h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {relatedToolLinks.slice(0, 6).map((item) => (
+                      <a
+                        key={item.href}
+                        href={item.href}
+                        onClick={(e) => {
+                          if (onNavigatePortal && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                            const resolved = resolveRouteFromPath(item.href);
+                            if (resolved) {
+                              e.preventDefault();
+                              onNavigatePortal(resolved.portal, resolved.section, resolved.targetId);
+                            }
+                          }
+                        }}
+                        className="group flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border border-[#D5DEE7] bg-[#F7F8F6] hover:bg-[#E9EEF3] hover:border-[#AAB7C4] text-xs font-medium text-[#1B2A41] transition-colors"
+                      >
+                        <span className="truncate">{item.label}</span>
+                        <ArrowRight className="w-3.5 h-3.5 shrink-0 text-[#566A77] group-hover:text-[#1B2A41] transition-colors" />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
           </div>
         </div>
       </div>

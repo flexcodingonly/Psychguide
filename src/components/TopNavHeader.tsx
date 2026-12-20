@@ -483,9 +483,9 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
       ref={navRef}
       className="sticky top-0 z-40 bg-[#F7F8F6]/88 backdrop-blur-xl border-b border-[#D5DEE7]/80"
     >
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
-        {/* Left: Brand + Tagline */}
-        <div className="flex items-center gap-3.5 shrink-0">
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap 2xl:flex-nowrap items-center justify-between gap-x-3">
+        {/* Left: Brand + Tagline (tagline shown on 2-row lg/xl masthead where it has dedicated space) */}
+        <div className="order-1 flex items-center gap-3.5 shrink-0 h-14">
           <a
             href={homeHref}
             onClick={(e) => {
@@ -500,16 +500,16 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
             <MedicalBrandLogo size="sm" showText={true} />
           </a>
 
-          <span className="hidden 2xl:inline-block h-4 w-px bg-[#D5DEE7] shrink-0" />
-          <span className="hidden 2xl:inline-block text-[12.5px] text-[#4E616E] font-normal truncate max-w-[230px]">
+          <span className="hidden lg:inline-block 2xl:hidden h-4 w-px bg-[#D5DEE7] shrink-0" />
+          <span className="hidden lg:inline-block 2xl:hidden text-[12.5px] text-[#4E616E] font-normal truncate max-w-[280px]">
             {ui.tagline}
           </span>
         </div>
 
-        {/* Center/Right: Slim Desktop Primary Navigation */}
+        {/* Center/Right: Slim Desktop Primary Navigation (2nd band at 1024-1535px, single-row at >=1536px) */}
         <nav
           aria-label={isEn ? 'Main Navigation' : 'Ana Menü'}
-          className="hidden xl:flex items-center gap-0.5 2xl:gap-1 shrink-0 h-full"
+          className="order-3 2xl:order-2 hidden lg:flex w-full 2xl:w-auto flex-wrap 2xl:flex-nowrap items-center justify-start xl:justify-center gap-x-1 gap-y-0.5 2xl:gap-x-0.5 border-t border-[#E9EEF3]/90 2xl:border-t-0 py-1 2xl:py-0 2xl:h-14"
         >
           {/* 1. Home / Ana Sayfa */}
           <a
@@ -520,7 +520,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
               setOpenDropdown(null);
               onNavigatePortal('home');
             }}
-            className={`px-1.5 2xl:px-2 h-full inline-flex items-center text-[12.5px] 2xl:text-[13.5px] transition-colors whitespace-nowrap shrink-0 relative ${
+            className={`px-2 2xl:px-1.5 py-2 2xl:py-0 2xl:h-full inline-flex items-center text-[12.5px] xl:text-[13px] 2xl:text-[12.5px] transition-colors whitespace-nowrap shrink-0 relative ${
               userMode === 'home'
                 ? 'text-[#0F1C2E] font-semibold'
                 : 'text-[#3B4E5C] font-medium hover:text-[#1B2A41]'
@@ -542,13 +542,12 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
               onNavigatePortal('explore');
             }}
             aria-current={userMode === 'explore' ? 'page' : undefined}
-            className={`px-1.5 2xl:px-2 h-full inline-flex items-center gap-1 text-[12.5px] 2xl:text-[13.5px] transition-colors whitespace-nowrap shrink-0 relative ${
+            className={`px-2 2xl:px-1.5 py-2 2xl:py-0 2xl:h-full inline-flex items-center gap-1 text-[12.5px] xl:text-[13px] 2xl:text-[12.5px] transition-colors whitespace-nowrap shrink-0 relative ${
               userMode === 'explore'
                 ? 'text-[#0F1C2E] font-semibold'
                 : 'text-[#3B4E5C] font-medium hover:text-[#1B2A41]'
             }`}
           >
-            <LayoutGrid className="hidden 2xl:block w-3.5 h-3.5 text-[#52677F] shrink-0" />
             <span>{ui.nav.explore}</span>
             {userMode === 'explore' && (
               <span className="absolute left-1.5 right-1.5 bottom-0 h-[2px] bg-[#1B2A41]" />
@@ -556,12 +555,12 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           </a>
 
           {/* 2. Herkes İçin Psikiyatri / Psychiatry for Everyone Dropdown */}
-          <div className="relative h-full flex items-center">
+          <div className="relative 2xl:h-full flex items-center">
             <button
               type="button"
               onClick={() => setOpenDropdown(openDropdown === 'patient' ? null : 'patient')}
               aria-expanded={openDropdown === 'patient'}
-              className={`inline-flex items-center gap-1 px-1.5 2xl:px-2 h-full text-[12.5px] 2xl:text-[13.5px] transition-colors whitespace-nowrap shrink-0 cursor-pointer relative ${
+              className={`inline-flex items-center gap-1 px-2 2xl:px-1.5 py-2 2xl:py-0 2xl:h-full text-[12.5px] xl:text-[13px] 2xl:text-[12.5px] transition-colors whitespace-nowrap shrink-0 cursor-pointer relative ${
                 isPatientActive
                   ? 'text-[#0F1C2E] font-semibold'
                   : 'text-[#3B4E5C] font-medium hover:text-[#1B2A41]'
@@ -625,12 +624,12 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           </div>
 
           {/* 3. Hekimler İçin / For Clinicians Dropdown */}
-          <div className="relative h-full flex items-center">
+          <div className="relative 2xl:h-full flex items-center">
             <button
               type="button"
               onClick={() => setOpenDropdown(openDropdown === 'clinical' ? null : 'clinical')}
               aria-expanded={openDropdown === 'clinical'}
-              className={`inline-flex items-center gap-1 px-1.5 2xl:px-2 h-full text-[12.5px] 2xl:text-[13.5px] transition-colors whitespace-nowrap shrink-0 cursor-pointer relative ${
+              className={`inline-flex items-center gap-1 px-2 2xl:px-1.5 py-2 2xl:py-0 2xl:h-full text-[12.5px] xl:text-[13px] 2xl:text-[12.5px] transition-colors whitespace-nowrap shrink-0 cursor-pointer relative ${
                 isClinicalActive
                   ? 'text-[#0F1C2E] font-semibold'
                   : 'text-[#3B4E5C] font-medium hover:text-[#1B2A41]'
@@ -648,7 +647,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
             </button>
 
             {openDropdown === 'clinical' && (
-              <div className="absolute right-0 top-full mt-1.5 w-[430px] bg-white/92 backdrop-blur-xl border border-[#D5DEE7]/85 rounded-xl shadow-[0_14px_34px_-14px_rgba(15,28,46,0.14)] p-2 z-50">
+              <div className="absolute left-0 xl:left-auto xl:right-0 top-full mt-1.5 w-[min(430px,calc(100vw-2rem))] bg-white/92 backdrop-blur-xl border border-[#D5DEE7]/85 rounded-xl shadow-[0_14px_34px_-14px_rgba(15,28,46,0.14)] p-2 z-50">
                 <div className="px-3 py-2 border-b border-[#E9EEF3]/80 mb-1 flex items-center justify-between">
                   <span className="text-[11px] font-medium uppercase tracking-wider text-[#566A77]">
                     {isEn ? 'Clinical Portal for Professionals' : 'Profesyoneller İçin Klinik Portal'}
@@ -718,13 +717,12 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
               onNavigatePortal('medications_hub');
             }}
             aria-current={isPharmacologyActive ? 'page' : undefined}
-            className={`px-1.5 2xl:px-2 h-full inline-flex items-center gap-1 text-[12.5px] 2xl:text-[13.5px] transition-colors whitespace-nowrap shrink-0 relative ${
+            className={`px-2 2xl:px-1.5 py-2 2xl:py-0 2xl:h-full inline-flex items-center gap-1 text-[12.5px] xl:text-[13px] 2xl:text-[12.5px] transition-colors whitespace-nowrap shrink-0 relative ${
               isPharmacologyActive
                 ? 'text-[#0F1C2E] font-semibold'
                 : 'text-[#3B4E5C] font-medium hover:text-[#1B2A41]'
             }`}
           >
-            <Pill className="hidden 2xl:block w-3.5 h-3.5 text-[#1B2A41] shrink-0" />
             <span>{ui.nav.pharmacology}</span>
             {isPharmacologyActive && (
               <span className="absolute left-1.5 right-1.5 bottom-0 h-[2px] bg-[#1B2A41]" />
@@ -732,13 +730,13 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           </a>
 
           {/* 3b. Sexuality & Psychology / Cinsellik & Psikoloji Dropdown */}
-          <div className="relative h-full flex items-center">
+          <div className="relative 2xl:h-full flex items-center">
             <button
               type="button"
               onClick={() => setOpenDropdown(openDropdown === 'sexual_health' ? null : 'sexual_health')}
               aria-expanded={openDropdown === 'sexual_health'}
               aria-current={userMode === 'sexual_health' ? 'page' : undefined}
-              className={`inline-flex items-center gap-1 px-1.5 2xl:px-2 h-full text-[12.5px] 2xl:text-[13.5px] transition-colors whitespace-nowrap shrink-0 cursor-pointer relative ${
+              className={`inline-flex items-center gap-1 px-2 2xl:px-1.5 py-2 2xl:py-0 2xl:h-full text-[12.5px] xl:text-[13px] 2xl:text-[12.5px] transition-colors whitespace-nowrap shrink-0 cursor-pointer relative ${
                 userMode === 'sexual_health'
                   ? 'text-[#292333] font-semibold'
                   : 'text-[#3B4E5C] font-medium hover:text-[#292333]'
@@ -756,7 +754,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
             </button>
 
             {openDropdown === 'sexual_health' && (
-              <div className="absolute left-0 top-full mt-1.5 w-[380px] bg-white/95 backdrop-blur-xl border border-[#E2D9DF] rounded-xl shadow-[0_14px_34px_-14px_rgba(41,35,51,0.16)] p-2 z-50">
+              <div className="absolute left-0 top-full mt-1.5 w-[min(380px,calc(100vw-2rem))] bg-white/95 backdrop-blur-xl border border-[#E2D9DF] rounded-xl shadow-[0_14px_34px_-14px_rgba(41,35,51,0.16)] p-2 z-50">
                 <div className="px-3 py-2 border-b border-[#E2D9DF]/80 mb-1 flex items-center justify-between gap-2">
                   <span className="text-[11px] font-medium uppercase tracking-wider text-[#514156]">
                     {isEn ? 'Psychosexual Health & Sexual Medicine' : 'Psikoseksüel Sağlık & Cinsel Tıp'}
@@ -806,13 +804,13 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           </div>
 
           {/* 3c. Neuropsychiatry / Nöropsikiyatri Dropdown */}
-          <div className="relative h-full flex items-center">
+          <div className="relative 2xl:h-full flex items-center">
             <button
               type="button"
               onClick={() => setOpenDropdown(openDropdown === 'neuropsychiatry' ? null : 'neuropsychiatry')}
               aria-expanded={openDropdown === 'neuropsychiatry'}
               aria-current={userMode === 'neuropsychiatry' ? 'page' : undefined}
-              className={`inline-flex items-center gap-1 px-1.5 2xl:px-2 h-full text-[12.5px] 2xl:text-[13.5px] transition-colors whitespace-nowrap shrink-0 cursor-pointer relative ${
+              className={`inline-flex items-center gap-1 px-2 2xl:px-1.5 py-2 2xl:py-0 2xl:h-full text-[12.5px] xl:text-[13px] 2xl:text-[12.5px] transition-colors whitespace-nowrap shrink-0 cursor-pointer relative ${
                 userMode === 'neuropsychiatry'
                   ? 'text-[#34465F] font-semibold'
                   : 'text-[#3B4E5C] font-medium hover:text-[#34465F]'
@@ -830,7 +828,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
             </button>
 
             {openDropdown === 'neuropsychiatry' && (
-              <div className="absolute left-0 top-full mt-1.5 w-[400px] bg-white/95 backdrop-blur-xl border border-[#D5DEE7] rounded-xl shadow-[0_18px_40px_-14px_rgba(52,70,95,0.16)] p-2 z-50">
+              <div className="absolute right-0 xl:left-0 xl:right-auto top-full mt-1.5 w-[min(400px,calc(100vw-2rem))] bg-white/95 backdrop-blur-xl border border-[#D5DEE7] rounded-xl shadow-[0_18px_40px_-14px_rgba(52,70,95,0.16)] p-2 z-50">
                 <div className="px-3 py-2 border-b border-[#E8EDF4] mb-1 flex items-center justify-between gap-2">
                   <span className="text-[11px] font-mono uppercase tracking-wider text-[#637895]">
                     {isEn ? '12 Clinical Domains · 96 Dossiers' : '12 Klinik Alan · 96 Başlık'}
@@ -886,7 +884,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
               setOpenDropdown(null);
               onNavigatePortal('resources');
             }}
-            className={`px-1.5 2xl:px-2 h-full inline-flex items-center text-[12.5px] 2xl:text-[13.5px] transition-colors whitespace-nowrap shrink-0 relative ${
+            className={`px-2 2xl:px-1.5 py-2 2xl:py-0 2xl:h-full inline-flex items-center text-[12.5px] xl:text-[13px] 2xl:text-[12.5px] transition-colors whitespace-nowrap shrink-0 relative ${
               userMode === 'resources'
                 ? 'text-[#0F1C2E] font-semibold'
                 : 'text-[#3B4E5C] font-medium hover:text-[#1B2A41]'
@@ -899,18 +897,17 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           </a>
 
           {/* 5. Consolidated Academic Hub Dropdown */}
-          <div className="relative h-full flex items-center">
+          <div className="relative 2xl:h-full flex items-center">
             <button
               type="button"
               onClick={() => setOpenDropdown(openDropdown === 'academic' ? null : 'academic')}
               aria-expanded={openDropdown === 'academic'}
-              className={`inline-flex items-center gap-1 px-1.5 2xl:px-2 h-full text-[12.5px] 2xl:text-[13.5px] transition-colors whitespace-nowrap shrink-0 cursor-pointer relative ${
+              className={`inline-flex items-center gap-1 px-2 2xl:px-1.5 py-2 2xl:py-0 2xl:h-full text-[12.5px] xl:text-[13px] 2xl:text-[12.5px] transition-colors whitespace-nowrap shrink-0 cursor-pointer relative ${
                 isAcademicHubActive
                   ? 'text-[#0F1C2E] font-semibold'
                   : 'text-[#3B4E5C] font-medium hover:text-[#1B2A41]'
               }`}
             >
-              <FlaskConical className="hidden 2xl:block w-3.5 h-3.5 text-[#1B2A41]" />
               <span>{ui.nav.academicHub}</span>
               <ChevronDown
                 className={`w-3.5 h-3.5 text-[#AAB7C4] transition-transform duration-150 ${
@@ -923,7 +920,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
             </button>
 
             {openDropdown === 'academic' && (
-              <div className="absolute right-0 top-full mt-1.5 w-88 bg-white/92 backdrop-blur-xl border border-[#D5DEE7]/85 rounded-xl shadow-[0_14px_34px_-14px_rgba(15,28,46,0.14)] p-2 z-50">
+              <div className="absolute right-0 top-full mt-1.5 w-[min(360px,calc(100vw-2rem))] bg-white/92 backdrop-blur-xl border border-[#D5DEE7]/85 rounded-xl shadow-[0_14px_34px_-14px_rgba(15,28,46,0.14)] p-2 z-50">
                 <div className="px-3 py-2 border-b border-[#E9EEF3]/80 mb-1 flex items-center justify-between gap-2">
                   <span className="text-[11px] font-medium uppercase tracking-wider text-[#566A77]">
                     {isEn ? 'TRPsych Labs · Academic Hub' : 'TRPsych Labs · Akademik Merkez'}
@@ -976,7 +973,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
               setOpenDropdown(null);
               onNavigatePortal('about');
             }}
-            className={`px-1.5 2xl:px-2 h-full inline-flex items-center text-[12.5px] 2xl:text-[13.5px] transition-colors whitespace-nowrap shrink-0 relative ${
+            className={`px-2 2xl:px-1.5 py-2 2xl:py-0 2xl:h-full inline-flex items-center text-[12.5px] xl:text-[13px] 2xl:text-[12.5px] transition-colors whitespace-nowrap shrink-0 relative ${
               userMode === 'about'
                 ? 'text-[#0F1C2E] font-semibold'
                 : 'text-[#3B4E5C] font-medium hover:text-[#1B2A41]'
@@ -997,7 +994,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
               setOpenDropdown(null);
               onNavigatePortal('contact');
             }}
-            className={`px-1.5 2xl:px-2 h-full inline-flex items-center text-[12.5px] 2xl:text-[13.5px] transition-colors whitespace-nowrap shrink-0 relative ${
+            className={`px-2 2xl:px-1.5 py-2 2xl:py-0 2xl:h-full inline-flex items-center text-[12.5px] xl:text-[13px] 2xl:text-[12.5px] transition-colors whitespace-nowrap shrink-0 relative ${
               userMode === 'contact'
                 ? 'text-[#0F1C2E] font-semibold'
                 : 'text-[#3B4E5C] font-medium hover:text-[#1B2A41]'
@@ -1008,9 +1005,12 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
               <span className="absolute left-1.5 right-1.5 bottom-0 h-[2px] bg-[#1B2A41]" />
             )}
           </a>
+        </nav>
 
-          {/* 8. Right-side Utility Bar: TR/EN Language Switcher + Bookmarks + Search */}
-          <div className="flex items-center gap-1.5 pl-2 border-l border-[#D5DEE7]">
+        {/* Right-side Utility Bar (Desktop lg+ & Mobile Actions <lg) */}
+        <div className="order-2 2xl:order-3 flex items-center gap-1.5 shrink-0">
+          {/* Desktop Utility Bar: TR/EN Language Switcher + Bookmarks + Search */}
+          <div className="hidden lg:flex items-center gap-1.5 pl-2 2xl:border-l border-[#D5DEE7]">
             <div
               role="group"
               aria-label={isEn ? 'Language switcher' : 'Dil seçimi'}
@@ -1064,51 +1064,51 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
               <Search className="w-3.5 h-3.5" />
             </button>
           </div>
-        </nav>
 
-        {/* Mobile Actions (44px accessible touch targets + Quick TR/EN Switch) */}
-        <div className="flex xl:hidden items-center gap-1.5 shrink-0">
-          <button
-            type="button"
-            onClick={() => setLanguage(isEn ? 'tr' : 'en')}
-            className="min-w-[44px] min-h-[44px] px-2.5 rounded-lg border border-[#D5DEE7] bg-white text-[#1B2A41] text-xs font-semibold inline-flex items-center justify-center gap-1 cursor-pointer transition-colors"
-            aria-label={isEn ? 'Switch to Turkish' : 'Switch to English'}
-          >
-            <Globe className="w-3.5 h-3.5" />
-            <span>{isEn ? 'TR' : 'EN'}</span>
-          </button>
+          {/* Mobile Actions (44px accessible touch targets + Quick TR/EN Switch) */}
+          <div className="flex lg:hidden items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => setLanguage(isEn ? 'tr' : 'en')}
+              className="min-w-[44px] min-h-[44px] px-2.5 rounded-lg border border-[#D5DEE7] bg-white text-[#1B2A41] text-xs font-semibold inline-flex items-center justify-center gap-1 cursor-pointer transition-colors"
+              aria-label={isEn ? 'Switch to Turkish' : 'Switch to English'}
+            >
+              <Globe className="w-3.5 h-3.5" />
+              <span>{isEn ? 'TR' : 'EN'}</span>
+            </button>
 
-          <button
-            type="button"
-            onClick={onOpenBookmarks}
-            className="min-w-[44px] min-h-[44px] rounded-lg text-[#3B4E5C] hover:bg-[#E9EEF3] flex items-center justify-center cursor-pointer transition-colors"
-            aria-label={ui.nav.bookmarksTitle}
-          >
-            <Bookmark className="w-4 h-4" />
-          </button>
-          <button
-            type="button"
-            onClick={onOpenSearch}
-            className="min-w-[44px] min-h-[44px] rounded-lg border border-[#D5DEE7] bg-white text-[#0F1C2E] hover:border-[#AAB7C4] flex items-center justify-center cursor-pointer transition-colors"
-            aria-label={ui.nav.searchPlaceholder}
-          >
-            <Search className="w-4 h-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="min-w-[44px] min-h-[44px] rounded-lg border border-[#D5DEE7] bg-white text-[#0F1C2E] hover:border-[#AAB7C4] flex items-center justify-center cursor-pointer transition-colors"
-            aria-label={isMobileMenuOpen ? (isEn ? 'Close Menu' : 'Menüyü Kapat') : (isEn ? 'Open Menu' : 'Menüyü Aç')}
-            aria-expanded={isMobileMenuOpen}
-          >
-            {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+            <button
+              type="button"
+              onClick={onOpenBookmarks}
+              className="min-w-[44px] min-h-[44px] rounded-lg text-[#3B4E5C] hover:bg-[#E9EEF3] flex items-center justify-center cursor-pointer transition-colors"
+              aria-label={ui.nav.bookmarksTitle}
+            >
+              <Bookmark className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={onOpenSearch}
+              className="min-w-[44px] min-h-[44px] rounded-lg border border-[#D5DEE7] bg-white text-[#0F1C2E] hover:border-[#AAB7C4] flex items-center justify-center cursor-pointer transition-colors"
+              aria-label={ui.nav.searchPlaceholder}
+            >
+              <Search className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="min-w-[44px] min-h-[44px] rounded-lg border border-[#D5DEE7] bg-white text-[#0F1C2E] hover:border-[#AAB7C4] flex items-center justify-center cursor-pointer transition-colors"
+              aria-label={isMobileMenuOpen ? (isEn ? 'Close Menu' : 'Menüyü Kapat') : (isEn ? 'Open Menu' : 'Menüyü Aç')}
+              aria-expanded={isMobileMenuOpen}
+            >
+              {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
       </div>
 
       {/* Mobile Navigation Drawer */}
       {isMobileMenuOpen && (
-        <div className="xl:hidden bg-white/95 backdrop-blur-xl border-t border-[#D5DEE7]/80 max-h-[82vh] overflow-y-auto px-4 py-4 space-y-5">
+        <div className="lg:hidden bg-white/95 backdrop-blur-xl border-t border-[#D5DEE7]/80 max-h-[82vh] overflow-y-auto px-4 py-4 space-y-5">
           {/* Language switcher row inside mobile drawer */}
           <div className="flex items-center justify-between gap-3 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl px-3.5 py-2">
             <span className="inline-flex items-center gap-2 text-xs font-medium text-[#3B4E5C]">

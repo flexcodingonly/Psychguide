@@ -367,7 +367,7 @@ export const SexualHealthView: React.FC<SexualHealthViewProps> = ({
             />
           </div>
 
-          <div className="lg:col-span-7 flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+          <div className="lg:col-span-7 flex items-center gap-1.5 overflow-x-auto lg:overflow-visible lg:flex-wrap pb-1 lg:pb-0 scrollbar-none">
             {SEXUAL_HEALTH_MODULES.map((mod) => {
               const isActive = activeModule?.id === mod.id;
               return (

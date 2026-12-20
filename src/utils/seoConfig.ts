@@ -97,6 +97,106 @@ import {
   resolveRouteFromPath,
   isNoIndexRoute
 } from './routeCore';
+import { formatCleanMetaDescription } from './seoDescHelper';
+
+const EXPERIMENTAL_CITATIONS: Record<string, string[]> = {
+  interactions: [
+    'Taylor DM, Barnes TRE, Young AH. The Maudsley Prescribing Guidelines in Psychiatry (14th Edition).',
+    'Stahl SM. Stahl’s Essential Psychopharmacology (5th Edition).',
+    'FDA Drug Safety Information on Clozapine (2025 Update).'
+  ],
+  synapse: [
+    'Stahl SM. Stahl’s Essential Psychopharmacology (5th Edition).',
+    'Taylor DM, Barnes TRE, Young AH. The Maudsley Prescribing Guidelines in Psychiatry (14th Edition).'
+  ],
+  pk: [
+    'EXTRIP Workgroup. Extracorporeal Treatment for Lithium Poisoning.',
+    'Taylor DM, Barnes TRE, Young AH. The Maudsley Prescribing Guidelines in Psychiatry (14th Edition).',
+    'Horowitz MA, Taylor D. The Maudsley Deprescribing Guidelines (2024).'
+  ],
+  circuits: [
+    'American Psychiatric Association. DSM-5-TR (2022).',
+    'CANMAT 2023 Update on Clinical Guidelines for Management of Major Depressive Disorder.',
+    'NICE Guideline NG222: Depression in Adults: Treatment and Management.'
+  ],
+  sleep: [
+    'AASM Clinical Practice Guidelines for Sleep Disorders.',
+    'American Psychiatric Association. DSM-5-TR (2022).',
+    'World Health Organization. ICD-11 Clinical Descriptions and Diagnostic Requirements (2022).'
+  ],
+  hpa: [
+    'Sadock BJ, Sadock VA, Ruiz P. Kaplan & Sadock’s Comprehensive Textbook of Psychiatry.',
+    'VA/DoD Clinical Practice Guideline for PTSD and Acute Stress Disorder (2023).'
+  ],
+  autonomic: [
+    'Sadock BJ, Sadock VA, Ruiz P. Kaplan & Sadock’s Comprehensive Textbook of Psychiatry.',
+    'American Psychiatric Association. DSM-5-TR (2022).'
+  ],
+  neuromodulation: [
+    'CANMAT 2023 Update on Clinical Guidelines for Management of Major Depressive Disorder.',
+    'NICE Guideline NG222: Depression in Adults: Treatment and Management.',
+    'Türkiye Psikiyatri Derneği (TPD) Klinik Uygulama ve Tedavi Kılavuzları.'
+  ],
+  mindmap: [
+    'American Psychiatric Association. DSM-5-TR (2022).',
+    'World Health Organization. ICD-11 Clinical Descriptions and Diagnostic Requirements (2022).',
+    'Geddes JR, Andreasen NC, Goodwin GM. New Oxford Textbook of Psychiatry (3rd Edition).'
+  ],
+  defense: [
+    'Geddes JR, Andreasen NC, Goodwin GM. New Oxford Textbook of Psychiatry (3rd Edition).',
+    'Sadock BJ, Sadock VA, Ruiz P. Kaplan & Sadock’s Comprehensive Textbook of Psychiatry.'
+  ]
+};
+
+const EXPERIMENTAL_SLUG_TO_KEY: Record<string, string> = {
+  'ilac-etkilesimi': 'interactions',
+  'drug-interactions': 'interactions',
+  sinaps: 'synapse',
+  synapse: 'synapse',
+  farmakokinetik: 'pk',
+  pharmacokinetics: 'pk',
+  'beyin-devreleri': 'circuits',
+  'brain-circuits': 'circuits',
+  'uyku-mimarisi': 'sleep',
+  'sleep-architecture': 'sleep',
+  'hpa-stres': 'hpa',
+  'hpa-axis': 'hpa',
+  'otonom-vagus': 'autonomic',
+  'autonomic-vagus': 'autonomic',
+  noromodulasyon: 'neuromodulation',
+  neuromodulation: 'neuromodulation',
+  'zihin-haritasi': 'mindmap',
+  'mind-map': 'mindmap',
+  'savunma-mekanizmalari': 'defense',
+  'defense-mechanisms': 'defense'
+};
+
+const EMERGENCY_CITATIONS: Record<string, string[]> = {
+  'agitation-violence': [
+    'Project BETA Consensus Guidelines for Evaluation and Treatment of Agitation (West J Emerg Med).',
+    'FDA / EMA / TITCK Official Prescribing Information (Olanzapine & Haloperidol Safety).'
+  ],
+  'catatonia-emergency': [
+    'British Association for Psychopharmacology (BAP) 2023 Evidence-based Consensus Guidelines for Catatonia.',
+    'American Psychiatric Association. DSM-5-TR (2022).'
+  ],
+  'delirium-acute': [
+    'NICE Guideline NG103 / CG103: Delirium: Prevention, Diagnosis and Management.',
+    'Hospital Elder Life Program (HELP) Non-Pharmacological Delirium Prevention Standards.'
+  ],
+  'suicide-crisis': [
+    'NICE Guideline NG225: Self-harm: Assessment, Management and Preventing Recurrence.',
+    'SAMHSA SAFE-T (Suicide Assessment Five-Step Evaluation and Triage) Protocol.'
+  ],
+  'withdrawal-syndromes': [
+    'ASAM Clinical Practice Guideline on Alcohol Withdrawal Management.',
+    'ASAM / Joint Clinical Practice Guideline on Benzodiazepine Tapering.'
+  ],
+  'toxicities-poisoning': [
+    'EXTRIP Workgroup. Extracorporeal Treatment for Lithium Poisoning.',
+    'T.C. Sağlık Bakanlığı Ulusal Zehir Danışma Merkezi (UZEM 114) Klinik Toksikoloji İlkeleri.'
+  ]
+};
 
 export {
   PRODUCTION_DOMAIN,
@@ -236,12 +336,7 @@ function getCanonicalWebAppNode(lang: AppLanguage) {
 }
 
 function sliceAtWordBoundary(text: string, maxLength = 155): string {
-  const clean = String(text || '').replace(/\s+/g, ' ').trim();
-  if (clean.length <= maxLength) return clean;
-  const sliced = clean.slice(0, maxLength);
-  const lastSpace = sliced.lastIndexOf(' ');
-  const safe = lastSpace > Math.floor(maxLength * 0.6) ? sliced.slice(0, lastSpace) : sliced;
-  return `${safe.replace(/[,:;.\-–—\s]+$/g, '')}…`;
+  return formatCleanMetaDescription(text, maxLength);
 }
 
 function buildBreadcrumbs(route: RouteState, pageLabel: string, canonicalUrl: string): SeoBreadcrumb[] {
@@ -556,7 +651,9 @@ function buildRouteJsonLd(
     publisher: { '@id': `${PRODUCTION_DOMAIN}/#organization` },
     primaryImageOfPage: {
       '@type': 'ImageObject',
-      url: `${PRODUCTION_DOMAIN}/og-cover.jpg`
+      url: `${PRODUCTION_DOMAIN}/og-cover.jpg`,
+      width: 1200,
+      height: 800
     }
   };
 
@@ -598,6 +695,12 @@ function buildRouteJsonLd(
 
   if (pageType === 'Article') {
     webpageNode.headline = title;
+    webpageNode.image = {
+      '@type': 'ImageObject',
+      url: `${PRODUCTION_DOMAIN}/og-cover.jpg`,
+      width: 1200,
+      height: 800
+    };
   }
 
   const graph: Array<Record<string, unknown>> = [
@@ -927,7 +1030,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
           .filter((t): t is string => Boolean(t));
         return finalize(
           art.metaTitleTR,
-          art.metaDescriptionTR,
+          /(?:…|\.\.\.)\s*$/.test(art.metaDescriptionTR) ? art.directAnswerTR : art.metaDescriptionTR,
           'article',
           art.titleTR,
           [],
@@ -1250,12 +1353,23 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     };
     const trSlug = getExperimentalSlug(route.targetId, 'tr');
     const match = trSlug ? expTitles[trSlug] : undefined;
+    const expKey = trSlug ? EXPERIMENTAL_SLUG_TO_KEY[trSlug] : undefined;
+    const expCitations = expKey
+      ? EXPERIMENTAL_CITATIONS[expKey]
+      : [
+          'Stahl SM. Stahl’s Essential Psychopharmacology (5th Edition).',
+          'Taylor DM, Barnes TRE, Young AH. The Maudsley Prescribing Guidelines in Psychiatry (14th Edition).',
+          'American Psychiatric Association. DSM-5-TR (2022).'
+        ];
     return finalize(
       match?.title || 'Deneysel — 10 İnteraktif 3D Psikiyatri Laboratuvarı | TRPsikiyatri',
       match?.desc ||
         '3D ilaç etkileşim ağı, beyin devreleri, farmakokinetik, uyku mimarisi, HPA ekseni, vagal regülasyon ve psikodinamik savunma simülasyonları.',
       'website',
-      match?.label || 'Deneysel 3D Laboratuvar'
+      match?.label || 'Deneysel 3D Laboratuvar',
+      [],
+      undefined,
+      expCitations
     );
   }
 
@@ -1665,7 +1779,15 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       'Klinik Değerlendirme & Ruhsal Durum Muayenesi (MSE) Atlası | TRPsikiyatri',
       'Yapılandırılmış psikiyatrik görüşme adımları, SAFE-T intihar risk değerlendirmesi, organik dışlama tetkikleri ve Mental Durum Muayenesi (MSE) atlası.',
       'website',
-      'Klinik Değerlendirme'
+      'Klinik Değerlendirme',
+      [],
+      undefined,
+      [
+        'American Psychiatric Association. DSM-5-TR (2022).',
+        'Sadock BJ, Sadock VA, Ruiz P. Kaplan & Sadock’s Comprehensive Textbook of Psychiatry.',
+        'SAMHSA SAFE-T (Suicide Assessment Five-Step Evaluation and Triage) Protocol.',
+        'NICE Guideline NG225: Self-harm: Assessment, Management and Preventing Recurrence.'
+      ]
     );
   }
 
@@ -1782,6 +1904,12 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
   }
 
   if (sec === 'emergency') {
+    const emergencyHubCitations = [
+      'Project BETA Consensus Guidelines for Evaluation and Treatment of Agitation.',
+      'British Association for Psychopharmacology (BAP) 2023 Consensus Guidelines for Catatonia.',
+      'NICE Guideline NG103 (Delirium) & NG225 (Self-harm).',
+      'EXTRIP Workgroup. Extracorporeal Treatment for Lithium Poisoning.'
+    ];
     if (route.targetId) {
       const emergency = EMERGENCY_TOPICS_DATA.find(e => e.id === route.targetId);
       if (emergency) {
@@ -1789,7 +1917,10 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
           `${emergency.title} Acil Psikiyatri Protokolü | TRPsikiyatri`,
           sliceAtWordBoundary(emergency.quickSummary, 155),
           'article',
-          emergency.title
+          emergency.title,
+          [],
+          undefined,
+          EMERGENCY_CITATIONS[emergency.id] || emergencyHubCitations
         );
       }
     }
@@ -1797,7 +1928,10 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       'Acil Psikiyatri Protokolleri & Kriz Müdahale Rehberi | TRPsikiyatri',
       'Akut ajitasyon, malign katatoni, deliryum, intihar krizi, alkol/sedatif yoksunluğu ve NMS/Serotonin sendromu acil psikiyatri protokolleri.',
       'website',
-      'Acil Psikiyatri'
+      'Acil Psikiyatri',
+      [],
+      undefined,
+      emergencyHubCitations
     );
   }
 
@@ -2054,7 +2188,7 @@ function getEnglishSeoMetadata(
           .filter((t): t is string => Boolean(t));
         return finalize(
           art.metaTitleEN,
-          art.metaDescriptionEN,
+          /(?:…|\.\.\.)\s*$/.test(art.metaDescriptionEN) ? art.directAnswerEN : art.metaDescriptionEN,
           'article',
           art.titleEN,
           [],
@@ -2321,12 +2455,23 @@ function getEnglishSeoMetadata(
   if (route.portal === 'experimental') {
     const enSlug = getExperimentalSlug(route.targetId, 'en');
     const exp = enSlug ? EN_EXP_BY_EN_SLUG[enSlug] : undefined;
+    const expKey = enSlug ? EXPERIMENTAL_SLUG_TO_KEY[enSlug] : undefined;
+    const expCitations = expKey
+      ? EXPERIMENTAL_CITATIONS[expKey]
+      : [
+          'Stahl SM. Stahl’s Essential Psychopharmacology (5th Edition).',
+          'Taylor DM, Barnes TRE, Young AH. The Maudsley Prescribing Guidelines in Psychiatry (14th Edition).',
+          'American Psychiatric Association. DSM-5-TR (2022).'
+        ];
     return finalize(
       exp?.seoTitle || 'Experimental — 10 Interactive 3D Psychiatry Laboratories | TRPsikiyatri',
       exp?.seoDesc ||
         'Interactive 3D simulations covering drug-drug interactions, synaptic pharmacology, pharmacokinetics, brain circuits, sleep architecture, and HPA stress regulation.',
       'website',
-      exp?.label || 'Experimental 3D Lab'
+      exp?.label || 'Experimental 3D Lab',
+      [],
+      undefined,
+      expCitations
     );
   }
 
@@ -2563,7 +2708,15 @@ function getEnglishSeoMetadata(
       'Psychiatric Assessment & Mental Status Exam (MSE) Atlas | TRPsikiyatri',
       'Structured clinical interview framework, SAFE-T suicide risk protocol, organic rule-out workup, and Mental Status Examination (MSE) atlas.',
       'website',
-      'Clinical Assessment'
+      'Clinical Assessment',
+      [],
+      undefined,
+      [
+        'American Psychiatric Association. DSM-5-TR (2022).',
+        'Sadock BJ, Sadock VA, Ruiz P. Kaplan & Sadock’s Comprehensive Textbook of Psychiatry.',
+        'SAMHSA SAFE-T (Suicide Assessment Five-Step Evaluation and Triage) Protocol.',
+        'NICE Guideline NG225: Self-harm: Assessment, Management and Preventing Recurrence.'
+      ]
     );
   }
 
@@ -2688,17 +2841,34 @@ function getEnglishSeoMetadata(
   }
 
   if (sec === 'emergency') {
+    const emergencyHubCitations = [
+      'Project BETA Consensus Guidelines for Evaluation and Treatment of Agitation.',
+      'British Association for Psychopharmacology (BAP) 2023 Consensus Guidelines for Catatonia.',
+      'NICE Guideline NG103 (Delirium) & NG225 (Self-harm).',
+      'EXTRIP Workgroup. Extracorporeal Treatment for Lithium Poisoning.'
+    ];
     if (route.targetId) {
       const em = ENGLISH_EMERGENCY_META[route.targetId];
       if (em) {
-        return finalize(`${em.title} | Emergency Psychiatry | TRPsikiyatri`, em.desc, 'article', em.title);
+        return finalize(
+          `${em.title} | Emergency Psychiatry | TRPsikiyatri`,
+          formatCleanMetaDescription(em.desc, 160),
+          'article',
+          em.title,
+          [],
+          undefined,
+          EMERGENCY_CITATIONS[route.targetId] || emergencyHubCitations
+        );
       }
     }
     return finalize(
       'Emergency Psychiatry Protocols & Crisis Algorithms | TRPsikiyatri',
       'Clinical protocols for acute agitation, catatonia, delirium, suicide crisis, withdrawal, NMS, and serotonin syndrome.',
       'website',
-      'Emergency Psychiatry'
+      'Emergency Psychiatry',
+      [],
+      undefined,
+      emergencyHubCitations
     );
   }
 

@@ -431,6 +431,9 @@ const syncFiles = [
   'robots.txt',
   'llms.txt',
   'llms-full.txt',
+  'feed.xml',
+  'en/feed.xml',
+  'c4bc19f0ed5871f4c62a076cc2ff09b2.txt',
   'search-index-tr.json',
   'search-index-en.json',
   '.well-known/mcp/server-card.json',
@@ -547,15 +550,32 @@ if (distExists) {
   }
 }
 
+const rssTrContent = fs.existsSync(path.resolve(PUBLIC_DIR, 'feed.xml'))
+  ? fs.readFileSync(path.resolve(PUBLIC_DIR, 'feed.xml'), 'utf-8')
+  : '';
+const rssEnContent = fs.existsSync(path.resolve(PUBLIC_DIR, 'en/feed.xml'))
+  ? fs.readFileSync(path.resolve(PUBLIC_DIR, 'en/feed.xml'), 'utf-8')
+  : '';
+const indexNowKeyContent = fs.existsSync(path.resolve(PUBLIC_DIR, 'c4bc19f0ed5871f4c62a076cc2ff09b2.txt'))
+  ? fs.readFileSync(path.resolve(PUBLIC_DIR, 'c4bc19f0ed5871f4c62a076cc2ff09b2.txt'), 'utf-8').trim()
+  : '';
+const rssAndIndexNowOk =
+  rssTrContent.includes('<rss version="2.0"') &&
+  rssTrContent.includes('<item>') &&
+  rssEnContent.includes('<rss version="2.0"') &&
+  rssEnContent.includes('<item>') &&
+  indexNowKeyContent === 'c4bc19f0ed5871f4c62a076cc2ff09b2';
+
 record(
   'CHK-14',
-  'GEO Semantic HTML, Schema Hygiene & Validated llms.txt Directory',
+  'GEO Semantic HTML, Schema Hygiene, RSS Feeds & Validated llms.txt Directory',
   !hasCombinedPipeUrls &&
     hasDirectoryScopeLabel &&
     hasServiceSeparation &&
     semanticRichHtmlOk &&
-    schemaCleanOk,
-  `pipeUrls=${hasCombinedPipeUrls}, dirLabel=${hasDirectoryScopeLabel}, serviceSeparation=${hasServiceSeparation}, semanticHtml=${semanticRichHtmlOk}, cleanSchema=${schemaCleanOk}`
+    schemaCleanOk &&
+    rssAndIndexNowOk,
+  `pipeUrls=${hasCombinedPipeUrls}, dirLabel=${hasDirectoryScopeLabel}, serviceSeparation=${hasServiceSeparation}, semanticHtml=${semanticRichHtmlOk}, cleanSchema=${schemaCleanOk}, rssAndIndexNow=${rssAndIndexNowOk}`
 );
 
 // 11. Dual-Domain Integrity, Robots.txt Directive Preservation & Markdown Indexing Controls

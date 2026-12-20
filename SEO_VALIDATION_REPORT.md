@@ -1,6 +1,6 @@
 # TRPsikiyatri — Automated SEO Validation Report
 
-- **Generated:** 2026-12-19T21:05:37.631Z
+- **Generated:** 2026-12-20T14:37:01.699Z
 - **Primary Canonical Domain:** `https://trpsikiyatri.com`
 - **Summary:** **18 PASS** · **0 WARN** · **0 FAIL** (18 total checks)
 
@@ -25,15 +25,15 @@
 | CHK-03 | Consistent TRPsikiyatri Brand Suffix (Zero Legacy PSİKİYATRİ / PSYCHIATRY Suffixes) | **PASS** | All 2722 indexable titles use TRPsikiyatri branding. |
 | CHK-04 | Self-Referencing Canonical URLs (https://trpsikiyatri.com) | **PASS** | All 2722 routes emit valid self-referencing canonicals on https://trpsikiyatri.com. |
 | CHK-05 | Reciprocal Bilingual Hreflang (TR <-> EN + x-default) | **PASS** | All 2722 routes have 100% symmetric TR <-> EN reciprocal hreflang pairs. |
-| CHK-06 | Bilingual Sitemap Coverage, Content-Hash Verified <lastmod> & Hreflang Annotations | **PASS** | sitemap.xml=2722 URLs (tr=1361, en=1361), manifest=true, dated=2427/2722 (omitted=295, todayUpdates=805, hashMismatches=0, mismatches=0, segmentedMismatches=0, jsonLdMismatches=0, invalidDates=0, bulkToday=false), competingSitemap=false, missing=0, xhtml:link=true |
+| CHK-06 | Bilingual Sitemap Coverage, Content-Hash Verified <lastmod> & Hreflang Annotations | **PASS** | sitemap.xml=2722 URLs (tr=1361, en=1361), manifest=true, dated=2471/2722 (omitted=251, todayUpdates=1465, hashMismatches=0, mismatches=0, segmentedMismatches=0, jsonLdMismatches=0, invalidDates=0, bulkToday=false), competingSitemap=false, missing=0, xhtml:link=true |
 | CHK-07 | Sitemap and route eligibility parity, independent of scoring and review | **PASS** | indexable=2722, sitemap=2722, conflicts=0, excluded=0, leaked=0 |
 | CHK-08 | Internal Related-Link Integrity (Zero Broken Internal Targets) | **PASS** | All prerendered related links across 2722 routes resolve to valid paths. |
 | CHK-09 | Static HTML Prerendering Coverage, Language Consistency & Valid JSON-LD | **PASS** | Verified 2722 static HTML files in dist/: missing=0, invalidJsonLd=0, langMismatch=0 |
 | CHK-10 | Noindex Directives on Draft Guides, Disabled Scales & 404.html | **PASS** | noIndexRouteErrors=0, dist/404.html exists & noindex=true |
 | CHK-11 | 4 Core Psychiatry Pillar Pages Present in Both TR & EN | **PASS** | All 8 bilingual pillar routes present and indexable. |
-| CHK-12 | Deployment Artifact Synchronization (public/ == dist/ == dist-cpanel/) | **PASS** | All 10 SEO & Apache files match byte-for-byte across public/, dist/, and dist-cpanel/. |
+| CHK-12 | Deployment Artifact Synchronization (public/ == dist/ == dist-cpanel/) | **PASS** | All 13 SEO & Apache files match byte-for-byte across public/, dist/, and dist-cpanel/. |
 | CHK-13 | SEO Deliverables, Universal 15-Category Coverage & Clinical Data Integrity | **PASS** | Deliverables missing=0; Semantic categories=15/15 (42759 unique queries); Disorders with refs=120/120; Medications with refs=159/159; A-Z terms=176; Active scales=6 (disabled=35) |
-| CHK-14 | GEO Semantic HTML, Schema Hygiene & Validated llms.txt Directory | **PASS** | pipeUrls=false, dirLabel=true, serviceSeparation=true, semanticHtml=true, cleanSchema=true |
+| CHK-14 | GEO Semantic HTML, Schema Hygiene, RSS Feeds & Validated llms.txt Directory | **PASS** | pipeUrls=false, dirLabel=true, serviceSeparation=true, semanticHtml=true, cleanSchema=true, rssAndIndexNow=true |
 | CHK-15 | Dual-Domain Integrity, Robots.txt Preservation & Markdown Indexing Controls | **PASS** | robotsPreserved=true, crossDomainRedirect=false, markdownNoIndex=true |
 | CHK-16 | Dynamic Count Sync, Registry-Route Parity & Zero Turkish Leakage on EN Routes | **PASS** | staleIndexCounts=false, registryMissingRoutes=0, enTurkishLeaks=0 |
 | CHK-17 | Google Safe SEO Protection Shield & Cannibalization Guard | **PASS** | engine=4.0-global-intelligence, audit=PASS, collisions=0, invalidClusters=0, invalidConv=0, intents=40438; noHiddenKeywordDumps=true; indexable=2722; noIndex=0 |

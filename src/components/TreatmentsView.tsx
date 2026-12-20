@@ -20,6 +20,7 @@ import {
   SIDE_EFFECT_MANAGEMENT_DATA_EN
 } from '../i18n/enProtocolsPart1';
 import { useLanguage } from '../i18n/LanguageContext';
+import type { NavSection, UserPortalMode } from '../types';
 
 interface TreatmentsViewProps {
   selectedMedicationId?: string;
@@ -27,6 +28,7 @@ interface TreatmentsViewProps {
   bookmarkedIds?: string[];
   onToggleBookmark?: (id: string, type: 'disorder' | 'medication' | 'guideline') => void;
   onOpenConstellation?: (nodeId?: string) => void;
+  onNavigatePortal?: (portal: UserPortalMode, section?: NavSection, targetId?: string) => void;
 }
 
 export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
@@ -34,7 +36,8 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
   selectedGuidelineId,
   bookmarkedIds = [],
   onToggleBookmark = () => {},
-  onOpenConstellation
+  onOpenConstellation,
+  onNavigatePortal
 }) => {
   const { isEn } = useLanguage();
   const [activeTab, setActiveTab] = useState<'medications' | 'algorithms' | 'psychotherapy' | 'neuromodulation' | 'side_effects'>('medications');
@@ -77,6 +80,7 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
             bookmarkedIds={bookmarkedIds}
             onToggleBookmark={onToggleBookmark}
             onOpenConstellation={onOpenConstellation}
+            onNavigatePortal={onNavigatePortal}
           />
         </div>
       )}

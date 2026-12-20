@@ -343,7 +343,7 @@ export const ClinicalCalculators: React.FC<ClinicalCalculatorsProps> = ({ reques
       </div>
 
       {/* Calculator Sub-navigation Tabs */}
-      <div className="bg-white border border-[#D5DEE7] rounded-2xl p-1.5 flex items-center gap-1 overflow-x-auto scrollbar-none">
+      <div className="bg-white border border-[#D5DEE7] rounded-2xl p-1.5 flex items-center gap-1 overflow-x-auto md:overflow-visible md:flex-wrap scrollbar-none">
         {[
           { id: 'qtc', label: isEn ? '1. QTc (ECG)' : '1. QTc (EKG)', icon: <Heart className="w-3.5 h-3.5" /> },
           { id: 'crcl', label: isEn ? '2. CrCl (Renal)' : '2. CrCl (Böbrek)', icon: <Droplets className="w-3.5 h-3.5" /> },

@@ -336,7 +336,7 @@ export const GuidelineComparisonMap: React.FC = () => {
       </div>
 
       {/* Disease Selector Buttons */}
-      <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none p-1.5 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl">
+      <div className="flex items-center gap-1.5 overflow-x-auto md:overflow-visible md:flex-wrap scrollbar-none p-1.5 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl">
         {comparisonList.map((d) => (
           <button
             key={d.disorderId}

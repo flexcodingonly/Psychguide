@@ -90,7 +90,7 @@ export const ResearchMethodologyPanel: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-1">
+        <div className="flex items-center gap-1.5 overflow-x-auto md:overflow-visible md:flex-wrap scrollbar-none pb-1">
           <button
             type="button"
             onClick={() => setDomainFilter('ALL')}

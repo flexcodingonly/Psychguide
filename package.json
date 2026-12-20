@@ -12,6 +12,7 @@
     "seo:generate": "tsx scripts/generate-sitemap.ts",
     "seo:validate": "tsx scripts/validate-seo.ts",
     "seo:audit": "tsx scripts/audit-content-indexability.ts",
+    "indexnow:dry": "tsx scripts/submit-indexnow.ts --dry-run",
     "test": "tsx --test tests/*.test.ts",
     "start": "node server.ts",
     "preview": "vite preview",

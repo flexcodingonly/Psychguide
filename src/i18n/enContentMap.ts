@@ -3,6 +3,7 @@
 
 import type { CommonSymptomTerm, PsychiatryAZCategory, PsychiatryAZEntryType } from '../data/commonSymptomsData';
 import type { DisorderKey } from '../components/PatientGuideView';
+import { formatCleanMetaDescription } from '../utils/seoDescHelper';
 
 export const ENGLISH_AZ_CATEGORIES: Record<PsychiatryAZCategory, string> = {
   'Duygudurum & Affekt': 'Mood & Affect',
@@ -2706,8 +2707,11 @@ export function getEnglishSymptomSeo(sym: CommonSymptomTerm): { title: string; d
   const typeEn = ENGLISH_ENTRY_TYPE_LABELS[sym.entryType] || sym.entryType;
   const title = `${enTitleBase} | Psychiatry A–Z | TRPsikiyatri`;
   const description = curated?.shortAnswer
-    ? curated.shortAnswer.slice(0, 160)
-    : `${sym.englishTerm} (${typeEn} · ${catEn}): clear clinical definition, associated psychiatric and medical causes, differential features, and when to seek medical evaluation.`;
+    ? formatCleanMetaDescription(curated.shortAnswer, 162)
+    : formatCleanMetaDescription(
+        `${sym.englishTerm} (${catEn}): clear clinical definition, associated psychiatric and medical causes, differential features, and when to seek medical evaluation.`,
+        164
+      );
   return { title, description };
 }
 

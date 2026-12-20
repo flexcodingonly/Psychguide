@@ -809,7 +809,7 @@ export const ExperimentalLabView: React.FC<ExperimentalLabViewProps> = ({
             {/* Compact 10-Experiment Switcher Strip */}
             <nav
               aria-label={isEn ? 'Switch 3D simulation' : '3D simülasyon değiştir'}
-              className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-0.5"
+              className="flex items-center gap-1.5 overflow-x-auto md:overflow-visible md:flex-wrap scrollbar-none pb-0.5"
             >
               {localizedExperiments.map((exp) => {
                 const active = activeScene === exp.id;

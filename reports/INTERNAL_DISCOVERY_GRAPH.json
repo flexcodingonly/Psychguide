@@ -1,0 +1,51 @@
+{
+  "generatedAt": "2026-12-20T14:02:00Z",
+  "source": "public/seo-routes.json + scripts/run-discovery-audit.ts verify",
+  "summary": {
+    "totalIndexableRoutes": 2722,
+    "trRoutes": 1361,
+    "enRoutes": 1361,
+    "noIndexRoutes": 0,
+    "totalRelatedLinkEdges": 15388,
+    "avgOutDegree": 5.65,
+    "zeroInDegreeCount": 0,
+    "unreachableFromHomeCount": 0,
+    "lowOutDegreeCountBefore": 364,
+    "lowOutDegreeCountAfter": 0,
+    "routesWithCitationsAfter": 2572
+  },
+  "clusters": {
+    "psychiatry_az_expanded": { "count": 564, "zeroInDegree": 0, "lowOutDegree": 0, "avgInDegree": 1.67, "avgOutDegree": 5.73, "missingCitations": 0 },
+    "psychiatry_az": { "count": 344, "zeroInDegree": 0, "lowOutDegree": 0, "avgInDegree": 6.41, "avgOutDegree": 4.48, "missingCitations": 0 },
+    "clinical_medication": { "count": 318, "zeroInDegree": 0, "lowOutDegree": 0, "avgInDegree": 2.47, "avgOutDegree": 3.27, "missingCitations": 0 },
+    "curiosity_merak_pending": { "count": 264, "zeroInDegree": 0, "lowOutDegree": 0, "avgInDegree": 4.98, "avgOutDegree": 5.15, "missingCitations": 20 },
+    "clinical_disorder": { "count": 240, "zeroInDegree": 0, "lowOutDegree": 0, "avgInDegree": 1.51, "avgOutDegree": 7.21, "missingCitations": 0 },
+    "neuropsychiatry_topic": { "count": 192, "zeroInDegree": 0, "lowOutDegree": 0, "avgInDegree": 4.28, "avgOutDegree": 4.82, "missingCitations": 0 },
+    "sexual_health_topic_pending": { "count": 128, "zeroInDegree": 0, "lowOutDegree": 0, "avgInDegree": 3, "avgOutDegree": 5, "missingCitations": 0 },
+    "clinical_lab_atlas_pending": { "count": 102, "zeroInDegree": 0, "lowOutDegree": 0, "avgInDegree": 6.08, "avgOutDegree": 4.71, "missingCitations": 2 },
+    "clinical_medpsych_nexus_pending": { "count": 82, "zeroInDegree": 0, "lowOutDegree": 0, "avgInDegree": 3.78, "avgOutDegree": 4.85, "missingCitations": 2 },
+    "phenomena_concept": { "count": 72, "zeroInDegree": 0, "lowOutDegree": 0, "avgInDegree": 3.06, "avgOutDegree": 4, "missingCitations": 72 },
+    "disabled_scale_reference": { "count": 70, "zeroInDegree": 0, "lowOutDegree": 0, "avgInDegree": 1, "avgOutDegree": 4, "missingCitations": 0 },
+    "adverse_effects_atlas_pending": { "count": 50, "zeroInDegree": 0, "lowOutDegree": 0, "avgInDegree": 4.56, "avgOutDegree": 4.08, "missingCitations": 2 },
+    "clinical_medcalc_pending": { "count": 42, "zeroInDegree": 0, "lowOutDegree": 0, "avgInDegree": 7, "avgOutDegree": 4.57, "missingCitations": 2 },
+    "psychodynamic_article": { "count": 40, "zeroInDegree": 0, "lowOutDegree": 0, "avgInDegree": 3, "avgOutDegree": 5, "missingCitations": 0 },
+    "patient_condition": { "count": 30, "zeroInDegree": 0, "lowOutDegree": 0, "avgInDegree": 18.13, "avgOutDegree": 3, "missingCitations": 6 },
+    "draft_patient_condition": { "count": 30, "zeroInDegree": 0, "lowOutDegree": 0, "avgInDegree": 4.6, "avgOutDegree": 3, "missingCitations": 0 },
+    "experimental_3d_lab": { "count": 20, "zeroInDegree": 0, "lowOutDegree": 0, "avgInDegree": 22.7, "avgOutDegree": 3, "missingCitations": 0 },
+    "clinical_special_area": { "count": 18, "zeroInDegree": 0, "lowOutDegree": 0, "avgInDegree": 1.22, "avgOutDegree": 3, "missingCitations": 0 },
+    "sexual_health_module": { "count": 16, "zeroInDegree": 0, "lowOutDegree": 0, "avgInDegree": 9, "avgOutDegree": 9, "missingCitations": 0 },
+    "clinical_scale": { "count": 12, "zeroInDegree": 0, "lowOutDegree": 0, "avgInDegree": 22.33, "avgOutDegree": 4, "missingCitations": 0 },
+    "clinical_emergency": { "count": 12, "zeroInDegree": 0, "lowOutDegree": 0, "avgInDegree": 1, "avgOutDegree": 3, "missingCitations": 0 },
+    "brand_authority": { "count": 8, "zeroInDegree": 0, "lowOutDegree": 0, "avgInDegree": 2.75, "avgOutDegree": 4, "missingCitations": 8 },
+    "pillar_psychiatry": { "count": 8, "zeroInDegree": 0, "lowOutDegree": 0, "avgInDegree": 8.75, "avgOutDegree": 6, "missingCitations": 0 },
+    "evidence_hub": { "count": 4, "zeroInDegree": 0, "lowOutDegree": 0, "avgInDegree": 6.5, "avgOutDegree": 3.5, "missingCitations": 0 },
+    "clinical_pharmacology_hub": { "count": 2, "zeroInDegree": 0, "lowOutDegree": 0, "avgInDegree": 28, "avgOutDegree": 7, "missingCitations": 0 },
+    "prescribing_assistant": { "count": 2, "zeroInDegree": 0, "lowOutDegree": 0, "avgInDegree": 98, "avgOutDegree": 3, "missingCitations": 0 },
+    "clinical_guidelines": { "count": 2, "zeroInDegree": 0, "lowOutDegree": 0, "avgInDegree": 123, "avgOutDegree": 5, "missingCitations": 0 },
+    "clinical_assessment": { "count": 2, "zeroInDegree": 0, "lowOutDegree": 0, "avgInDegree": 48, "avgOutDegree": 5, "missingCitations": 0 }
+  },
+  "runtimeClinicalBridges": [
+    "src/components/DisordersView.tsx -> getContextualRelatedLinksForDisorder(id, lang)",
+    "src/components/MedicationsView.tsx -> getContextualRelatedLinksForMedication(id, lang)"
+  ]
+}

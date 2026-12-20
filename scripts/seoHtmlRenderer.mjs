@@ -296,6 +296,7 @@ export function renderStaticRouteHtml(templateHtml, route, primaryDomain, is404 
     // 404 responses must not emit misleading homepage canonical or hreflang tags
     html = html.replace(/<link\s+rel=["']canonical["'][^>]*>\s*/gi, '');
     html = html.replace(/<link\s+rel=["']alternate["']\s+hreflang=["'][^"']+["'][^>]*>\s*/gi, '');
+    html = html.replace(/<link\s+rel=["']alternate["']\s+type=["']application\/rss\+xml["'][^>]*>\s*/gi, '');
   } else {
     const safeTrAlt = escapeHtmlAttr(route.alternateUrls?.tr || `${primaryDomain}/`);
     const safeEnAlt = escapeHtmlAttr(route.alternateUrls?.en || `${primaryDomain}/en`);

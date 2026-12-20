@@ -273,7 +273,7 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({
   return (
     <div className="space-y-4">
       {/* Editorial Tool Cluster Navigation */}
-      <div className="bg-white border border-[#D5DEE7] rounded-2xl p-1.5 flex items-center gap-1 overflow-x-auto scrollbar-none">
+      <div className="bg-white border border-[#D5DEE7] rounded-2xl p-1.5 flex items-center gap-1 overflow-x-auto md:overflow-visible md:flex-wrap scrollbar-none">
         {clusters.map((c) => {
           const isActive = activeCluster === c.id;
           return (
@@ -296,7 +296,7 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({
 
       {/* Sub-tools Strip inside the active cluster */}
       <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-        <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-0.5 sm:pb-0">
+        <div className="flex items-center gap-1.5 overflow-x-auto md:overflow-visible md:flex-wrap scrollbar-none pb-0.5 sm:pb-0">
           {currentCluster.tools.map((t) => {
             const isToolActive = activeTool === t.id;
             return (

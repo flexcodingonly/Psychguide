@@ -489,6 +489,9 @@ const REQUIRED_PRODUCTION_ARTIFACTS = [
   'robots.txt',
   'llms.txt',
   'llms-full.txt',
+  'feed.xml',
+  'en/feed.xml',
+  'c4bc19f0ed5871f4c62a076cc2ff09b2.txt',
   '.well-known/mcp/server-card.json',
   'search-index-tr.json',
   'search-index-en.json'
@@ -708,7 +711,7 @@ async function startServer() {
     const isSensitiveRootFile =
       /^\/(package(-lock)?\.json|bun\.lock|tsconfig\.json|vite\.config\..*|server\.ts|metadata\.json|seo[_-].*\.json)$/i.test(
         reqPath
-      );
+      ) || /^\/reports(?:\/|$)/i.test(reqPath);
     const isProductionOnlyBlockedPath =
       isProduction &&
       (/\/\.(?!well-known(?:\/|$))/i.test(reqPath) ||
@@ -776,6 +779,29 @@ async function startServer() {
       return res.status(404).send('Sitemap not found');
     });
   }
+
+  for (const feedSpec of [
+    { route: '/feed.xml', file: 'feed.xml' },
+    { route: '/en/feed.xml', file: 'en/feed.xml' }
+  ]) {
+    app.get(feedSpec.route, (_req: Request, res: Response) => {
+      const rss = loadCachedPublicFile(feedSpec.file);
+      if (rss !== null) {
+        res.setHeader('Cache-Control', 'public, max-age=3600');
+        return res.type('application/rss+xml; charset=utf-8').send(rss);
+      }
+      return res.status(404).send('Feed not found');
+    });
+  }
+
+  app.get('/c4bc19f0ed5871f4c62a076cc2ff09b2.txt', (_req: Request, res: Response) => {
+    const keyTxt = loadCachedPublicFile('c4bc19f0ed5871f4c62a076cc2ff09b2.txt');
+    if (keyTxt !== null) {
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+      return res.type('text/plain; charset=utf-8').send(keyTxt);
+    }
+    return res.status(404).send('Not Found');
+  });
 
   // 2b. AI Discoverability llms.txt routes & Lazy Language Search Indexes
   for (const llmsFile of ['llms.txt', 'llms-full.txt']) {

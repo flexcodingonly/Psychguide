@@ -204,7 +204,7 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
         </div>
 
         {/* 4 Segmented Module Tabs */}
-        <div className="relative z-10 pt-3 border-t border-[#D5DEE7] flex items-center gap-2 overflow-x-auto scrollbar-none">
+        <div className="relative z-10 pt-3 border-t border-[#D5DEE7] flex items-center gap-2 overflow-x-auto md:overflow-visible md:flex-wrap scrollbar-none">
           {[
             {
               id: 'essays',
@@ -283,7 +283,7 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
         </div>
 
         {activeTab === 'essays' && (
-          <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-0.5 md:pb-0">
+          <div className="flex items-center gap-1.5 overflow-x-auto md:overflow-visible md:flex-wrap scrollbar-none pb-0.5 md:pb-0">
             {[
               { id: 'all', label: 'Tümü (20)' },
               { id: 'Savunma Mekanizmaları', label: 'Savunmalar' },
@@ -308,7 +308,7 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
         )}
 
         {activeTab === 'defenses' && (
-          <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-0.5 md:pb-0">
+          <div className="flex items-center gap-1.5 overflow-x-auto md:overflow-visible md:flex-wrap scrollbar-none pb-0.5 md:pb-0">
             {[
               { id: 'all', tr: `Tümü (${DEFENSE_MECHANISMS_DATA.length})`, en: `All (${DEFENSE_MECHANISMS_DATA.length})` },
               { id: 'İlkel (Patolojik / Narsistik)', tr: 'İlkel / Narsistik', en: 'Primitive' },
@@ -333,7 +333,7 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
         )}
 
         {activeTab === 'concepts' && (
-          <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-0.5 md:pb-0">
+          <div className="flex items-center gap-1.5 overflow-x-auto md:overflow-visible md:flex-wrap scrollbar-none pb-0.5 md:pb-0">
             {[
               { id: 'all', tr: 'Tümü (48)', en: 'All (48)' },
               { id: 'psychodynamic_core', tr: 'Psikodinamik (22)', en: 'Psychodynamic (22)' },

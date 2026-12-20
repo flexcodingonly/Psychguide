@@ -203,7 +203,7 @@ export const PsychiatricFactsExplorer: React.FC = () => {
 
           {/* Category Filter & Search */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-1">
-            <div className="flex space-x-1.5 overflow-x-auto pb-1 scrollbar-none">
+            <div className="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto sm:overflow-visible pb-1 scrollbar-none">
               {categories.map((cat) => (
                 <button
                   key={cat}

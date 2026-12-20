@@ -31,6 +31,9 @@ import { VerifiedFreshnessTag } from './VerifiedFreshnessTag';
 import { AcademicCitationLinks } from './AcademicCitationBadge';
 import { EvidenceLensDrawer } from './EvidenceLensDrawer';
 import { extractVerifiedAcademicLinks } from '../utils/verifiedAcademicLinks';
+import { getContextualRelatedLinksForMedication } from '../data/clinicalConnections';
+import { resolveRouteFromPath } from '../utils/routeCore';
+import type { NavSection, UserPortalMode } from '../types';
 
 const getClinicalStatusMeta = (status: MedicationClinicalStatus | undefined, isEn: boolean) => {
   switch (status) {
@@ -79,13 +82,15 @@ interface MedicationsViewProps {
   bookmarkedIds?: string[];
   onToggleBookmark?: (id: string, type: 'disorder' | 'medication' | 'guideline') => void;
   onOpenConstellation?: (nodeId?: string) => void;
+  onNavigatePortal?: (portal: UserPortalMode, section?: NavSection, targetId?: string) => void;
 }
 
 export const MedicationsView: React.FC<MedicationsViewProps> = ({
   selectedMedicationId,
   bookmarkedIds = [],
   onToggleBookmark = (_id: string, _type?: string) => {},
-  onOpenConstellation
+  onOpenConstellation,
+  onNavigatePortal
 }) => {
   const { isEn, lang } = useLanguage();
   const [activeMedId, setActiveMedId] = useState<string>(
@@ -261,9 +266,9 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
             />
           </div>
 
-          <div className="flex items-center justify-between gap-2 flex-wrap">
+          <div className="flex items-start justify-between gap-2 flex-wrap">
             {/* Drug Class Pills */}
-            <div className="flex items-center gap-1.5 overflow-x-auto max-w-full scrollbar-none pb-1 lg:pb-0">
+            <div className="flex items-center gap-1.5 overflow-x-auto md:overflow-visible md:flex-wrap min-w-0 flex-1 max-w-full scrollbar-none pb-1 lg:pb-0">
               {drugClasses.map((cls) => (
                 <button
                   key={cls}
@@ -310,7 +315,7 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
         </div>
 
         {medViewMode === 'index' && (
-          <div className="pt-2.5 border-t border-[#D5DEE7]/75 flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+          <div className="pt-2.5 border-t border-[#D5DEE7]/75 flex items-center gap-1.5 overflow-x-auto md:overflow-visible md:flex-wrap scrollbar-none">
             <span className="text-[11px] font-mono font-semibold tracking-[0.06em] text-[#566A77] uppercase mr-1 shrink-0">
               A–Z
             </span>
@@ -905,6 +910,40 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
                 })()}
               </div>
             )}
+
+            {/* Contextual Clinical Monitoring & Prescribing Connections */}
+            {(() => {
+              const relatedMedLinks = getContextualRelatedLinksForMedication(activeMed.id, lang);
+              if (relatedMedLinks.length === 0) return null;
+              return (
+                <div className="p-4 rounded-xl border border-[#D5DEE7] bg-white space-y-3">
+                  <h4 className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#566A77]">
+                    {isEn ? 'Related Prescribing Safety & Lab Monitoring' : 'İlgili Reçeteleme Güvenliği & Laboratuvar İzlemi'}
+                  </h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {relatedMedLinks.slice(0, 6).map((item) => (
+                      <a
+                        key={item.href}
+                        href={item.href}
+                        onClick={(e) => {
+                          if (onNavigatePortal && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                            const resolved = resolveRouteFromPath(item.href);
+                            if (resolved) {
+                              e.preventDefault();
+                              onNavigatePortal(resolved.portal, resolved.section, resolved.targetId);
+                            }
+                          }
+                        }}
+                        className="group flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border border-[#D5DEE7] bg-[#F7F8F6] hover:bg-[#E9EEF3] hover:border-[#AAB7C4] text-xs font-medium text-[#1B2A41] transition-colors"
+                      >
+                        <span className="truncate">{item.label}</span>
+                        <ArrowRight className="w-3.5 h-3.5 shrink-0 text-[#566A77] group-hover:text-[#1B2A41] transition-colors" />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
 
             {/* Section 18 Medication & Off-Label Safety Disclaimer */}
             <div className="p-4 rounded-xl bg-[#E9EEF3]/70 border border-[#D5DEE7] text-xs text-[#3B4E5C] leading-relaxed">

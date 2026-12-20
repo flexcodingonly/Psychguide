@@ -570,7 +570,7 @@ export const NeuropsychiatryView: React.FC<NeuropsychiatryViewProps> = ({
           </div>
 
           <div
-            className="lg:col-span-7 flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 scrollbar-none"
+            className="lg:col-span-7 flex items-center gap-1.5 overflow-x-auto lg:overflow-visible lg:flex-wrap pb-1 lg:pb-0 scrollbar-none"
             role="group"
             aria-label={isEn ? 'Filter by clinical domain' : 'Klinik alana göre filtrele'}
           >

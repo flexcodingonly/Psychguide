@@ -402,7 +402,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
           <span>{isEn ? 'Domain Filters' : 'Kategorik Filtreler'}</span>
         </div>
 
-        <div className="flex space-x-1.5 overflow-x-auto bg-[#F7F8F6] p-1.5 border border-[#D5DEE7] scrollbar-none rounded-xl touch-pan-x">
+        <div className="flex gap-1.5 overflow-x-auto md:overflow-visible md:flex-wrap bg-[#F7F8F6] p-1.5 border border-[#D5DEE7] scrollbar-none rounded-xl touch-pan-x">
           {SCALE_CATEGORIES.map(cat => {
             const count = categoryCounts[cat.id] || 0;
             const isSelected = selectedCategory === cat.id;
@@ -449,7 +449,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
           )}
         </div>
 
-        <div className="flex space-x-1.5 overflow-x-auto bg-white p-2 border border-[#D5DEE7] scrollbar-none rounded-xl touch-pan-x">
+        <div className="flex gap-1.5 overflow-x-auto md:overflow-visible md:flex-wrap bg-white p-2 border border-[#D5DEE7] scrollbar-none rounded-xl touch-pan-x">
           {filteredScales.map((scale) => {
             const isActive = scale.id === activeScale.id;
             const hasAnswers =

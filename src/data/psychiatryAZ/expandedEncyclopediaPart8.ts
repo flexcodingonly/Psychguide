@@ -175,7 +175,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART8: ExpandedAZEntry[] = [
     englishTerm: 'Overthinking Explained: Worry vs Rumination vs Obsessions',
     synonymsTr: ['Neden her şeyi bu kadar fazla düşünüyorum'],
     synonymsEn: ['Why do I overthink everything CBT psychiatry'],
-    shortTr: '"Aşırı düşünme" üç farklı zihinsel döngünün ortak halk adıdır: 1) Endişe (Worry): Geleceğe dönük "Ya kötü bir şey olursa?" korkusu (Anksiyete); 2) Ruminasyon: Geçmişe dönük "Neden böyle oldu, keşke yapmasaydım" geviş getirmesi (Depresyon); 3) Obsesyon: İstenmeyen, yabancı, korkutucu intruzif düşünce + zihinsel kontrol zorlantısı (OKB).',
+    shortTr: '"Aşırı düşünme" üç farklı zihinsel döngünün ortak halk adıdır: (1) Endişe (Worry): Geleceğe dönük "Ya kötü bir şey olursa?" korkusu (Anksiyete); (2) Ruminasyon: Geçmişe dönük "Neden böyle oldu, keşke yapmasaydım" geviş getirmesi (Depresyon); (3) Obsesyon: İstenmeyen, yabancı, korkutucu intruzif düşünce + zihinsel kontrol zorlantısı (OKB).',
     shortEn: 'Umbrella lay term covering three distinct mechanisms: Worry (future-oriented "what if" catastrophe loops in anxiety), Rumination (past-focused self-critical brooding in depression), and Obsessions (intrusive ego-dystonic fears + mental rituals in OCD).',
     profTr: 'Üçünü ayırmak doğru tedaviyi seçtirir: Gelecek endişesinde belirsizliğe tahammül, ruminasyonda davranışsal aktivasyon/dikkat kaydırma, obsesyonda ise ERP (nötralize etmeyi bırakma) çalışılır.',
     profEn: 'Differentiating future worry, depressive rumination, and OCD neutralization determines effective CBT targeting.',

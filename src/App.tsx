@@ -2122,8 +2122,8 @@ export default function App() {
                   </span>
                 </nav>
 
-                {/* Single-row horizontal switcher across clinical modules */}
-                <div className="bg-white border border-[#D5DEE7] rounded-xl p-1 flex items-center gap-1 overflow-x-auto scrollbar-none">
+                {/* Single-row horizontal switcher across clinical modules (wraps cleanly on desktop) */}
+                <div className="bg-white border border-[#D5DEE7] rounded-xl p-1 flex items-center gap-1 overflow-x-auto md:overflow-visible md:flex-wrap scrollbar-none">
                   {clinicalNavSections.map((secId) => {
                     const meta = sectionMeta[secId];
                     const isActive = activeSection === secId;
@@ -2180,12 +2180,14 @@ export default function App() {
                     <DisordersView
                       selectedDisorderId={selectedDisorderId}
                       onOpenConstellation={handleOpenConstellation}
+                      onNavigatePortal={handleNavigatePortal}
                     />
                   )}
                   {activeSection === 'treatments' && (
                     <TreatmentsView
                       selectedMedicationId={selectedMedicationId}
                       onOpenConstellation={handleOpenConstellation}
+                      onNavigatePortal={handleNavigatePortal}
                     />
                   )}
                   {activeSection === 'emergency' && (

@@ -7,6 +7,7 @@ import {
   ExpandedAZRouteMeta,
   findExpandedRouteMetaByAnySlug
 } from '../data/psychiatryAZ/expandedAZRouteIndex';
+import { formatCleanMetaDescription } from '../utils/seoDescHelper';
 
 /**
  * High-intent curated English SEO slugs for flagship psychiatry search terms.
@@ -887,13 +888,21 @@ export function getLocalizedSymptom(sym: CommonSymptomTerm, lang: AppLanguage): 
     ? curated.whenToSeekHelp.join(' ')
     : template.whenToSeekHelp;
 
+  const firstSentence = shortAnswer.split(/(?<=[.!?])\s+/)[0] || shortAnswer;
+  const fallbackSeoDesc = `${cleanTerm} (${categoryEn}): clinical definition, differential features, medical rule-outs, and psychiatric evaluation.`;
+  const cleanSeoDescription = curated?.shortAnswer
+    ? formatCleanMetaDescription(curated.shortAnswer, 162)
+    : firstSentence.length <= 165
+      ? formatCleanMetaDescription(firstSentence, 165)
+      : formatCleanMetaDescription(fallbackSeoDesc, 164);
+
   return {
     ...sym,
     slug: enSlug,
     label,
     laySynonyms: curated?.laySynonyms || template.laySynonyms,
     seoTitle: `${label} | Psychiatry A–Z | TRPsikiyatri`,
-    seoDescription: shortAnswer.slice(0, 158),
+    seoDescription: cleanSeoDescription,
     shortAnswer,
     keySigns: curated?.keySigns || template.keySigns,
     dailyLifeExamples: curated?.dailyLifeExamples || template.dailyLifeExamples,

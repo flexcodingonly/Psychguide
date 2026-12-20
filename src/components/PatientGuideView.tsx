@@ -1051,7 +1051,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
         {/* Primary Navigation Tabs */}
         <nav
           aria-label={isEn ? 'Patient Guide Sections' : 'Bireysel Rehber Bölümleri'}
-          className="pt-3.5 border-t border-[#D5DEE7] flex items-center gap-2 overflow-x-auto scrollbar-none"
+          className="pt-3.5 border-t border-[#D5DEE7] flex items-center gap-2 overflow-x-auto md:overflow-visible md:flex-wrap scrollbar-none"
         >
           {[
             {
@@ -1767,7 +1767,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
           <div className="bg-white border border-[#D5DEE7] rounded-2xl p-3.5 sm:p-4 space-y-2.5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
               {/* Category Filter Pills */}
-              <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-1 sm:pb-0">
+              <div className="flex items-center gap-1.5 overflow-x-auto md:overflow-visible md:flex-wrap scrollbar-none pb-1 sm:pb-0">
                 {[
                   { id: 'ALL', label: isEn ? ENGLISH_MYTH_CATEGORIES.ALL : 'Tümü (12)' },
                   { id: 'İlaçlar', label: isEn ? ENGLISH_MYTH_CATEGORIES['İlaçlar'] : 'İlaçlar' },
@@ -1964,7 +1964,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
 
           <div className="bg-white border border-[#D5DEE7] rounded-2xl p-3.5 sm:p-4 space-y-2.5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-              <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-1 sm:pb-0">
+              <div className="flex items-center gap-1.5 overflow-x-auto md:overflow-visible md:flex-wrap scrollbar-none pb-1 sm:pb-0">
                 {[
                   { id: 'ALL', label: isEn ? ENGLISH_THERAPY_CATEGORIES.ALL : `Tümü (${THERAPIES_DATA.length})` },
                   { id: 'cbt', label: isEn ? ENGLISH_THERAPY_CATEGORIES.cbt : 'Bilişsel & Davranışçı' },
@@ -2504,7 +2504,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
           )}
 
           {/* Sub-module Switcher: A–Z Encyclopedia (428) | Comparisons (39) | Neuroscience (38) */}
-          <div className="bg-white border border-[#D5DEE7] rounded-2xl p-2 flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+          <div className="bg-white border border-[#D5DEE7] rounded-2xl p-2 flex items-center gap-1.5 overflow-x-auto md:overflow-visible md:flex-wrap scrollbar-none">
             {[
               {
                 id: 'encyclopedia',
@@ -2715,7 +2715,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             </div>
 
             {/* Category Filters */}
-            <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-1">
+            <div className="flex items-center gap-1.5 overflow-x-auto md:overflow-visible md:flex-wrap scrollbar-none pb-1">
               <button
                 type="button"
                 onClick={() => setSymptomCategoryFilter('ALL')}
@@ -2748,7 +2748,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             </div>
 
             {/* A-Z Alphabet Strip */}
-            <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pt-2 border-t border-[#E9EEF3]">
+            <div className="flex items-center gap-1.5 overflow-x-auto md:overflow-visible md:flex-wrap scrollbar-none pt-2 border-t border-[#E9EEF3]">
               <span className="text-[11px] font-mono font-semibold tracking-[0.06em] text-[#566A77] mr-1 shrink-0">A–Z</span>
               {activeLetterGroups.map((ltr) => {
                 const isAct = symptomLetterFilter === ltr.id;

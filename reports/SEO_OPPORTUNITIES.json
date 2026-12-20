@@ -1,0 +1,36 @@
+{
+  "generatedAt": "2026-12-20T14:02:00Z",
+  "status": "post_organic_discovery_3_0",
+  "remainingVerifiedOpportunities": [
+    {
+      "id": "OPP-01",
+      "category": "editorial_citations",
+      "cluster": "phenomena_concept",
+      "affectedRoutes": 72,
+      "description": "Attach peer-reviewed textbook/primary literature citations once editorial source verification clears existing emptyReferencesNote flags.",
+      "priority": "medium",
+      "blockedBy": "Requires physician/editorial source verification; intentionally omitted rather than invented."
+    },
+    {
+      "id": "OPP-02",
+      "category": "meta_description_length_polish",
+      "affectedRoutes": 10,
+      "description": "Ten curated scale, neuropsychiatry, and sexuality routes have concise meta descriptions between 45 and 69 characters (valid complete sentences, below 70-char target band).",
+      "priority": "low"
+    },
+    {
+      "id": "OPP-03",
+      "category": "title_length_refinement",
+      "affectedRoutes": 1668,
+      "description": "Long clinical titles (>70 chars) occur primarily on dual-script drug/disorder/A-Z entries where specificity and existing keyword coverage prevent naive shortening without risk.",
+      "priority": "low"
+    },
+    {
+      "id": "OPP-04",
+      "category": "live_indexnow_submission",
+      "affectedRoutes": 2722,
+      "description": "Run `npx tsx scripts/submit-indexnow.ts --submit` only after deploying public/c4bc19f0ed5871f4c62a076cc2ff09b2.txt to https://trpsikiyatri.com.",
+      "priority": "high"
+    }
+  ]
+}

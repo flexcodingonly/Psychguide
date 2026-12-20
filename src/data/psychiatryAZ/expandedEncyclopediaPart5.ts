@@ -180,7 +180,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART5: ExpandedAZEntry[] = [
     englishTerm: 'Four Major Dopamine Pathways (Mesolimbic, Mesocortical, Nigrostriatal, Tuberoinfundibular)',
     synonymsTr: ['Antipsikotiklerin etki ve yan etki haritası'],
     synonymsEn: ['Mesolimbic vs nigrostriatal vs tuberoinfundibular dopamine'],
-    shortTr: 'Dopamin tek bir düğme değildir: 1) Mezolimbik/Mezostriatal yolak ödül ve psikozda aşırı belirginlik (salience) ile; 2) Mezokortikal yolak dikkat ve negatif belirtilerle; 3) Nigrostriatal yolak hareket ve parkinsonizm/diskinezi ile; 4) Tuberoinfundibüler yolak ise prolaktin baskılamasıyla ilişkilidir.',
+    shortTr: 'Dopamin tek bir düğme değildir: (1) Mezolimbik/Mezostriatal yolak ödül ve psikozda aşırı belirginlik (salience) ile; (2) Mezokortikal yolak dikkat ve negatif belirtilerle; (3) Nigrostriatal yolak hareket ve parkinsonizm/diskinezi ile; (4) Tuberoinfundibüler yolak ise prolaktin baskılamasıyla ilişkilidir.',
     shortEn: 'Psychopharmacology framework mapping dopamine across four tracts: Mesolimbic/associative striatal (salience/psychosis), Mesocortical (cognition/negative symptoms), Nigrostriatal (EPS/tardive dyskinesia), and Tuberoinfundibular (prolactin regulation).',
     profTr: 'Önemli modern düzeltme: PET çalışmaları şizofrenide dopamin artışının klasik ventral mezolimbik bölgeden çok "associative/dorsal striatum"da yoğunlaştığını göstermiştir (McCutcheon et al.); klinik antipsikotik mantığı yine aşırı D2 tonunu dengelemeye dayanır.',
     profEn: 'Modern PET nuance (McCutcheon): presynaptic dopamine elevation in schizophrenia maps most strongly to the associative striatum rather than purely ventral nucleus accumbens.',
