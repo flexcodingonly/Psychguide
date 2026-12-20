@@ -35,7 +35,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     searchTr: ['sürekli kabus görmek nedir tedavi irt'],
     searchEn: ['nightmare disorder treatment imagery rehearsal therapy'],
     disorderKey: 'insomnia',
-    relatedSlugs: ['uyku-bozukluklari'],
+    relatedSlugs: ['uykusuzluk', 'kardiyak-uyku-parasomnisi-rem-rbd'],
     refs: ['AASM Nightmare Disorder Position Paper', 'DSM-5-TR Parasomnias']
   }),
   buildCompactAZEntry({
@@ -67,7 +67,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     searchTr: ['uyurgezerlik ve gece terörü nedir'],
     searchEn: ['sleepwalking vs sleep terrors vs rem behavior disorder'],
     disorderKey: 'insomnia',
-    relatedSlugs: ['uyku-bozukluklari', 'kabus-bozuklugu-ve-rem-uykusu'],
+    relatedSlugs: ['uykusuzluk', 'kabus-bozuklugu-ve-rem-uykusu'],
     refs: ['ICSD-3 NREM Parasomnias', 'AASM Sleep Medicine']
   }),
   buildCompactAZEntry({
@@ -99,7 +99,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     searchTr: ['gece uyanıp yemek yeme sendromu'],
     searchEn: ['night eating syndrome vs sleep related eating'],
     disorderKey: 'eating_disorders',
-    relatedSlugs: ['tikinircasina-yeme', 'uyku-bozukluklari'],
+    relatedSlugs: ['tikinircasina-yeme-binge-eating', 'uykusuzluk'],
     refs: ['DSM-5-TR OSFED', 'Allison et al. NES Criteria']
   }),
   buildCompactAZEntry({
@@ -131,7 +131,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     searchTr: ['pmdb pmdd adet öncesi şiddetli psikolojik belirtiler'],
     searchEn: ['pmdd diagnosis criteria ssri luteal dosing'],
     disorderKey: 'pmdd',
-    relatedSlugs: ['labil-duygudurum', 'irritabilite'],
+    relatedSlugs: ['affektif-labilite', 'irritabilite-nedir'],
     refs: ['ACOG Clinical Practice Guideline No. 7 (2023)', 'DSM-5-TR PMDD']
   }),
   buildCompactAZEntry({
@@ -163,7 +163,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     searchTr: ['hamilelikte antidepresan lityum kullanılır mı'],
     searchEn: ['pregnancy antidepressants lithium valproate guidelines'],
     disorderKey: 'postpartum',
-    relatedSlugs: ['dogum-sonrasi-ruh-sagligi-spektrumu', 'teratojenite-ve-valproat-uyarisi'],
+    relatedSlugs: ['somut-duygu-postpartum-huzun-vs-depresyon', 'valproat-reproduktif-guvenlik'],
     refs: ['BAP Perinatal Psychotropic Guidelines', 'NIH LactMed Database', 'MHRA Valproate Measures']
   }),
   buildCompactAZEntry({
@@ -195,7 +195,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     searchTr: ['babalarda doğum sonrası depresyon olur mu'],
     searchEn: ['paternal postpartum depression symptoms'],
     disorderKey: 'postpartum',
-    relatedSlugs: ['dogum-sonrasi-ruh-sagligi-spektrumu'],
+    relatedSlugs: ['somut-duygu-postpartum-huzun-vs-depresyon', 'postpartum-psikoz-acil-farki'],
     refs: ['Paulson & Bazemore JAMA Meta-Analysis']
   }),
   buildCompactAZEntry({
@@ -227,7 +227,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     searchTr: ['yaşlılarda depresyon belirtileri unutkanlık ağrı'],
     searchEn: ['late life depression symptoms geriatric presentation'],
     disorderKey: 'dementia',
-    relatedSlugs: ['psododemans-vs-demans', 'anhedoni'],
+    relatedSlugs: ['depresif-psododemans-farki', 'anhedoni-nedir'],
     refs: ['Alexopoulos Vascular Depression Literature', 'CANMAT Older Adults Guidelines']
   }),
   buildCompactAZEntry({
@@ -259,7 +259,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     searchTr: ['çoklu ilaç yükü polifarmasi deprescribing nedir'],
     searchEn: ['psychiatric deprescribing polypharmacy elderly'],
     disorderKey: 'dementia',
-    relatedSlugs: ['antikolinerjik-yuk-deliryum', 'ilac-azaltma-ve-kesilme-tapering'],
+    relatedSlugs: ['antikolinerjik-yuk-ve-konfuzyon', 'kesilme-sendromu'],
     refs: ['AGS Beers Criteria (2023)', 'Maudsley Deprescribing Guidelines (2024)']
   }),
   buildCompactAZEntry({
@@ -291,7 +291,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     searchTr: ['psikiyatri ilaçları qtc uzaması kalp ekg'],
     searchEn: ['qtc prolongation antipsychotics antidepressants monitoring'],
     disorderKey: 'bipolar',
-    relatedSlugs: ['psikofarmakoloji-guvenli-kullanim-ozet'],
+    relatedSlugs: ['psikofarmakoloji-temel-ilkeler-ozet', 'kardiyak-guvenlik-ve-qtc-uzamasi'],
     refs: ['CredibleMeds QT Drugs Database', 'Maudsley Prescribing Guidelines']
   }),
   buildCompactAZEntry({
@@ -323,7 +323,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     searchTr: ['sigarayı bırakınca klozapin olanzapin toksisitesi cyp1a2'],
     searchEn: ['smoking cessation clozapine olanzapine cyp1a2 interaction'],
     disorderKey: 'schizophrenia',
-    relatedSlugs: ['klozapin-anc-takibi-ve-guvenlik', 'psikofarmakoloji-guvenli-kullanim-ozet'],
+    relatedSlugs: ['klozapin-anc-konstipasyon-rems-guncel', 'psikofarmakoloji-temel-ilkeler-ozet'],
     refs: ['Maudsley Clozapine Smoking Interaction Table', 'FDA Clozapine Labeling']
   }),
   buildCompactAZEntry({
@@ -355,7 +355,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     searchTr: ['lityum kullanırken hangi ağrı kesici içilir nsaii'],
     searchEn: ['lithium and nsaids ibuprofen interaction'],
     disorderKey: 'bipolar',
-    relatedSlugs: ['lityum-toksisitesi-ve-izlem', 'bipolar-bozukluk'],
+    relatedSlugs: ['lityum-tiroid-bobrek-guvenlik-izlemi', 'hizli-dongulu-bipolar'],
     refs: ['EXTRIP Lithium Workgroup', 'Maudsley Lithium Prescribing Section']
   }),
   buildCompactAZEntry({
@@ -387,7 +387,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     searchTr: ['antidepresan cinsel yan etki nasıl düzelir'],
     searchEn: ['ssri sexual dysfunction management options'],
     disorderKey: 'depression',
-    relatedSlugs: ['hiperprolaktinemi-ve-antipsikotikler', 'psikofarmakoloji-guvenli-kullanim-ozet'],
+    relatedSlugs: ['prolaktin-yuksekligi-belirtileri', 'psikofarmakoloji-temel-ilkeler-ozet'],
     refs: ['CANMAT Sexual Side Effect Recommendations', 'EMA PRAC PSSD Information']
   }),
   buildCompactAZEntry({
@@ -419,7 +419,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     searchTr: ['fibromiyalji santral duyarlılaşma psikiyatri ilişkisi'],
     searchEn: ['central sensitization fibromyalgia mental health'],
     disorderKey: 'somatization',
-    relatedSlugs: ['somatizasyon', 'fonksiyonel-norolojik-bozukluk-fnd'],
+    relatedSlugs: ['saglik-anksiyetesi-vs-somatik-belirti', 'fonksiyonel-norolojik-bozukluk-fnd'],
     refs: ['EULAR Fibromyalgia Management Recommendations', 'IASP Nociplastic Pain Definition']
   }),
   buildCompactAZEntry({
@@ -451,7 +451,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     searchTr: ['uyku apnesi depresyon ve dikkat eksikliği yapar mı'],
     searchEn: ['sleep apnea mimicking depression adhd'],
     disorderKey: 'insomnia',
-    relatedSlugs: ['uyku-bozukluklari', 'kardiyak-tedaviye-direncli-depresyon-trd'],
+    relatedSlugs: ['uykusuzluk', 'kardiyak-tedaviye-direncli-depresyon-trd'],
     refs: ['AASM Clinical Guidelines for OSA', 'BAP Sleep Disorders Consensus']
   }),
   buildCompactAZEntry({
@@ -483,7 +483,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     searchTr: ['erp maruziyet tepki önleme tedavisi okb'],
     searchEn: ['exposure and response prevention inhibitory learning'],
     disorderKey: 'ocd',
-    relatedSlugs: ['kompulsiyon', 'obsesyon', 'guvenlik-saglama-davranislari'],
+    relatedSlugs: ['kompulsiyon-nedir', 'obsesyon-nedir', 'kacinma-ogrenmesi-ve-guvenlik-davranislari'],
     refs: ['Craske et al. Inhibitory Learning Model', 'NICE OCD Guidelines']
   }),
   buildCompactAZEntry({
@@ -515,7 +515,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     searchTr: ['bilişsel yeniden değerlendirme duygu düzenleme nedir'],
     searchEn: ['cognitive reappraisal gross emotion regulation'],
     disorderKey: 'anxiety',
-    relatedSlugs: ['bilissel-carpitmalar-genel-bakis', 'duygu-regulasyon-bozuklugu'],
+    relatedSlugs: ['bilissel-carpitmalar-bdt-temel', 'duygu-duzenleme-guclugu'],
     refs: ['Gross Process Model of Emotion Regulation', 'Beck Cognitive Therapy']
   }),
   buildCompactAZEntry({
@@ -547,7 +547,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     searchTr: ['mindfulness mbct depresyon kanıtı ve riskleri'],
     searchEn: ['mbct mindfulness clinical evidence adverse effects'],
     disorderKey: 'depression',
-    relatedSlugs: ['ruminasyon', 'mbct-ve-act-yakin-bakis'],
+    relatedSlugs: ['ruminasyon-nedir', 'bilissel-esneklik-ve-act-ayrisma'],
     refs: ['Segal, Williams, Teasdale MBCT', 'NICE Depression Guideline Relapse Prevention']
   }),
   buildCompactAZEntry({
@@ -579,7 +579,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     searchTr: ['zihinselleştirme mbt terapi nedir fonagy'],
     searchEn: ['mentalization based treatment mbt borderline'],
     disorderKey: 'borderline',
-    relatedSlugs: ['psikodinamik-psikoterapiler-ve-stpp', 'bolme-splitting'],
+    relatedSlugs: ['psikodinamik-aktarim-odakli-tfp-ozet', 'bolme-splitting'],
     refs: ['Bateman & Fonagy MBT Handbook', 'Cochrane Psychological Therapies for BPD']
   }),
   buildCompactAZEntry({
@@ -611,7 +611,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     searchTr: ['terapötik ittifak nedir psikoterapi başarısı'],
     searchEn: ['therapeutic alliance bordin outcome research'],
     disorderKey: 'depression',
-    relatedSlugs: ['psikodinamik-aktarim-ve-karsi-aktarim'],
+    relatedSlugs: ['aktarim-transferans', 'karsi-aktarim'],
     refs: ['Bordin Working Alliance Model', 'Wampold Common Factors Meta-Analyses']
   }),
   buildCompactAZEntry({
@@ -643,7 +643,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     searchTr: ['empati yorgunluğu duygu bulaşması nedir'],
     searchEn: ['emotional contagion vs compassion fatigue burnout'],
     disorderKey: 'burnout',
-    relatedSlugs: ['tukenmislik', 'sinir-koyma-ve-savunma'],
+    relatedSlugs: ['tukenmislik', 'kisisel-sinirlar-ve-enmeshment'],
     refs: ['Singer & Klimecki Compassion Neuroscience', 'Figley Compassion Fatigue']
   }),
   buildCompactAZEntry({
@@ -707,7 +707,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     searchTr: ['akut stres bozukluğu tssb farkı ne zaman geçer'],
     searchEn: ['acute stress disorder vs ptsd timeline debriefing'],
     disorderKey: 'ptsd',
-    relatedSlugs: ['flashback', 'dissosiyasyon'],
+    relatedSlugs: ['flashback-nedir', 'dissosiyasyon-nedir'],
     refs: ['NICE PTSD Guideline (NG116)', 'VA/DoD PTSD Guideline (2023)']
   }),
   buildCompactAZEntry({
@@ -739,7 +739,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     searchTr: ['pppd sürekli baş dönmesi sallanma hissi panik'],
     searchEn: ['pppd persistent postural perceptual dizziness anxiety'],
     disorderKey: 'panic',
-    relatedSlugs: ['psikojenik-bas-donmesi', 'agorafobi-ve-kacinma'],
+    relatedSlugs: ['panik-ve-kardiyak-ayrim', 'agorafobi-nedir'],
     refs: ['Bárány Society PPPD Consensus Criteria', 'ICD-11 AB32.0']
   }),
   buildCompactAZEntry({
@@ -771,7 +771,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     searchTr: ['ergenlerde depresyon belirtileri öfke sinirlilik'],
     searchEn: ['adolescent depression irritability symptoms treatment'],
     disorderKey: 'depression',
-    relatedSlugs: ['irritabilite', 'anhedoni'],
+    relatedSlugs: ['irritabilite-nedir', 'anhedoni-nedir'],
     refs: ['DSM-5-TR MDD Adolescent Note', 'AACAP Practice Parameter for Depressive Disorders']
   }),
   buildCompactAZEntry({
@@ -803,7 +803,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     searchTr: ['uyarıcı madde psikozu metamfetamin halüsinasyon'],
     searchEn: ['stimulant induced psychosis methamphetamine symptoms'],
     disorderKey: 'schizophrenia',
-    relatedSlugs: ['madde-kaynakli-psikoz-ayrimi', 'taktil-halusinasyon-ve-formasyon'],
+    relatedSlugs: ['psikoz-nedir', 'halusinasyon-nedir'],
     refs: ['DSM-5-TR Substance-Induced Psychotic Disorder', 'Lancet Psychiatry Transition Reviews']
   }),
   buildCompactAZEntry({
@@ -835,7 +835,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     searchTr: ['uyku ihtiyacında azalma vs uykusuzluk bipolar'],
     searchEn: ['decreased need for sleep vs insomnia bipolar'],
     disorderKey: 'bipolar',
-    relatedSlugs: ['hipomani', 'bipolar-tarama-mdq-sinirlari'],
+    relatedSlugs: ['hipomani-nedir', 'bipolar-2-hipomani-neden-atlanir'],
     refs: ['DSM-5-TR Bipolar Disorders', 'CANMAT/ISBD Bipolar Guidelines']
   }),
   buildCompactAZEntry({
@@ -867,7 +867,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     searchTr: ['aktarım odakli psikoterapi tfp kernberg'],
     searchEn: ['transference focused psychotherapy tfp kernberg'],
     disorderKey: 'borderline',
-    relatedSlugs: ['bolme-splitting', 'psikodinamik-aktarim-ve-karsi-aktarim'],
+    relatedSlugs: ['bolme-splitting', 'aktarim-transferans', 'karsi-aktarim'],
     refs: ['Yeomans, Clarkin, Kernberg TFP Manual', 'Cochrane BPD Psychotherapies']
   }),
   buildCompactAZEntry({
@@ -899,7 +899,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     searchTr: ['me cfs kronik yorgunluk depresyon farkı pem'],
     searchEn: ['me cfs vs depression post exertional malaise'],
     disorderKey: 'burnout',
-    relatedSlugs: ['fibromiyalji-ve-santral-duyarlilasma', 'anhedoni'],
+    relatedSlugs: ['fibromiyalji-ve-santral-duyarlilasma', 'anhedoni-nedir'],
     refs: ['NICE Guideline NG206 (ME/CFS)', 'IOM/NAM Diagnostic Criteria']
   }),
   buildCompactAZEntry({
@@ -931,7 +931,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     searchTr: ['ocağı kapıyı defalarca kontrol etmek okb'],
     searchEn: ['ocd checking compulsions memory distrust'],
     disorderKey: 'ocd',
-    relatedSlugs: ['obsesyon', 'kompulsiyon', 'kognitif-davranisci-maruziyet-hiyerarsisi'],
+    relatedSlugs: ['obsesyon-nedir', 'kompulsiyon-nedir', 'kognitif-davranisci-maruziyet-hiyerarsisi'],
     refs: ['van den Hout & Kindt Checking Research', 'NICE OCD Guideline']
   }),
   buildCompactAZEntry({
@@ -963,7 +963,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     searchTr: ['bilişsel esneklik nedir zihinsel katılık'],
     searchEn: ['cognitive flexibility set shifting psychiatry'],
     disorderKey: 'autism',
-    relatedSlugs: ['yurutucu-islev-bozuklugu', 'perseverasyon'],
+    relatedSlugs: ['yurutucu-islev-bozuklugu', 'perseverasyon-nedir'],
     refs: ['Dajani & Uddin Cognitive Flexibility Review', 'Diamond Executive Functions']
   }),
   buildCompactAZEntry({
@@ -995,7 +995,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     searchTr: ['beklentisel anhedoni davranışsal aktivasyon'],
     searchEn: ['anticipatory vs consummatory anhedonia wanting liking'],
     disorderKey: 'depression',
-    relatedSlugs: ['anhedoni', 'odul-ongoru-hatasi-rpe-ve-dopamin', 'davranissal-aktivasyon-ozet'],
+    relatedSlugs: ['anhedoni-nedir', 'noron-ici-odul-tahmin-hatasi-rpe', 'davranissal-aktivasyon-depresyon'],
     relatedLabModule: 'dopamine',
     refs: ['Berridge & Kringelbach Reward Systems', 'Treadway & Zald Anhedonia Review']
   }),
@@ -1060,7 +1060,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     searchTr: ['favorite person fp nedir borderline'],
     searchEn: ['favorite person fp bpd meaning'],
     disorderKey: 'borderline',
-    relatedSlugs: ['reddedilme-duyarliligi-disforisi', 'terk-edilme-korkusu-ve-tutarsiz-baglanma'],
+    relatedSlugs: ['reddedilme-duyarliligi-disforisi-rsd', 'terk-edilme-korkusu'],
     refs: ['Linehan DBT Skills Manual', 'Kernberg Object Relations']
   }),
   buildCompactAZEntry({
@@ -1092,7 +1092,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     searchTr: ['labil affekt nedir duygulanım oynaklığı'],
     searchEn: ['labile affect emotional lability psychiatry'],
     disorderKey: 'bipolar',
-    relatedSlugs: ['kunt-ve-duz-affekt-farki', 'uygunsuz-affekt-ve-paratimi'],
+    relatedSlugs: ['duygulanmada-kuntlesme', 'uygunsuz-duygulanma'],
     refs: ['Kaplan & Sadock MSE Terminology', 'DSM-5-TR Affective Specifiers']
   }),
   buildCompactAZEntry({
@@ -1124,7 +1124,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     searchTr: ['paramnezi nedir konfabülasyon bellek yanılsaması'],
     searchEn: ['paramnesia confabulation reduplicative paramnesia'],
     disorderKey: 'dementia',
-    relatedSlugs: ['konfabulasyon-uykuya-kayma-masallama', 'jamais-vu-yabancilasma-bellek'],
+    relatedSlugs: ['konfabulasyon-nedir', 'jamais-vu-nedir'],
     refs: ['Sims Symptoms in the Mind (Paramnesias)', 'Oyebode Clinical Psychopathology']
   })
 ];

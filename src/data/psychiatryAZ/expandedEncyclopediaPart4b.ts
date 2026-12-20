@@ -66,7 +66,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART4B: ExpandedAZEntry[] = [
     searchTr: ['düşüncelerini mekanik izleme hissi'],
     searchEn: ['hyperreflexivity minimal self schizophrenia'],
     disorderKey: 'schizophrenia',
-    relatedSlugs: ['ipseite-bozulmasi-temel-benlik', 'azaltilmis-oz-etkilenim'],
+    relatedSlugs: ['minimal-ve-anlatisal-benlik', 'azaltilmis-oz-etkilenim'],
     refs: ['Sass & Parnas Schizophrenia Bulletin (2003)']
   }),
   buildCompactAZEntry({
@@ -98,7 +98,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART4B: ExpandedAZEntry[] = [
     searchTr: ['benlik hissi silikleşmesi'],
     searchEn: ['diminished self affection ipseity'],
     disorderKey: 'schizophrenia',
-    relatedSlugs: ['ipseite-bozulmasi-temel-benlik', 'hiperrefleksivite-fenomeni'],
+    relatedSlugs: ['minimal-ve-anlatisal-benlik', 'hiperrefleksivite-fenomeni'],
     refs: ['Parnas et al. EASE Scale (2005)']
   }),
   buildCompactAZEntry({
@@ -130,7 +130,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART4B: ExpandedAZEntry[] = [
     searchTr: ['minimal benlik anlatısal benlik farkı'],
     searchEn: ['minimal self vs narrative self psychiatry'],
     disorderKey: 'dissociative',
-    relatedSlugs: ['kimlik-daginikligi', 'ipseite-bozulmasi-temel-benlik'],
+    relatedSlugs: ['kimlik-karmasasi', 'hiperrefleksivite-fenomeni'],
     refs: ['Gallagher S Trends in Cognitive Sciences (2000)']
   }),
   buildCompactAZEntry({
@@ -418,7 +418,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART4B: ExpandedAZEntry[] = [
     searchTr: ['tıbbi karar verme kapasitesi nasıl ölçülür'],
     searchEn: ['Appelbaum four criteria decision making capacity'],
     disorderKey: 'dementia',
-    relatedSlugs: ['gerceklik-sinamasi-ve-karar-ehliyeti', 'icgoru-kaybi'],
+    relatedSlugs: ['kardiyak-karar-verme-ehliyeti-kapasite', 'icgoru-kaybi'],
     refs: ['Appelbaum PS NEJM (2007)']
   }),
   buildCompactAZEntry({
@@ -450,7 +450,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART4B: ExpandedAZEntry[] = [
     searchTr: ['müzik dinlerken renk görme sinestezi'],
     searchEn: ['synesthesia seeing colors music'],
     disorderKey: 'autism',
-    relatedSlugs: ['sinestezi-palinopsi-gorsel', 'halusinasyon-nedir'],
+    relatedSlugs: ['palinopsi-ve-gorsel-algilama-izleri', 'halusinasyon-nedir'],
     refs: ['Simner & Hubbard Oxford Handbook']
   }),
   buildCompactAZEntry({
@@ -546,7 +546,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART4B: ExpandedAZEntry[] = [
     searchTr: ['inmeden sonra her şeye ağlama'],
     searchEn: ['emotional incontinence after stroke'],
     disorderKey: 'dementia',
-    relatedSlugs: ['patolojik-gulme-ve-aglama', 'affektif-labilite'],
+    relatedSlugs: ['duygulanimin-oynakligi-labile-affect', 'affektif-labilite'],
     refs: ['Kim JS Cerebrovascular Diseases (2016)']
   }),
   buildCompactAZEntry({
@@ -578,7 +578,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART4B: ExpandedAZEntry[] = [
     searchTr: ['lityum klozapin kas sıçraması yapar mı'],
     searchEn: ['myoclonus jerks lithium clozapine SSRI'],
     disorderKey: 'bipolar',
-    relatedSlugs: ['serotonin-sendromu', 'tik-kore-ve-miyoklonus'],
+    relatedSlugs: ['serotonin-sendromu', 'akatizi-nedir'],
     refs: ['Maudsley Prescribing Guidelines', 'EXTRIP']
   }),
   buildCompactAZEntry({
@@ -642,7 +642,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART4B: ExpandedAZEntry[] = [
     searchTr: ['hissizleşme', 'hiçbir şey hissedemiyorum', 'duygularım yok oldu'],
     searchEn: ['why do I feel emotionally numb', 'feeling nothing inside'],
     disorderKey: 'depression',
-    relatedSlugs: ['anhedoni-nedir', 'emosyonel-uyusma', 'duygusal-kuntlesme-ilac-emotional-blunting'],
+    relatedSlugs: ['anhedoni-nedir', 'emosyonel-uyusma', 'duygulanmada-kuntlesme'],
     refs: ['Goodwin et al. (2017)', 'NICE NG222']
   }),
   buildCompactAZEntry({
@@ -674,7 +674,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART4B: ExpandedAZEntry[] = [
     searchTr: ['göğüs sıkışması kalp krizi mi panik atak mı'],
     searchEn: ['chest pain panic attack vs heart attack'],
     disorderKey: 'panic',
-    relatedSlugs: ['panik-atak', 'hiperventilasyon-nedir'],
+    relatedSlugs: ['panik-atak', 'kardiyak-gecis-panik-ve-nefes-egzersizi'],
     refs: ['AHA/ACC Chest Pain Guideline', 'NICE CG113']
   }),
   buildCompactAZEntry({
@@ -706,7 +706,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART4B: ExpandedAZEntry[] = [
     searchTr: ['stresten mide bulantısı neden olur'],
     searchEn: ['anxiety stomach nausea gut brain'],
     disorderKey: 'somatization',
-    relatedSlugs: ['anksiyete-nedir', 'hiperventilasyon-nedir'],
+    relatedSlugs: ['anksiyete-nedir', 'panik-ve-kardiyak-ayrim'],
     refs: ['Rome IV Criteria', 'AGA Guidelines']
   }),
   buildCompactAZEntry({
@@ -770,7 +770,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART4B: ExpandedAZEntry[] = [
     searchTr: ['sürekli huzursuzum içim daralıyor'],
     searchEn: ['why do I feel constantly restless inside'],
     disorderKey: 'anxiety',
-    relatedSlugs: ['akatizi-nedir', 'karma-ozellikler-mixed-features'],
+    relatedSlugs: ['akatizi-nedir', 'karma-ozellikli-duygudurum-donemi'],
     refs: ['Maudsley Guidelines', 'NICE CG113']
   }),
   buildCompactAZEntry({
@@ -802,7 +802,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART4B: ExpandedAZEntry[] = [
     searchTr: ['her şeye çabuk sinirleniyorum neden'],
     searchEn: ['why do I snap and get angry easily'],
     disorderKey: 'bipolar',
-    relatedSlugs: ['irritabilite-nedir', 'duygusal-tepkisellik'],
+    relatedSlugs: ['irritabilite-nedir', 'duygu-patlamasi-ve-ofke-nobeti'],
     refs: ['Fava et al.', 'DSM-5-TR']
   }),
   buildCompactAZEntry({
@@ -834,7 +834,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART4B: ExpandedAZEntry[] = [
     searchTr: ['sosyal pilin bitmesi nedir'],
     searchEn: ['why does socializing drain my battery'],
     disorderKey: 'autism',
-    relatedSlugs: ['otistik-maskeleme', 'kapanma-shutdown'],
+    relatedSlugs: ['kardiyak-ve-sosyal-maskeleme-otizm', 'eriskin-otizm-degerlendirme-sureci'],
     refs: ['Hull et al. (2017)', 'NICE CG159']
   }),
   buildCompactAZEntry({
@@ -866,7 +866,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART4B: ExpandedAZEntry[] = [
     searchTr: ['kahve panik atak yapar mı'],
     searchEn: ['can coffee trigger panic attacks'],
     disorderKey: 'panic',
-    relatedSlugs: ['panik-atak', 'hiperventilasyon-nedir'],
+    relatedSlugs: ['panik-atak', 'kafein-ve-uyarici-tetiklemeli-panik'],
     refs: ['APA DSM-5-TR', 'Klevebrant & Frick (2022)']
   }),
   buildCompactAZEntry({

@@ -1452,10 +1452,36 @@ function getDrugClassProfileEn(drugClassEn: string, nameEn: string) {
       ]
     };
   }
+  if (c.includes('addiction') || c.includes('antidote')) {
+    return {
+      indications: [`Evidence-based substance use disorder or emergency toxicology indications for ${nameEn}`],
+      sideEffects: ['Agent-specific autonomic, GI, hepatic, or precipitated-withdrawal effects — verify current official prescribing information (SmPC / FDA label).'],
+      warnings: ['Confirm opioid/alcohol abstinence status, hepatic/renal function, QTc interactions, and emergency observation windows as applicable.'],
+      labs: ['Baseline hepatic/renal panel, targeted toxicology/breath testing, and longitudinal relapse/safety follow-up.'],
+      pregnancy: 'Review current ACOG, ASAM, and NIH LactMed guidance for individualized perinatal management.',
+      pearls: [
+        `Pair ${nameEn} with evidence-based psychosocial support, harm-reduction counseling, and safety monitoring.`,
+        'Verify local regulatory registration and supervised dispensing rules before initiation.'
+      ]
+    };
+  }
+  if (c.includes('anticholinergic') || c.includes('movement disorder') || c.includes('side effect')) {
+    return {
+      indications: [`Management of drug-induced movement disorders / extrapyramidal symptoms (${nameEn})`],
+      sideEffects: ['Anticholinergic burden (dry mouth, constipation, blurred vision, delirium) or sedation/QTc/hypotension depending on agent class.'],
+      warnings: ['Avoid chronic unnecessary anticholinergic therapy (worsens tardive dyskinesia and cognition in older adults); check cardiac/asthma/glaucoma contraindications.'],
+      labs: ['Targeted AIMS movement-disorder rating, orthostatic vitals/ECG, and periodic reassessment for deprescribing.'],
+      pregnancy: 'Use only when clearly indicated after weighing maternal symptom relief against fetal/neonatal risks (NIH LactMed).',
+      pearls: [
+        `Match ${nameEn} to the exact movement syndrome: anticholinergics treat dystonia/parkinsonism, beta-blockers treat akathisia, and VMAT2 inhibitors treat tardive dyskinesia.`,
+        'Reassess every 3–6 months to avoid unnecessary long-term adverse effects.'
+      ]
+    };
+  }
   return {
-    indications: [`Evidence-based clinical indications under ${drugClassEn} per FDA / EMA / NICE guidance`],
-    sideEffects: ['Dose-dependent CNS, gastrointestinal, or autonomic adverse effects — consult current official prescribing information (SmPC / FDA label).'],
-    warnings: ['Verify contraindications, hepatic/renal dosing adjustments, and major drug-drug interactions before prescribing.'],
+    indications: [`Targeted neuropsychiatric and clinical indications for ${nameEn} (${drugClassEn})`],
+    sideEffects: ['Dose-dependent CNS, gastrointestinal, renal, or metabolic adverse effects — consult current official prescribing information (SmPC / FDA label).'],
+    warnings: ['Verify contraindications, renal/hepatic dose adjustments, pregnancy prevention requirements, and drug-drug interactions before prescribing.'],
     labs: ['Baseline vital signs, targeted organ-function labs (hepatic/renal/CBC), and longitudinal clinical monitoring as indicated.'],
     pregnancy: 'Review current ACOG Guideline No. 5 and NIH LactMed monographs for individualized perinatal risk-benefit counseling.',
     pearls: [
@@ -1700,18 +1726,94 @@ export function getLocalizedMedication(med: Medication, lang: AppLanguage): Medi
     metabolismEnzymes:
       curated?.metabolismEnzymes ||
       med.metabolismEnzymes.map((e) => {
-        const cleaned = e
-          .replace(/Substratı?/gi, 'Substrate')
-          .replace(/İnhibitörü?/gi, 'Inhibitor')
-          .replace(/İndükleyici(si)?/gi, 'Inducer')
+        let cleaned = e
+          .replace(/Karaciğerde metabolize OLMAZ\s*\(([^)]+)\)/gi, 'No hepatic metabolism ($1)')
+          .replace(/Karaciğerde metabolize OLMAZ/gi, 'No hepatic metabolism')
+          .replace(/Karaciğerde minimal metabolizma/gi, 'Minimal hepatic metabolism')
+          .replace(/Karaciğerde minimal metabolize olur/gi, 'Minimal hepatic metabolism')
+          .replace(/Karaciğerde az metabolize olur/gi, 'Minimal hepatic metabolism')
+          .replace(/Karaciğer metabolizması/gi, 'Hepatic metabolism')
+          .replace(/Karaciğer glukuronidasyonu/gi, 'Hepatic glucuronidation')
+          .replace(/Karaciğer alkol dehidrogenaz/gi, 'Hepatic alcohol dehydrogenase')
+          .replace(/Karaciğer sitozolik redüksiyon/gi, 'Hepatic cytosolic reduction')
+          .replace(/Karaciğer hidroksilasyonu/gi, 'Hepatic hydroxylation')
+          .replace(/Karboksilesteraz 1 \(CES1A1\) ile ritalinik aside hidroliz \(CYP450 aracılığı minimaldir\)/gi, 'Carboxylesterase 1 (CES1A1) hydrolysis to ritalinic acid (minimal CYP450)')
+          .replace(/Eritrosit hidrolizi \(CYP450[’']?den etkilenmez!?\)\s*->\s*aktif d-amfetamin \(CYP2D6 ve renal pH bağımlı atılım\)/gi, 'Erythrocyte hydrolysis (CYP450-independent) -> active d-amphetamine (CYP2D6 & renal pH-dependent clearance)')
+          .replace(/Hedef enzim esterazları ile hidroliz \(CYP450[’']?Yİ KULLANMAZ[^)]*\)/gi, 'Target esterase hydrolysis (CYP450-independent; minimal drug interactions)')
+          .replace(/Aldehit Dehidrogenaz \(ALDH\) irreversibl inhibisyonu \+ CYP2E1\/2C9 inhibisyonu \(varfarin ve fenitoin düzeyini artırır!?\)/gi, 'Irreversible ALDH inhibition + CYP2E1/2C9 inhibition (raises warfarin & phenytoin)')
+          .replace(/UGT1A4 doğrudan glukuronidasyonu/gi, 'Direct UGT1A4 glucuronidation')
+          .replace(/UGT glukuronidasyonu ve böbrekten değişmeden atılım/gi, 'UGT glucuronidation & unchanged renal excretion')
+          .replace(/UGT Glukuronidasyon\s*\(([^)]+)\)/gi, 'UGT glucuronidation ($1)')
+          .replace(/Karbamoyl glukuronidasyon/gi, 'Carbamoyl glucuronidation')
+          .replace(/Beta-oksidasyon ve N-demetilasyon/gi, 'Beta-oxidation and N-demethylation')
+          .replace(/Karbonil redüktaz/gi, 'Carbonyl reductase')
+          .replace(/karbonil redüktaz/gi, 'carbonyl reductase')
+          .replace(/Mide asidinde nordazepama hidroliz/gi, 'Gastric acid hydrolysis to nordazepam')
+          .replace(/O-desmetilvenlafaksine dönüşüm/gi, 'conversion to O-desmethylvenlafaxine')
+          .replace(/Paliperidona dönüşür/gi, 'converted to paliperidone')
+          .replace(/nortriptiline dönüşüm/gi, 'converted to nortriptyline')
+          .replace(/hidroksimidazolam aktif metabolit — böbrekten atılır!?/gi, 'hydroxymidazolam active metabolite — renally cleared')
+          .replace(/aktif metabolit mCPP oluşumu; mCPP CYP2D6 ile yıkılır/gi, 'active metabolite mCPP formed; mCPP cleared via CYP2D6')
+          .replace(/CYP450 bağımlılığı minimaldir/gi, 'minimal CYP450 dependence')
+          .replace(/CYP450 etkileşimi( yok)?!?/gi, (m) => (/yok/i.test(m) ? 'no CYP450 interactions' : 'CYP450 interactions'))
+          .replace(/CYP etkileşimi yok!?/gi, 'no CYP450 interactions')
+          .replace(/CYP450 KULLANMAZ/gi, 'CYP450-independent')
+          .replace(/CYP450 bağımsız/gi, 'CYP450-independent')
+          .replace(/CYP2D6[’']dan bağımsızdır!?/gi, 'CYP2D6-independent')
+          .replace(/neredeyse tamamen böbrekten değişmeden atılır/gi, 'excreted almost entirely unchanged renally')
+          .replace(/büyük oranda böbreklerden değişmeden atılır/gi, 'primarily excreted unchanged renally')
+          .replace(/temel olarak böbreklerden değişmeden atılır/gi, 'primarily excreted unchanged renally')
+          .replace(/çoğunlukla böbrekten değişmeden atılır/gi, 'primarily excreted unchanged renally')
+          .replace(/böbrekten değişmeden atılım/gi, 'unchanged renal excretion')
+          .replace(/böbrekten değişmeden atılır/gi, 'excreted unchanged renally')
+          .replace(/BÖBREKTEN DEĞİŞMEDEN ATILIR/gi, 'excreted unchanged renally')
+          .replace(/Böbrekten değişmeden atılım/gi, 'unchanged renal excretion')
+          .replace(/böbrekten atılır/gi, 'renally cleared')
+          .replace(/karaciğer,?/gi, 'hepatic,')
+          .replace(/Substrat[ıi]?/gi, 'Substrate')
+          .replace(/substrat/gi, 'substrate')
+          .replace(/[İI]nhibitör[üu]?/gi, 'Inhibitor')
+          .replace(/[İI][nN][dD][üÜ][kK][lL][eE][yY][iİ][cC][iİ](?:[sS][iİ])?/g, 'Inducer')
           .replace(/Renal atılım/gi, 'Renal excretion')
           .replace(/Glukuronidasyon/gi, 'Glucuronidation')
-          .replace(/Güçlü/gi, 'Strong')
-          .replace(/Orta/gi, 'Moderate')
-          .replace(/Zayıf/gi, 'Weak')
-          .replace(/Ana/gi, 'Primary')
-          .replace(/Minimal/gi, 'Minimal');
-        return /[çğıöşüÇĞİÖŞÜ]/.test(cleaned) ? 'Hepatic CYP450 / Renal clearance (verify interaction matrix)' : cleaned;
+          .replace(/glukuronidasyon/gi, 'glucuronidation')
+          .replace(/Güçlü|GÜÇLÜ/g, 'Strong')
+          .replace(/güçlü/g, 'strong')
+          .replace(/Orta düzey|Orta|ORTA/g, 'Moderate')
+          .replace(/Zayıf|ZAYIF/g, 'Weak')
+          .replace(/zayıf/g, 'weak')
+          .replace(/Ana yol|ana yol/gi, 'primary pathway')
+          .replace(/Ana/g, 'Primary')
+          .replace(/Minör|minör/g, 'minor')
+          .replace(/Minimal/g, 'Minimal')
+          .replace(/kısmi/g, 'partial')
+          .replace(/katkı(sı)?/g, 'contribution')
+          .replace(/Çok güçlü/gi, 'Very strong')
+          .replace(/çok sayıda ilaç etkileşimi!?/gi, 'numerous drug interactions')
+          .replace(/yüksek ilk geçiş etkisi/gi, 'high first-pass effect')
+          .replace(/greyfurt suyu ile belirgin artar!?/gi, 'markedly increased by grapefruit juice')
+          .replace(/sigara düzeyini düşürür!?/gi, 'smoking reduces plasma levels')
+          .replace(/DİKKAT:/gi, 'CAUTION:')
+          .replace(/KONTRENDİKE!?/gi, 'CONTRAINDICATED')
+          .replace(/Yavaş metabolize edicide yarı doz!?/gi, 'halve dose in CYP2D6 poor metabolizers')
+          .replace(/inaktif ve kısmen aktif metabolitler/gi, 'inactive and partially active metabolites')
+          .replace(/doğum kontrol haplarını etkisizleştirir!?/gi, 'reduces oral contraceptive efficacy')
+          .replace(/ORAL KONTRASEPTİF etkinliğini azaltabilir/gi, 'may reduce oral contraceptive efficacy')
+          .replace(/≥200 mg\/gün dozda/gi, 'at >=200 mg/day')
+          .replace(/düzeyi(ni)? artırır/gi, 'raises levels')
+          .replace(/düzey(i)? yükselir/gi, 'levels increase')
+          .replace(/ZORUNLU DOZ DÜZENLEMESİ!?/gi, 'dose adjustment required')
+          .replace(/aktif metaboliti?/gi, 'active metabolite')
+          .replace(/ve/g, 'and')
+          .replace(/ile/g, 'with');
+        if (/[çğıöşüÇĞİÖŞÜ]/.test(cleaned)) {
+          // Strip remaining Turkish parenthetical commentary cleanly while preserving enzyme/clearance tokens
+          const asciiPart = cleaned.replace(/\s*\([^)]*[çğıöşüÇĞİÖŞÜ][^)]*\)/g, '').trim();
+          cleaned = asciiPart && !/[çğıöşüÇĞİÖŞÜ]/.test(asciiPart)
+            ? asciiPart
+            : 'See clinical pharmacokinetic & interaction table';
+        }
+        return cleaned;
       }),
     receptorProfile: med.receptorProfile.map((r) => ({
       target: r.target

@@ -121,7 +121,16 @@ export function reconcileSeoLastmodManifest(params: {
           nextManifest[route.path] = { hash, clinicalHash };
           omittedUndated++;
         }
-      } else if (base && base.hash === hash) {
+      } else if (prev.clinicalHash && prev.clinicalHash === clinicalHash) {
+        clinicalUnchangedMetaUpdated++;
+        if (prev.lastmod !== undefined && isValidPastOrPresentIsoDate(prev.lastmod, todayIso)) {
+          nextManifest[route.path] = { hash, clinicalHash, lastmod: prev.lastmod };
+          preservedDated++;
+        } else {
+          nextManifest[route.path] = { hash, clinicalHash };
+          omittedUndated++;
+        }
+      } else if (base && (base.hash === hash || (base.clinicalHash && base.clinicalHash === clinicalHash))) {
         if (base.lastmod !== undefined && isValidPastOrPresentIsoDate(base.lastmod, todayIso)) {
           nextManifest[route.path] = { hash, clinicalHash, lastmod: base.lastmod };
           preservedDated++;
@@ -132,9 +141,6 @@ export function reconcileSeoLastmodManifest(params: {
           restoredBaseline++;
         }
       } else {
-        if (prev.clinicalHash && prev.clinicalHash === clinicalHash) {
-          clinicalUnchangedMetaUpdated++;
-        }
         nextManifest[route.path] = { hash, clinicalHash, lastmod: todayIso };
         updatedToday++;
       }

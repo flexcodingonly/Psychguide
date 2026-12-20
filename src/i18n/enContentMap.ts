@@ -1,33 +1,13 @@
 // src/i18n/enContentMap.ts
 // Pure TypeScript bilingual content & SEO helpers (zero React/DOM imports so Node/tsx sitemap scripts can import safely)
 
-import type { CommonSymptomTerm, PsychiatryAZCategory, PsychiatryAZEntryType } from '../data/commonSymptomsData';
+import type { CommonSymptomTerm } from '../data/commonSymptomsData';
 import type { DisorderKey } from '../components/PatientGuideView';
 import { formatCleanMetaDescription } from '../utils/seoDescHelper';
+import { ENGLISH_AZ_CATEGORIES, ENGLISH_ENTRY_TYPE_LABELS } from './enSymptomsCatalog';
+import { getLocalizedSymptom } from './enSymptomsData';
 
-export const ENGLISH_AZ_CATEGORIES: Record<PsychiatryAZCategory, string> = {
-  'Duygudurum & Affekt': 'Mood & Affect',
-  'Psikoz, Gerçeklik & Algı': 'Psychosis, Reality & Perception',
-  'Kaygı, Takıntı & Stres': 'Anxiety, Obsessions & Stress',
-  'Dissosiyasyon & Benlik': 'Dissociation & Self',
-  'Düşünce Akışı, İçerik & Konuşma': 'Thought Process, Content & Speech',
-  'Psikomotor & Katatonik Belirtiler': 'Psychomotor & Catatonic Signs',
-  'Uyku, Enerji & Biyolojik Ritim': 'Sleep, Energy & Biological Rhythms',
-  'Bellek, Dikkat & Bilişsel İşlevler': 'Memory, Attention & Cognition',
-  'Psikolojik & Kişilerarası Dinamikler': 'Psychological & Interpersonal Dynamics',
-  'Psikodinamik Temel Kavramlar': 'Core Psychodynamic Concepts',
-  'Nöropsikiyatri & Tıbbi Ayrım': 'Neuropsychiatry & Medical Differentiation',
-  'Özel Psikiyatrik Sendromlar': 'Special Psychiatric Syndromes',
-  'Psikofarmakoloji, Seyir & Yan Etki': 'Psychopharmacology, Course & Side Effects',
-  'Psikoterapi & Klinik Terimler': 'Psychotherapy & Clinical Terms'
-};
-
-export const ENGLISH_ENTRY_TYPE_LABELS: Record<PsychiatryAZEntryType, string> = {
-  symptom: 'Symptom',
-  phenomenon: 'Psychopathologic Phenomenon',
-  syndrome: 'Syndrome / Clinical Picture',
-  treatment: 'Treatment & Clinical Term'
-};
+export { ENGLISH_AZ_CATEGORIES, ENGLISH_ENTRY_TYPE_LABELS };
 
 export interface EnglishExperimentalMeta {
   key: 'interactions' | 'synapse' | 'pk' | 'circuits' | 'sleep' | 'hpa' | 'autonomic' | 'neuromodulation' | 'mindmap' | 'defense';
@@ -2629,145 +2609,25 @@ export interface EnglishSymptomDetail {
   emergencyTitle: string;
 }
 
-const CURATED_EN_SYMPTOMS: Record<string, { label: string; shortAnswer: string }> = {
-  'mani-nedir': {
-    label: 'What is Mania?',
-    shortAnswer: 'Mania is an acute medical mood episode characterized by days of persistently elevated, expansive, or intensely irritable mood paired with abnormally increased energy and dramatically reduced need for sleep. While classic in Bipolar I Disorder, medical and substance triggers (such as corticosteroids, hyperthyroidism, or stimulants) must always be ruled out by a physician.'
-  },
-  'psikoz-nedir': {
-    label: 'What is Psychosis?',
-    shortAnswer: 'Psychosis is a clinical syndrome—not a single disease—in which reality testing becomes impaired, causing hallucinations (hearing/seeing things others do not), fixed false beliefs (delusions), or disorganized speech. Early medical evaluation is essential to distinguish psychiatric conditions from infections, delirium, autoimmune encephalitis, or substance toxicity.'
-  },
-  'hipomani-nedir': {
-    label: 'What is Hypomania?',
-    shortAnswer: 'Hypomania is a milder, shorter-duration elevation in mood, energy, and talkativeness (at least 4 days) without psychotic symptoms or severe functional collapse—a defining hallmark of Bipolar II Disorder that can still be followed by severe depression.'
-  },
-  'anhedoni-nedir': {
-    label: 'What is Anhedonia?',
-    shortAnswer: 'Anhedonia is the reduced ability to feel pleasure or interest in once-enjoyed activities, hobbies, food, or company—a core diagnostic pillar of Major Depressive Disorder and negative symptoms.'
-  },
-  'dissosiyasyon-nedir': {
-    label: 'What is Dissociation?',
-    shortAnswer: 'Dissociation is an involuntary disruption in the normal integration of consciousness, memory, identity, or perception—often occurring as a protective psychological response to overwhelming trauma or severe panic.'
-  },
-  'depersonalizasyon-nedir': {
-    label: 'What is Depersonalization?',
-    shortAnswer: 'Depersonalization is a frightening yet non-psychotic sensation of feeling detached from your own body, voice, or thoughts—as if watching yourself on a screen—while knowing reality has not actually changed.'
-  },
-  'derealizasyon-nedir': {
-    label: 'What is Derealization?',
-    shortAnswer: 'Derealization is the unsettling feeling that your familiar surroundings look foggy, flat, dreamlike, or artificial while your reality testing remains intact; commonly triggered by severe panic, exhaustion, or trauma.'
-  },
-  'katatoni-nedir': {
-    label: 'What is Catatonia?',
-    shortAnswer: 'Catatonia is a treatable neuropsychiatric psychomotor syndrome involving stupor, mutism, rigid posturing, waxy flexibility, or sudden purposeless agitation—occurring in mood disorders, psychosis, and medical conditions and responding rapidly to lorazepam or ECT.'
-  },
-  'halusinasyon-nedir': {
-    label: 'What is a Hallucination?',
-    shortAnswer: 'A hallucination is a vivid sensory perception (such as hearing voices or seeing images) occurring without an external physical stimulus, arising across psychotic disorders, delirium, severe mood episodes, or substance/neurological states.'
-  },
-  'hezeyan-nedir': {
-    label: 'What is a Delusion?',
-    shortAnswer: 'A delusion is a fixed false belief held with firm conviction despite clear contradictory evidence and not shared by cultural norms—requiring careful medical differential diagnosis alongside psychiatric care.'
-  },
-  'obsesyon-nedir': {
-    label: 'What is an Obsession?',
-    shortAnswer: 'An obsession is an unwanted, repetitive, intrusive thought, urge, or image causing marked anxiety (not pleasant daydreaming)—distinct from deliberate worry and central to OCD.'
-  },
-  'kompulsiyon-nedir': {
-    label: 'What is a Compulsion?',
-    shortAnswer: 'A compulsion is a repetitive physical behavior (washing, checking) or mental ritual (silent counting, praying) driven by the urgent need to neutralize obsessive anxiety or prevent a feared outcome.'
-  },
-  'ruminasyon-nedir': {
-    label: 'What is Rumination?',
-    shortAnswer: 'Rumination is repetitive, passive dwelling on distress, regrets, or perceived failures without moving toward actionable problem-solving—a major fuel for prolonged depression and burnout.'
-  },
-  'psikiyatri-nedir': {
-    label: 'What Is Psychiatry?',
-    shortAnswer: 'Psychiatry is the medical specialty dedicated to the diagnosis, prevention, and biopsychosocial treatment of mental, emotional, neurodevelopmental, cognitive, and substance-use disorders.'
-  },
-  'psikiyatrist-nedir': {
-    label: 'What Is a Psychiatrist?',
-    shortAnswer: 'A psychiatrist is a licensed medical doctor (MD/DO) who completed medical school and specialized psychiatry residency to perform medical differential diagnosis, prescribe medications, and deliver psychotherapy.'
-  },
-  'psikiyatrist-psikolog-farki': {
-    label: 'Psychiatrist vs. Psychologist: Key Differences',
-    shortAnswer: 'Psychiatrists are medical physicians authorized to evaluate organic causes, order diagnostic tests, prescribe psychotropic medications, and provide therapy; clinical psychologists focus on psychotherapy and psychometric testing without prescribing.'
-  },
-  'psikiyatri-neye-bakar': {
-    label: 'What Conditions Does Psychiatry Treat?',
-    shortAnswer: 'Psychiatry evaluates and treats depression, anxiety and panic disorders, bipolar disorder, OCD, adult ADHD, PTSD, schizophrenia-spectrum disorders, sleep disorders, eating disorders, addictions, and neurocognitive conditions.'
-  },
-  'deliryum-nedir': {
-    label: 'What is Delirium?',
-    shortAnswer: 'Delirium is an acute, fluctuating medical emergency of attention, awareness, and cognition developing over hours to days—driven by underlying physiological stressors such as infection, hypoxia, electrolyte shifts, or medication toxicity.'
-  },
-  'akatizi-nedir': {
-    label: 'What is Akathisia?',
-    shortAnswer: 'Akathisia is an intensely distressing inner sensation of motor restlessness paired with a compulsion to pace, rock, or shift legs—most commonly an adverse effect of antipsychotics or occasionally SSRIs, often misdiagnosed as worsening agitation.'
-  },
-  'organik-beyin-sendromu': {
-    label: 'Secondary / Medical Psychiatric Syndromes',
-    shortAnswer: 'Many medical conditions—including thyroid disorders, vitamin B12 or iron deficiency, infections, autoimmune disease, corticosteroids, brain tumors, and epilepsy—can closely mimic depression, panic attacks, mania, or psychosis, making systematic medical exclusion essential.'
-  },
-  'otoimmun-ensefalit-psikoz': {
-    label: 'Autoimmune Encephalitis (e.g., Anti-NMDAR)',
-    shortAnswer: 'Autoimmune encephalitis (most commonly anti-NMDA receptor encephalitis) occurs when antibodies target neuronal receptors, producing rapid-onset psychosis, catatonia, memory loss, seizures, and autonomic instability that can respond dramatically to early immunotherapy.'
-  },
-  'demans-davranissal-belirti': {
-    label: 'Behavioral & Psychological Symptoms of Dementia (BPSD)',
-    shortAnswer: 'Behavioral and Psychological Symptoms of Dementia (BPSD) encompass agitation, evening confusion ("sundowning"), wandering, theft or misidentification delusions, sleep-wake reversal, and mood changes arising during Alzheimer or other dementias.'
-  },
-  'snri-nedir': {
-    label: 'Serotonin-Norepinephrine Reuptake Inhibitor (SNRI)',
-    shortAnswer: 'SNRIs (such as venlafaxine, duloxetine, and desvenlafaxine) inhibit both serotonin and norepinephrine reuptake to treat major depression and anxiety disorders while also modulating descending pain pathways in fibromyalgia and diabetic neuropathy.'
-  },
-  'tedavi-direnci': {
-    label: 'Treatment-Resistant Depression & Schizophrenia',
-    shortAnswer: 'Treatment resistance refers to inadequate symptom response despite at least two medications of different mechanisms given at adequate dose and duration (typically 6–8 weeks), after excluding pseudo-resistance such as unrecognized bipolarity, hypothyroidism, sleep apnea, or non-adherence.'
-  },
-  'tolerans-vs-bagimlilik': {
-    label: 'Tolerance, Physical Dependence vs. Addiction',
-    shortAnswer: 'Tolerance (needing higher doses for the same effect) and physical dependence (transient discontinuation symptoms upon abrupt cessation) differ fundamentally from addiction (substance use disorder), which involves craving, loss of control, and compulsive use despite harm.'
-  },
-  'kesilme-sendromu': {
-    label: 'Antidepressant Discontinuation Syndrome',
-    shortAnswer: 'Antidepressant discontinuation syndrome occurs 1–4 days after abruptly stopping or rapidly tapering regular therapy (most often shorter half-life agents like venlafaxine or paroxetine), causing flu-like malaise, dizziness, nausea, insomnia, and brief electric-shock sensations ("brain zaps").'
-  }
-};
-
 export function getEnglishSymptomSeo(sym: CommonSymptomTerm): { title: string; description: string } {
-  const curated = CURATED_EN_SYMPTOMS[sym.slug];
-  const enTitleBase = curated?.label || `${sym.englishTerm} — Meaning, Causes & Clinical Context`;
-  const catEn = ENGLISH_AZ_CATEGORIES[sym.category] || sym.category;
-  const entryTypeEn = ENGLISH_ENTRY_TYPE_LABELS[sym.entryType] || sym.entryType;
-  const title = `${enTitleBase} | Psychiatry A–Z | TRPsikiyatri`;
-  const fallbackWithCat = `${sym.englishTerm} (${catEn}): ${entryTypeEn.toLowerCase()} features, medical rule-outs, and psychiatric assessment.`;
-  const fallbackCompact = `${sym.englishTerm}: differential features, medical rule-outs and clinical assessment.`;
-  const completeFallback = fallbackWithCat.length <= 235 ? fallbackWithCat : fallbackCompact;
-  let rawDesc = completeFallback;
-  if (curated?.shortAnswer) {
-    const cleaned = curated.shortAnswer.replace(/\s+/g, ' ').trim();
-    if (cleaned.length <= 235 || /^[^.!?]{59,234}[.!?](?:\s|$)/.test(cleaned) || /^[^;—–]{60,234}(?:;| — | – )/.test(cleaned)) {
-      rawDesc = cleaned;
-    }
-  }
-  return { title, description: formatCleanMetaDescription(rawDesc, 235) };
+  const localized = getLocalizedSymptom(sym, 'en');
+  return {
+    title: localized.seoTitle,
+    description: localized.seoDescription
+  };
 }
 
 export function getEnglishSymptomView(sym: CommonSymptomTerm): EnglishSymptomDetail {
-  const curated = CURATED_EN_SYMPTOMS[sym.slug];
+  const localized = getLocalizedSymptom(sym, 'en');
   const categoryEn = ENGLISH_AZ_CATEGORIES[sym.category] || sym.category;
   const entryTypeEn = ENGLISH_ENTRY_TYPE_LABELS[sym.entryType] || sym.entryType;
 
   return {
-    label: curated?.label || sym.englishTerm,
+    label: localized.label,
     medicalTerm: sym.englishTerm,
     categoryEn,
     entryTypeEn,
-    shortAnswer:
-      curated?.shortAnswer ||
-      `${sym.englishTerm} is categorized under "${categoryEn}" (${entryTypeEn}) in evidence-based psychiatric terminology. It is evaluated clinically alongside symptom duration, functional impact, medical/neurological exclusions, and substance or medication effects.`,
+    shortAnswer: localized.shortAnswer,
     keySignsTitle: 'Core Clinical & Everyday Features',
     comparisonTitle: 'Differential Clinical Comparison',
     evaluationTitle: 'Clinical & Medical Workup',
@@ -2825,7 +2685,14 @@ export function cleanEnglishBrandList(brandNamesTR: string[]): string[] {
   return out;
 }
 
-export function getEnglishMedicationSeo(id: string, drugClass: string, brandNamesTR: string[], halfLife: string): { title: string; desc: string } {
+export function getEnglishMedicationSeo(
+  id: string,
+  drugClass: string,
+  brandNamesTR: string[],
+  halfLife: string,
+  indication0?: string,
+  metabolism0?: string
+): { title: string; desc: string } {
   const name = ENGLISH_GENERIC_MED_NAMES[id] || id;
   const enClass = ENGLISH_DRUG_CLASS[drugClass] || drugClass;
   const cleanBrands = cleanEnglishBrandList(brandNamesTR);
@@ -2833,19 +2700,39 @@ export function getEnglishMedicationSeo(id: string, drugClass: string, brandName
   const brands = twoBrands && twoBrands.length <= 26 ? ` (${twoBrands})` : '';
   const cleanHalfLife = /[çğıöşüÇĞİÖŞÜ]/.test(halfLife) ? '' : halfLife.split(/[.;(]/)[0].trim();
   const shortHalfLife = cleanHalfLife && cleanHalfLife.length <= 24 ? cleanHalfLife : '';
+  const cleanInd =
+    indication0 && !/[çğıöşüÇĞİÖŞÜ]/.test(indication0)
+      ? indication0.split(/[.;(]/)[0].trim().slice(0, 68)
+      : '';
+  const cleanMet =
+    metabolism0 && !/[çğıöşüÇĞİÖŞÜ]/.test(metabolism0) && !/interaction table/i.test(metabolism0)
+      ? metabolism0.split(/[.;(]/)[0].trim().slice(0, 52)
+      : '';
 
   const candidates = [
     shortHalfLife
       ? `${name}${brands}: ${enClass} dosing, half-life (${shortHalfLife}), CYP450 interactions and monitoring.`
       : '',
-    `${name}${brands}: ${enClass} monograph covering indications, dosing, CYP450 metabolism and safety monitoring.`,
-    `${name}: ${enClass} indications, dosing, CYP450 interactions and clinical monitoring guidelines.`,
-    `${name}: psychopharmacology indications, dosing, CYP450 interactions and clinical monitoring.`
+    cleanInd && cleanMet
+      ? `${name}${brands}: ${enClass} for ${cleanInd}; dosing, ${cleanMet} clearance and safety monitoring.`
+      : '',
+    cleanInd
+      ? `${name}${brands}: ${enClass} clinical reference for ${cleanInd} — dosing, pharmacokinetics and safety monitoring.`
+      : '',
+    `${name}${brands}: ${enClass} dosing, pharmacokinetics, drug interactions and clinical monitoring.`,
+    `${name}: ${enClass} dosing, pharmacokinetics, interactions and clinical monitoring.`
   ].filter(Boolean);
+
+  const isNonCyp =
+    /no hepatic metabolism|cyp450-independent|excreted.*unchanged|ugt|erythrocyte|buffer|co-factor|alcohol dehydrogenase/i.test(
+      metabolism0 || ''
+    ) || ['naloxone', 'thiamine', 'sodium_bicarbonate', 'acamprosate', 'gabapentin', 'pregabalin', 'varenicline', 'lithium'].includes(id);
 
   const chosen = candidates.find((c) => c.length <= 225) || candidates[candidates.length - 1];
   return {
-    title: `${name} (${enClass}) Dosing, CYP450 & Monograph | TRPsikiyatri`,
+    title: isNonCyp
+      ? `${name} (${enClass}) Dosing, Pharmacology & Monograph | TRPsikiyatri`
+      : `${name} (${enClass}) Dosing, CYP450 & Monograph | TRPsikiyatri`,
     desc: formatCleanMetaDescription(chosen, 225)
   };
 }

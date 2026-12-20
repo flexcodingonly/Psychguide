@@ -586,7 +586,7 @@ test('dual-domain config, set-domain.ts exact env/robots/HTML idempotency, and h
 });
 
 test('reconcileSeoLastmodManifest preserves unchanged dates, updates modified routes, omits untracked recovery baselines, and rejects future dates', async () => {
-  const { reconcileSeoLastmodManifest, computeRouteContentHash, isValidPastOrPresentIsoDate } = await import(
+  const { reconcileSeoLastmodManifest, computeRouteContentHash, computeClinicalContentHash, isValidPastOrPresentIsoDate } = await import(
     '../scripts/seoLastmodHelper'
   );
   assert.equal(isValidPastOrPresentIsoDate('2099-01-01', '2026-12-12'), false);
@@ -621,21 +621,40 @@ test('reconcileSeoLastmodManifest preserves unchanged dates, updates modified ro
     canonicalUrl: 'https://trpsikiyatri.com/new-route'
   };
 
+  const metaOnlyEditedRoute = {
+    ...unchangedRoute,
+    path: '/meta-only',
+    title: 'Refreshed SEO Title Only',
+    description: 'Refreshed meta description only',
+    canonicalUrl: 'https://trpsikiyatri.com/meta-only'
+  };
+
   const result = reconcileSeoLastmodManifest({
-    currentRoutes: [unchangedRoute, modifiedRoute, futureDateRoute, brandNewRoute],
+    currentRoutes: [unchangedRoute, modifiedRoute, futureDateRoute, brandNewRoute, metaOnlyEditedRoute],
     existingManifest: {
       '/unchanged': { hash: computeRouteContentHash(unchangedRoute), lastmod: '2026-11-15' },
       '/modified': { hash: 'old-hash', lastmod: '2026-10-01' },
-      '/future-scrub': { hash: computeRouteContentHash(futureDateRoute), lastmod: '2099-05-01' }
+      '/future-scrub': { hash: computeRouteContentHash(futureDateRoute), lastmod: '2099-05-01' },
+      '/meta-only': {
+        hash: 'older-meta-hash',
+        clinicalHash: computeClinicalContentHash({ ...unchangedRoute, path: '/meta-only', canonicalUrl: 'https://trpsikiyatri.com/meta-only' }),
+        lastmod: '2026-11-20'
+      }
     },
     todayIso: '2026-12-12'
   });
 
   assert.equal(result.manifest['/unchanged']?.lastmod, '2026-11-15');
   assert.equal(result.manifest['/modified']?.lastmod, '2026-12-12');
+  assert.equal(result.manifest['/meta-only']?.lastmod, '2026-11-20');
   assert.equal(result.manifest['/future-scrub']?.lastmod, undefined);
   assert.equal(result.manifest['/new-route']?.lastmod, '2026-12-12');
   assert.equal(result.stats.scrubbedInvalid, 1);
+
+  const indexNowSrc = fs.readFileSync(path.resolve(ROOT, 'scripts/submit-indexnow.ts'), 'utf-8');
+  assert.match(indexNowSrc, /clinicalHash/);
+  assert.match(indexNowSrc, /lead/);
+  assert.match(indexNowSrc, /bullets/);
 
   const recovered = reconcileSeoLastmodManifest({
     currentRoutes: [unchangedRoute, modifiedRoute],

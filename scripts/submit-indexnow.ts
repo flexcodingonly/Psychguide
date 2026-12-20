@@ -39,13 +39,21 @@ function extractSitemapUrls(xml: string): string[] {
   return urls;
 }
 
+const LASTMOD_MANIFEST_PATH = path.resolve(ROOT_DIR, 'src/data/seoLastmodManifest.json');
+
 function computeCurrentUrlHashes(allUrls: string[]): Record<string, string> {
   const hashes: Record<string, string> = {};
-  let routeMap: Record<string, { title?: string; description?: string; h1?: string; dateModified?: string }> = {};
+  let routeMap: Record<
+    string,
+    { title?: string; description?: string; h1?: string; lead?: string; bullets?: string[]; dateModified?: string }
+  > = {};
   if (fs.existsSync(SEO_ROUTES_PATH)) {
     try {
       const parsed = JSON.parse(fs.readFileSync(SEO_ROUTES_PATH, 'utf-8')) as {
-        routes?: Record<string, { title?: string; description?: string; h1?: string; dateModified?: string }>;
+        routes?: Record<
+          string,
+          { title?: string; description?: string; h1?: string; lead?: string; bullets?: string[]; dateModified?: string }
+        >;
       };
       routeMap = parsed.routes || {};
     } catch {
@@ -53,15 +61,31 @@ function computeCurrentUrlHashes(allUrls: string[]): Record<string, string> {
     }
   }
 
+  let manifestMap: Record<string, { clinicalHash?: string; hash?: string }> = {};
+  if (fs.existsSync(LASTMOD_MANIFEST_PATH)) {
+    try {
+      manifestMap = JSON.parse(fs.readFileSync(LASTMOD_MANIFEST_PATH, 'utf-8')) as Record<
+        string,
+        { clinicalHash?: string; hash?: string }
+      >;
+    } catch {
+      manifestMap = {};
+    }
+  }
+
   for (const url of allUrls) {
     const routePath = url.replace(`https://${INDEXNOW_HOST}`, '') || '/';
     const route = routeMap[routePath];
-    const sig = route
+    const manifestEntry = manifestMap[routePath];
+    const sig = route || manifestEntry
       ? JSON.stringify({
-          title: route.title || '',
-          description: route.description || '',
-          h1: route.h1 || '',
-          dateModified: route.dateModified || ''
+          title: route?.title || '',
+          description: route?.description || '',
+          h1: route?.h1 || '',
+          lead: route?.lead || '',
+          bullets: route?.bullets || [],
+          clinicalHash: manifestEntry?.clinicalHash || '',
+          dateModified: route?.dateModified || ''
         })
       : url;
     hashes[url] = crypto.createHash('sha256').update(sig).digest('hex').slice(0, 16);

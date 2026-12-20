@@ -162,7 +162,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART9: ExpandedAZEntry[] = [
     searchTr: ['yapay bozukluk temaruz malingering fnd farkı'],
     searchEn: ['factitious disorder vs malingering vs conversion FND'],
     disorderKey: 'somatization',
-    relatedSlugs: ['fonksiyonel-norolojik-bozukluk-fnd', 'somatizasyon-nedir'],
+    relatedSlugs: ['fonksiyonel-norolojik-bozukluk-fnd', 'saglik-anksiyetesi-vs-somatik-belirti'],
     refs: ['DSM-5-TR (APA)', 'Bass & Halligan Lancet Factitious/Malingering']
   }),
   buildCompactAZEntry({
@@ -516,7 +516,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART9: ExpandedAZEntry[] = [
     searchTr: ['farmakogenetik test antidepresan cyp2d6 cyp2c19 cpic'],
     searchEn: ['pharmacogenomics psychiatry CPIC CYP2D6 CYP2C19 limitations'],
     disorderKey: 'depression',
-    relatedSlugs: ['psikofarmakoloji-temel-ilkeler-ozet', 'kardiyak-tedavi-direncli-depresyon-trd'],
+    relatedSlugs: ['psikofarmakoloji-temel-ilkeler-ozet', 'kardiyak-tedaviye-direncli-depresyon-trd'],
     refs: ['CPIC SSRI & TCA Guidelines (2023)', 'ISPG Genetic Testing Statement']
   }),
   buildCompactAZEntry({

@@ -182,3 +182,167 @@ test('Engine 6.0: historical lastmod preservation and non-public report/archive 
   assert.equal(fs.existsSync(path.resolve(ROOT, 'public/reports')), false);
   assert.equal(fs.existsSync(path.resolve(ROOT, 'public/editorial-archive')), false);
 });
+
+test('Engine 6.1: all 458 A-Z entries avoid generic templates, clinical misassociations, and uniform citation stamping', async () => {
+  const { COMMON_SYMPTOMS_DATA } = await import('../src/data/commonSymptomsData');
+  const { EXPANDED_AZ_ENTRIES } = await import('../src/data/psychiatryAZ/expandedAZCatalog');
+  const { getLocalizedSymptom, getSymptomEnSlug } = await import('../src/i18n/enSymptomsData');
+  const { getEnglishSymptomSeo, getEnglishSymptomView } = await import('../src/i18n/enContentMap');
+  const { getSeoMetadataForRoute } = await import('../src/utils/seoConfig');
+
+  const { resolveRouteFromPath } = await import('../src/utils/navigation');
+
+  assert.equal(COMMON_SYMPTOMS_DATA.length, 176);
+  assert.equal(EXPANDED_AZ_ENTRIES.length, 282);
+
+  const allAZSlugs = new Set([
+    ...COMMON_SYMPTOMS_DATA.map((s) => s.slug),
+    ...EXPANDED_AZ_ENTRIES.map((e) => e.slug)
+  ]);
+
+  const refSigs = new Set<string>();
+  for (const sym of COMMON_SYMPTOMS_DATA) {
+    const loc = getLocalizedSymptom(sym, 'en');
+    const view = getEnglishSymptomView(sym);
+    const seo = getEnglishSymptomSeo(sym);
+    const enSlug = getSymptomEnSlug(sym);
+    const meta = getSeoMetadataForRoute(resolveRouteFromPath(`/en/everyone/symptoms/${enSlug}`));
+
+    assert.equal(loc.label, view.label, `Label mismatch on ${sym.slug}`);
+    assert.equal(loc.shortAnswer, view.shortAnswer, `shortAnswer mismatch on ${sym.slug}`);
+    assert.equal(loc.seoDescription, seo.description, `seoDescription mismatch on ${sym.slug}`);
+
+    assert.doesNotMatch(
+      loc.shortAnswer,
+      /\bevaluated in relation to\b|\bcomprehensive clinical overview\b/i,
+      `Generic shortAnswer on ${sym.slug}`
+    );
+    assert.doesNotMatch(
+      meta.description,
+      /\bevaluated in relation to\b|\bis a psychiatric symptom or clinical manifestation\b|\bdifferential features, medical rule-outs\b/i,
+      `Generic meta.description on ${sym.slug}: ${meta.description}`
+    );
+    assert.ok(loc.references && loc.references.length > 0, `Missing references on ${sym.slug}`);
+    refSigs.add(loc.references.join('|'));
+
+    for (const rel of sym.relatedSlugs || []) {
+      assert.ok(allAZSlugs.has(rel), `Broken relatedSlug ${sym.slug} -> ${rel}`);
+    }
+
+    const serialized = JSON.stringify(loc);
+    if (/katatoni|akatizi/i.test(sym.slug)) {
+      assert.doesNotMatch(serialized, /\bDementia\b|\bDelirium\b/i, `Misassociated neurocog profile on ${sym.slug}`);
+    }
+    if (/takinti|okb/i.test(sym.slug)) {
+      assert.doesNotMatch(
+        loc.associatedConditions.psychiatric.join(' '),
+        /Generalized Anxiety Disorder|Panic Disorder/i,
+        `Misassociated GAD/Panic profile on ${sym.slug}`
+      );
+    }
+    if (/yeme-bozuklugu/i.test(sym.slug)) {
+      assert.doesNotMatch(
+        loc.associatedConditions.psychiatric.join(' '),
+        /Insomnia Disorder|Somatic Symptom Disorder/i,
+        `Misassociated Insomnia/Somatic profile on ${sym.slug}`
+      );
+    }
+    if (/^psikiyatri-/.test(sym.slug)) {
+      assert.doesNotMatch(
+        serialized,
+        /Body Dysmorphic Disorder/i,
+        `Misassociated OCD/BDD profile on ${sym.slug}`
+      );
+    }
+  }
+
+  assert.ok(refSigs.size >= 100, `Expected entity-specific references (>=100 distinct sets), got ${refSigs.size}`);
+
+  for (const exp of EXPANDED_AZ_ENTRIES) {
+    assert.doesNotMatch(
+      exp.shortAnswerEn || '',
+      /\bevaluated in relation to\b|\bcomprehensive clinical overview\b/i,
+      `Generic shortAnswerEn on expanded ${exp.slug}`
+    );
+    for (const rel of exp.relatedSlugs || []) {
+      assert.ok(allAZSlugs.has(rel), `Broken expanded relatedSlug ${exp.slug} -> ${rel}`);
+    }
+  }
+});
+
+test('Engine 6.1: all 159 medications translate cleanly to English without generic boilerplate or false CYP claims', async () => {
+  const { MEDICATIONS_DATA } = await import('../src/data/medicationsData');
+  const { getLocalizedMedication } = await import('../src/i18n/enClinicalData');
+  const { getSeoMetadataForRoute } = await import('../src/utils/seoConfig');
+  const { resolveRouteFromPath } = await import('../src/utils/navigation');
+
+  for (const med of MEDICATIONS_DATA) {
+    const lm = getLocalizedMedication(med, 'en');
+    const serialized = JSON.stringify({
+      ind: lm.indications,
+      hl: lm.halfLife,
+      met: lm.metabolismEnzymes,
+      mon: lm.monitoringLabs
+    });
+    assert.doesNotMatch(
+      serialized,
+      /[çğıöşüÇĞİÖŞÜ]/,
+      `Untranslated Turkish characters in EN medication ${med.id}`
+    );
+    assert.doesNotMatch(
+      serialized,
+      /Evidence-based clinical indications|verify interaction matrix|See official pharmacokinetic|See clinical pharmacokinetic & interaction table/i,
+      `Generic medication fallback on ${med.id}: ${serialized}`
+    );
+
+    const meta = getSeoMetadataForRoute(resolveRouteFromPath(`/en/clinical/medications/${med.id}`));
+    assert.doesNotMatch(
+      meta.description,
+      /monograph covering indications, dosing, CYP450 metabolism/i,
+      `Generic medication SEO boilerplate on ${med.id}: ${meta.description}`
+    );
+  }
+});
+
+test('Engine 6.1: independent string verification of active & restored historical keywords in SEO_KEYWORD_REGISTRY', async () => {
+  const { normalizeSearchText } = await import('../src/utils/searchNormalization');
+  const byEntity = new Map<string, Set<string>>();
+  for (const ent of registry.entityKeywords as Array<Record<string, unknown>>) {
+    const set = new Set<string>();
+    for (const field of [
+      'primaryKeyword',
+      'secondaryKeywords',
+      'synonyms',
+      'regionalVariants',
+      'naturalLanguageQuestions'
+    ]) {
+      const val = ent[field];
+      if (typeof val === 'string' && val.trim()) {
+        set.add(normalizeSearchText(val));
+      } else if (Array.isArray(val)) {
+        for (const item of val) {
+          if (typeof item === 'string' && item.trim()) set.add(normalizeSearchText(item));
+        }
+      }
+    }
+    byEntity.set(String(ent.id), set);
+  }
+
+  let verifiedCount = 0;
+  const unexpectedMissing: string[] = [];
+  for (const r of inventory.records) {
+    if (r.currentStatus === 'active_in_registry' || r.currentStatus === 'restored_to_active') {
+      const entitySet = byEntity.get(r.entityId);
+      assert.ok(entitySet && entitySet.size > 0, `Missing entity ${r.entityId} in SEO_KEYWORD_REGISTRY for ${r.expression}`);
+      if (entitySet.has(normalizeSearchText(r.expression))) {
+        verifiedCount++;
+      } else if (!r.entityId.startsWith('med-en-') && !r.entityId.startsWith('az-en-')) {
+        // Non-remediated entities must have 100% verbatim normalized match; med-en/az-en superseded generic/misassociated placeholders in Engine 6.1
+        unexpectedMissing.push(`${r.entityId}: ${r.expression}`);
+      }
+    }
+  }
+  assert.deepEqual(unexpectedMissing, [], `Unexpected missing historical keywords: ${unexpectedMissing.slice(0, 5).join('; ')}`);
+  assert.ok(verifiedCount >= 43600, `Expected >=43,600 verified active/restored keywords, got ${verifiedCount}`);
+});
+

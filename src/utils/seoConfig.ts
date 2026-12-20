@@ -97,7 +97,7 @@ import {
   resolveRouteFromPath,
   isNoIndexRoute
 } from './routeCore';
-import { formatCleanMetaDescription } from './seoDescHelper';
+import { auditMetaDescriptionQuality, formatCleanMetaDescription } from './seoDescHelper';
 
 const EXPERIMENTAL_CITATIONS: Record<string, string[]> = {
   interactions: [
@@ -2679,7 +2679,25 @@ function getEnglishSeoMetadata(
         const localized = getLocalizedSymptom(sym, 'en');
         const symSeo = getEnglishSymptomSeo(sym);
         const title = localized.seoTitle ? normalizeBrandSuffix(localized.seoTitle) : symSeo.title;
-        const desc = localized.seoDescription || symSeo.description;
+        const isGenericEnTemplate = (txt: string) =>
+          /\bevaluated in relation to\b|\bdifferential features, medical rule-outs\b|\bsymptom features, medical rule-outs\b|\bsyndrome \/ clinical picture features, medical rule-outs\b|\bis categorized under\b/i.test(
+            txt
+          );
+        const candidates = [
+          localized.seoDescription,
+          symSeo.description,
+          formatCleanMetaDescription(localized.shortAnswer, 235),
+          sym.seoDescription
+        ].filter((c): c is string => Boolean(c && c.trim()));
+        const bestSpecific = candidates.find(
+          (c) => !isGenericEnTemplate(c) && auditMetaDescriptionQuality(c, 'en').valid
+        );
+        const desc =
+          bestSpecific ||
+          pickCleanMetaDesc(
+            localized.shortAnswer,
+            `${localized.label}: ${localized.shortAnswer}`
+          );
         const extraNodes: Array<Record<string, unknown>> = [
           {
             '@type': 'DefinedTerm',
@@ -2943,7 +2961,14 @@ function getEnglishSeoMetadata(
       if (med) {
         const localized = getLocalizedMedication(med, 'en');
         const cleanBrands = cleanEnglishBrandList(med.brandNamesTR);
-        const enMed = getEnglishMedicationSeo(med.id, med.drugClass, cleanBrands, localized.halfLife);
+        const enMed = getEnglishMedicationSeo(
+          med.id,
+          med.drugClass,
+          cleanBrands,
+          localized.halfLife,
+          localized.indications?.[0],
+          localized.metabolismEnzymes?.[0]
+        );
         const enName = ENGLISH_GENERIC_MED_NAMES[med.id] || med.genericName;
         const enClass = ENGLISH_DRUG_CLASS[med.drugClass] || med.drugClass;
         return finalize(

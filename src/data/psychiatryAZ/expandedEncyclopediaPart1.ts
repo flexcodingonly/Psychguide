@@ -649,7 +649,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART1: ExpandedAZEntry[] = [
     searchTr: ['hastalık hastalığı hipokondriazis somatik belirti farkı'],
     searchEn: ['illness anxiety disorder vs somatic symptom disorder'],
     disorderKey: 'somatization',
-    relatedSlugs: ['hastalik-kaygisi', 'somatizasyon-nedir', 'guvence-arama'],
+    relatedSlugs: ['hastalik-kaygisi', 'saglik-anksiyetesi-vs-somatik-belirti', 'guvence-arama'],
     refs: ['DSM-5-TR (APA)', 'Barsky Somatosensory Amplification']
   }),
   buildCompactAZEntry({
@@ -843,7 +843,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART1: ExpandedAZEntry[] = [
     searchTr: ['stresten mide bulantısı bağırsak kaygı globus'],
     searchEn: ['anxiety nausea stomach gut brain axis globus sensation'],
     disorderKey: 'anxiety',
-    relatedSlugs: ['somatizasyon-nedir', 'anksiyete-nedir'],
+    relatedSlugs: ['saglik-anksiyetesi-vs-somatik-belirti', 'anksiyete-nedir'],
     refs: ['Rome IV Criteria (Gut-Brain Interaction)', 'Mayer Gut-Brain Axis Reviews']
   }),
   buildCompactAZEntry({

@@ -1059,5 +1059,310 @@ export const CURATED_EN_MEDICATIONS_EXPANSION: Record<string, CuratedEnMedExpans
     formulationsTR: 'Available in Turkey as 50 mg tablets (Rilutek) for ALS.',
     regulatoryNotes: 'ALS approved; psychiatric indications investigational/off-label.',
     references: ['FDA DailyMed: Rilutek', 'Pittenger et al. (OCD Riluzole RCT)', 'TR SmPC: Rilutek']
+  },
+  naloxone: {
+    indications: ['Acute Opioid Overdose (emergency reversal of respiratory depression and coma)'],
+    startingDose: '0.4–2 mg IV/IM/SC or 4 mg intranasal spray; repeat every 2–3 min if no response (titrate 0.04–0.4 mg in opioid-dependent patients to restore breathing without severe withdrawal)',
+    targetDose: 'Restoration of spontaneous adequate respiration (SpO2 and respiratory rate)',
+    maxDose: '10 mg cumulative emergency diagnostic threshold (reassess non-opioid causes if no response)',
+    halfLife: '30–90 minutes (shorter than methadone, ER oxycodone, and buprenorphine — re-sedation risk)',
+    metabolismEnzymes: ['Hepatic UGT2B7 glucuronidation (extensive first-pass inactivation orally; active parenterally/intranasally)'],
+    commonSideEffects: ['Acute opioid-precipitated withdrawal (vomiting, agitation, tachycardia, hypertension)', 'Rare pulmonary edema after high-dose reversal'],
+    monitoringLabs: ['Continuous airway/SpO2 observation for at least 2–6 hours post-reversal (longer after long-acting opioids) due to recurrent respiratory depression risk.'],
+    pregnancyLactation: 'Life-saving emergency antidote in maternal overdose; titrate lowest dose restoring ventilation to reduce acute fetal withdrawal.',
+    clinicalPearls: [
+      'Repeated doses may be required for high-potency fentanyl analogs; never discharge early after apparent awakening.',
+      'Oral absorption in Suboxone sublingual film is negligible when used properly, but precipitates withdrawal if injected IV.'
+    ],
+    regionalApprovals: 'WHO Essential Medicines emergency antidote; intranasal and parenteral formulations available globally.',
+    formulationsTR: 'Parenteral ampoules (0.4 mg/mL) in hospital emergency settings and combination buprenorphine/naloxone sublingual film.',
+    regulatoryNotes: 'Mandatory WHO Essential Medicine emergency opioid antagonist.',
+    references: ['WHO Community Management of Opioid Overdose', 'AHA ACLS Opioid Overdose Guidelines', 'FDA DailyMed: Narcan']
+  },
+  naltrexone: {
+    indications: ['Alcohol Use Disorder (1st-line reduction of relapse and heavy drinking days)', 'Opioid Use Disorder (relapse prevention only after full detoxification)', 'Gambling Disorder (off-label)'],
+    startingDose: 'Oral: 25 mg/day for 1–3 days then 50 mg/day; Opioid Use Disorder requires >=7–10 days opioid-free + negative naloxone challenge',
+    targetDose: '50 mg/day oral (or 380 mg IM every 4 weeks)',
+    maxDose: '50–100 mg/day oral (monitor transaminases at higher doses)',
+    halfLife: '4 hours (oral naltrexone); 13 hours (active 6-beta-naltrexol)',
+    metabolismEnzymes: ['Hepatic cytosolic dihydrodiol dehydrogenase (CYP450-independent)'],
+    commonSideEffects: ['Nausea, abdominal cramping, headache', 'Fatigue or dysphoria', 'Dose-dependent transaminase elevation', 'Severe precipitated withdrawal if given with active opioids'],
+    monitoringLabs: ['Baseline & periodic AST/ALT (contraindicated in acute hepatitis/liver failure); urine toxicology verifying 7–10 days opioid abstinence before start.'],
+    pregnancyLactation: 'Limited human pregnancy/lactation safety data; buprenorphine or methadone remains standard for perinatal OUD.',
+    clinicalPearls: [
+      'Unlike acamprosate, naltrexone can be started while a patient with alcohol use disorder is still drinking, provided they are opioid-free.',
+      'Blocks opioid analgesia in acute trauma/surgery — advise patients to carry a medical alert card.'
+    ],
+    regionalApprovals: 'FDA/EMA/APA 1st-line AUD agent; oral 50 mg tablet available in Turkey (XR IM injection availability varies).',
+    formulationsTR: 'Oral 50 mg tablets (Ethylex / generic; XR IM depot availability varies).',
+    regulatoryNotes: 'APA Alcohol Use Disorder Guideline 1st-line agent.',
+    references: ['APA Alcohol Use Disorder Guideline', 'FDA DailyMed: Revia / Vivitrol', 'Maudsley Prescribing Guidelines']
+  },
+  acamprosate: {
+    indications: ['Alcohol Use Disorder (maintenance of abstinence after detoxification — 1st-line)'],
+    startingDose: '666 mg (two 333 mg tablets) three times daily with meals; CrCl 30–50 mL/min: 333 mg TID',
+    targetDose: '1,998 mg/day (666 mg TID)',
+    maxDose: '1,998 mg/day (CONTRAINDICATED if CrCl <30 mL/min)',
+    halfLife: '20–33 hours (low ~11% oral bioavailability)',
+    metabolismEnzymes: ['No hepatic metabolism (excreted unchanged renally — safe in liver disease)'],
+    commonSideEffects: ['Diarrhea (most common)', 'Flatulence, nausea', 'Pruritus or mild dizziness'],
+    monitoringLabs: ['Baseline and periodic serum creatinine / CrCl (contraindicated in severe renal impairment; preferred in cirrhosis or concurrent opioid use).'],
+    pregnancyLactation: 'Limited human safety data in pregnancy and lactation.',
+    clinicalPearls: [
+      'First-choice AUD pharmacotherapy in hepatic impairment/cirrhosis and in patients receiving opioids (where naltrexone is contraindicated).',
+      'Best efficacy when initiated right after alcohol detox with abstinence maintenance as the goal.'
+    ],
+    regionalApprovals: 'Approved by FDA, EMA, NICE CG115, and APA guidelines.',
+    formulationsTR: '333 mg enteric-coated tablets (Campral; verify local pharmacy supply).',
+    regulatoryNotes: 'APA and NICE 1st-line AUD maintenance agent.',
+    references: ['FDA DailyMed: Campral', 'APA Alcohol Use Disorder Guideline', 'NICE CG115']
+  },
+  disulfiram: {
+    indications: ['Alcohol Use Disorder (2nd-line supervised abstinence maintenance in motivated patients)'],
+    startingDose: '250 mg once daily after >=12–24 hours of complete alcohol abstinence (initial 500 mg/day only short-term)',
+    targetDose: '250 mg/day (125–500 mg/day)',
+    maxDose: '500 mg/day',
+    halfLife: '60–120 hours (irreversible ALDH inhibition lasts 7–14 days post-cessation)',
+    metabolismEnzymes: ['Irreversible Aldehyde Dehydrogenase (ALDH) inhibition + CYP2E1 / CYP2C9 inhibition (raises warfarin/phenytoin)'],
+    commonSideEffects: ['Disulfiram-alcohol reaction (flushing, throbbing headache, vomiting, tachycardia, hypotension/shock)', 'Rare fulminant idiosyncratic hepatitis', 'Peripheral neuropathy, optic neuritis', 'Psychosis/delirium (DBH inhibition — contraindicated in schizophrenia)'],
+    monitoringLabs: ['Baseline and regular ALT/AST/bilirubin during first 3–6 months; screen out coronary artery disease and psychosis.'],
+    pregnancyLactation: 'Contraindicated in pregnancy due to teratogenic concerns and fetal hypoxia risk from alcohol reactions.',
+    clinicalPearls: [
+      'Even trace alcohol in mouthwash, cologne, vinegar sauces, or syrups can trigger an acetaldehyde reaction; warn patients for >=14 days after stopping.',
+      'Greatest efficacy occurs with observed/supervised daily administration.'
+    ],
+    regionalApprovals: 'FDA/EMA approved; strictly contraindicated in CAD, severe myocardial disease, psychosis, and active alcohol intoxication.',
+    formulationsTR: '500 mg oral tablets (Antabuse / supply varies locally).',
+    regulatoryNotes: 'Requires documented informed consent and hepatic/cardiac screening.',
+    references: ['FDA DailyMed: Antabuse', 'APA Alcohol Use Disorder Guideline', 'Maudsley Prescribing Guidelines']
+  },
+  buprenorphine: {
+    indications: ['Opioid Use Disorder Maintenance and Detoxification (1st-line OAT)'],
+    startingDose: 'Standard induction: 2–4 mg sublingually only after objective moderate withdrawal (COWS >=8–12); low-dose micro-induction reserved for specialist settings when transitioning from methadone/fentanyl',
+    targetDose: '8–16 mg/day sublingual',
+    maxDose: '24 mg/day buprenorphine equivalent (mu-receptor ceiling above 24 mg)',
+    halfLife: '24–42 hours (sublingual)',
+    metabolismEnzymes: ['CYP3A4 (to active norbuprenorphine) + UGT1A1/1A3'],
+    commonSideEffects: ['Headache, constipation, diaphoresis', 'Precipitated withdrawal if administered too early over full agonists', 'Respiratory depression with benzodiazepines/alcohol', 'Dental caries with chronic sublingual use (rinse mouth with water after dissolution)'],
+    blackBoxWarnings: ['Respiratory depression with benzodiazepines or CNS depressants; single accidental pediatric ingestion can be fatal.'],
+    monitoringLabs: ['Baseline/periodic LFTs, urine toxicology, COWS scoring, and controlled-prescription compliance checks.'],
+    pregnancyLactation: 'Standard-of-care OUD treatment in pregnancy (prevents maternal withdrawal/relapse); minimal breast-milk transfer — breastfeeding supported when stable.',
+    clinicalPearls: [
+      'High mu-opioid affinity as a partial agonist displaces full agonists if given prematurely, causing severe precipitated withdrawal.',
+      'Sublingual tablets/films must dissolve completely under the tongue (never swallowed or crushed).'
+    ],
+    regionalApprovals: 'WHO Essential Medicine; standard agonist maintenance in Turkey (AMATEM e-prescription buprenorphine/naloxone) and US/EU.',
+    formulationsTR: 'Suboxone sublingual film/tablets (2/0.5 mg and 8/2 mg under AMATEM special-control rules).',
+    regulatoryNotes: 'WHO Essential Medicine; proven overdose mortality reduction.',
+    references: ['FDA DailyMed: Suboxone', 'ASAM Opioid Use Disorder Guideline (2020)', 'TR SmPC: Suboxone']
+  },
+  methadone: {
+    indications: ['Opioid Use Disorder Maintenance Therapy (international guideline standard in licensed clinics)', 'Severe Chronic Cancer / Neuropathic Pain'],
+    startingDose: 'OUD maintenance: 10–30 mg/day (NEVER titrate rapidly in weeks 1–2 due to fatal accumulation)',
+    targetDose: '60–120 mg/day under specialist supervision',
+    maxDose: 'Individualized by clinical tolerance and QTc safety',
+    halfLife: '24–36+ hours (wide 8–59 hour inter-individual range; steady state 5–7 days)',
+    metabolismEnzymes: ['CYP3A4, CYP2B6, CYP2C19 (extensive drug-drug interactions)'],
+    commonSideEffects: ['Severe respiratory depression (especially during weeks 1–2 induction)', 'QTc prolongation and Torsades de Pointes (CredibleMeds Known Risk)', 'Diaphoresis, severe constipation, weight gain'],
+    blackBoxWarnings: [
+      'Life-threatening respiratory depression: peak respiratory depression occurs later than analgesia and accumulates fatally if titrated rapidly.',
+      'QTc prolongation and Torsades de Pointes (FDA Boxed Warning).'
+    ],
+    monitoringLabs: ['Mandatory ECG QTc at baseline, day 30, and annually (more frequently above 100 mg/day).'],
+    pregnancyLactation: 'International standard OUD maintenance in pregnancy alongside buprenorphine; monitor newborn for neonatal opioid withdrawal syndrome (NOWS).',
+    clinicalPearls: [
+      'International reference OUD agent (US/EU), whereas Turkey relies on buprenorphine/naloxone and naltrexone in routine AMATEM care.',
+      'Avoid combining with citalopram, escitalopram, haloperidol, ziprasidone, or sertindole due to additive QTc risk.'
+    ],
+    regionalApprovals: 'WHO/ASAM/SAMHSA reference standard; not routinely licensed/dispensed for OUD maintenance in Turkish AMATEM practice.',
+    formulationsTR: 'Not routinely marketed for OUD maintenance in Turkey.',
+    regulatoryNotes: 'International reference guideline agent; CredibleMeds Known QT Risk.',
+    references: ['FDA DailyMed: Methadone', 'ASAM OUD Guideline (2020)', 'CredibleMeds QT List']
+  },
+  varenicline: {
+    indications: ['Tobacco / Nicotine Use Disorder (Smoking Cessation — highest monotherapy quit rates)'],
+    startingDose: 'Days 1–3: 0.5 mg once daily -> Days 4–7: 0.5 mg BID -> Day 8+: 1 mg BID for 12 weeks',
+    targetDose: '1 mg twice daily (with food and a full glass of water)',
+    maxDose: '2 mg/day (CrCl <30 mL/min: start 0.5 mg once daily, max 0.5 mg BID)',
+    halfLife: '24 hours',
+    metabolismEnzymes: ['Minimal hepatic metabolism (~92% excreted unchanged renally — no CYP450 interactions)'],
+    commonSideEffects: ['Nausea (significantly reduced when taken with food)', 'Vivid abnormal dreams and insomnia', 'Headache', 'Mood changes/irritability (monitor clinically, though EAGLES RCT showed no significant excess over placebo)'],
+    monitoringLabs: ['Renal function (CrCl) and psychiatric stability monitoring; check clozapine/olanzapine/haloperidol levels upon smoking cessation.'],
+    pregnancyLactation: 'Limited human pregnancy safety data; behavioral smoking-cessation support prioritized.',
+    clinicalPearls: [
+      'Smoking cessation removes tobacco PAH induction of CYP1A2, causing rapid increases in clozapine, olanzapine, and caffeine levels.',
+      'FDA removed the neuropsychiatric Boxed Warning in 2016 following the large EAGLES randomized trial.'
+    ],
+    regionalApprovals: 'ATS 2020 and NICE 1st-line pharmacotherapy for tobacco dependence.',
+    formulationsTR: '0.5 mg and 1 mg film-coated tablets (Champix / generic; verify current local supply).',
+    regulatoryNotes: 'Superior monotherapy efficacy over NRT and bupropion.',
+    references: ['Anthenelli RM et al. Lancet (EAGLES 2016)', 'ATS Tobacco Dependence Guideline (2020)', 'FDA DailyMed: Chantix']
+  },
+  biperiden: {
+    indications: ['Drug-Induced Extrapyramidal Symptoms (acute dystonia, pseudoparkinsonism)', 'Parkinson’s Disease'],
+    startingDose: 'Oral: 1–2 mg BID; Acute dystonia emergency: 2.5–5 mg IM or slow IV (repeat once after 30 min if needed)',
+    targetDose: '2–6 mg/day oral in divided doses',
+    maxDose: '16 mg/day (avoid high doses and chronic use in older adults)',
+    halfLife: '18–24 hours',
+    metabolismEnzymes: ['Hepatic hydroxylation'],
+    commonSideEffects: ['Dry mouth, blurred vision (contraindicated in narrow-angle glaucoma)', 'Constipation, urinary retention (caution in BPH)', 'Memory impairment and delirium in older adults', 'Euphorigenic misuse/abuse potential'],
+    monitoringLabs: ['Screen narrow-angle glaucoma, BPH, ileus/megacolon, anticholinergic misuse, and tardive dyskinesia worsening risk.'],
+    pregnancyLactation: 'Avoid in first trimester unless clearly needed; anticholinergics may reduce breast-milk production.',
+    clinicalPearls: [
+      'INEFFECTIVE for akathisia (use propranolol, low-dose mirtazapine, or short-term benzodiazepine) and WORSENS tardive dyskinesia.',
+      'Avoid routine prophylactic prescribing with antipsychotics; initiate only if dystonia/parkinsonism emerges and attempt taper after 3–6 months.'
+    ],
+    regionalApprovals: 'Standard emergency IM/IV and oral corrective agent in EMA/Turkey (Akineton); benztropine is common US equivalent.',
+    formulationsTR: '2 mg tablets and 5 mg/1 mL IV/IM ampoules (Akineton).',
+    regulatoryNotes: 'First-line acute dystonia antidote; avoid unnecessary chronic maintenance.',
+    references: ['Maudsley Prescribing Guidelines', 'APA Schizophrenia Guideline', 'TR SmPC: Akineton']
+  },
+  propranolol: {
+    indications: ['Antipsychotic / SSRI-Induced Akathisia (1st-line)', 'Lithium-Induced Fine Tremor (1st-line)', 'Performance-Only Social Anxiety (off-label)', 'Hypertension, Migraine Prophylaxis, Essential Tremor'],
+    startingDose: '10–20 mg 2–3 times daily (performance anxiety: 10–40 mg 30–60 min prior)',
+    targetDose: '30–80 mg/day in divided doses (or LA formulation) for akathisia and lithium tremor',
+    maxDose: '120–160 mg/day for psychiatric/tremor indications',
+    halfLife: '3–6 hours',
+    metabolismEnzymes: ['CYP2D6 & CYP1A2 (fluoxetine/paroxetine raise propranolol levels; avoid chlorpromazine/thioridazine additive hypotension)'],
+    commonSideEffects: ['Bradycardia and hypotension', 'Bronchospasm (CONTRAINDICATED in asthma and COPD)', 'Fatigue, cold extremities', 'Erectile dysfunction, vivid nightmares (lipophilic)', 'Masks hypoglycemia tachycardia in diabetes'],
+    monitoringLabs: ['Rule out asthma/reactive airway disease, sinus bradycardia (<55 bpm), 2nd/3rd-degree AV block, and decompensated heart failure before starting.'],
+    pregnancyLactation: 'Monitor fetal growth and neonatal bradycardia/hypoglycemia in pregnancy; very low breast-milk transfer (generally acceptable during lactation per LactMed).',
+    clinicalPearls: [
+      'Far superior to anticholinergics (biperiden) for akathisia without cognitive impairment or tardive dyskinesia worsening.',
+      'Taper over 1–2 weeks if stopping chronic high-dose therapy to prevent rebound tachycardia/angina.'
+    ],
+    regionalApprovals: 'Guideline-recommended across APA, NICE, Maudsley, and CANMAT for akathisia and lithium tremor.',
+    formulationsTR: '40 mg scored tablets (Dideral).',
+    regulatoryNotes: 'Standard guideline therapy for akathisia and lithium tremor (off-label psychiatric indication).',
+    references: ['Maudsley Prescribing Guidelines', 'Pringsheim T et al. Neuropsychiatr Dis Treat (Akathisia)', 'TR SmPC: Dideral']
+  },
+  trihexyphenidyl: {
+    indications: ['Drug-Induced Extrapyramidal Symptoms (parkinsonism, dystonia)', 'Parkinson’s Disease and Primary Dystonias'],
+    startingDose: '1 mg Day 1 -> 2 mg/day (slowly titrated)',
+    targetDose: '4–10 mg/day in 2–3 divided doses with meals',
+    maxDose: '15 mg/day (avoid in older adults due to delirium risk)',
+    halfLife: '6–10 hours',
+    metabolismEnzymes: ['Hepatic hydroxylation'],
+    commonSideEffects: ['Potent anticholinergic syndrome (dry mouth, blurred vision, constipation, urinary retention)', 'Memory loss, hallucinations, delirium', 'Euphoria / tablet-crushing misuse liability'],
+    monitoringLabs: ['Glaucoma/BPH screening, cognitive monitoring, and tardive dyskinesia surveillance (worsens TD).'],
+    pregnancyLactation: 'Insufficient human pregnancy and lactation safety data.',
+    clinicalPearls: ['Carries notable euphorigenic/hallucinogenic misuse risk; avoid in older adults per Beers Criteria.'],
+    regionalApprovals: 'FDA approved (Artane); biperiden is more commonly stocked in Turkish hospital practice.',
+    formulationsTR: 'Limited routine availability in Turkey compared with biperiden (Akineton).',
+    regulatoryNotes: 'Avoid in older adults (high anticholinergic burden — Beers Criteria).',
+    references: ['FDA DailyMed: Artane', 'Maudsley Prescribing Guidelines', 'APA Schizophrenia Guideline']
+  },
+  valbenazine: {
+    indications: ['Tardive Dyskinesia (TD — FDA-approved 1st-line VMAT2 inhibitor)', 'Huntington’s Disease Chorea (FDA)'],
+    startingDose: '40 mg once daily for 1 week, then increase to 80 mg once daily',
+    targetDose: '40–80 mg once daily',
+    maxDose: '80 mg/day (max 40 mg/day in moderate-severe hepatic impairment or with strong CYP2D6/CYP3A4 inhibitors)',
+    halfLife: '15–22 hours (once-daily dosing)',
+    metabolismEnzymes: ['Hydrolysis + CYP3A4 + CYP2D6 (avoid strong CYP3A4 inducers such as carbamazepine)'],
+    commonSideEffects: ['Somnolence', 'Mild-to-moderate QTc prolongation', 'Rare parkinsonism', 'Akathisia / dry mouth'],
+    monitoringLabs: ['Serial AIMS scoring, CYP2D6/3A4 interaction check, and baseline ECG if congenital/acquired QT risk.'],
+    pregnancyLactation: 'Insufficient human pregnancy and lactation data; avoid.',
+    clinicalPearls: [
+      'Metabolized selectively to the (+)-alpha isomer, avoiding the non-Huntington depression/suicidality Boxed Warning seen with tetrabenazine.',
+      'APA 2020 1st-line TD treatment, though routine commercial TITCK registration is currently absent in Turkey.'
+    ],
+    regionalApprovals: 'FDA approved (Ingrezza); verify EMA/TITCK local access status.',
+    formulationsTR: 'Not yet routinely licensed/reimbursed in Turkey.',
+    regulatoryNotes: 'FDA approved VMAT2 inhibitor for tardive dyskinesia.',
+    references: ['APA Schizophrenia Guideline (2020)', 'FDA DailyMed: Ingrezza', 'Hauser RA et al. Am J Psychiatry (KINECT-3)']
+  },
+  deutetrabenazine: {
+    indications: ['Tardive Dyskinesia (FDA-approved VMAT2 inhibitor)', 'Chorea Associated with Huntington’s Disease (FDA)'],
+    startingDose: 'TD: 12 mg/day (6 mg BID with food or once-daily XR; titrate by 6 mg/week)',
+    targetDose: '24–36 mg/day (up to 48 mg/day with food)',
+    maxDose: '48 mg/day (cap at 36 mg/day with strong CYP2D6 inhibitors such as paroxetine, fluoxetine, bupropion)',
+    halfLife: '~9–10 hours (deuterated active metabolites)',
+    metabolismEnzymes: ['CYP2D6 (cap at 36 mg/day with strong CYP2D6 inhibitors)'],
+    commonSideEffects: ['Somnolence, fatigue', 'Diarrhea, dry mouth', 'Depression/suicidality risk (Boxed Warning in Huntington’s disease)', 'Parkinsonism, akathisia, QTc prolongation'],
+    blackBoxWarnings: ['Increased risk of depression and suicidal ideation/behavior in patients with Huntington’s disease (contraindicated in untreated depression/suicidality and hepatic impairment).'],
+    monitoringLabs: ['AIMS score, depression/suicidality screening, CYP2D6 inhibitor review, and QTc assessment.'],
+    pregnancyLactation: 'Limited human pregnancy and lactation data.',
+    clinicalPearls: ['Deuterium substitution slows metabolism for smoother plasma curves than tetrabenazine; unavailable commercially in Turkey.'],
+    regionalApprovals: 'FDA approved (Austedo / Austedo XR); verify EMA/TITCK local access.',
+    formulationsTR: 'Not yet routinely licensed/reimbursed in Turkey.',
+    regulatoryNotes: 'FDA approved; Huntington Boxed Warning for depression/suicidality.',
+    references: ['FDA DailyMed: Austedo', 'APA Schizophrenia Guideline (2020)', 'Fernandez HH et al. Neurology (ARM-TD)']
+  },
+  modafinil: {
+    indications: ['Narcolepsy (1st-line wakefulness agent)', 'Shift Work Sleep Disorder & Residual OSA Daytime Sleepiness (label-dependent)', 'Adjunctive Bipolar/MDD Fatigue (off-label)'],
+    startingDose: '100 mg every morning (avoid afternoon dosing to prevent insomnia)',
+    targetDose: '200 mg once daily in the morning',
+    maxDose: '400 mg/day (doses >200 mg show inconsistent added benefit)',
+    halfLife: '12–15 hours',
+    metabolismEnzymes: ['CYP3A4 substrate & mild/moderate CYP3A4 INDUCER (reduces oral contraceptive efficacy) + CYP2C19 inhibitor'],
+    commonSideEffects: ['Headache (most common)', 'Insomnia, anxiety, palpitations', 'Nausea, decreased appetite', 'Rare fatal Stevens-Johnson Syndrome (SJS) / TEN / DRESS (stop at first rash)', 'Mania/psychosis precipitation'],
+    monitoringLabs: ['Immediate discontinuation warning for any rash; BP/HR checks; mandatory non-hormonal/backup contraception counseling.'],
+    pregnancyLactation: 'Avoid in pregnancy due to congenital malformation (cardiac) signals in registries; continue backup contraception for 2 months post-cessation (EMA PRAC).',
+    clinicalPearls: [
+      'Induces CYP3A4 clearance of steroidal oral contraceptives, implants, and vaginal rings — warn all patients of contraceptive failure.',
+      'FDA rejected pediatric ADHD approval due to serious cutaneous reaction (SJS) signals.'
+    ],
+    regionalApprovals: 'FDA/EMA/TITCK approved for narcolepsy; psychiatric fatigue/ADHD uses are off-label.',
+    formulationsTR: '100 mg tablets (Modiodal / Modiwake — specialty sleep-disorder reporting rules).',
+    regulatoryNotes: 'EMA PRAC pregnancy & serious rash warnings; CYP3A4 contraceptive interaction.',
+    references: ['FDA DailyMed: Provigil', 'EMA PRAC Modafinil Pregnancy & Skin Warning', 'TR SmPC: Modiodal']
+  },
+  topiramate: {
+    indications: ['Epilepsy & Migraine Prophylaxis (approved)', 'Alcohol Use Disorder (APA 2nd-line off-label)', 'Antipsychotic-Induced Weight Gain (off-label)', 'Binge-Eating Disorder & Bulimia (off-label)'],
+    startingDose: '25 mg at bedtime for 1 week (titrate slowly to reduce cognitive slowing)',
+    targetDose: '100–200 mg/day in divided doses',
+    maxDose: '300–400 mg/day (rarely >200 mg/day in psychiatry)',
+    halfLife: '21 hours',
+    metabolismEnzymes: ['Minimal hepatic metabolism (~70% excreted unchanged renally); weak CYP3A4 induction >=200 mg/day reduces oral contraceptive efficacy'],
+    commonSideEffects: ['Cognitive slowing and word-finding difficulty ("Dopamax")', 'Weight loss, anorexia, altered taste of carbonated drinks', 'Acral paresthesias (carbonic anhydrase inhibition)', 'Nephrolithiasis and metabolic acidosis', 'Acute angle-closure glaucoma / myopia (emergency discontinuation if acute eye pain/blurred vision)'],
+    monitoringLabs: ['Serum bicarbonate, hydration/kidney-stone history, acute visual screening in month 1, pregnancy test & contraception counseling.'],
+    pregnancyLactation: 'Teratogenic (cleft lip/palate and small-for-gestational-age infants); avoid in pregnancy/reproductive potential unless strictly necessary.',
+    clinicalPearls: [
+      'Ineffective for acute bipolar mania — must NEVER replace first-line mood stabilizers.',
+      'Evidence-based off-label option in APA Alcohol Use Disorder guidelines, binge eating, and olanzapine/clozapine weight mitigation.'
+    ],
+    regionalApprovals: 'Approved for epilepsy and migraine; psychiatric uses are off-label.',
+    formulationsTR: '25 mg, 50 mg, 100 mg, and 200 mg tablets (Topamax / generic).',
+    regulatoryNotes: 'Pregnancy prevention warning; acute myopia/glaucoma alert.',
+    references: ['FDA DailyMed: Topamax', 'APA Alcohol Use Disorder Guideline', 'Maudsley Prescribing Guidelines']
+  },
+  gabapentin: {
+    indications: ['Neuropathic Pain & Focal Epilepsy (approved)', 'Alcohol Use Disorder (mild withdrawal / relapse prevention — APA 2nd-line off-label)', 'Restless Legs Syndrome (AASM 2024 1st-line off-label / enacarbil)'],
+    startingDose: '100–300 mg at bedtime or 300 mg/day',
+    targetDose: '900–1,800 mg/day in 3 divided doses (saturable absorption)',
+    maxDose: '3,600 mg/day (mandatory renal CrCl dose reduction)',
+    halfLife: '5–7 hours (prolonged in renal impairment)',
+    metabolismEnzymes: ['No hepatic metabolism (excreted almost entirely unchanged renally — zero CYP450 interactions)'],
+    commonSideEffects: ['Somnolence, dizziness, ataxia', 'Peripheral edema and weight gain', 'Respiratory depression when combined with opioids (FDA warning)', 'Misuse/diversion potential'],
+    monitoringLabs: ['Renal function (CrCl), concurrent opioid/alcohol exposure, and 2-hour separation from aluminum/magnesium antacids.'],
+    pregnancyLactation: 'Assess preterm/low-birth-weight signals vs. maternal need individually.',
+    clinicalPearls: [
+      'Intestinal LAT1 transporter saturates at higher single doses: 3x400 mg TID yields much higher bioavailability than 1,200 mg once.',
+      'Recommended by APA AUD guidelines as 2nd-line when naltrexone/acamprosate are unsuitable or anxiety/insomnia co-occur.'
+    ],
+    regionalApprovals: 'Approved for focal seizures and neuropathic pain; psychiatric AUD/RLS/akathisia uses are off-label.',
+    formulationsTR: '100 mg, 300 mg, 400 mg, 600 mg, and 800 mg capsules/tablets (Neurontin / generic).',
+    regulatoryNotes: 'FDA respiratory depression warning with opioids; strict renal dosing.',
+    references: ['APA Alcohol Use Disorder Guideline', 'AASM RLS Guideline (2024)', 'TR SmPC: Neurontin']
+  },
+  clorazepate: {
+    indications: ['Short-Term Relief of Anxiety Disorders', 'Acute Alcohol Withdrawal (label/region-dependent)', 'Adjunctive Partial Seizures'],
+    startingDose: '5–10 mg at bedtime or 10–15 mg/day divided (5–7.5 mg in older adults)',
+    targetDose: '15–30 mg/day (divided or single bedtime dose)',
+    maxDose: '60–90 mg/day (short-term severe acute alcohol withdrawal only)',
+    halfLife: 'Active metabolite desmethyldiazepam (nordazepam) 40–100+ hours',
+    metabolismEnzymes: ['Gastric acid hydrolysis to nordazepam + CYP3A4 / CYP2C19'],
+    commonSideEffects: ['Prolonged daytime sedation and accumulation (especially in older adults)', 'Psychomotor slowing, ataxia', 'Physical dependence and delayed-onset withdrawal'],
+    blackBoxWarnings: ['Fatal respiratory depression with opioids; abuse, misuse, physical dependence, and life-threatening withdrawal reactions.'],
+    monitoringLabs: ['Monitor daytime accumulation in elderly and hepatic impairment; antacids/PPIs may slow gastric acid activation.'],
+    pregnancyLactation: 'Long-acting desmethyldiazepam crosses placenta and breast milk and accumulates in neonates; avoid during pregnancy and lactation.',
+    clinicalPearls: [
+      'Prodrug converted in gastric acid to long-acting desmethyldiazepam (same active metabolite as diazepam) — avoid in older adults and cirrhosis due to falls/delirium.',
+      'Classic long-acting benzodiazepine known as Tranxilene in Turkey.'
+    ],
+    regionalApprovals: 'FDA/EMA/TITCK controlled green-prescription benzodiazepine.',
+    formulationsTR: '5 mg and 10 mg capsules (Tranxilene — controlled green prescription).',
+    regulatoryNotes: 'Controlled benzodiazepine; long active metabolite accumulation risk.',
+    references: ['FDA DailyMed: Tranxene', 'TR SmPC: Tranxilene', 'Stahl Essential Psychopharmacology']
   }
 };

@@ -418,7 +418,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART7: ExpandedAZEntry[] = [
     searchTr: ['pms pmdd farkı adet öncesi depresyon'],
     searchEn: ['PMS vs PMDD symptoms treatment'],
     disorderKey: 'pmdd',
-    relatedSlugs: ['disfori-nedir', 'duygusal-tepkisellik'],
+    relatedSlugs: ['disfori-nedir', 'duygu-duzenleme-guclugu'],
     refs: ['APA DSM-5-TR', 'RCOG PMDD Guideline']
   }),
   buildCompactAZEntry({

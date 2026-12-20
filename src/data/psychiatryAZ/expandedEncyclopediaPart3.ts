@@ -34,7 +34,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART3: ExpandedAZEntry[] = [
     searchTr: ['zaman körlüğü time blindness dehb nedir'],
     searchEn: ['what is time blindness ADHD executive dysfunction'],
     disorderKey: 'adhd',
-    relatedSlugs: ['dikkat-eksikligi', 'yurutucu-islev-bozuklugu', 'dehb-gorev-felci'],
+    relatedSlugs: ['dikkat-eksikligi', 'yurutucu-islev-bozuklugu', 'dehb-gorev-felci-task-paralysis'],
     refs: ['Barkley ADHD Executive Functioning', 'DSM-5-TR']
   }),
   buildCompactAZEntry({

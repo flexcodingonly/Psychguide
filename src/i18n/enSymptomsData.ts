@@ -1,13 +1,18 @@
 // Pure TypeScript module (safe for Node/sitemap scripts and client bundle)
 import { AppLanguage } from '../types';
 import { COMMON_SYMPTOMS_DATA, CommonSymptomTerm, PsychiatryAZCategory } from '../data/commonSymptomsData';
-import { ENGLISH_AZ_CATEGORIES, ENGLISH_ENTRY_TYPE_LABELS } from './enContentMap';
+import {
+  ENGLISH_AZ_CATEGORIES,
+  ENGLISH_ENTRY_TYPE_LABELS,
+  EN_SYMPTOM_SPECIFIC_ENTRIES,
+  localizeSymptomReferences
+} from './enSymptomsCatalog';
 import { PATIENT_GUIDE_REGISTRY } from '../data/publicationRegistry';
 import {
   ExpandedAZRouteMeta,
   findExpandedRouteMetaByAnySlug
 } from '../data/psychiatryAZ/expandedAZRouteIndex';
-import { formatCleanMetaDescription } from '../utils/seoDescHelper';
+import { auditMetaDescriptionQuality, formatCleanMetaDescription } from '../utils/seoDescHelper';
 
 /**
  * High-intent curated English SEO slugs for flagship psychiatry search terms.
@@ -152,7 +157,11 @@ const DISORDER_TARGET_LABELS_EN: Record<string, string> = {
   tourette_tic: 'Tourette & Tic Disorders Guide',
   excoriation: 'Excoriation (Skin-Picking) Disorder Guide',
   binge_eating: 'Binge Eating Disorder Guide',
-  postpartum_psychosis: 'Postpartum Psychosis Guide'
+  postpartum_psychosis: 'Postpartum Psychosis Guide',
+  selective_mutism: 'Selective Mutism & Anxiety Guide',
+  'acil-durumlar': 'Psychiatric Emergencies & Crisis Guide',
+  hastaliklar: 'All Mental Health Conditions',
+  terapiler: 'Psychotherapy & Treatments Guide'
 };
 
 interface EnSymptomOverride {
@@ -595,33 +604,157 @@ const CURATED_EN_SYMPTOM_DETAILS: Record<string, EnSymptomOverride> = {
   }
 };
 
-type TemplateBucket =
-  | 'mood'
-  | 'psychosis'
+type ClinicalProfileKey =
+  | 'bipolar'
+  | 'depression'
   | 'anxiety'
+  | 'panic'
   | 'ocd'
+  | 'ptsd'
+  | 'psychosis'
+  | 'catatonia'
+  | 'akathisia_eps'
   | 'dissoc'
   | 'sleep'
-  | 'cognition'
+  | 'eating'
+  | 'somatic'
+  | 'adhd'
+  | 'neurodev'
+  | 'neurocog'
   | 'personality'
-  | 'pharma';
+  | 'burnout_grief'
+  | 'addiction'
+  | 'emergency_tox'
+  | 'pharma'
+  | 'psychotherapy'
+  | 'general_psychiatry'
+  | 'pmdd_sexual';
 
-const CATEGORY_TO_BUCKET: Record<PsychiatryAZCategory, TemplateBucket> = {
-  'Duygudurum & Affekt': 'mood',
+const SLUG_PROFILE_OVERRIDES: Record<string, ClinicalProfileKey> = {
+  'katatoni-nedir': 'catatonia',
+  'stupor-nedir': 'catatonia',
+  'negativizm-nedir': 'catatonia',
+  'balmumu-esnekligi': 'catatonia',
+  'katalepsi-posturing': 'catatonia',
+  'akatizi-nedir': 'akathisia_eps',
+  'akut-distoni': 'akathisia_eps',
+  'diskinezi-nedir': 'akathisia_eps',
+  'tardif-diskinezi': 'akathisia_eps',
+  'ilac-parkinsonizmi': 'akathisia_eps',
+  'tremor-psikiyatri': 'akathisia_eps',
+  'psikiyatri-nedir': 'general_psychiatry',
+  'psikiyatrist-nedir': 'general_psychiatry',
+  'psikiyatrist-psikolog-farki': 'general_psychiatry',
+  'psikiyatri-neye-bakar': 'general_psychiatry',
+  'bdt-nedir': 'psychotherapy',
+  'emdr-nedir': 'psychotherapy',
+  'erp-terapisi': 'psychotherapy',
+  'dbt-nedir': 'psychotherapy',
+  'sema-terapi': 'psychotherapy',
+  'ekt-nedir': 'psychotherapy',
+  'tms-nedir': 'psychotherapy',
+  'ssri-nedir': 'pharma',
+  'snri-nedir': 'pharma',
+  'antipsikotik-nedir': 'pharma',
+  'duygudurum-duzenleyici': 'pharma',
+  'augmentasyon-nedir': 'pharma',
+  'remisyon-nedir': 'pharma',
+  'relaps-vs-rekurrens': 'pharma',
+  'tedavi-direnci': 'pharma',
+  'kesilme-sendromu': 'pharma',
+  'tolerans-vs-bagimlilik': 'addiction',
+  'bagimlilik': 'addiction',
+  'serotonin-sendromu': 'emergency_tox',
+  'noroleptik-malign-sendrom': 'emergency_tox',
+  'qtc-uzamasi-psikiyatri': 'emergency_tox',
+  'intihar-dusuncesi': 'emergency_tox',
+  'yeme-bozuklugu': 'eating',
+  'istah-kilo-degisimi': 'eating',
+  'uykusuzluk': 'sleep',
+  'hipersomni-nedir': 'sleep',
+  'uyku-paralizisi': 'sleep',
+  'hipnagojik-varsani': 'sleep',
+  'sirkadiyen-ritim-bozuklugu': 'sleep',
+  'parasomni-nedir': 'sleep',
+  'hastalik-kaygisi': 'somatic',
+  'somatik-sanri': 'psychosis',
+  'ekbom-sendromu': 'psychosis',
+  'capgras-sendromu': 'psychosis',
+  'gaslighting-nedir': 'personality',
+  'alice-harikalar-diyarinda-sendromu': 'dissoc',
+  'ganser-sendromu': 'dissoc',
+  'psedohalusinasyon': 'dissoc',
+  'deja-vu-psikiyatri': 'dissoc',
+  'jamais-vu-nedir': 'dissoc',
+  'otoskopik-fenomen': 'dissoc',
+  'aleksitimi-nedir': 'neurodev',
+  'mutizm-nedir': 'neurodev',
+  'ekolali-nedir': 'neurodev',
+  'stereotipi-nedir': 'neurodev',
+  'ekopraksi-nedir': 'neurodev',
+  'disfori-nedir': 'pmdd_sexual',
+  'libido-azalmasi': 'pmdd_sexual',
+  'mental-yorgunluk': 'burnout_grief',
+  'beyin-sisi': 'burnout_grief',
+  'tukenmislik': 'burnout_grief',
+  'uzamis-yas': 'burnout_grief'
+};
+
+const TARGET_KEY_TO_PROFILE: Record<string, ClinicalProfileKey> = {
+  bipolar: 'bipolar',
+  depression: 'depression',
+  anxiety: 'anxiety',
+  social_anxiety: 'anxiety',
+  specific_phobia: 'anxiety',
+  panic: 'panic',
+  agoraphobia: 'panic',
+  ocd: 'ocd',
+  ptsd: 'ptsd',
+  schizophrenia: 'psychosis',
+  dissociative: 'dissoc',
+  insomnia: 'sleep',
+  eating_disorders: 'eating',
+  somatization: 'somatic',
+  adhd: 'adhd',
+  autism: 'neurodev',
+  tourette_tic: 'neurodev',
+  selective_mutism: 'neurodev',
+  dementia: 'neurocog',
+  borderline: 'personality',
+  burnout: 'burnout_grief',
+  grief: 'burnout_grief',
+  addiction: 'addiction',
+  'acil-durumlar': 'emergency_tox',
+  pmdd: 'pmdd_sexual',
+  terapiler: 'psychotherapy',
+  hastaliklar: 'general_psychiatry'
+};
+
+const CATEGORY_FALLBACK_PROFILE: Record<PsychiatryAZCategory, ClinicalProfileKey> = {
+  'Duygudurum & Affekt': 'depression',
   'Psikoz, Gerçeklik & Algı': 'psychosis',
   'Kaygı, Takıntı & Stres': 'anxiety',
   'Dissosiyasyon & Benlik': 'dissoc',
   'Düşünce Akışı, İçerik & Konuşma': 'psychosis',
-  'Psikomotor & Katatonik Belirtiler': 'cognition',
+  'Psikomotor & Katatonik Belirtiler': 'catatonia',
   'Uyku, Enerji & Biyolojik Ritim': 'sleep',
-  'Bellek, Dikkat & Bilişsel İşlevler': 'cognition',
+  'Bellek, Dikkat & Bilişsel İşlevler': 'neurocog',
   'Psikolojik & Kişilerarası Dinamikler': 'personality',
   'Psikodinamik Temel Kavramlar': 'personality',
-  'Nöropsikiyatri & Tıbbi Ayrım': 'cognition',
+  'Nöropsikiyatri & Tıbbi Ayrım': 'neurocog',
   'Özel Psikiyatrik Sendromlar': 'psychosis',
   'Psikofarmakoloji, Seyir & Yan Etki': 'pharma',
-  'Psikoterapi & Klinik Terimler': 'ocd'
+  'Psikoterapi & Klinik Terimler': 'psychotherapy'
 };
+
+function resolveClinicalProfileKey(sym: CommonSymptomTerm): ClinicalProfileKey {
+  return (
+    SLUG_PROFILE_OVERRIDES[sym.slug] ||
+    TARGET_KEY_TO_PROFILE[sym.targetDisorderKey] ||
+    CATEGORY_FALLBACK_PROFILE[sym.category] ||
+    'general_psychiatry'
+  );
+}
 
 function enCopulaForSymptomTerm(term: string): 'is' | 'are' {
   if (
@@ -634,9 +767,9 @@ function enCopulaForSymptomTerm(term: string): 'is' | 'are' {
   return 'is';
 }
 
-function getCategoryTemplate(category: PsychiatryAZCategory, term: string, entryTypeEn: string) {
-  const categorySpecific: Record<
-    TemplateBucket,
+function getEntityClinicalProfile(sym: CommonSymptomTerm, term: string, entryTypeEn: string) {
+  const profiles: Record<
+    ClinicalProfileKey,
     {
       signs: string[];
       examples: string[];
@@ -648,246 +781,621 @@ function getCategoryTemplate(category: PsychiatryAZCategory, term: string, entry
       emergency: string[];
     }
   > = {
-    mood: {
+    bipolar: {
       signs: [
-        `Sustained shift in emotional baseline, vitality, or hedonic capacity consistent with ${term}`,
-        'Concurrent changes in sleep architecture, circadian rhythm, appetite, or psychomotor tempo',
-        'Noticeable divergence from the individual’s usual premorbid functioning across home or work'
+        `Episodic shift in mood elevation, energy drive, sleep need, or psychomotor tempo consistent with ${term}`,
+        'Rapidly accelerated thought flow, pressured speech, or disinhibited goal-directed activity',
+        'Alternation with or vulnerability to severe depressive crashes and circadian instability'
       ],
       examples: [
-        `Experiencing persistent changes in drive, emotional reactivity, or energy patterns characteristic of ${term} over days to weeks.`,
-        'Close family members noticing uncharacteristic slowing, withdrawal, irritability, or elevated restlessness.'
+        `Experiencing distinct multi-day shifts in activation, speech tempo, or sleep need characteristic of ${term}.`,
+        'Close contacts noticing unusually high energy, irritability, or uncharacteristic risk-taking.'
       ],
       features: [
-        `Clinicians assess onset speed, episode duration, polarity (unipolar vs. bipolar spectrum), and functional severity when evaluating ${term}.`,
-        'Collateral history from family and longitudinal mood charting help distinguish primary mood states from situational reactions.'
+        `Clinicians distinguish unipolar vs. bipolar polarity, duration thresholds (≥4 days hypomania, ≥7 days mania), and mixed features when assessing ${term}.`,
+        'Longitudinal mood charting and collateral family history are essential before initiating antidepressants.'
       ],
-      psych: ['Major Depressive Disorder', 'Bipolar I & II Disorders', 'Persistent Depressive Disorder (Dysthymia)', 'Adjustment Disorder'],
-      med: ['Thyroid dysfunction (hypo-/hyperthyroidism)', 'Vitamin B12, iron, or folate deficiency', 'Corticosteroids, interferon, or stimulant medications', 'Sleep apnea and chronic inflammatory illness'],
-      nonPath: ['Transient bereavement or situational stress proportionate to life events', 'Temporary fatigue from acute sleep deprivation'],
+      psych: ['Bipolar I & II Disorders', 'Cyclothymic Disorder', 'Schizoaffective Disorder (Bipolar Type)', 'Mixed Mood Episodes'],
+      med: ['Hyperthyroidism / thyrotoxicosis', 'High-dose corticosteroids or stimulant intoxication', 'Antidepressant-induced mood switch', 'Sleep deprivation or frontal-lobe pathology'],
+      nonPath: ['Brief celebratory excitement without sustained loss of sleep need or impaired judgment'],
       evalSteps: [
-        'Structured psychiatric interview assessing episode duration, bipolar screening, and suicide/safety risk.',
-        'Targeted laboratory screening (CBC, TSH, B12/folate, metabolic panel) and review of current prescriptions.'
+        'Structured psychiatric interview screening prior hypomanic/manic episodes, sleep patterns, and safety risk.',
+        'Targeted baseline labs (TSH, CBC, CMP, urine toxicology) and medication review before mood-stabilizer care.'
       ],
       emergency: [
-        'Active suicidal thoughts, self-harm plans, or inability to maintain basic nutrition/hydration.',
-        'Sudden severe agitation, psychosis, or complete sleeplessness with risky behavior (call 988 / 112).'
+        'Complete sleeplessness paired with psychosis, grandiosity, severe agitation, or dangerous impulsivity.',
+        'Active suicidal thoughts or inability to maintain personal safety (call 988 / 112 / 999).'
+      ]
+    },
+    depression: {
+      signs: [
+        `Sustained lowering of mood, hedonic capacity, psychomotor pace, or vitality consistent with ${term}`,
+        'Concurrent changes in sleep architecture (early awakening or hypersomnia), appetite, and concentration',
+        'Measurable functional decline across occupational, academic, or relational roles'
+      ],
+      examples: [
+        `Experiencing persistent emotional heaviness, slowing, or loss of enjoyment characteristic of ${term} over ≥2 weeks.`,
+        'Family members observing uncharacteristic withdrawal, tearfulness, or exhaustion unrelieved by rest.'
+      ],
+      features: [
+        `Clinicians evaluate episode duration, melancholic or atypical specifiers, suicide risk, and hidden bipolar history when assessing ${term}.`,
+        'Reversible medical contributors (hypothyroidism, anemia, vitamin B12 deficit, sleep apnea) must be excluded.'
+      ],
+      psych: ['Major Depressive Disorder', 'Persistent Depressive Disorder (Dysthymia)', 'Bipolar Depression', 'Adjustment Disorder with Depressed Mood'],
+      med: ['Hypothyroidism and adrenal disorders', 'Iron, vitamin B12, or folate deficiency', 'Obstructive sleep apnea and chronic inflammatory illness', 'Interferon, isotretinoin, beta-blocker, or steroid effects'],
+      nonPath: ['Uncomplicated acute bereavement or proportionate situational sadness resolving with support'],
+      evalSteps: [
+        'Structured mood and suicide-risk evaluation, collateral history, and screening for past mania/hypomania.',
+        'Medical rule-out panel (CBC, TSH, vitamin B12, folate, metabolic profile) and medication audit.'
+      ],
+      emergency: [
+        'Active suicidal thoughts, self-harm plans, or psychotic/nihilistic delusions.',
+        'Refusal of food and fluids or severe psychomotor stupor (call 988 / 112 / 999).'
       ]
     },
     psychosis: {
       signs: [
-        `Disturbance in thought organization, belief conviction, or sensory perception reflecting ${term}`,
-        'Impaired reality testing or marked distress when confronted with conflicting external observations',
-        'Secondary behavioral shifts such as guardedness, withdrawal, or responding to internal experiences'
+        `Disturbance in reality testing, belief conviction, sensory perception, or thought form reflecting ${term}`,
+        'Fixed idiosyncratic beliefs or perceptual experiences unshaken by contradictory external evidence',
+        'Secondary social withdrawal, guardedness, or incongruent emotional expression'
       ],
       examples: [
-        `Reporting vivid perceptual or cognitive phenomena associated with ${term} that feel undeniably real despite reassurance.`,
-        'Difficulty following structured conversations or withdrawing from trusted relationships due to fear or confusion.'
+        `Experiencing vivid perceptual or referential phenomena linked to ${term} that feel completely real despite reassurance.`,
+        'Difficulty maintaining coherent conversation or withdrawing from close relationships due to fear or confusion.'
       ],
       features: [
-        `In Mental Status Examination (MSE), ${term} is documented objectively alongside insight level, conviction strength, and affective congruence.`,
-        'Acute onset, visual/tactile predominance, or fluctuating consciousness strongly suggests delirium or a medical/toxic etiology.'
+        `Mental Status Examination documents ${term} alongside insight level, conviction strength, and negative symptoms.`,
+        'Acute onset, visual predominance, or fluctuating attention strongly requires excluding delirium, autoimmune encephalitis, or substance toxicity.'
       ],
-      psych: ['Schizophrenia Spectrum Disorders', 'Brief Psychotic Disorder', 'Schizoaffective Disorder', 'Psychotic Mood Episodes'],
-      med: ['Acute delirium and metabolic encephalopathy', 'Autoimmune (anti-NMDA receptor) encephalitis', 'Cannabis, stimulants, hallucinogens, or alcohol withdrawal', 'Temporal lobe epilepsy or neurodegenerative disease'],
-      nonPath: ['Hypnagogic/hypnopompic sleep-transition sensations', 'Culturally shared spiritual or grief experiences'],
+      psych: ['Schizophrenia Spectrum Disorders', 'Delusional Disorder', 'Brief Psychotic Disorder', 'Schizoaffective & Psychotic Mood Disorders'],
+      med: ['Acute delirium and metabolic encephalopathy', 'Anti-NMDA receptor autoimmune encephalitis', 'Cannabis, synthetic cannabinoids, stimulants, or steroid toxicity', 'Temporal lobe epilepsy or neurodegenerative conditions'],
+      nonPath: ['Hypnagogic/hypnopompic sleep transitions or culturally shared spiritual beliefs'],
       evalSteps: [
-        'Comprehensive MSE, collateral history, and explicit screening for command hallucinations or safety risks.',
-        'First-episode organic workup: vitals, glucose, CBC, CMP, TSH, urine toxicology, ECG, and neuroimaging/EEG as indicated.'
+        'Comprehensive MSE, collateral family history, and explicit screening for command hallucinations or safety risk.',
+        'First-episode workup: vitals, CBC, CMP, TSH, B12, urine toxicology, ECG (baseline QTc), and MRI/EEG when indicated.'
       ],
       emergency: [
-        'Command voices or fixed beliefs driving self-harm, aggression, or dangerous escape behaviors.',
-        'Sudden confusion, high fever, rigidity, seizures, or postpartum onset (emergency medical evaluation required).'
+        'Command hallucinations or persecutory fears driving self-harm, aggression, or unsafe behavior.',
+        'Sudden confusion, high fever, autonomic instability, seizures, or postpartum onset (emergency medical evaluation).'
+      ]
+    },
+    catatonia: {
+      signs: [
+        `Distinct psychomotor abnormality—stupor, mutism, negativism, posturing, waxy flexibility, or purposeless agitation—consistent with ${term}`,
+        'Marked disruption in voluntary movement initiation, speech output, or responsiveness despite preserved wakefulness',
+        'Potential autonomic instability (fever, tachycardia, blood pressure swings) signaling malignant progression'
+      ],
+      examples: [
+        `Remaining motionless, mute, or holding unusual postures for prolonged periods characteristic of ${term}.`,
+        'Showing sudden involuntary motor resistance or mirroring movements during bedside examination.'
+      ],
+      features: [
+        `Catatonia is a recognizable neuropsychiatric syndrome (assessed with the Bush-Francis Catatonia Rating Scale) arising more frequently in mood disorders and medical illness than schizophrenia alone.`,
+        'Recognized promptly, catatonia responds rapidly to lorazepam challenge and Electroconvulsive Therapy (ECT); dopamine-blocking antipsychotics must be used cautiously to avoid malignant worsening.'
+      ],
+      psych: ['Severe Mood Episodes (Bipolar & Major Depression)', 'Catatonia Associated with Another Mental Disorder', 'Schizophrenia Spectrum Disorders', 'Postpartum Psychiatric Emergencies'],
+      med: ['Autoimmune encephalitis (anti-NMDAR)', 'Metabolic encephalopathy, hyponatremia, or CNS infection', 'Neuroleptic Malignant Syndrome (NMS) & serotonin toxicity', 'Benzodiazepine or dopaminergic withdrawal'],
+      nonPath: ['Brief stress-induced freezing with intact voluntary responsiveness and rapid recovery'],
+      evalSteps: [
+        'Immediate bedside Bush-Francis motor exam, vital signs, hydration/nutrition check, and medical rule-out.',
+        'Labs (CBC, CMP, CK, TSH, inflammatory/autoimmune workup as indicated), brain imaging/EEG, and monitored benzodiazepine trial.'
+      ],
+      emergency: [
+        'Malignant catatonia: fever, autonomic instability, severe rigidity, elevated CK, or refusal of food and water (urgent inpatient/ICU & ECT care).',
+        'Abrupt unresponsiveness requiring exclusion of stroke, non-convulsive status epilepticus, or coma.'
+      ]
+    },
+    akathisia_eps: {
+      signs: [
+        `Drug-induced motor restlessness, involuntary muscle spasm, rigidity, or abnormal involuntary movements consistent with ${term}`,
+        'Clear temporal association with initiating, escalating, combining, or withdrawing dopamine-blocking or serotonergic medications',
+        'High distress often mistaken for worsening psychiatric agitation if medication history is overlooked'
+      ],
+      examples: [
+        `Experiencing distressing motor restlessness, involuntary jaw/neck spasms, stiffness, or repetitive orofacial movements linked to ${term}.`,
+        'Noticing symptom onset or worsening shortly after a dose increase of an antipsychotic, metoclopramide, SSRI, or mood stabilizer.'
+      ],
+      features: [
+        `Clinical tools such as the Barnes Akathisia Rating Scale (BARS), AIMS, or Simpson-Angus Scale differentiate ${term} from primary anxiety or psychotic agitation.`,
+        'Management targets the offending agent (dose adjustment, switching, propranolol/biperiden/VMAT2 inhibitors) rather than escalating antipsychotics.'
+      ],
+      psych: ['Medication-Induced Movement Disorders (DSM-5-TR)', 'Antipsychotic- or Antiemetic-Related Extrapyramidal Syndromes', 'Bipolar & Psychotic Pharmacotherapy Monitoring'],
+      med: ['First- and second-generation antipsychotics, metoclopramide, prochlorperazine', 'Lithium or valproate neurotoxicity (coarse tremor, ataxia)', 'SSRIs/SNRIs (occasional early akathisia or bruxism)', 'Hyponatremia, iron deficiency (akathisia risk), or primary movement disorders'],
+      nonPath: ['Mild habitual leg tapping or transient benign caffeine jitteriness without motor compulsion'],
+      evalSteps: [
+        'Detailed medication timeline (including antiemetics and dose changes), Barnes/AIMS motor examination, and vital signs.',
+        'Serum drug levels (lithium/valproate), CK if rigid/febrile, and electrolytes/iron studies as indicated.'
+      ],
+      emergency: [
+        'Acute laryngeal or neck dystonia causing breathing/swallowing difficulty (immediate emergency anticholinergic care).',
+        'High fever, lead-pipe rigidity, and confusion (rule out Neuroleptic Malignant Syndrome) or acute suicide crisis driven by severe akathisia.'
       ]
     },
     anxiety: {
       signs: [
-        `Heightened threat appraisal, autonomic arousal, or avoidance patterns central to ${term}`,
-        'Physical stress signals such as palpitations, dyspnea, muscle tension, dizziness, or gastrointestinal distress',
-        'Anticipatory distress or behavioral avoidance restricting work, travel, or social participation'
+        `Elevated threat anticipation, cognitive worry, or social/situational apprehension central to ${term}`,
+        'Autonomic tension signals such as muscle tightness, restlessness, trembling, or gastrointestinal discomfort',
+        'Behavioral avoidance or safety behaviors restricting daily social or occupational participation'
       ],
       examples: [
-        `Experiencing intense surges of dread, hypervigilance, or avoidance linked to ${term} in everyday settings.`,
-        'Repeatedly seeking reassurance or leaving public spaces early to escape uncomfortable bodily sensations.'
+        `Experiencing persistent anxious anticipation, embarrassment fear, or threat forecasting linked to ${term}.`,
+        'Rehearsing conversations excessively or avoiding specific situations to prevent discomfort.'
       ],
       features: [
-        `Evidence-based evaluation distinguishes ${term} by its triggers (cued vs. uncued), trauma exposure history, and degree of functional avoidance.`,
-        'First-line care frequently combines trauma- or anxiety-focused psychotherapy (CBT/ERP/EMDR) with SSRI/SNRI pharmacotherapy when indicated.'
+        `Clinical evaluation differentiates ${term} across generalized worry, social evaluation fear, and circumscribed specific phobias.`,
+        'First-line care centers on Cognitive Behavioral Therapy (CBT/exposure) and, when indicated, SSRI/SNRI pharmacotherapy.'
       ],
-      psych: ['Generalized Anxiety Disorder', 'Panic Disorder & Agoraphobia', 'Social Anxiety Disorder', 'Post-Traumatic Stress Disorder (PTSD)'],
-      med: ['Hyperthyroidism or cardiac arrhythmias', 'Excessive caffeine, decongestants, or stimulant use', 'Asthma/COPD or vestibular dysfunction', 'Alcohol or sedative withdrawal'],
-      nonPath: ['Adaptive short-term fear during genuine physical danger', 'Normal pre-performance nervousness that resolves quickly'],
+      psych: ['Generalized Anxiety Disorder (GAD)', 'Social Anxiety Disorder', 'Specific Phobias', 'Adjustment Disorder with Anxiety'],
+      med: ['Hyperthyroidism or cardiac arrhythmias', 'Excessive caffeine, decongestants, or stimulant use', 'Asthma/COPD or vestibular dysfunction', 'Alcohol or benzodiazepine withdrawal'],
+      nonPath: ['Proportionate, short-lived caution during genuine threat or normal pre-performance arousal'],
       evalSteps: [
-        'Detailed symptom timeline, avoidance mapping, trauma history, and caffeine/substance assessment.',
-        'Medical rule-out for first-onset chest pain, dyspnea, or palpitations (ECG, vitals, thyroid screening).'
+        'Timeline of triggers, avoidance mapping, caffeine/medication review, and differential screening.',
+        'Targeted medical rule-out (TSH, vitals, ECG if new cardiopulmonary symptoms appear).'
       ],
       emergency: [
-        'New-onset severe chest pain, fainting, or shortness of breath (must exclude cardiac/pulmonary emergency first).',
-        'Acute crisis with self-harm thoughts, severe dissociation, or inability to remain safe (call 988 / 112).'
+        'New, severe chest pain, fainting, or shortness of breath (rule out acute cardiac/pulmonary emergency first).',
+        'Acute panic crisis accompanied by self-harm thoughts or inability to maintain safety (call 988 / 112 / 999).'
+      ]
+    },
+    panic: {
+      signs: [
+        `Abrupt autonomic surge, catastrophic threat misinterpretation, or situational escape avoidance linked to ${term}`,
+        'Peak physical symptoms within minutes: palpitations, dyspnea, dizziness, paresthesias, or fear of dying/losing control',
+        'Anticipatory dread of recurrent attacks driving avoidance of crowded, enclosed, or unfamiliar spaces'
+      ],
+      examples: [
+        `Experiencing sudden overwhelming panic surges or avoiding transit, bridges, and crowded venues due to ${term}.`,
+        'Repeatedly checking pulse or staying near exits for fear of sudden incapacitation.'
+      ],
+      features: [
+        `Assessment distinguishes Panic Disorder and Agoraphobia from medical mimics (arrhythmia, asthma, thyroid storm, hypoglycemia).`,
+        'Panic-focused CBT with interoceptive/in-vivo exposure and first-line SSRIs yield high remission rates.'
+      ],
+      psych: ['Panic Disorder', 'Agoraphobia', 'Post-Traumatic Stress Disorder (cued panic)', 'Generalized Anxiety Disorder'],
+      med: ['Cardiac arrhythmias, mitral valve/ischemic events, pulmonary embolism', 'Hyperthyroidism, hypoglycemia, pheochromocytoma (rare)', 'Vestibular disorders, asthma, or excessive caffeine/stimulants'],
+      nonPath: ['Single isolated panic reaction during genuine acute danger without persistent anticipatory anxiety'],
+      evalSteps: [
+        'Rule out cardiac, pulmonary, endocrine, and substance triggers for first-time or atypical attacks.',
+        'Map agoraphobic avoidance, safety behaviors, and panic frequency via structured psychiatric assessment.'
+      ],
+      emergency: [
+        'New, unusual, or severe chest pain, radiating arm/jaw pain, syncope, or marked dyspnea requires immediate emergency evaluation.',
+        'Severe crisis with suicidal distress (call 988 / 112 / 999).'
       ]
     },
     ocd: {
       signs: [
-        `Repetitive intrusive thoughts, urges, or behavioral loops characteristic of ${term}`,
-        'Significant time burden (>1 hour/day) or marked distress when attempting to resist the pattern',
-        'Temporary relief after rituals or checking, quickly followed by renewed doubt or tension'
+        `Ego-dystonic intrusive thoughts, repetitive urges, or ritualized checking/reassurance cycles central to ${term}`,
+        'Significant time burden (>1 hour/day) or acute anxiety when attempting to resist rituals or uncertainty',
+        'Brief temporary relief after rituals or reassurance, rapidly followed by renewed doubt'
       ],
       examples: [
-        `Feeling trapped in repetitive checking, mental reviewing, or urge-driven cycles typical of ${term}.`,
-        'Avoiding everyday objects, tasks, or decisions to prevent triggering intrusive discomfort.'
+        `Feeling compelled to repeat checking, washing, counting, or reassurance questioning to neutralize distress from ${term}.`,
+        'Avoiding knives, locks, messages, or loved ones out of fear of acting on unwanted intrusive thoughts.'
       ],
       features: [
-        `Clinicians distinguish ego-dystonic obsessive-compulsive phenomena from psychotic delusions by assessing insight and resistance.`,
-        'Exposure and Response Prevention (ERP) and Habit Reversal Training (HRT) are cornerstone behavioral interventions.'
+        `Clinicians carefully distinguish ego-dystonic OCD intrusions from psychotic delusions (assessing insight and distress) and from generalized worry.`,
+        'Exposure and Response Prevention (ERP) and higher-target-dose SSRIs are international first-line treatments.'
       ],
-      psych: ['Obsessive-Compulsive Disorder (OCD)', 'Body Dysmorphic Disorder', 'Hoarding Disorder', 'Trichotillomania & Excoriation Disorder'],
-      med: ['Basal ganglia / PANDAS-related neuroimmune syndromes (pediatric)', 'Dopamine agonist–induced impulse control symptoms', 'Stimulant overuse'],
-      nonPath: ['Normal double-checking before travel or healthy preference for tidiness without distress'],
+      psych: ['Obsessive-Compulsive Disorder (OCD)', 'Body Dysmorphic Disorder (BDD)', 'Obsessive-Compulsive Personality Traits (ego-syntonic comparison)', 'Tic-Related OCD'],
+      med: ['Pediatric neuroimmune post-infectious syndromes (PANDAS/PANS)', 'Dopamine agonist–related impulse/compulsive symptoms', 'Stimulant overuse'],
+      nonPath: ['Common occasional intrusive thoughts without distress or healthy double-checking before travel'],
       evalSteps: [
-        'Structured severity rating (e.g., Y-BOCS), insight assessment, and screening for comorbid depression or tics.',
-        'Evaluation of family accommodation patterns and medication review.'
+        'Structured severity rating (Y-BOCS), insight assessment, family accommodation review, and tic/depression screening.',
+        'Medication reconciliation and targeted pediatric neuroimmune evaluation when abrupt acute childhood onset occurs.'
       ],
       emergency: [
-        'Severe depressive despair or suicidal ideation secondary to unrelenting intrusive thoughts.',
-        'Compulsive behaviors causing physical self-injury, severe dehydration, or acute safety hazards.'
+        'Severe secondary depression or suicidal thoughts caused by relentless intrusive doubts.',
+        'Compulsive rituals leading to severe self-injury, skin breakdown, or dehydration.'
+      ]
+    },
+    ptsd: {
+      signs: [
+        `Trauma-linked re-experiencing (flashbacks, nightmares), hypervigilance, emotional numbing, or trigger avoidance reflecting ${term}`,
+        'Autonomic hyperarousal with exaggerated startle and persistent sense of current threat',
+        'Negative shifts in safety beliefs, self-blame, or detachment from loved ones'
+      ],
+      examples: [
+        `Reliving sensory fragments of a past trauma or scanning surroundings constantly due to ${term}.`,
+        'Avoiding specific streets, sounds, conversations, or sleep to prevent intrusive memories.'
+      ],
+      features: [
+        `Evaluation distinguishes acute stress reactions (<1 month) from PTSD (>1 month) and Complex PTSD.`,
+        'Trauma-focused psychotherapies (TF-CBT, EMDR, Cognitive Processing Therapy) form cornerstone first-line treatment.'
+      ],
+      psych: ['Post-Traumatic Stress Disorder (PTSD)', 'Complex PTSD (ICD-11)', 'Acute Stress Disorder', 'Trauma-Related Dissociation'],
+      med: ['Post-concussion / traumatic brain injury sequelae', 'Substance/alcohol self-medication and withdrawal', 'Hyperthyroidism or sleep-disordered breathing'],
+      nonPath: ['Normal transient shock and acute distress in the days immediately following a traumatic event'],
+      evalSteps: [
+        'Trauma-informed clinical interview without forced graphic retelling, assessing sleep, dissociation, and safety.',
+        'Medical screening for co-occurring head trauma, sleep apnea, or substance misuse.'
+      ],
+      emergency: [
+        'Severe dissociative flashbacks risking accidental injury or acute suicidal crisis (call 988 / 112 / 999).'
       ]
     },
     dissoc: {
       signs: [
-        `Alterations in self-continuity, bodily familiarity, emotional awareness, or autobiographical recall linked to ${term}`,
-        'Episodes frequently triggered by acute stress, sensory overload, panic, or trauma reminders',
-        'Intact reality testing in most dissociative states (knowing the experience feels strange rather than literally real)'
+        `Disruption in integrated consciousness, perception, autobiographical memory, or self-awareness consistent with ${term}`,
+        'Episodes frequently precipitated by acute trauma reminders, panic surges, extreme fatigue, or sensory overload',
+        'Preserved reality testing in most dissociative states (recognizing sensations feel unreal rather than literally altered)'
       ],
       examples: [
-        `Feeling momentarily disconnected, numb, or observing one’s actions from a distance during high stress (${term}).`,
-        'Experiencing gaps in memory for stressful periods or struggling to name internal emotional states.'
+        `Feeling detached, experiencing gaps in recall, or perceiving altered bodily/spatial scale linked to ${term}.`,
+        'Noticeable memory blanks or sudden stress-induced perceptual shifts followed by full neurological recovery.'
       ],
       features: [
-        `Assessment clarifies whether ${term} reflects primary dissociative pathology, trauma-related re-experiencing, or neurological seizure phenomena.`,
-        'Phase-oriented stabilization (grounding, emotion regulation, safety) precedes trauma memory processing.'
+        `Clinicians carefully distinguish primary dissociative disorders from neurological syndromes—especially migraine aura (AIWS), temporal-lobe epilepsy (déjà vu, autoscopy), and delirium.`,
+        'Phase-oriented care prioritizes grounding, safety, and trigger stabilization before trauma processing.'
       ],
-      psych: ['Depersonalization/Derealization Disorder', 'Dissociative Amnesia & DID', 'PTSD & Complex PTSD', 'Borderline Personality Disorder'],
-      med: ['Temporal lobe / focal impaired-awareness seizures', 'Migraine aura', 'Cannabis, ketamine, or hallucinogen exposure', 'Severe sleep deprivation'],
-      nonPath: ['Everyday highway hypnosis or deep absorption in a book or film'],
+      psych: ['Depersonalization/Derealization Disorder', 'Dissociative Amnesia & DID', 'PTSD (Dissociative Subtype)', 'Functional Neurological Symptom Disorder'],
+      med: ['Migraine aura (AIWS, visual distortions)', 'Temporal lobe / focal impaired-awareness epilepsy', 'Cannabis, ketamine, or hallucinogen exposure', 'Head trauma, EBV/viral neuro-syndromes, or severe sleep deprivation'],
+      nonPath: ['Occasional benign déjà vu, highway hypnosis, or deep absorption in reading'],
       evalSteps: [
-        'Trauma-informed psychiatric interview, dissociative screening, and assessment of reality testing.',
-        'Neurological workup (EEG/MRI) if stereotyped automatisms, abrupt blackouts, or focal deficits occur.'
+        'Trauma-informed psychiatric interview, dissociative screening (DES), and reality-testing assessment.',
+        'Neurological exam, EEG, or brain MRI when stereotyped spells, ictal automatisms, migraine, or amnesia/trauma occur.'
       ],
       emergency: [
-        'Wandering in a fugue state, inability to recognize safe surroundings, or acute self-harm risk.',
-        'Sudden amnesia accompanied by head trauma, confusion, or focal neurological signs (call 988 / 112).'
+        'Dissociative fugue wandering into danger, inability to recognize safe surroundings, or self-harm crisis.',
+        'Sudden amnesia or perceptual distortion with head trauma, fever, focal weakness, or seizure (emergency medical evaluation).'
       ]
     },
     sleep: {
       signs: [
-        `Disrupted sleep-wake architecture, somatic symptom burden, or eating-behavior dysregulation reflecting ${term}`,
-        'Daytime impairment including fatigue, concentration decline, irritability, or physical discomfort',
-        'Bidirectional interaction between physiological rhythms and mood or anxiety vulnerability'
+        `Disruption in sleep initiation, continuity, circadian phase timing, or sleep-wake motor/perceptual boundaries reflecting ${term}`,
+        'Daytime fatigue, cognitive slowing, irritability, or circadian misalignment',
+        'Bidirectional interaction with mood disorders, anxiety, and stimulant/medication schedules'
       ],
       examples: [
-        `Experiencing recurrent nighttime disruptions, unexplained physical distress, or disordered eating cues linked to ${term}.`,
-        'Finding that poor sleep or somatic preoccupation progressively worsens daytime mood and functioning.'
+        `Experiencing persistent trouble falling/staying asleep, non-restorative hypersomnia, or sleep-transition phenomena linked to ${term}.`,
+        'Noticeable mood worsening or daytime drowsiness following chronic circadian drift.'
       ],
       features: [
-        `Clinical management evaluates medical/circadian drivers alongside psychiatric comorbidity (e.g., CBT-I for insomnia, nutritional stabilization in eating disorders).`,
-        'Physical exam, vital signs, and targeted labs protect against overlooked endocrine, sleep-apnea, or electrolyte complications.'
+        `Assessment separates Insomnia Disorder, Delayed Sleep Phase, Narcolepsy, Parasomnias (NREM vs. REM Sleep Behavior Disorder), and Bipolar sleep-need shifts.`,
+        'Cognitive Behavioral Therapy for Insomnia (CBT-I) is first-line for chronic insomnia; RBD in older adults warrants neurology screening for synucleinopathies.'
       ],
-      psych: ['Insomnia & Circadian Rhythm Disorders', 'Somatic Symptom & Illness Anxiety Disorders', 'Anorexia, Bulimia & Binge-Eating Disorder', 'Major Depression & Bipolar Disorder'],
-      med: ['Obstructive sleep apnea & restless legs syndrome (ferritin)', 'Thyroid, cardiac, or gastrointestinal pathology', 'Medication-induced insomnia, sedation, or appetite change'],
-      nonPath: ['Short-term jet lag, shift transitions, or transient appetite shifts during acute viral illness'],
+      psych: ['Insomnia Disorder', 'Circadian Rhythm Sleep-Wake Disorders', 'Parasomnias & Nightmare Disorder', 'Mood & Anxiety Disorders with Sleep Disruption'],
+      med: ['Obstructive sleep apnea & restless legs syndrome (ferritin)', 'REM Sleep Behavior Disorder (RBD) / neurodegenerative risk', 'Narcolepsy, hypothyroidism, or chronic pain', 'Caffeine, stimulants, corticosteroids, or activating antidepressants'],
+      nonPath: ['Brief jet lag, shift transitions, or isolated sleep paralysis under acute exhaustion'],
       evalSteps: [
-        'Sleep diary/circadian review, nutritional and vital-sign check (orthostatics, BMI), and medication audit.',
-        'Polysomnography or laboratory panel (CBC, electrolytes, ferritin, TSH, ECG) when clinically indicated.'
+        'Two-week sleep diary, circadian timing audit, caffeine/substance review, and partner history (snoring/dream enactment).',
+        'Polysomnography or labs (ferritin, TSH, CBC) when apnea, narcolepsy, or RBD is suspected.'
       ],
       emergency: [
-        'Severe bradycardia, fainting, chest pain, or critical electrolyte disturbance in eating disorders.',
-        'Dangerous sleepwalking injuries or suicidal crisis linked to severe chronic insomnia.'
+        'Severe microsleeps while driving or operating machinery, injurious sleepwalking, or suicidal crisis linked to severe chronic insomnia.'
       ]
     },
-    cognition: {
+    eating: {
       signs: [
-        `Changes in attention, executive planning, memory encoding, language, or motor-cognitive control consistent with ${term}`,
-        'Functional impact on managing finances, medications, conversations, or familiar daily routines',
-        'Course pattern (acute fluctuating vs. subacute vs. chronic progressive) guiding differential diagnosis'
+        `Persistent disturbance in eating regulation, weight/shape preoccupation, appetite signaling, or compensatory behaviors reflecting ${term}`,
+        'Medical vulnerability involving electrolyte balance, cardiac rhythm, orthostatic stability, and bone density',
+        'Frequent interplay with perfectionism, body image distress, mood episodes, or metabolic medication effects'
       ],
       examples: [
-        `Noticing difficulty organizing multi-step tasks, recalling recent information, or sustaining focus consistent with ${term}.`,
-        'Family members reporting increased repetition, disorientation, or uncharacteristic motor/speech slowing.'
+        `Restricting nutrition severely, experiencing loss-of-control binge episodes, or noticing marked weight shifts linked to ${term}.`,
+        'Using body-checking rituals or feeling intense guilt/distress around meals and weight.'
       ],
       features: [
-        `Bedside cognitive testing (MMSE, MoCA, 4AT/CAM) combined with collateral informant history establishes baseline vs. change.`,
-        'Reversible causes—delirium, depression ("pseudodementia"), B12/thyroid deficits, and anticholinergic load—must always be ruled out first.'
+        `Evaluation distinguishes Anorexia Nervosa, Bulimia Nervosa, Binge-Eating Disorder, ARFID, and psychiatric medication-induced weight/appetite changes (H1/5-HT2C blockade).`,
+        'Multidisciplinary care combines nutritional rehabilitation, medical monitoring, and specialized CBT-E or Family-Based Treatment (FBT).'
       ],
-      psych: ['Major & Mild Neurocognitive Disorders (Dementia)', 'Delirium', 'ADHD & Autism Spectrum Disorder', 'Cognitive Symptoms of Depression / Schizophrenia'],
-      med: ['Cerebrovascular disease, Parkinson’s, or normal pressure hydrocephalus', 'Vitamin B12/folate deficiency, hypothyroidism, or hyponatremia', 'Anticholinergic, sedative, or polypharmacy burden', 'Seizure disorders or CNS infections'],
-      nonPath: ['Normal age-related tip-of-the-tongue word retrieval without functional loss', 'Temporary mental fatigue under heavy stress'],
+      psych: ['Anorexia Nervosa', 'Bulimia Nervosa', 'Binge-Eating Disorder', 'Mood & Psychotropic-Associated Appetite Shifts'],
+      med: ['Electrolyte disturbances (hypokalemia, hypophosphatemia / refeeding risk)', 'Bradycardia, orthostatic hypotension, QTc prolongation', 'Thyroid, celiac, GI, or endocrine disease', 'Olanzapine, clozapine, mirtazapine, valproate, or stimulant appetite effects'],
+      nonPath: ['Temporary appetite fluctuations during minor acute viral illness or short-term dietary adjustments'],
       evalSteps: [
-        'Cognitive screening, medication anticholinergic burden review, and collateral functional history (ADL/IADL).',
-        'Neurological exam, metabolic/B12/TSH workup, and brain MRI or EEG when indicated.'
+        'Nutritional history, binge/purge screening, vital signs (orthostatic pulse/BP, BMI), and medication review.',
+        'Targeted medical labs (CMP, potassium, magnesium, phosphate, CBC, TSH) and baseline ECG.'
       ],
       emergency: [
-        'Abrupt confusion, slurred speech, unilateral weakness, or acute visual hallucinations (possible stroke or delirium).',
-        'Wandering into danger or inability to manage vital self-care safely (emergency evaluation required).'
+        'Syncope, chest pain, severe bradycardia (<40 bpm), critical hypokalemia, or rapid refeeding complications (urgent medical care).'
+      ]
+    },
+    somatic: {
+      signs: [
+        `Persistent disproportionate health anxiety, disease conviction, or bodily symptom preoccupation consistent with ${term}`,
+        'Repeated medical reassurance-seeking or body checking yielding only brief relief',
+        'Genuine physical distress requiring respectful collaboration between primary care and psychiatry'
+      ],
+      examples: [
+        `Monitoring normal bodily sensations closely and fearing serious undiagnosed disease despite normal test results.`,
+        'Scheduling repeated diagnostic scans or avoiding physical activity out of health fear.'
+      ],
+      features: [
+        `Clinicians validate real bodily distress while distinguishing Illness Anxiety Disorder and Somatic Symptom Disorder from undiagnosed medical illness or somatic delusions.`,
+        'CBT targeting health-catastrophizing and scheduled (rather than symptom-driven) primary-care follow-up improve outcomes.'
+      ],
+      psych: ['Illness Anxiety Disorder', 'Somatic Symptom Disorder', 'Panic Disorder & Health-Focused OCD'],
+      med: ['Occult autoimmune, endocrine, neurological, or cardiac disease must be appropriately excluded first'],
+      nonPath: ['Realistic temporary worry while awaiting results for a new medical symptom'],
+      evalSteps: [
+        'Coordinate with primary care to review existing workups without endless duplicate invasive testing.',
+        'Screen for panic attacks, OCD checking rituals, and comorbid depression.'
+      ],
+      emergency: [
+        'New acute red-flag physical symptoms (chest pain, focal neurological deficit, high fever) always require standard medical triage.',
+        'Severe despair or suicidal ideation from chronic health anxiety (call 988 / 112 / 999).'
+      ]
+    },
+    adhd: {
+      signs: [
+        `Executive regulation challenges—task initiation difficulty, working memory limits, distractibility, or impulsivity—reflecting ${term}`,
+        'Lifelong childhood developmental pattern vs. acute adult-onset attentional drift',
+        'Emotional frustration, rejection sensitivity, and inconsistent performance despite normal or high intelligence'
+      ],
+      examples: [
+        `Struggling to organize multi-step projects, hold instructions in working memory, or brake impulsive reactions due to ${term}.`,
+        'Hyperfocusing intensely on urgent tasks while missing routine deadlines or misplacing everyday items.'
+      ],
+      features: [
+        `Diagnosis requires confirming childhood onset (<12 years) and cross-setting impairment—never mistaking adult ADHD for dementia or delirium.`,
+        'Evidence-based care pairs executive-function CBT/scaffolding with monitored stimulant or non-stimulant pharmacotherapy.'
+      ],
+      psych: ['Adult & Childhood ADHD', 'Mood & Anxiety Disorders (secondary concentration drift)', 'Borderline / Emotional Dysregulation Overlap', 'Sleep-Deprivation Attentional Impairment'],
+      med: ['Sleep apnea and chronic sleep restriction', 'Hypothyroidism, iron/ferritin, or vitamin B12 deficiency', 'Substance misuse or sedating medication load'],
+      nonPath: ['Normal occasional forgetfulness or fatigue during acute overload without lifelong impairment'],
+      evalSteps: [
+        'Developmental history from childhood, multi-setting functional review, and validated rating scales (ASRS, DIVA).',
+        'Rule out mood, anxiety, sleep disorders, thyroid/B12/iron deficits, and cardiovascular baseline before stimulant prescribing.'
+      ],
+      emergency: [
+        'Severe impulsivity leading to dangerous driving, substance overdose, or acute self-harm crisis (call 988 / 112 / 999).'
+      ]
+    },
+    neurodev: {
+      signs: [
+        `Neurodevelopmental variation in social-emotional communication, motor/vocal tics, repetitive behaviors, or situation-specific speech consistent with ${term}`,
+        'Early developmental trajectory shaping sensory processing, emotional labeling, or behavioral flexibility',
+        'Frequent co-occurrence with anxiety, OCD traits, or sensory overload'
+      ],
+      examples: [
+        `Exhibiting repetitive motor patterns, echolalia, difficulty verbalizing feelings, or selective silence in specific settings linked to ${term}.`,
+        'Requiring predictable routines or low-sensory environments to regulate overwhelm.'
+      ],
+      features: [
+        `Assessment differentiates Autism Spectrum Disorder, Tourette/Tic Disorders, and childhood Selective Mutism from psychosis or adult dementia.`,
+        'Support emphasizes behavioral/speech therapy, environmental accommodations, CBIT for tics, and treating co-occurring anxiety.'
+      ],
+      psych: ['Autism Spectrum Disorder (ASD)', 'Tourette & Persistent Tic Disorders', 'Selective Mutism (Childhood Anxiety)', 'Co-occurring OCD or ADHD'],
+      med: ['Congenital hearing/speech impairments', 'Pediatric autoimmune or post-infectious neuropsychiatric syndromes', 'Medication-induced movement side effects (differentiate from tics)'],
+      nonPath: ['Normal childhood shyness resolving quickly or benign idiosyncratic habits without impairment'],
+      evalSteps: [
+        'Developmental milestone review, family/school collateral history, and audiological/speech assessment.',
+        'Rule out catatonia or neurological movement disorders when echolalia, echopraxia, or pervasive mutism appears acutely.'
+      ],
+      emergency: [
+        'Abrupt pervasive mutism with fever, rigidity, or severe self-injurious meltdown requires urgent medical evaluation.'
+      ]
+    },
+    neurocog: {
+      signs: [
+        `Impairment in memory encoding, orientation, executive flexibility, praxis, agnosia, motivation, or disease insight consistent with ${term}`,
+        'Acute fluctuating course (delirium) vs. subacute/chronic progressive trajectory (dementia or focal lesion)',
+        'Functional impact on managing medications, finances, familiar routes, or self-care'
+      ],
+      examples: [
+        `Struggling to recognize familiar faces/objects, recall recent events, sequence familiar motor tasks, or initiate activity due to ${term}.`,
+        'Collateral reports from family noting new disorientation, repetition, or personality/behavioral shifts.'
+      ],
+      features: [
+        `Structured cognitive tools (MMSE, MoCA, 4AT/CAM) paired with collateral history separate delirium, neurodegenerative dementia, depression ("pseudodementia"), and focal stroke syndromes.`,
+        'Reversible medical drivers—infections, B12/thyroid deficits, hyponatremia, and anticholinergic polypharmacy—must always be checked first.'
+      ],
+      psych: ['Delirium (Acute Medical Emergency)', 'Major & Mild Neurocognitive Disorders (Alzheimer, Vascular, Lewy Body, FTD)', 'Secondary Medical Psychiatric Syndromes'],
+      med: ['Stroke, subdural hematoma, CNS tumor, or hydrocephalus', 'Wernicke-Korsakoff (thiamine deficiency) & B12/folate/TSH deficits', 'Infections, hypoxia, electrolyte shifts, or anticholinergic/sedative toxicity'],
+      nonPath: ['Normal mild word-finding pauses in aging with intact daily independence'],
+      evalSteps: [
+        'Urgent vitals, bedside cognitive screen (4AT/CAM for delirium; MoCA/MMSE for cognition), and full medication review.',
+        'Labs (CBC, CMP, electrolytes, TSH, B12, folate, urinalysis) plus neuroimaging (CT/MRI) or EEG as clinically indicated.'
+      ],
+      emergency: [
+        'Sudden confusion, slurred speech, facial/limb weakness, acute visual hallucinations, or head trauma (call 988 / 112 / 999 immediately).'
       ]
     },
     personality: {
       signs: [
-        `Enduring relational, emotional-regulation, or psychological defense patterns associated with ${term}`,
-        'Recurring interpersonal friction, boundary confusion, identity instability, or automatic coping reactions',
-        'Heightened activation during perceived rejection, conflict, authority interactions, or intimacy'
+        `Enduring relational, emotional-regulation, attachment, or psychological defense patterns associated with ${term}`,
+        'Recurring interpersonal polarization, abandonment fear, boundary confusion, or defensive projection',
+        'Heightened activation during perceived rejection, intimacy, or authority conflict'
       ],
       examples: [
-        `Recognizing a recurring automatic pattern (${term}) that temporarily shields against emotional pain yet strains close relationships.`,
-        'Noticing similar conflicts repeating across romantic, family, or workplace dynamics.'
+        `Experiencing rapid shifts between idealizing and devaluing close relationships or repeating painful relational scripts linked to ${term}.`,
+        'Recognizing automatic ego defenses or relational manipulation patterns causing chronic distress.'
       ],
       features: [
-        `In psychodynamic and personality formulation, ${term} is assessed along a continuum from adaptive everyday coping to rigid, distressing patterns.`,
-        'Evidence-based psychotherapies (psychodynamic therapy, MBT, TFP, DBT, Schema Therapy) build reflective functioning and flexible coping.'
+        `Psychodynamic and personality formulation evaluates ${term} along a spectrum from everyday coping to rigid clinical patterns—never stigmatizing normal human traits.`,
+        'Evidence-based psychotherapies (DBT, MBT, TFP, Schema Therapy, psychodynamic therapy) strengthen mentalization and emotional stability.'
       ],
-      psych: ['Personality Disorders (Cluster A, B, C)', 'Complex PTSD & Attachment Trauma', 'Adjustment & Mood Disorders'],
-      med: ['Frontal lobe / orbitofrontal disinhibition syndromes', 'Substance-related behavioral disinhibition', 'Mood episodes mimicking trait personality shifts'],
-      nonPath: ['Occasional adaptive psychological defense use during stressful life transitions'],
+      psych: ['Borderline & Cluster A/B/C Personality Patterns', 'Complex PTSD & Attachment Trauma', 'Adjustment & Mood Comorbidities'],
+      med: ['Acute mood episodes or substance disinhibition mimicking stable personality shifts', 'Frontal-lobe behavioral syndromes (when onset is late in life)'],
+      nonPath: ['Adaptive ego defenses or ordinary relational conflict during major life stress'],
       evalSteps: [
-        'Longitudinal developmental and relational history differentiating lifelong traits from episodic mood/psychotic states.',
-        'Collaborative psychotherapy formulation identifying triggers, protective strengths, and treatment goals.'
+        'Longitudinal relational and developmental history distinguishing enduring patterns from acute mood/psychotic episodes.',
+        'Collaborative psychotherapy formulation identifying triggers, safety plans, and reflective strengths.'
       ],
       emergency: [
-        'Acute self-harm urges, impulsive overdose risk, or severe emotional crisis (call 988 / 112).',
-        'Threat of violence or acute loss of impulse control threatening personal or others’ safety.'
+        'Acute self-harm urges, impulsive overdose risk, or relational violence threat (call 988 / 112 / 999).'
+      ]
+    },
+    burnout_grief: {
+      signs: [
+        `Prolonged emotional, cognitive, or physical exhaustion, grief longing, or mental fog linked to ${term}`,
+        'Persistent mismatch between chronic stress/loss demands and restorative capacity',
+        'Overlap with clinical depression, sleep disorders, and reversible medical fatigue'
+      ],
+      examples: [
+        `Experiencing unrelieved work depletion, post-loss yearning, or clouded thinking characteristic of ${term}.`,
+        'Noticing that brief rest or weekends off fail to restore concentration and vitality.'
+      ],
+      features: [
+        `Clinicians distinguish ICD-11 occupational burnout (QD85) and Prolonged Grief Disorder from Major Depressive Disorder and post-viral/medical fatigue.`,
+        'Targeted medical rule-out (anemia, ferritin, B12, TSH, sleep apnea) prevents missed treatable causes.'
+      ],
+      psych: ['Occupational Burnout (ICD-11 QD85)', 'Prolonged Grief Disorder', 'Adjustment Disorder & Secondary Depression'],
+      med: ['Iron-deficiency anemia, vitamin B12/D deficiency, hypothyroidism', 'Obstructive sleep apnea and post-viral fatigue syndromes'],
+      nonPath: ['Normal acute bereavement or temporary tiredness after intense short-term workload'],
+      evalSteps: [
+        'Assess duration, workplace/bereavement context, sleep quality, and depressive/suicidal screening.',
+        'Baseline fatigue labs (CBC, ferritin, TSH, vitamin B12, CMP) when indicated.'
+      ],
+      emergency: [
+        'Severe hopelessness, inability to care for oneself, or suicidal ideation during grief or burnout (call 988 / 112 / 999).'
+      ]
+    },
+    addiction: {
+      signs: [
+        `Impaired control, craving, tolerance, or physiological dependence vs. compulsive use patterns reflecting ${term}`,
+        'Continued substance or behavioral engagement despite clear physical, legal, or relational harm',
+        'Critical distinction between expected pharmacological dependence/tapering and addictive Substance Use Disorder'
+      ],
+      examples: [
+        `Struggling to cut down substance use despite harm, or differentiating safe prescribed medication dependence from addiction in ${term}.`,
+        'Experiencing withdrawal discomfort upon abrupt cessation requiring medical guidance.'
+      ],
+      features: [
+        `ASAM and DSM-5-TR criteria differentiate physiological tolerance/dependence on prescribed medications (e.g., SSRIs, beta-blockers) from addiction marked by craving and loss of control.`,
+        'Care spans motivational enhancement, CBT, relapse prevention, MAT (buprenorphine, naltrexone, acamprosate), and supervised tapering.'
+      ],
+      psych: ['Alcohol & Substance Use Disorders', 'Gambling & Behavioral Addictions', 'Prescribed Medication Tolerance / Tapering Management'],
+      med: ['Alcohol or benzodiazepine withdrawal (seizure & delirium tremens risk)', 'Opioid overdose/respiratory depression risk', 'Hepatic, cardiac, or nutritional (thiamine/Wernicke) complications'],
+      nonPath: ['Normal physiological adaptation to non-addictive prescribed psychiatric medications tapered medically'],
+      evalSteps: [
+        'Non-judgmental substance/medication history, withdrawal-risk assessment, and comorbid mood/trauma screening.',
+        'Hepatic/renal labs, thiamine status, and ECG as indicated.'
+      ],
+      emergency: [
+        'Severe alcohol/sedative withdrawal (tremor, confusion, autonomic instability, seizures) or acute overdose (call 988 / 112 / 999).'
+      ]
+    },
+    emergency_tox: {
+      signs: [
+        `High-acuity psychiatric crisis or life-threatening drug toxicity signal associated with ${term}`,
+        'Red-flag markers: suicidal intent, autonomic instability, high fever, neuromuscular clonus/rigidity, or QTc >500 ms',
+        'Requires immediate medical triage rather than delayed outpatient follow-up'
+      ],
+      examples: [
+        `Recognizing urgent warning signs—such as acute suicidal intent, high fever with rigidity, clonus, or syncope—in ${term}.`,
+        'Reviewing recent drug additions, overdoses, or interacting serotonergic/QT-prolonging combinations.'
+      ],
+      features: [
+        `Validated protocols—Hunter Serotonin Toxicity Criteria, F.E.V.E.R. criteria for NMS, CredibleMeds QTc thresholds, and SAFE-T suicide risk framing—guide immediate safety triage.`,
+        'Prompt emergency cessation of offending agents, supportive ICU care, or crisis stabilization saves lives.'
+      ],
+      psych: ['Psychiatric Crisis & Suicidality', 'Psychotropic Drug Toxicity Emergencies', 'Acute Pharmacovigilance & Triage'],
+      med: ['Serotonin Toxicity (SSRI/SNRI + MAOI, linezolid, tramadol, MDMA)', 'Neuroleptic Malignant Syndrome (antipsychotics, abrupt L-Dopa cessation)', 'Torsades de Pointes risk (QTc >500 ms, hypokalemia, bradycardia)'],
+      nonPath: ['Routine mild, transient outpatient medication adaptation without systemic red flags'],
+      evalSteps: [
+        'Immediate emergency medical stabilization: airway/breathing/circulation, vitals, ECG, electrolytes, CK, and full drug/supplement history.',
+        'Continuous safety observation and toxicology/poison-control consultation.'
+      ],
+      emergency: [
+        'Any active suicidal plan, high fever with muscle rigidity/clonus, confusion, fainting, or suspected overdose requires immediate emergency room / 112 / 988 / 999 care.'
       ]
     },
     pharma: {
       signs: [
-        `Recognizable pharmacological effect, discontinuation phenomenon, or treatment-emergent clinical pattern linked to ${term}`,
-        'Clear temporal relationship to medication initiation, dose escalation, drug-drug interaction, or abrupt cessation',
-        'Requires structured clinical monitoring rather than abrupt unsupervised self-adjustment'
+        `Evidence-based psychotropic mechanism, therapeutic response milestone, or discontinuation/safety profile linked to ${term}`,
+        'Clear temporal relationship to medication initiation, titration, drug-drug interaction, or abrupt cessation',
+        'Requires collaborative physician monitoring rather than abrupt unsupervised changes'
       ],
       examples: [
-        `Encountering physical or neuropsychiatric changes characteristic of ${term} shortly after starting, combining, or stopping a psychotropic agent.`,
-        'Reviewing laboratory, ECG, or dosing guidance with a prescribing clinician to balance efficacy and tolerability.'
+        `Evaluating efficacy milestones (response vs. full remission), switching/augmentation options, or gradual tapering in ${term}.`,
+        'Tracking target laboratory, ECG, or clinical tolerability parameters with a prescribing psychiatrist.'
       ],
       features: [
-        `Clinical pharmacology assessment reviews half-life, CYP450 interactions, receptor affinity, and regulatory labeling (FDA / EMA / NICE).`,
-        'Distinguishing benign transient side effects from red-flag toxidromes (NMS, serotonin syndrome, agranulocytosis, SJS) is essential.'
+        `Clinical psychopharmacology reviews receptor profile, half-life, CYP450 interactions, and guideline tiers (Maudsley, CANMAT, NICE, FDA/EMA).`,
+        'Maudsley Deprescribing Guidelines emphasize hyperbolic gradual tapering to distinguish discontinuation effects from true relapse.'
       ],
-      psych: ['Psychotropic Adverse Effects & Discontinuation Syndromes', 'Treatment-Resistant Mood or Psychotic Care', 'Medication-Induced Movement Disorders'],
-      med: ['Serotonin Syndrome & Neuroleptic Malignant Syndrome (NMS)', 'Lithium, valproate, or TCA toxicity', 'QTc prolongation, hyponatremia (SIADH), or Stevens-Johnson Syndrome (SJS)'],
-      nonPath: ['Expected mild initial adaptation symptoms that resolve under medical guidance'],
+      psych: ['Evidence-Based Psychopharmacology', 'Treatment-Resistant & Maintenance Mood/Psychotic Care', 'Safe Prescribing & Deprescribing'],
+      med: ['CYP450 metabolic interactions & OTC/herbal supplements (e.g., St. John’s wort)', 'Discontinuation syndromes vs. episode relapse', 'Class-specific lab/ECG monitoring requirements'],
+      nonPath: ['Expected mild initial adaptation effects that settle within days under clinician guidance'],
       evalSteps: [
-        'Complete medication reconciliation (including OTC, herbal supplements like St. John’s wort, and caffeine/nicotine changes).',
-        'Targeted physical/vital check and labs (ECG/QTc, serum drug levels, CBC/ANC, sodium, CK, liver/renal panels as indicated).'
+        'Complete medication reconciliation, adherence and pseudo-resistance check, and baseline medical screening.',
+        'Targeted monitoring (serum drug levels, metabolic labs, TSH, ECG/QTc) tailored to the specific agent.'
       ],
       emergency: [
-        'High fever, muscle rigidity, severe confusion, clonus, rapidly spreading rash/blisters, or fainting/arrhythmia.',
-        'Suspected medication overdose or severe withdrawal (call 988 / 112 or Poison Control immediately).'
+        'Sudden severe rash/blisters (SJS), high fever with rigidity/clonus, fainting, or acute suicidal worsening warrants emergency care (988 / 112 / 999).'
+      ]
+    },
+    psychotherapy: {
+      signs: [
+        `Structured, evidence-based psychotherapeutic or neuromodulation intervention represented by ${term}`,
+        'Defined clinical mechanism—cognitive restructuring, graded exposure, trauma reprocessing, DBT skills, schema healing, or cortical modulation',
+        'Indicated across specific mood, anxiety, OCD, PTSD, or personality presentations based on clinical severity'
+      ],
+      examples: [
+        `Applying structured sessions, between-session practice, or physician-supervised neuromodulation within ${term}.`,
+        'Pairing psychotherapy with pharmacotherapy when moderate-to-severe symptoms warrant combined care.'
+      ],
+      features: [
+        `International guidelines (APA, NICE, CANMAT, TPD) establish clear disorder-specific indications, session structure, and safety contraindications for ${term}.`,
+        'Selecting an accredited clinician trained in the specific evidence-based modality improves treatment adherence and outcomes.'
+      ],
+      psych: ['Evidence-Based Psychotherapies (CBT, ERP, EMDR, DBT, Schema)', 'Clinical Neuromodulation (ECT, rTMS)', 'Combined Psychosocial & Medical Care'],
+      med: ['Pre-procedural medical clearance (e.g., anesthesia/cardiology for ECT; seizure/metallic-implant screening for rTMS)', 'Exclusion of acute psychosis, delirium, or unstable medical mimics before starting outpatient therapy'],
+      nonPath: ['Supportive counseling or psychoeducation during normal life transitions'],
+      evalSteps: [
+        'Comprehensive diagnostic assessment matching clinical severity and patient goals to the right modality.',
+        'Periodic outcome tracking using validated symptom scales and multidisciplinary coordination when needed.'
+      ],
+      emergency: [
+        'Active suicidal crisis, severe catatonia, or acute medical instability requires urgent hospital evaluation rather than routine outpatient scheduling.'
+      ]
+    },
+    general_psychiatry: {
+      signs: [
+        `Core clinical scope, medical training, or diagnostic differentiation principle represented by ${term}`,
+        'Integrates biological medical rule-outs, psychological formulation, and social context (biopsychosocial care)',
+        'Guides patients and families on when physician-led psychiatric assessment vs. psychological care is appropriate'
+      ],
+      examples: [
+        `Understanding how physicians diagnose, rule out physical mimics, and coordinate psychotherapy or medication within ${term}.`,
+        'Clarifying scope differences across psychiatry, clinical psychology, and neurology.'
+      ],
+      features: [
+        `Modern clinical psychiatry follows DSM-5-TR, ICD-11, APA, NICE, CANMAT, WHO, and Maudsley evidence standards.`,
+        'TRPsikiyatri provides independent physician-authored scientific education and does not offer medical appointments, consultations, or prescriptions.'
+      ],
+      psych: ['Mood, Anxiety, OCD & Trauma Disorders', 'Psychotic, Neurodevelopmental & Neurocognitive Disorders', 'Sleep, Eating & Substance Use Disorders'],
+      med: ['Systematic exclusion of thyroid, metabolic, autoimmune, neurological, and medication-induced mimics'],
+      nonPath: ['Everyday stress, normal grief, and life transitions without persistent functional impairment'],
+      evalSteps: [
+        'Clinical interview, Mental Status Examination (MSE), collateral history, safety screening, and targeted labs or ECG when indicated.'
+      ],
+      emergency: [
+        'Suicidal crisis, acute delirium/confusion, severe withdrawal, or dangerous psychosis require immediate emergency care (988 / 112 / 999).'
+      ]
+    },
+    pmdd_sexual: {
+      signs: [
+        `Cyclical mood dysphoria, hormonal sensitivity, or sexual desire/function alteration consistent with ${term}`,
+        'Temporal tracking across menstrual cycle phases or psychotropic initiation/titration',
+        'Significant impact on quality of life and treatment adherence unless addressed openly'
+      ],
+      examples: [
+        `Tracking premenstrual luteal-phase dysphoria/irritability or evaluating SSRI/SNRI-linked libido reduction in ${term}.`,
+        'Discussing reversible medication timing or alternative agents openly with a physician.'
+      ],
+      features: [
+        `Prospective daily symptom charting (DRSP) confirms Premenstrual Dysphoric Disorder (PMDD); validated scales (ASEX) assess psychotropic sexual side effects.`,
+        'Management options include luteal or continuous SSRIs, hormonal coordination, or switching to lower sexual-side-effect antidepressants when appropriate.'
+      ],
+      psych: ['Premenstrual Dysphoric Disorder (PMDD)', 'Depressive & Anxiety Disorders', 'Psychotropic-Induced Sexual Dysfunction'],
+      med: ['Endocrine/thyroid or reproductive hormone imbalances', 'Prolactin elevation (risperidone/amisulpride) and serotonergic inhibition', 'Vascular, pelvic, or metabolic contributors'],
+      nonPath: ['Mild premenstrual mood sensitivity without impairment or normal short-term libido variation under acute stress'],
+      evalSteps: [
+        'Two-cycle prospective symptom diary (for PMDD) or detailed medication-timeline review (for sexual dysfunction).',
+        'Targeted hormonal/prolactin/TSH labs when clinically indicated.'
+      ],
+      emergency: [
+        'Severe premenstrual suicidal distress or depression warrants prompt psychiatric safety evaluation (call 988 / 112 / 999).'
       ]
     }
   };
 
-  const bucket = CATEGORY_TO_BUCKET[category] || 'mood';
-  const t = categorySpecific[bucket];
+  const key = resolveClinicalProfileKey(sym);
+  const t = profiles[key];
   return {
-    laySynonyms: [term, `${entryTypeEn} in Psychiatry`, ENGLISH_AZ_CATEGORIES[category] || category],
+    laySynonyms: [term, `${entryTypeEn} in Psychiatry`, ENGLISH_AZ_CATEGORIES[sym.category] || sym.category],
     keySigns: t.signs,
     dailyLifeExamples: t.examples,
     clinicalFeatures: t.features,
@@ -921,62 +1429,53 @@ export function getLocalizedSymptom(sym: CommonSymptomTerm, lang: AppLanguage): 
   if (lang !== 'en') return sym;
 
   const curated = CURATED_EN_SYMPTOM_DETAILS[sym.slug];
+  const specific = EN_SYMPTOM_SPECIFIC_ENTRIES[sym.slug];
   const categoryEn = ENGLISH_AZ_CATEGORIES[sym.category] || sym.category;
   const entryTypeEn = ENGLISH_ENTRY_TYPE_LABELS[sym.entryType] || sym.entryType;
   const cleanTerm = sym.englishTerm;
-  const template = getCategoryTemplate(sym.category, cleanTerm, entryTypeEn);
+  const profile = getEntityClinicalProfile(sym, cleanTerm, entryTypeEn);
   const enSlug = getSymptomEnSlug(sym);
-  const label = curated?.label || cleanTerm;
-  const shortAnswer =
-    curated?.shortAnswer ||
-    `${cleanTerm} is a ${entryTypeEn.toLowerCase()} in ${categoryEn} evaluated in relation to ${template.associatedConditions.psychiatric.slice(0, 2).join(', ')}, medical or neurological rule-outs, and medication effects.`;
+  const label = curated?.label || specific?.label || cleanTerm;
+  const shortAnswer = curated?.shortAnswer || specific?.shortAnswer || `${cleanTerm} (${categoryEn}): clinical ${entryTypeEn.toLowerCase()} evaluated in relation to symptom course, functional impact, and medical/medication rule-outs.`;
 
   const comparisonWithSimilar = curated?.comparisonWithSimilar
     ? curated.comparisonWithSimilar.map((c) => `${c.comparedTo}: ${c.difference}`).join(' ')
-    : template.comparisonWithSimilar;
+    : profile.comparisonWithSimilar;
   const evaluationProcess = curated?.evaluationProcess
     ? curated.evaluationProcess.join(' ')
-    : template.evaluationProcess;
+    : profile.evaluationProcess;
   const whenToSeekHelp = curated?.whenToSeekHelp
     ? curated.whenToSeekHelp.join(' ')
-    : template.whenToSeekHelp;
+    : profile.whenToSeekHelp;
 
-  const firstSentence = shortAnswer.split(/(?<=[.!?])\s+/)[0] || shortAnswer;
-  const psychContext = template.associatedConditions.psychiatric.slice(0, 2).join(' and ');
-  const fallbackWithContext = `${cleanTerm} (${categoryEn}): differential features, medical rule-outs, and clinical assessment in ${psychContext}.`;
-  const fallbackWithCat = `${cleanTerm} (${categoryEn}): ${entryTypeEn.toLowerCase()} features, medical rule-outs, and psychiatric assessment.`;
-  const fallbackSeoDesc = fallbackWithContext.length <= 235 ? fallbackWithContext : fallbackWithCat;
-  const hasClauseBreak = /^[^;—–]{60,234}(?:;| — | – )/.test(shortAnswer.replace(/\s+/g, ' ').trim());
-  const cleanSeoDescription =
-    firstSentence.length >= 60 && firstSentence.length <= 235
-      ? formatCleanMetaDescription(firstSentence, 235)
-      : hasClauseBreak
-        ? formatCleanMetaDescription(shortAnswer, 235)
-        : formatCleanMetaDescription(fallbackSeoDesc, 235);
+  const formattedShort = formatCleanMetaDescription(shortAnswer, 235);
+  const fallbackDesc = formatCleanMetaDescription(`${label} (${categoryEn}): ${shortAnswer}`, 235);
+  const cleanSeoDescription = auditMetaDescriptionQuality(formattedShort, 'en').valid
+    ? formattedShort
+    : auditMetaDescriptionQuality(fallbackDesc, 'en').valid
+      ? fallbackDesc
+      : formatCleanMetaDescription(`${cleanTerm} (${categoryEn}): ${shortAnswer}`, 235);
+
+  const localizedRefs = localizeSymptomReferences(sym.references);
 
   return {
     ...sym,
     slug: enSlug,
     label,
-    laySynonyms: curated?.laySynonyms || template.laySynonyms,
+    laySynonyms: curated?.laySynonyms || profile.laySynonyms,
     seoTitle: `${label} | Psychiatry A–Z | TRPsikiyatri`,
     seoDescription: cleanSeoDescription,
     shortAnswer,
-    keySigns: curated?.keySigns || template.keySigns,
-    dailyLifeExamples: curated?.dailyLifeExamples || template.dailyLifeExamples,
-    clinicalFeatures: curated?.clinicalFeatures || template.clinicalFeatures,
+    keySigns: curated?.keySigns || profile.keySigns,
+    dailyLifeExamples: curated?.dailyLifeExamples || profile.dailyLifeExamples,
+    clinicalFeatures: curated?.clinicalFeatures || profile.clinicalFeatures,
     comparisonWithSimilar,
-    associatedConditions: curated?.associatedConditions || template.associatedConditions,
+    associatedConditions: curated?.associatedConditions || profile.associatedConditions,
     evaluationProcess,
     whenToSeekHelp,
-    emergencySigns: curated?.emergencySigns || template.emergencySigns,
-    faqs: curated?.faqs || template.faqs,
+    emergencySigns: curated?.emergencySigns || profile.emergencySigns,
+    faqs: curated?.faqs || profile.faqs,
     targetLabel: DISORDER_TARGET_LABELS_EN[sym.targetDisorderKey] || 'Related Clinical Guide',
-    references: [
-      'American Psychiatric Association. Diagnostic and Statistical Manual of Mental Disorders (DSM-5-TR), 2022.',
-      'World Health Organization (WHO). ICD-11 Clinical Descriptions and Diagnostic Requirements, 2022.',
-      'Sadock BJ, Sadock VA, Ruiz P. Kaplan & Sadock’s Comprehensive Textbook of Psychiatry.',
-      'Taylor DM, Barnes TRE, Young AH. The Maudsley Prescribing Guidelines in Psychiatry (14th Ed.).'
-    ]
+    references: localizedRefs
   };
 }
