@@ -789,6 +789,8 @@ record(
 
 let engine5SemanticOk = false;
 let engine5Details = 'missing SEO_KEYWORD_REGISTRY.json';
+let zeroLossOk = true;
+let zeroLossDetails = 'archive not present';
 if (fs.existsSync(registryFilePath)) {
   try {
     const reg = JSON.parse(fs.readFileSync(registryFilePath, 'utf-8'));
@@ -801,12 +803,14 @@ if (fs.existsSync(registryFilePath)) {
       sq?.crossLanguageLeakCount === 0 &&
       sq?.collapsedSpacingDefectCount === 0 &&
       sq?.oversizedKeywordCount === 0 &&
+      (sq?.conjunctionFragmentCount ?? 0) === 0 &&
+      (sq?.copulaAgreementDefectCount ?? 0) === 0 &&
       ic?.status === 'PASS' &&
       ic?.primaryKeywordCollisionCount === 0 &&
       ic?.bareDisorderSynonymOnSymptomCount === 0 &&
       pendingCount === 298 &&
       entityCount >= 3622;
-    engine5Details = `semanticQuality=${sq?.status} (leaks=${sq?.crossLanguageLeakCount}, spacing=${sq?.collapsedSpacingDefectCount}, oversized=${sq?.oversizedKeywordCount}), intentCollision=${ic?.status} (collisions=${ic?.primaryKeywordCollisionCount}, bareSym=${ic?.bareDisorderSynonymOnSymptomCount}), entities=${entityCount}, pendingReview=${pendingCount}`;
+    engine5Details = `semanticQuality=${sq?.status} (leaks=${sq?.crossLanguageLeakCount}, spacing=${sq?.collapsedSpacingDefectCount}, oversized=${sq?.oversizedKeywordCount}, conj=${sq?.conjunctionFragmentCount ?? 0}, copula=${sq?.copulaAgreementDefectCount ?? 0}), intentCollision=${ic?.status} (collisions=${ic?.primaryKeywordCollisionCount}, bareSym=${ic?.bareDisorderSynonymOnSymptomCount}), entities=${entityCount}, pendingReview=${pendingCount}`;
   } catch {
     engine5SemanticOk = false;
   }
@@ -814,9 +818,41 @@ if (fs.existsSync(registryFilePath)) {
 
 record(
   'CHK-20',
-  'Engine 5.0 Semantic Keyword Hygiene, Cross-Language Isolation & Intent Collision Guard',
+  'Engine 6.0 Semantic Keyword Hygiene, Grammar Integrity & Intent Collision Guard',
   engine5SemanticOk,
   engine5Details
+);
+
+const archiveInvPath = path.resolve(ROOT, 'editorial-archive/SEO_HISTORICAL_INVENTORY.json');
+if (fs.existsSync(archiveInvPath) && fs.existsSync(registryFilePath)) {
+  try {
+    const inv = JSON.parse(fs.readFileSync(archiveInvPath, 'utf-8')) as {
+      records?: Array<{
+        classification: string;
+        currentStatus: string;
+        normalizedEquivalent?: string;
+        language: string;
+      }>;
+    };
+    const missingValid = (inv.records || []).filter(
+      (r) =>
+        r.currentStatus === 'missing_in_current' &&
+        r.classification !== 'malformed_expression' &&
+        r.classification !== 'unsupported_or_misleading_expression'
+    );
+    zeroLossOk = missingValid.length === 0;
+    zeroLossDetails = `archiveRecords=${(inv.records || []).length}, unrecoveredValidTerms=${missingValid.length}`;
+  } catch {
+    zeroLossOk = false;
+    zeroLossDetails = 'failed parsing SEO_HISTORICAL_INVENTORY.json';
+  }
+}
+
+record(
+  'CHK-21',
+  'Engine 6.0 Zero-Loss Historical Keyword Preservation Gate',
+  zeroLossOk,
+  zeroLossDetails
 );
 
 // Write SEO_VALIDATION_REPORT.md

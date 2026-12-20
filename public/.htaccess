@@ -76,7 +76,7 @@ ErrorDocument 404 /404.html
   RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L]
   RewriteRule ^(package(-lock)?\.json|bun\.lock|tsconfig\.json|vite\.config\..*|server\.ts|metadata\.json|seo[-_].*\.json|.*\.map)$ - [F,L,NC]
   RewriteRule ^(?!agent-md/).*\.md$ - [F,L,NC]
-  RewriteRule ^(scripts|tests|src|node_modules|reports)/ - [F,L,NC]
+  RewriteRule ^(scripts|tests|src|node_modules|reports|editorial-archive)/ - [F,L,NC]
 
   # Dual-domain policy: both https://trpsikiyatri.com (primary canonical) and
   # https://psikiyatri.io (secondary active main domain) remain independently accessible

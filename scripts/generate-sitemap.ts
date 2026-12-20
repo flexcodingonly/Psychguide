@@ -5641,10 +5641,15 @@ const lastmodManifestPath = path.resolve(ROOT_DIR, 'src/data/seoLastmodManifest.
 const existingLastmodManifest: SeoLastmodManifest = fs.existsSync(lastmodManifestPath)
   ? JSON.parse(fs.readFileSync(lastmodManifestPath, 'utf-8'))
   : {};
+const baselineMetaPath = path.resolve(ROOT_DIR, 'editorial-archive/SEO_HISTORICAL_META_BASELINE.json');
+const baselineLastmodManifest: SeoLastmodManifest = fs.existsSync(baselineMetaPath)
+  ? ((JSON.parse(fs.readFileSync(baselineMetaPath, 'utf-8')) as { lastmodManifest?: SeoLastmodManifest }).lastmodManifest || {})
+  : {};
 
 const { manifest: nextLastmodManifest, stats: lastmodStats } = reconcileSeoLastmodManifest({
   currentRoutes: [...trIndexableList, ...enIndexableList],
   existingManifest: existingLastmodManifest,
+  baselineManifest: baselineLastmodManifest,
   todayIso: TODAY
 });
 

@@ -550,6 +550,48 @@ const CURATED_EN_SYMPTOM_DETAILS: Record<string, EnSymptomOverride> = {
         a: 'Yes. After ruling out sleep apnea or medical causes, psychiatrists evaluate circadian, mood, and anxiety contributors and coordinate evidence-based care such as CBT-I.'
       }
     ]
+  },
+  'organik-beyin-sendromu': {
+    label: 'Secondary / Medical Psychiatric Syndromes',
+    shortAnswer:
+      'Many medical conditions—including thyroid disorders, vitamin B12 or iron deficiency, infections, autoimmune disease, corticosteroids, brain tumors, and epilepsy—can closely mimic depression, panic attacks, mania, or psychosis, making systematic medical exclusion essential.',
+    laySynonyms: ['secondary psychiatric syndrome', 'organic psychiatric mimic', 'medical rule-out in psychiatry']
+  },
+  'otoimmun-ensefalit-psikoz': {
+    label: 'Autoimmune Encephalitis (e.g., Anti-NMDAR)',
+    shortAnswer:
+      'Autoimmune encephalitis (most commonly anti-NMDA receptor encephalitis) occurs when antibodies target neuronal receptors, producing rapid-onset psychosis, catatonia, memory loss, seizures, and autonomic instability that can respond dramatically to early immunotherapy.',
+    laySynonyms: ['anti-NMDAR encephalitis', 'autoimmune psychosis', 'limbic encephalitis neuropsychiatry']
+  },
+  'demans-davranissal-belirti': {
+    label: 'Behavioral & Psychological Symptoms of Dementia (BPSD)',
+    shortAnswer:
+      'Behavioral and Psychological Symptoms of Dementia (BPSD) encompass agitation, evening confusion ("sundowning"), wandering, theft or misidentification delusions, sleep-wake reversal, and mood changes arising during Alzheimer or other dementias.',
+    laySynonyms: ['BPSD', 'sundowning dementia', 'dementia agitation psychosis']
+  },
+  'snri-nedir': {
+    label: 'Serotonin-Norepinephrine Reuptake Inhibitor (SNRI)',
+    shortAnswer:
+      'SNRIs (such as venlafaxine, duloxetine, and desvenlafaxine) inhibit both serotonin and norepinephrine reuptake to treat major depression and anxiety disorders while also modulating descending pain pathways in fibromyalgia and diabetic neuropathy.',
+    laySynonyms: ['SNRI antidepressants', 'venlafaxine duloxetine mechanism', 'dual reuptake inhibitor']
+  },
+  'tedavi-direnci': {
+    label: 'Treatment-Resistant Depression & Schizophrenia',
+    shortAnswer:
+      'Treatment resistance refers to inadequate symptom response despite at least two medications of different mechanisms given at adequate dose and duration (typically 6–8 weeks), after excluding pseudo-resistance such as unrecognized bipolarity, hypothyroidism, sleep apnea, or non-adherence.',
+    laySynonyms: ['TRD treatment-resistant depression', 'treatment-resistant schizophrenia', 'pseudo-resistance workup']
+  },
+  'tolerans-vs-bagimlilik': {
+    label: 'Tolerance, Physical Dependence vs. Addiction',
+    shortAnswer:
+      'Tolerance (needing higher doses for the same effect) and physical dependence (transient discontinuation symptoms upon abrupt cessation) differ fundamentally from addiction (substance use disorder), which involves craving, loss of control, and compulsive use despite harm.',
+    laySynonyms: ['physical dependence vs addiction', 'tolerance vs substance use disorder', 'antidepressant non-addictive']
+  },
+  'kesilme-sendromu': {
+    label: 'Antidepressant Discontinuation Syndrome',
+    shortAnswer:
+      'Antidepressant discontinuation syndrome occurs 1–4 days after abruptly stopping or rapidly tapering regular therapy (most often shorter half-life agents like venlafaxine or paroxetine), causing flu-like malaise, dizziness, nausea, insomnia, and brief electric-shock sensations ("brain zaps").',
+    laySynonyms: ['SSRI withdrawal brain zaps', 'antidepressant tapering symptoms', 'venlafaxine paroxetine discontinuation']
   }
 };
 
@@ -580,6 +622,17 @@ const CATEGORY_TO_BUCKET: Record<PsychiatryAZCategory, TemplateBucket> = {
   'Psikofarmakoloji, Seyir & Yan Etki': 'pharma',
   'Psikoterapi & Klinik Terimler': 'ocd'
 };
+
+function enCopulaForSymptomTerm(term: string): 'is' | 'are' {
+  if (
+    /\s&\s|\sand\s|\b(?:Hallucinations|Delusions|Changes|Disorders|Syndromes|Symptoms|Behaviours|Behaviors|States|Tics|Traits|Fears|Reactions|Effects|Problems|Conditions|Difficulties|Interactions|Responses)\b/i.test(
+      term
+    )
+  ) {
+    return 'are';
+  }
+  return 'is';
+}
 
 function getCategoryTemplate(category: PsychiatryAZCategory, term: string, entryTypeEn: string) {
   const categorySpecific: Record<
@@ -853,7 +906,7 @@ function getCategoryTemplate(category: PsychiatryAZCategory, term: string, entry
         a: `No. ${term} is a clinical concept evaluated in context alongside symptom duration, medical history, medications, and comprehensive psychiatric examination.`
       },
       {
-        q: `How is ${term} evaluated by a psychiatrist?`,
+        q: `How ${enCopulaForSymptomTerm(term)} ${term} evaluated by a psychiatrist?`,
         a: 'A physician takes a detailed symptom and medication history, performs a Mental Status Examination, screens for safety risks, and orders targeted medical tests when needed to rule out non-psychiatric causes.'
       }
     ]
@@ -876,7 +929,7 @@ export function getLocalizedSymptom(sym: CommonSymptomTerm, lang: AppLanguage): 
   const label = curated?.label || cleanTerm;
   const shortAnswer =
     curated?.shortAnswer ||
-    `${cleanTerm} is a recognized psychiatric concept categorized under ${categoryEn} (${entryTypeEn}). In clinical practice, it is assessed in context with duration, functional impact, medical or neurological rule-outs, and medication or substance effects.`;
+    `${cleanTerm} is a ${entryTypeEn.toLowerCase()} in ${categoryEn} evaluated in relation to ${template.associatedConditions.psychiatric.slice(0, 2).join(', ')}, medical or neurological rule-outs, and medication effects.`;
 
   const comparisonWithSimilar = curated?.comparisonWithSimilar
     ? curated.comparisonWithSimilar.map((c) => `${c.comparedTo}: ${c.difference}`).join(' ')
@@ -889,16 +942,17 @@ export function getLocalizedSymptom(sym: CommonSymptomTerm, lang: AppLanguage): 
     : template.whenToSeekHelp;
 
   const firstSentence = shortAnswer.split(/(?<=[.!?])\s+/)[0] || shortAnswer;
-  const fallbackWithCat = `${cleanTerm} (${categoryEn}): clinical definition, differential features and psychiatric evaluation.`;
-  const fallbackCompact = `${cleanTerm}: clinical definition, differential features and psychiatric evaluation.`;
-  const fallbackSeoDesc = fallbackWithCat.length <= 165 ? fallbackWithCat : fallbackCompact;
-  const hasClauseBreak = /^[^;—–]{60,164}(?:;| — | – )/.test(shortAnswer.replace(/\s+/g, ' ').trim());
+  const psychContext = template.associatedConditions.psychiatric.slice(0, 2).join(' and ');
+  const fallbackWithContext = `${cleanTerm} (${categoryEn}): differential features, medical rule-outs, and clinical assessment in ${psychContext}.`;
+  const fallbackWithCat = `${cleanTerm} (${categoryEn}): ${entryTypeEn.toLowerCase()} features, medical rule-outs, and psychiatric assessment.`;
+  const fallbackSeoDesc = fallbackWithContext.length <= 235 ? fallbackWithContext : fallbackWithCat;
+  const hasClauseBreak = /^[^;—–]{60,234}(?:;| — | – )/.test(shortAnswer.replace(/\s+/g, ' ').trim());
   const cleanSeoDescription =
-    firstSentence.length >= 60 && firstSentence.length <= 165
-      ? formatCleanMetaDescription(firstSentence, 165)
+    firstSentence.length >= 60 && firstSentence.length <= 235
+      ? formatCleanMetaDescription(firstSentence, 235)
       : hasClauseBreak
-        ? formatCleanMetaDescription(shortAnswer, 165)
-        : formatCleanMetaDescription(fallbackSeoDesc, 165);
+        ? formatCleanMetaDescription(shortAnswer, 235)
+        : formatCleanMetaDescription(fallbackSeoDesc, 235);
 
   return {
     ...sym,

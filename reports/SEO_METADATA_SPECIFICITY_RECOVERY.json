@@ -1,0 +1,454 @@
+{
+  "generatedAt": "2026-12-20T17:37:04.076Z",
+  "engine": "TRPsych Labs SEO Recovery & Expansion Engine 6.0",
+  "comparison": {
+    "preEngine5_96b3afa": {
+      "count": 2722,
+      "avgLength": 168.9,
+      "minLength": 45,
+      "maxLength": 527,
+      "over165Count": 946,
+      "genericEnBoilerplateCount": 0,
+      "ellipsisCount": 0
+    },
+    "engine5_ea7251c": {
+      "count": 2722,
+      "avgLength": 122.3,
+      "minLength": 60,
+      "maxLength": 165,
+      "over165Count": 0,
+      "genericEnBoilerplateCount": 0,
+      "ellipsisCount": 0
+    },
+    "engine6_recovered": {
+      "count": 2722,
+      "avgLength": 146.6,
+      "minLength": 60,
+      "maxLength": 225,
+      "over165Count": 878,
+      "genericEnBoilerplateCount": 0,
+      "ellipsisCount": 0
+    }
+  },
+  "curatedEnAzExpandedEntriesAdded": [
+    "organik-beyin-sendromu (/en/everyone/symptoms/secondary)",
+    "otoimmun-ensefalit-psikoz (/en/everyone/symptoms/autoimmune-encephalitis)",
+    "demans-davranissal-belirti (/en/everyone/symptoms/behavioral-and-psychological-symptoms-of-dementia)",
+    "snri-nedir (/en/everyone/symptoms/serotonin-norepinephrine-reuptake-inhibitor)",
+    "tedavi-direnci (/en/everyone/symptoms/treatment-resistant-depression)",
+    "tolerans-vs-bagimlilik (/en/everyone/symptoms/tolerance-physical-dependence-vs-addiction)",
+    "kesilme-sendromu (/en/everyone/symptoms/antidepressant-discontinuation-syndrome)"
+  ],
+  "sitemapLastmodRecovery": {
+    "totalManifestEntries": 2722,
+    "datedEntries": 2711,
+    "preservedBaselineDates": 536,
+    "undatedOmitted": 11
+  },
+  "concreteBeforeAfterExamples": {
+    "turkish": [
+      {
+        "path": "/cocuk-ergen-psikiyatrisi",
+        "lang": "tr",
+        "preEngine5_96b3afa": "Çocukluk ve ergenlik dönemindeki ruhsal, davranışsal ve nörogelişimsel güçlüklerin değerlendirilmesine yönelik bilimsel bilgi merkezi: DEHB, otizm, tik bozuklukları ve yaşa göre gelişim.",
+        "engine5_ea7251c": "Çocukluk ve ergenlik dönemindeki ruhsal, davranışsal ve nörogelişimsel güçlüklerin değerlendirilmesine yönelik bilimsel bilgi merkezi: DEHB, otizm, tik.",
+        "engine6_recovered": "Çocukluk ve ergenlik dönemindeki ruhsal, davranışsal ve nörogelişimsel güçlüklerin değerlendirilmesine yönelik bilimsel bilgi merkezi: DEHB, otizm, tik bozuklukları ve yaşa göre gelişim.",
+        "len96b3afa": 186,
+        "lenEa7251c": 152,
+        "lenEngine6": 186
+      },
+      {
+        "path": "/cinsellik-ve-psikoloji/modul/psikoseksuel-temeller",
+        "lang": "tr",
+        "preEngine5_96b3afa": "Cinsel sağlığın bütüncül tanımı, cinsel yanıt modelleri (Masters–Johnson, Kaplan, Basson), istek, uyarılma, orgazm, nörobiyoloji, psikoseksüel gelişim ve.",
+        "engine5_ea7251c": "Psikoseksüel Temeller: psikoseksüel tıp, klinik değerlendirme ve kanıta dayalı yaklaşım modülü.",
+        "engine6_recovered": "Cinsel sağlığın bütüncül tanımı, cinsel yanıt modelleri (Masters–Johnson, Kaplan, Basson), istek, uyarılma, orgazm, nörobiyoloji, psikoseksüel gelişim ve beden algısı.",
+        "len96b3afa": 154,
+        "lenEa7251c": 95,
+        "lenEngine6": 167
+      },
+      {
+        "path": "/cinsellik-ve-psikoloji/modul/cinsel-islev-bozukluklari",
+        "lang": "tr",
+        "preEngine5_96b3afa": "DSM-5-TR ve ICD-11 ayrımlarıyla erektil disfonksiyon, erken ve geç boşalma, hipoaktif cinsel istek, uyarılma, orgazm, genito-pelvik ağrı, vajinismus.",
+        "engine5_ea7251c": "Cinsel İşlev Bozuklukları: psikoseksüel tıp, klinik değerlendirme ve kanıta dayalı yaklaşım modülü.",
+        "engine6_recovered": "DSM-5-TR ve ICD-11 ayrımlarıyla erektil disfonksiyon, erken ve geç boşalma, hipoaktif cinsel istek, uyarılma, orgazm, genito-pelvik ağrı, vajinismus, disparoni/vulvodini ve ilaç ilişkili işlev bozuklukları.",
+        "len96b3afa": 149,
+        "lenEa7251c": 99,
+        "lenEngine6": 206
+      },
+      {
+        "path": "/cinsellik-ve-psikoloji/modul/psikiyatri-ve-cinsellik",
+        "lang": "tr",
+        "preEngine5_96b3afa": "Depresyon, anksiyete, cinsel performans kaygısı, bipolar bozukluk, şizofreni, OKB’de cinsel içerikli obsesyonlar ve TSSB/dissosiyasyon bağlamında.",
+        "engine5_ea7251c": "Psikiyatri ve Cinsellik: psikoseksüel tıp, klinik değerlendirme ve kanıta dayalı yaklaşım modülü.",
+        "engine6_recovered": "Depresyon, anksiyete, cinsel performans kaygısı, bipolar bozukluk, şizofreni, OKB’de cinsel içerikli obsesyonlar ve TSSB/dissosiyasyon bağlamında psikoseksüel değerlendirme.",
+        "len96b3afa": 146,
+        "lenEa7251c": 97,
+        "lenEngine6": 173
+      },
+      {
+        "path": "/cinsellik-ve-psikoloji/modul/psikofarmakoloji-ve-cinsel-saglik",
+        "lang": "tr",
+        "preEngine5_96b3afa": "SSRI/SNRI cinsel yan etkileri, PSSD kanıt ve düzenleyici durumu, antipsikotikler, hiperprolaktinemi, duygudurum dengeleyiciler, karşılaştırmalı antidepresan.",
+        "engine5_ea7251c": "Psikofarmakoloji ve Cinsel Sağlık: psikoseksüel tıp, klinik değerlendirme ve kanıta dayalı yaklaşım modülü.",
+        "engine6_recovered": "SSRI/SNRI cinsel yan etkileri, PSSD kanıt ve düzenleyici durumu, antipsikotikler, hiperprolaktinemi, duygudurum dengeleyiciler, karşılaştırmalı antidepresan profil tablosu ve basamaklı klinik yönetim.",
+        "len96b3afa": 157,
+        "lenEa7251c": 107,
+        "lenEngine6": 200
+      },
+      {
+        "path": "/cinsellik-ve-psikoloji/modul/cinsel-terapi",
+        "lang": "tr",
+        "preEngine5_96b3afa": "Cinsel terapinin etik ve klinik ilkeleri, psikoeğitim, Sensate Focus, bilişsel davranışçı cinsel terapi, çift ve farkındalık temelli yaklaşımlar, travma.",
+        "engine5_ea7251c": "Cinsel Terapi: psikoseksüel tıp, klinik değerlendirme ve kanıta dayalı yaklaşım modülü.",
+        "engine6_recovered": "Cinsel terapinin etik ve klinik ilkeleri, psikoeğitim, Sensate Focus, bilişsel davranışçı cinsel terapi, çift ve farkındalık temelli yaklaşımlar, travma duyarlı terapi ve pelvik taban işbirliği.",
+        "len96b3afa": 153,
+        "lenEa7251c": 87,
+        "lenEngine6": 194
+      },
+      {
+        "path": "/cinsellik-ve-psikoloji/modul/iliskiler-ve-yakinlik",
+        "lang": "tr",
+        "preEngine5_96b3afa": "Bağlanma örüntüleri, partnerler arası istek farklılıkları, duygusal yakınlık, reddedilme hassasiyeti, ilişki çatışmaları ve cinsel doyumun öznel yaşam.",
+        "engine5_ea7251c": "İlişkiler ve Yakınlık: psikoseksüel tıp, klinik değerlendirme ve kanıta dayalı yaklaşım modülü.",
+        "engine6_recovered": "Bağlanma örüntüleri, partnerler arası istek farklılıkları, duygusal yakınlık, reddedilme hassasiyeti, ilişki çatışmaları ve cinsel doyumun öznel yaşam kalitesiyle ilişkisi.",
+        "len96b3afa": 151,
+        "lenEa7251c": 95,
+        "lenEngine6": 172
+      },
+      {
+        "path": "/cinsellik-ve-psikoloji/modul/ozel-klinik-konular",
+        "lang": "tr",
+        "preEngine5_96b3afa": "CSBD (ICD-11), parafili vs. parafilik bozukluk ayrımı, cinsel yönelim ve cinsiyet kimliği, cinsel travma, rıza ve güvenlik sınırları, menopoz, perinatal.",
+        "engine5_ea7251c": "Özel Klinik Konular: psikoseksüel tıp, klinik değerlendirme ve kanıta dayalı yaklaşım modülü.",
+        "engine6_recovered": "CSBD (ICD-11), parafili vs. parafilik bozukluk ayrımı, cinsel yönelim ve cinsiyet kimliği, cinsel travma, rıza ve güvenlik sınırları, menopoz, perinatal dönem ve kronik tıbbi hastalıklar.",
+        "len96b3afa": 153,
+        "lenEa7251c": 93,
+        "lenEngine6": 187
+      },
+      {
+        "path": "/cinsellik-ve-psikoloji/modul/klinik-degerlendirme",
+        "lang": "tr",
+        "preEngine5_96b3afa": "Mahremiyete saygılı cinsel öykü alma, 4P biyopsikososyal psikoseksüel formülasyon, 8 eksenli ayırıcı tanı matrisi, değerlendirme ölçekleri.",
+        "engine5_ea7251c": "Klinik Değerlendirme: psikoseksüel tıp, klinik değerlendirme ve kanıta dayalı yaklaşım modülü.",
+        "engine6_recovered": "Mahremiyete saygılı cinsel öykü alma, 4P biyopsikososyal psikoseksüel formülasyon, 8 eksenli ayırıcı tanı matrisi, değerlendirme ölçekleri (ASEX, IIEF, FSFI, PEDT, CSBD-19) ve multidisipliner yönlendirme.",
+        "len96b3afa": 139,
+        "lenEa7251c": 94,
+        "lenEngine6": 204
+      },
+      {
+        "path": "/bireysel/belirtiler/psikiyatri-nedir",
+        "lang": "tr",
+        "preEngine5_96b3afa": "Psikiyatri nedir? Ruhsal, duygusal ve davranışsal bozuklukların tıbbi tanı, biyopsikososyal değerlendirme, psikoterapi ve ilaç tedavisi süreçleri hakkında bilimsel rehber.",
+        "engine5_ea7251c": "Psikiyatri nedir? (Psikoterapi & Klinik Terimler): psikiyatrik tanım, ayırt edici özellikler ve klinik değerlendirme.",
+        "engine6_recovered": "Psikiyatri nedir? Ruhsal, duygusal ve davranışsal bozuklukların tıbbi tanı, biyopsikososyal değerlendirme, psikoterapi ve ilaç tedavisi süreçleri hakkında bilimsel rehber.",
+        "len96b3afa": 171,
+        "lenEa7251c": 117,
+        "lenEngine6": 171
+      },
+      {
+        "path": "/bireysel/belirtiler/atipik-depresyon-ozellikleri",
+        "lang": "tr",
+        "preEngine5_96b3afa": "Klasik melankolik depresyonun aksine olumlu olaylarla duygudurumun geçici olarak yükselebildiği (mood reactivity) ve buna ek olarak dört ek ölçütten (iştah/kilo artışı, hipersomni, kollarda bacaklarda kurşun ağırlığı, uzun süreli kişilerarası reddedilme duyarlılığı) en az ikisinin eşlik ettiği DSM-5-TR belirtecidir.",
+        "engine5_ea7251c": "Atipik Özellikli Depresyon (Duygudurum Tepkiselliği) nedir?: psikiyatri terminolojisi, klinik anlamı ve ayırıcı değerlendirme.",
+        "engine6_recovered": "Klasik melankolik depresyonun aksine olumlu olaylarla duygudurumun geçici olarak yükselebildiği ve buna ek olarak dört ek ölçütten en az ikisinin eşlik ettiği DSM-5-TR belirtecidir.",
+        "len96b3afa": 317,
+        "lenEa7251c": 126,
+        "lenEngine6": 181
+      },
+      {
+        "path": "/bireysel/belirtiler/karma-ozellikli-duygudurum-donemi",
+        "lang": "tr",
+        "preEngine5_96b3afa": "DSM-5-TR’de majör depresif, manik veya hipomanik bir epizodun günlerinin çoğunda eşzamanlı olarak karşı kutuptan en az 3 özgül belirtinin (ör. depresyonda azalmış uyku ihtiyacı, fikir uçuşması, artmış amaca yönelik enerji) bulunması durumudur; tek başına özgül olmayan ajitasyon veya irritabilite karma özellik sayılmaz.",
+        "engine5_ea7251c": "Karma Özellikli Epizod (Depresif / Hipomanik Karma) nedir?: psikiyatri terminolojisi, klinik anlamı ve ayırıcı değerlendirme.",
+        "engine6_recovered": "DSM-5-TR’de majör depresif, manik veya hipomanik bir epizodun günlerinin çoğunda eşzamanlı olarak karşı kutuptan en az 3 özgül belirtinin bulunması durumudur.",
+        "len96b3afa": 320,
+        "lenEa7251c": 125,
+        "lenEngine6": 158
+      },
+      {
+        "path": "/bireysel/belirtiler/mevsimsel-duygudurum-deseni",
+        "lang": "tr",
+        "preEngine5_96b3afa": "Depresif (veya hipomanik) dönemlerin arka arkaya en az iki yıl boyunca yılın aynı mevsiminde (genellikle sonbahar-kış aylarında) düzenli olarak başlayıp bahar-yazda düzelmesi durumudur.",
+        "engine5_ea7251c": "Mevsimsel Örüntülü Duygudurum Bozukluğu (SAD) nedir?: psikiyatri terminolojisi, klinik anlamı ve ayırıcı değerlendirme.",
+        "engine6_recovered": "Depresif (veya hipomanik) dönemlerin arka arkaya en az iki yıl boyunca yılın aynı mevsiminde (genellikle sonbahar-kış aylarında) düzenli olarak başlayıp bahar-yazda düzelmesi durumudur.",
+        "len96b3afa": 185,
+        "lenEa7251c": 119,
+        "lenEngine6": 185
+      },
+      {
+        "path": "/bireysel/belirtiler/distimi-kalici-depresif-bozukluk",
+        "lang": "tr",
+        "preEngine5_96b3afa": "Erişkinlerde en az 2 yıl boyunca günlerin çoğunda süren kronik, hafif-orta şiddette çökkün duygudurum, umutsuzluk ve düşük benlik saygısı tablosudur; üzerine akut majör depresyon eklenirse \"çifte depresyon\" denir.",
+        "engine5_ea7251c": "Erişkinlerde en az 2 yıl boyunca günlerin çoğunda süren kronik, hafif-orta şiddette çökkün duygudurum, umutsuzluk ve düşük benlik saygısı tablosudur.",
+        "engine6_recovered": "Erişkinlerde en az 2 yıl boyunca günlerin çoğunda süren kronik, hafif-orta şiddette çökkün duygudurum, umutsuzluk ve düşük benlik saygısı tablosudur; üzerine akut majör depresyon eklenirse \"çifte depresyon\" denir.",
+        "len96b3afa": 213,
+        "lenEa7251c": 149,
+        "lenEngine6": 213
+      },
+      {
+        "path": "/bireysel/belirtiler/siklotimi-nedir",
+        "lang": "tr",
+        "preEngine5_96b3afa": "En az 2 yıl boyunca tam mani/hipomani veya tam majör depresyon eşiğine ulaşmayan ancak kişiyi yoran çok sayıda hafif yükselme ve hafif çökkünlük dalgalanmalarının sürdüğü kronik spektrum tablosudur.",
+        "engine5_ea7251c": "Siklotimik Bozukluk (Siklotimi) nedir?: psikiyatri terminolojisi, klinik anlamı ve ayırıcı değerlendirme.",
+        "engine6_recovered": "En az 2 yıl boyunca tam mani/hipomani veya tam majör depresyon eşiğine ulaşmayan ancak kişiyi yoran çok sayıda hafif yükselme ve hafif çökkünlük dalgalanmalarının sürdüğü kronik spektrum tablosudur.",
+        "len96b3afa": 198,
+        "lenEa7251c": 105,
+        "lenEngine6": 198
+      },
+      {
+        "path": "/bireysel/belirtiler/hizli-dongulu-bipolar",
+        "lang": "tr",
+        "preEngine5_96b3afa": "Son 12 ay içinde en az 4 ayrı duygudurum döneminin (mani, hipomani veya majör depresyon) yaşanmasıdır; her yeni dönem ya tam/kısmi iyileşme sonrası ya da doğrudan karşıt kutba kaymayla ayrılır.",
+        "engine5_ea7251c": "Son 12 ay içinde en az 4 ayrı duygudurum döneminin (mani, hipomani veya majör depresyon) yaşanmasıdır.",
+        "engine6_recovered": "Son 12 ay içinde en az 4 ayrı duygudurum döneminin (mani, hipomani veya majör depresyon) yaşanmasıdır; her yeni dönem ya tam/kısmi iyileşme sonrası ya da doğrudan karşıt kutba kaymayla ayrılır.",
+        "len96b3afa": 193,
+        "lenEa7251c": 102,
+        "lenEngine6": 193
+      },
+      {
+        "path": "/bireysel/belirtiler/duygu-durum-uyumlu-vs-uyumsuz-psikoz",
+        "lang": "tr",
+        "preEngine5_96b3afa": "Depresyonda \"ben tüm dünyayı mahvettim/organlarım çürüdü\" gibi suçluluk-yıkım temalı sanrılar duygudurumla uyumludur; manide ise büyüklük temalı sanrılar beklenir. Bunlarla bağdaşmayan takip/kontrol sanrıları duygudurumla uyumsuzdur.",
+        "engine5_ea7251c": "Depresyonda \"ben tüm dünyayı mahvettim/organlarım çürüdü\" gibi suçluluk-yıkım temalı sanrılar duygudurumla uyumludur.",
+        "engine6_recovered": "Depresyonda \"ben tüm dünyayı mahvettim/organlarım çürüdü\" gibi suçluluk-yıkım temalı sanrılar duygudurumla uyumludur; manide ise büyüklük temalı sanrılar beklenir.",
+        "len96b3afa": 233,
+        "lenEa7251c": 117,
+        "lenEngine6": 163
+      },
+      {
+        "path": "/bireysel/belirtiler/bunaltili-sikinti-belirteci",
+        "lang": "tr",
+        "preEngine5_96b3afa": "Depresyon veya bipolar dönem sırasında kişinin gergin hissetmesi, olağandışı huzursuzluk, endişeden odaklanamama, korkunç bir şey olacakmış hissi veya kontrolü kaybetme korkusunun belirgin biçimde eşlik etmesidir.",
+        "engine5_ea7251c": "Anksiyöz (Bunaltılı) Sıkıntı Belirteci nedir?: psikiyatri terminolojisi, klinik anlamı ve ayırıcı değerlendirme.",
+        "engine6_recovered": "Depresyon veya bipolar dönem sırasında kişinin gergin hissetmesi, olağandışı huzursuzluk, endişeden odaklanamama, korkunç bir şey olacakmış hissi veya kontrolü kaybetme korkusunun belirgin biçimde eşlik etmesidir.",
+        "len96b3afa": 213,
+        "lenEa7251c": 112,
+        "lenEngine6": 213
+      },
+      {
+        "path": "/bireysel/belirtiler/interoseptif-maruziyet-ve-duyarlilik",
+        "lang": "tr",
+        "preEngine5_96b3afa": "Kalp atışı, baş dönmesi veya nefes daralması gibi olağan bedensel duyumları \"tehlikeli/ölümcül\" olarak yorumlama eğilimi (interoseptif duyarlılık) ve terapide bu duyumlara güvenli ortamda alışmayı öğreten egzersizlerdir.",
+        "engine5_ea7251c": "İnteroseptif Duyarlılık ve İnteroseptif Maruziyet nedir?: psikiyatri terminolojisi, klinik anlamı ve ayırıcı değerlendirme.",
+        "engine6_recovered": "Kalp atışı, baş dönmesi veya nefes daralması gibi olağan bedensel duyumları \"tehlikeli/ölümcül\" olarak yorumlama eğilimi (interoseptif duyarlılık) ve terapide bu duyumlara güvenli ortamda alışmayı öğreten egzersizlerdir.",
+        "len96b3afa": 220,
+        "lenEa7251c": 123,
+        "lenEngine6": 220
+      },
+      {
+        "path": "/bireysel/belirtiler/not-just-right-deneyimi-njre",
+        "lang": "tr",
+        "preEngine5_96b3afa": "Belirli bir felaket korkusundan ziyade \"bir şey tam oturmadı, eksik, eğri veya tamamlanmadı\" şeklinde bedensel/duyusal bir gerginlik yaşanması ve tam hissi gelene kadar eylemin tekrarlanmasıdır.",
+        "engine5_ea7251c": "\"Tam Olmadı / İçime Sinmedi\" Deneyimi (NJRE) nedir?: psikiyatri terminolojisi, klinik anlamı ve ayırıcı değerlendirme.",
+        "engine6_recovered": "Belirli bir felaket korkusundan ziyade \"bir şey tam oturmadı, eksik, eğri veya tamamlanmadı\" şeklinde bedensel/duyusal bir gerginlik yaşanması ve tam hissi gelene kadar eylemin tekrarlanmasıdır.",
+        "len96b3afa": 194,
+        "lenEa7251c": 118,
+        "lenEngine6": 194
+      }
+    ],
+    "english": [
+      {
+        "path": "/en/child-adolescent-psychiatry",
+        "lang": "en",
+        "preEngine5_96b3afa": "A scientific educational center covering mental health, behavioural and neurodevelopmental difficulties during childhood and adolescence, with age-band parent guides and pediatric clinical references.",
+        "engine5_ea7251c": "A scientific educational center covering mental health, behavioural and neurodevelopmental difficulties during childhood and adolescence, with age-band parent.",
+        "engine6_recovered": "A scientific educational center covering mental health, behavioural and neurodevelopmental difficulties during childhood and adolescence, with age-band parent guides and pediatric clinical references.",
+        "len96b3afa": 200,
+        "lenEa7251c": 159,
+        "lenEngine6": 200
+      },
+      {
+        "path": "/en/sexuality-and-psychology/module/psychosexual-foundations",
+        "lang": "en",
+        "preEngine5_96b3afa": "Comprehensive foundations covering sexual health definitions, response cycle models (Masters–Johnson, Kaplan, Basson), desire, arousal, orgasm physiology.",
+        "engine5_ea7251c": "Psychosexual Foundations: clinical sexual medicine, differential diagnosis and evidence-based care module.",
+        "engine6_recovered": "Comprehensive foundations covering sexual health definitions, response cycle models (Masters–Johnson, Kaplan, Basson), desire, arousal, orgasm physiology, neurobiology, development, and body image.",
+        "len96b3afa": 154,
+        "lenEa7251c": 106,
+        "lenEngine6": 197
+      },
+      {
+        "path": "/en/sexuality-and-psychology/module/psychiatry-and-sexuality",
+        "lang": "en",
+        "preEngine5_96b3afa": "Interactions between major psychiatric conditions and sexuality: depression, anxiety, performance anxiety, bipolar disorder, schizophrenia, sexual.",
+        "engine5_ea7251c": "Psychiatry and Sexuality: clinical sexual medicine, differential diagnosis and evidence-based care module.",
+        "engine6_recovered": "Interactions between major psychiatric conditions and sexuality: depression, anxiety, performance anxiety, bipolar disorder, schizophrenia, sexual obsessions in OCD, and trauma/dissociation.",
+        "len96b3afa": 147,
+        "lenEa7251c": 106,
+        "lenEngine6": 190
+      },
+      {
+        "path": "/en/sexuality-and-psychology/module/psychopharmacology-and-sexual-health",
+        "lang": "en",
+        "preEngine5_96b3afa": "Psychotropic sexual adverse effects covering SSRIs/SNRIs, PSSD evidence and regulatory notices, antipsychotics, hyperprolactinemia, mood stabilizers.",
+        "engine5_ea7251c": "Psychopharmacology and Sexual Health: clinical sexual medicine, differential diagnosis and evidence-based care module.",
+        "engine6_recovered": "Psychotropic sexual adverse effects covering SSRIs/SNRIs, PSSD evidence and regulatory notices, antipsychotics, hyperprolactinemia, mood stabilizers, qualitative antidepressant comparisons, and stepwise management.",
+        "len96b3afa": 149,
+        "lenEa7251c": 118,
+        "lenEngine6": 214
+      },
+      {
+        "path": "/en/sexuality-and-psychology/module/sex-therapy",
+        "lang": "en",
+        "preEngine5_96b3afa": "Ethical and clinical foundations of sex therapy: psychoeducation, Sensate Focus, CBT for sexual concerns, couple-based and mindfulness interventions.",
+        "engine5_ea7251c": "Sex Therapy: clinical sexual medicine, differential diagnosis and evidence-based care module.",
+        "engine6_recovered": "Ethical and clinical foundations of sex therapy: psychoeducation, Sensate Focus, CBT for sexual concerns, couple-based and mindfulness interventions, trauma-informed practice, and pelvic-floor rehabilitation.",
+        "len96b3afa": 149,
+        "lenEa7251c": 93,
+        "lenEngine6": 208
+      },
+      {
+        "path": "/en/sexuality-and-psychology/module/relationships-and-intimacy",
+        "lang": "en",
+        "preEngine5_96b3afa": "Attachment patterns, partner desire discrepancies, emotional intimacy and communication, rejection sensitivity, relational conflict, and subjective sexual.",
+        "engine5_ea7251c": "Relationships and Intimacy: clinical sexual medicine, differential diagnosis and evidence-based care module.",
+        "engine6_recovered": "Attachment patterns, partner desire discrepancies, emotional intimacy and communication, rejection sensitivity, relational conflict, and subjective sexual satisfaction.",
+        "len96b3afa": 155,
+        "lenEa7251c": 108,
+        "lenEngine6": 168
+      },
+      {
+        "path": "/en/sexuality-and-psychology/module/special-clinical-topics",
+        "lang": "en",
+        "preEngine5_96b3afa": "Compulsive sexual behaviour disorder (ICD-11), paraphilia vs. paraphilic disorder distinction, sexual orientation and gender diversity, sexual trauma.",
+        "engine5_ea7251c": "Special Clinical Topics: clinical sexual medicine, differential diagnosis and evidence-based care module.",
+        "engine6_recovered": "Compulsive sexual behaviour disorder (ICD-11), paraphilia vs. paraphilic disorder distinction, sexual orientation and gender diversity, sexual trauma, consent and safety, menopause, perinatal care, and chronic illness.",
+        "len96b3afa": 150,
+        "lenEa7251c": 105,
+        "lenEngine6": 218
+      },
+      {
+        "path": "/en/sexuality-and-psychology/module/clinical-assessment",
+        "lang": "en",
+        "preEngine5_96b3afa": "Consent-centered sexual history taking, 4P biopsychosocial formulation, 8-axis differential diagnosis table, psychometric scale summaries.",
+        "engine5_ea7251c": "Clinical Assessment: clinical sexual medicine, differential diagnosis and evidence-based care module.",
+        "engine6_recovered": "Consent-centered sexual history taking, 4P biopsychosocial formulation, 8-axis differential diagnosis table, psychometric scale summaries (ASEX, IIEF, FSFI, PEDT, CSBD-19), and multidisciplinary planning.",
+        "len96b3afa": 138,
+        "lenEa7251c": 101,
+        "lenEngine6": 204
+      },
+      {
+        "path": "/en/everyone/condition/depression",
+        "lang": "en",
+        "preEngine5_96b3afa": "Depression is not laziness or a lack of willpower; it reflects interacting biological, psychological, and social influences affecting mood, energy, sleep, and",
+        "engine5_ea7251c": "Depression (Major Depressive Disorder): accessible patient and family mental health guide covering symptoms, causes and treatment.",
+        "engine6_recovered": "Depression is not laziness or a lack of willpower; it reflects interacting biological, psychological, and social influences affecting mood, energy, sleep, and motivation.",
+        "len96b3afa": 158,
+        "lenEa7251c": 130,
+        "lenEngine6": 170
+      },
+      {
+        "path": "/en/everyone/condition/bipolar",
+        "lang": "en",
+        "preEngine5_96b3afa": "Bipolar disorder is a biological mood condition. Bipolar I requires a history of mania, whereas major depression is not required; Bipolar II involves hypomani",
+        "engine5_ea7251c": "Bipolar disorder is a biological mood condition. Bipolar I requires a history of mania, whereas major depression is not required.",
+        "engine6_recovered": "Bipolar disorder is a biological mood condition. Bipolar I requires a history of mania, whereas major depression is not required; Bipolar II involves hypomania and major depressive episodes without a history of mania.",
+        "len96b3afa": 158,
+        "lenEa7251c": 129,
+        "lenEngine6": 217
+      },
+      {
+        "path": "/en/everyone/condition/ocd",
+        "lang": "en",
+        "preEngine5_96b3afa": "OCD may involve obsessions, compulsions, or both, and insight varies across individuals. CBT incorporating exposure and response prevention (ERP) and SSRIs ar",
+        "engine5_ea7251c": "OCD may involve obsessions, compulsions, or both, and insight varies across individuals.",
+        "engine6_recovered": "OCD may involve obsessions, compulsions, or both, and insight varies across individuals. CBT incorporating exposure and response prevention (ERP) and SSRIs are established treatments.",
+        "len96b3afa": 158,
+        "lenEa7251c": 88,
+        "lenEngine6": 183
+      },
+      {
+        "path": "/en/everyone/condition/adhd",
+        "lang": "en",
+        "preEngine5_96b3afa": "ADHD is a neurodevelopmental disorder. Hyperfocus and time-management difficulties may occur, though they are not independent diagnostic criteria; clinical as",
+        "engine5_ea7251c": "ADHD is a neurodevelopmental disorder. Hyperfocus and time-management difficulties may occur, though they are not independent diagnostic criteria.",
+        "engine6_recovered": "ADHD is a neurodevelopmental disorder. Hyperfocus and time-management difficulties may occur, though they are not independent diagnostic criteria; clinical assessment requires developmental history and functional evaluation.",
+        "len96b3afa": 158,
+        "lenEa7251c": 146,
+        "lenEngine6": 224
+      },
+      {
+        "path": "/en/everyone/condition/ptsd",
+        "lang": "en",
+        "preEngine5_96b3afa": "PTSD may involve re-experiencing, avoidance, and other trauma-related symptoms following terrifying or traumatic events. Trauma-focused psychotherapies are ce",
+        "engine5_ea7251c": "PTSD may involve re-experiencing, avoidance, and other trauma-related symptoms following terrifying or traumatic events.",
+        "engine6_recovered": "PTSD may involve re-experiencing, avoidance, and other trauma-related symptoms following terrifying or traumatic events. Trauma-focused psychotherapies are central treatments.",
+        "len96b3afa": 158,
+        "lenEa7251c": 120,
+        "lenEngine6": 175
+      },
+      {
+        "path": "/en/everyone/condition/social-anxiety",
+        "lang": "en",
+        "preEngine5_96b3afa": "Social anxiety involves significant distress or avoidance related to fear of negative evaluation in social or performance situations. Disorder-specific CBT is",
+        "engine5_ea7251c": "Social anxiety involves significant distress or avoidance related to fear of negative evaluation in social or performance situations.",
+        "engine6_recovered": "Social anxiety involves significant distress or avoidance related to fear of negative evaluation in social or performance situations. Disorder-specific CBT is an established treatment option.",
+        "len96b3afa": 158,
+        "lenEa7251c": 133,
+        "lenEngine6": 191
+      },
+      {
+        "path": "/en/everyone/condition/insomnia",
+        "lang": "en",
+        "preEngine5_96b3afa": "Chronic insomnia generally involves sleep difficulties despite adequate opportunity, with daytime impairment at least three nights weekly for at least three m",
+        "engine5_ea7251c": "Chronic Insomnia Disorder: accessible patient and family mental health guide covering symptoms, causes and treatment.",
+        "engine6_recovered": "Chronic insomnia generally involves sleep difficulties despite adequate opportunity, with daytime impairment at least three nights weekly for at least three months. CBT-I is first-line treatment.",
+        "len96b3afa": 158,
+        "lenEa7251c": 117,
+        "lenEngine6": 195
+      },
+      {
+        "path": "/en/everyone/condition/somatization",
+        "lang": "en",
+        "preEngine5_96b3afa": "Somatic symptom disorder does not require medically unexplained symptoms; it centers on distressing physical symptoms and excessive health-related thoughts or",
+        "engine5_ea7251c": "Somatic symptom disorder does not require medically unexplained symptoms.",
+        "engine6_recovered": "Somatic symptom disorder does not require medically unexplained symptoms; it centers on distressing physical symptoms and excessive health-related thoughts or behaviors.",
+        "len96b3afa": 158,
+        "lenEa7251c": 73,
+        "lenEngine6": 169
+      },
+      {
+        "path": "/en/everyone/condition/schizophrenia",
+        "lang": "en",
+        "preEngine5_96b3afa": "Schizophrenia is a heterogeneous psychiatric disorder affecting perception, thinking, and functioning. Psychosis itself can occur in various psychiatric and m",
+        "engine5_ea7251c": "Schizophrenia is a heterogeneous psychiatric disorder affecting perception, thinking, and functioning.",
+        "engine6_recovered": "Schizophrenia is a heterogeneous psychiatric disorder affecting perception, thinking, and functioning. Psychosis itself can occur in various psychiatric and medical conditions.",
+        "len96b3afa": 158,
+        "lenEa7251c": 102,
+        "lenEngine6": 176
+      },
+      {
+        "path": "/en/everyone/symptoms/what-is-mania",
+        "lang": "en",
+        "preEngine5_96b3afa": "Mania is an acute medical mood episode characterized by days of persistently elevated, expansive, or intensely irritable mood paired with abnormally increased.",
+        "engine5_ea7251c": "Mania / Manic Episode (Mood & Affect): clinical definition, differential features and psychiatric evaluation.",
+        "engine6_recovered": "Mania is an acute medical mood episode characterized by days of persistently elevated, expansive, or intensely irritable mood paired with abnormally increased energy and dramatically reduced need for sleep.",
+        "len96b3afa": 159,
+        "lenEa7251c": 109,
+        "lenEngine6": 206
+      },
+      {
+        "path": "/en/everyone/symptoms/what-is-psychosis",
+        "lang": "en",
+        "preEngine5_96b3afa": "Psychosis is a clinical syndrome—not a single disease—in which reality testing becomes impaired, causing hallucinations, fixed false beliefs (delusions), or.",
+        "engine5_ea7251c": "Psychosis (Psychosis, Reality & Perception): clinical definition, differential features and psychiatric evaluation.",
+        "engine6_recovered": "Psychosis is a clinical syndrome—not a single disease—in which reality testing becomes impaired, causing hallucinations, fixed false beliefs (delusions), or disorganized speech and behavior.",
+        "len96b3afa": 157,
+        "lenEa7251c": 115,
+        "lenEngine6": 190
+      },
+      {
+        "path": "/en/everyone/symptoms/what-is-hallucination",
+        "lang": "en",
+        "preEngine5_96b3afa": "A hallucination is a vivid sensory perception (auditory, visual, tactile, or olfactory) occurring without an external physical stimulus—seen in psychotic.",
+        "engine5_ea7251c": "Hallucination (Psychosis, Reality & Perception): clinical definition, differential features and psychiatric evaluation.",
+        "engine6_recovered": "Hallucination (Psychosis, Reality & Perception): differential features, medical rule-outs, and clinical assessment in Schizophrenia Spectrum Disorders and Brief Psychotic Disorder.",
+        "len96b3afa": 154,
+        "lenEa7251c": 119,
+        "lenEngine6": 180
+      }
+    ]
+  }
+}

@@ -721,7 +721,7 @@ async function startServer() {
     const isSensitiveRootFile =
       /^\/(package(-lock)?\.json|bun\.lock|tsconfig\.json|vite\.config\..*|server\.ts|metadata\.json|seo[_-].*\.json)$/i.test(
         reqPath
-      ) || /^\/reports(?:\/|$)/i.test(reqPath);
+      ) || /^\/(?:reports|editorial-archive)(?:\/|$)/i.test(reqPath);
     const isProductionOnlyBlockedPath =
       isProduction &&
       (/\/\.(?!well-known(?:\/|$))/i.test(reqPath) ||

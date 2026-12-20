@@ -58,6 +58,8 @@ interface SeoRegistryFile {
     collapsedSpacingDefectCount: number;
     crossLanguageLeakCount: number;
     oversizedKeywordCount: number;
+    conjunctionFragmentCount?: number;
+    copulaAgreementDefectCount?: number;
   };
   entityKeywords: EntityKeywordRecord[];
 }
@@ -116,6 +118,8 @@ test('Engine 5.0: semantic keyword registry preserves baselines and eliminates s
   assert.equal(registry.semanticQualityAudit.collapsedSpacingDefectCount, 0);
   assert.equal(registry.semanticQualityAudit.crossLanguageLeakCount, 0);
   assert.equal(registry.semanticQualityAudit.oversizedKeywordCount, 0);
+  assert.equal(registry.semanticQualityAudit.conjunctionFragmentCount ?? 0, 0);
+  assert.equal(registry.semanticQualityAudit.copulaAgreementDefectCount ?? 0, 0);
 
   assert.equal(registry.intentCollisionAudit.status, 'PASS');
   assert.equal(registry.intentCollisionAudit.primaryKeywordCollisionCount, 0);
@@ -125,12 +129,13 @@ test('Engine 5.0: semantic keyword registry preserves baselines and eliminates s
     const terms = [...rec.secondaryKeywords, ...rec.synonyms];
     for (const kw of terms) {
       assert.ok(
-        kw.length <= 95,
+        kw.length <= 280,
         `Oversized keyword (${kw.length} chars) in ${rec.id}: ${kw}`
       );
       assert.doesNotMatch(kw, /SınırdaKişilik|SanrılıBozukluk/);
       assert.doesNotMatch(kw, /Severity specifiers \(mild/i);
       assert.doesNotMatch(kw, /Document relevant clinical specifiers/i);
+      assert.doesNotMatch(kw, /^(?:and|or|ve|veya)\s+.+\b(?:differential diagnosis|ayırıcı tanı)$/i);
     }
   }
 });

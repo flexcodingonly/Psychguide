@@ -172,7 +172,23 @@ export const INTERNAL_SEARCH_SYNONYM_MAP: Record<string, string[]> = {
   'belirginlik agi': ['belirginlik agi', 'salience network', 'insula', 'dacc', 'uclu ag modeli'],
   dmn: ['default mode network', 'varsayilan mod agi', 'dmn', 'salience network', 'triple network'],
   psikoseksuel: ['psikoseksuel', 'cinsellik', 'vajinismus', 'erektil', 'ssri cinsel'],
-  psychosexual: ['psychosexual', 'sexual medicine', 'erectile dysfunction', 'vaginismus']
+  psychosexual: ['psychosexual', 'sexual medicine', 'erectile dysfunction', 'vaginismus'],
+  glp1: ['glp-1', 'semaglutid', 'liraglutid', 'tirzepatid', 'yan etki', 'ozempic', 'wegovy'],
+  semaglutid: ['glp-1', 'semaglutid', 'semaglutide', 'depresyon', 'intihar', 'yan etki'],
+  izotretinoin: ['izotretinoin', 'isotretinoin', 'roaccutane', 'zoretanin', 'akne', 'yan etki'],
+  finasterid: ['finasterid', 'finasteride', 'propecia', 'post-finasterid', 'depresyon', 'cinsel'],
+  montelukast: ['montelukast', 'singulair', 'uyku', 'kabus', 'ajite', 'black box'],
+  kortikosteroid: ['kortikosteroid', 'prednizolon', 'deksametazon', 'steroid', 'mani', 'psikoz'],
+  dora: ['dora', 'daridorexant', 'suvorexant', 'lemborexant', 'oreksin', 'insomni'],
+  daridorexant: ['daridorexant', 'quviviq', 'dora', 'oreksin', 'uykusuzluk'],
+  suvorexant: ['suvorexant', 'belsomra', 'dora', 'oreksin', 'uykusuzluk'],
+  pnes: ['pnes', 'fonksiyonel nobet', 'fnd', 'konversiyon', 'psikojenik'],
+  tapering: ['tapering', 'deprescribing', 'ilac azaltma', 'kesilme', 'hyperbolic tapering'],
+  'hyperbolic tapering': ['hyperbolic tapering', 'maudsley deprescribing', 'ilac azaltma', 'kesilme'],
+  'clozapine monitoring': ['clozapine monitoring', 'klozapin anc', 'myocarditis', 'rems'],
+  'lithium toxicity': ['lithium toxicity', 'lityum toksisitesi', 'extrip', 'nefrojenik', 'tdm'],
+  'metabolik sendrom': ['metabolik sendrom', 'olanzapin', 'klozapin', 'homa-ir', 'hba1c'],
+  'erectile dysfunction': ['erectile dysfunction', 'erektil disfonksiyon', 'ssri cinsel', 'cinsellik']
 };
 
 /**
@@ -1355,6 +1371,216 @@ export const CORE_SEO_KEYWORD_CLUSTERS: KeywordCluster[] = [
       'What is the salience network in neuroscience and psychiatry?'
     ],
     relatedEntities: ['dmn', 'cen', 'neuroscience']
+  },
+  {
+    id: 'adverse-effects-atlas-tr',
+    category: 'MEDICATION_MONOGRAPH',
+    language: 'tr',
+    audience: 'both',
+    searchIntent: 'medication_information',
+    canonicalPath: '/ilaclarin-psikiyatrik-yan-etkileri',
+    primaryKeyword: 'psikiyatri dışı ilaçların psikiyatrik yan etkileri ve güvenlik kanıt atlası',
+    secondaryKeywords: [
+      'GLP-1 agonistleri depresyon ve intihar riski',
+      'finasterid ve izotretinoin psikiyatrik yan etkileri',
+      'montelukast kortikosteroid florokinolon ruhsal etkiler',
+      'ilaç kaynaklı mani psikoz ve anksiyete'
+    ],
+    abbreviations: ['GLP-1', 'FDA', 'EMA', 'FAERS'],
+    synonyms: ['ilaçların psikiyatrik yan etkileri', 'farmakovijilans ruhsal güvenlik atlası'],
+    naturalLanguageQuestions: [
+      'Hangi psikiyatri dışı ilaçlar depresyon, anksiyete veya mani yapabilir?'
+    ],
+    relatedEntities: ['semaglutid', 'izotretinoin', 'finasterid', 'montelukast', 'kortikosteroid']
+  },
+  {
+    id: 'adverse-effects-atlas-en',
+    category: 'MEDICATION_MONOGRAPH',
+    language: 'en',
+    audience: 'both',
+    searchIntent: 'medication_information',
+    canonicalPath: '/en/psychiatric-side-effects-of-medications',
+    primaryKeyword: 'psychiatric side effects of non-psychiatric medications evidence atlas',
+    secondaryKeywords: [
+      'GLP-1 receptor agonists depression suicidality pharmacovigilance',
+      'isotretinoin finasteride montelukast psychiatric safety',
+      'corticosteroid-induced mania psychosis depression',
+      'beta blockers statins fluoroquinolones neuropsychiatric risks'
+    ],
+    abbreviations: ['GLP-1', 'FDA', 'EMA', 'MHRA'],
+    synonyms: ['psychiatric adverse effects atlas', 'drug-induced depression anxiety mania'],
+    naturalLanguageQuestions: [
+      'Which non-psychiatric medications can cause depression, anxiety, insomnia, or mania?'
+    ],
+    relatedEntities: ['semaglutide', 'isotretinoin', 'finasteride', 'montelukast', 'corticosteroids']
+  },
+  {
+    id: 'sleep-dora-insomnia-tr',
+    category: 'CLINICAL_DISORDER',
+    language: 'tr',
+    audience: 'both',
+    searchIntent: 'physician_clinical_reference',
+    canonicalPath: '/klinik/tanilar/insomnia',
+    primaryKeyword: 'kronik insomni bozukluğu, BDT-İ ve DORA oreksin tedavileri',
+    secondaryKeywords: [
+      'kronik uykusuzluk DSM-5-TR tanı kriterleri',
+      'BDT-İ uyku kısıtlama ve uyaran kontrolü',
+      'daridorexant suvorexant lemborexant mekanizması',
+      'melatonin ve sirkadiyen ritim uyku bozuklukları'
+    ],
+    abbreviations: ['BDT-İ', 'CBT-I', 'DORA', 'DSM-5-TR'],
+    synonyms: ['kronik uykusuzluk tedavisi', 'insomni BDT-İ kılavuzu'],
+    naturalLanguageQuestions: [
+      'Kronik uykusuzlukta birinci basamak tedavi neden uyku ilacı değil BDT-İ dir?'
+    ],
+    relatedEntities: ['insomnia', 'daridorexant', 'melatonin']
+  },
+  {
+    id: 'sleep-dora-insomnia-en',
+    category: 'CLINICAL_DISORDER',
+    language: 'en',
+    audience: 'both',
+    searchIntent: 'physician_clinical_reference',
+    canonicalPath: '/en/clinical/disorders/insomnia',
+    primaryKeyword: 'chronic insomnia disorder CBT-I and DORA orexin treatments',
+    secondaryKeywords: [
+      'chronic insomnia DSM-5-TR ICD-11 diagnostic criteria',
+      'cognitive behavioral therapy for insomnia CBT-I protocol',
+      'dual orexin receptor antagonists daridorexant lemborexant suvorexant',
+      'circadian rhythm and hyperarousal differential diagnosis'
+    ],
+    abbreviations: ['CBT-I', 'DORA', 'DSM-5-TR', 'ICD-11'],
+    synonyms: ['chronic insomnia clinical guide', 'orexin antagonist sleep medications'],
+    naturalLanguageQuestions: [
+      'Why is CBT-I first-line treatment for chronic insomnia and when are DORAs considered?'
+    ],
+    relatedEntities: ['insomnia', 'daridorexant', 'suvorexant']
+  },
+  {
+    id: 'perinatal-psychiatry-tr',
+    category: 'SPECIAL_POPULATION',
+    language: 'tr',
+    audience: 'clinician',
+    searchIntent: 'physician_clinical_reference',
+    canonicalPath: '/klinik/ozel-alanlar/perinatal-pregnancy',
+    primaryKeyword: 'gebelik ve emzirme döneminde psikiyatri ve psikotrop güvenliği',
+    secondaryKeywords: [
+      'perinatal depresyon ve postpartum psikoz yönetimi',
+      'gebelikte SSRI lityum valproat risk analizi',
+      'emzirme döneminde psikotrop ilaç LactMed',
+      'zuranolon ve perinatal ruh sağlığı kılavuzları'
+    ],
+    abbreviations: ['EPDS', 'LactMed', 'NICE NG192'],
+    synonyms: ['perinatal psikiyatri rehberi', 'gebelikte antidepresan kullanımı'],
+    naturalLanguageQuestions: [
+      'Gebelik ve emzirme döneminde antidepresan ve duygudurum dengeleyici güvenliği nasıl değerlendirilir?'
+    ],
+    relatedEntities: ['epds', 'lithium', 'valproate', 'zuranolone']
+  },
+  {
+    id: 'perinatal-psychiatry-en',
+    category: 'SPECIAL_POPULATION',
+    language: 'en',
+    audience: 'clinician',
+    searchIntent: 'physician_clinical_reference',
+    canonicalPath: '/en/clinical/special-areas/perinatal-pregnancy',
+    primaryKeyword: 'perinatal psychiatry, pregnancy and lactation psychotropic safety',
+    secondaryKeywords: [
+      'perinatal depression and postpartum psychosis clinical management',
+      'SSRI lithium valproate pregnancy teratogenicity counseling',
+      'breastfeeding psychiatric medication LactMed RID',
+      'zuranolone postpartum depression clinical evidence'
+    ],
+    abbreviations: ['EPDS', 'LactMed', 'RID', 'NICE'],
+    synonyms: ['perinatal psychopharmacology guide', 'antidepressants in pregnancy and lactation'],
+    naturalLanguageQuestions: [
+      'How are SSRIs, lithium, and antipsychotics managed during pregnancy and breastfeeding?'
+    ],
+    relatedEntities: ['epds', 'lithium', 'valproate', 'zuranolone']
+  },
+  {
+    id: 'clozapine-lithium-tdm-tr',
+    category: 'CLINICAL_SCALE_CALCULATOR',
+    language: 'tr',
+    audience: 'clinician',
+    searchIntent: 'clinical_tool_usage',
+    canonicalPath: '/klinik/tablolar',
+    primaryKeyword: 'lityum ve klozapin terapötik ilaç izlemi (TDM) ve toksisite protokolleri',
+    secondaryKeywords: [
+      'klozapin ANC nötrofil ve miyokardit CRP troponin izlemi',
+      'lityum serum düzeyi eGFR tiroid paratiroid izlemi',
+      'antipsikotik klorpromazin eşdeğerlik ve QTc hesaplama',
+      'antidepresan geçiş ve hiperbolik azaltma tabloları'
+    ],
+    abbreviations: ['TDM', 'ANC', 'QTc', 'CrCl', 'EXTRIP'],
+    synonyms: ['klozapin izlem protokolü', 'lityum kan düzeyi izlemi'],
+    naturalLanguageQuestions: [
+      'Lityum ve klozapin tedavisinde zorunlu laboratuvar ve kardiyak izlem kuralları nelerdir?'
+    ],
+    relatedEntities: ['clozapine', 'lithium', 'qtc', 'crcl']
+  },
+  {
+    id: 'clozapine-lithium-tdm-en',
+    category: 'CLINICAL_SCALE_CALCULATOR',
+    language: 'en',
+    audience: 'clinician',
+    searchIntent: 'clinical_tool_usage',
+    canonicalPath: '/en/clinical/calculators',
+    primaryKeyword: 'lithium and clozapine therapeutic drug monitoring (TDM) and clinical safety matrices',
+    secondaryKeywords: [
+      'clozapine ANC neutrophil monitoring myocarditis troponin CRP',
+      'lithium 12-hour trough level renal eGFR EXTRIP dialysis criteria',
+      'antipsychotic chlorpromazine dose equivalence and QTc risk',
+      'antidepressant cross-tapering washout and MAOI safety tables'
+    ],
+    abbreviations: ['TDM', 'ANC', 'QTc', 'CrCl', 'EXTRIP'],
+    synonyms: ['clozapine monitoring matrix', 'lithium therapeutic drug monitoring table'],
+    naturalLanguageQuestions: [
+      'What are the baseline and ongoing lab monitoring protocols for clozapine and lithium?'
+    ],
+    relatedEntities: ['clozapine', 'lithium', 'qtc', 'crcl']
+  },
+  {
+    id: 'psychotherapy-modalities-en',
+    category: 'PSYCHOTHERAPY_APPROACH',
+    language: 'en',
+    audience: 'both',
+    searchIntent: 'patient_education',
+    canonicalPath: '/en/everyone/therapies',
+    primaryKeyword: 'evidence-based psychotherapy modalities CBT ERP DBT EMDR IPT ACT',
+    secondaryKeywords: [
+      'cognitive behavioral therapy CBT clinical indications',
+      'exposure and response prevention ERP for OCD',
+      'dialectical behavior therapy DBT borderline emotional regulation',
+      'EMDR trauma-focused psychotherapy and schema therapy'
+    ],
+    abbreviations: ['CBT', 'ERP', 'DBT', 'EMDR', 'ACT', 'IPT'],
+    synonyms: ['types of psychotherapy clinical guide', 'choosing evidence-based therapy'],
+    naturalLanguageQuestions: [
+      'How do CBT, ERP, DBT, EMDR, and psychodynamic psychotherapy differ clinically?'
+    ],
+    relatedEntities: ['cbt', 'erp', 'dbt', 'emdr']
+  },
+  {
+    id: 'psychotherapy-modalities-tr',
+    category: 'PSYCHOTHERAPY_APPROACH',
+    language: 'tr',
+    audience: 'both',
+    searchIntent: 'patient_education',
+    canonicalPath: '/bireysel/terapiler',
+    primaryKeyword: 'kanıta dayalı psikoterapi yöntemleri BDT ERP DBT EMDR şema terapi',
+    secondaryKeywords: [
+      'bilişsel davranışçı terapi BDT ve maruz bırakma ERP',
+      'diyalektik davranışçı terapi DBT ve kabul kararlılık ACT',
+      'EMDR travma terapisi ve kişilerarası terapi IPT',
+      'psikodinamik ve destekleyici psikoterapi endikasyonları'
+    ],
+    abbreviations: ['BDT', 'ERP', 'DBT', 'EMDR', 'ACT', 'IPT'],
+    synonyms: ['psikoterapi türleri rehberi', 'hangi psikoterapi yöntemi seçilir'],
+    naturalLanguageQuestions: [
+      'BDT, ERP, DBT, EMDR ve psikodinamik psikoterapi hangi durumlarda tercih edilir?'
+    ],
+    relatedEntities: ['bdt', 'erp', 'dbt', 'emdr']
   }
 ];
 
@@ -2128,5 +2354,168 @@ export const CONVERSATIONAL_QUERY_MAPPINGS: ConversationalQueryMapping[] = [
     clinicalCautionEn: 'Do not discontinue prescribed systemic medications abruptly; report new mood or behavioral changes to your physician.',
     canonicalTr: '/ilaclarin-psikiyatrik-yan-etkileri',
     canonicalEn: '/en/psychiatric-side-effects-of-medications'
+  },
+  {
+    id: 'conv-clozapine-monitoring',
+    language: 'en',
+    expressions: [
+      'clozapine blood test anc monitoring',
+      'clozapine myocarditis warning signs',
+      'klozapin kan tahlili anc izlemi',
+      'klozapin miyokardit belirtileri'
+    ],
+    targetPortal: 'professional',
+    targetSection: 'treatments',
+    targetId: 'clozapine',
+    titleTr: 'Klozapin Monografı — ANC, Miyokardit & Terapötik İzlem',
+    titleEn: 'Clozapine Clinical Monograph — ANC, Myocarditis & Monitoring',
+    subtitleTr: 'Tedaviye dirençli şizofrenide klozapin doz titrasyonu, ANC izlemi ve erken miyokardit taraması.',
+    subtitleEn: 'Clozapine titration, hematologic ANC monitoring, myocarditis surveillance, and CYP1A2 interactions.',
+    clinicalCautionTr: 'Ateş, taşikardi, göğüs ağrısı veya enfeksiyon belirtilerinde acil tıbbi değerlendirme gerekir.',
+    clinicalCautionEn: 'Fever, unexplained tachycardia, chest pain, or infection signs require urgent medical evaluation.',
+    canonicalTr: '/klinik/tedaviler/clozapine',
+    canonicalEn: '/en/clinical/medications/clozapine'
+  },
+  {
+    id: 'conv-lithium-safety',
+    language: 'en',
+    expressions: [
+      'lithium therapeutic blood level range',
+      'lithium toxicity symptoms dehydration',
+      'lityum kan düzeyi kaç olmalı',
+      'lityum zehirlenmesi belirtileri'
+    ],
+    targetPortal: 'professional',
+    targetSection: 'treatments',
+    targetId: 'lithium',
+    titleTr: 'Lityum Monografı — Terapötik Düzey, Böbrek & Toksisite İzlemi',
+    titleEn: 'Lithium Monograph — Serum Trough Levels, Renal & Toxicity Care',
+    subtitleTr: '12 saatlik çukur serum lityum hedefi, NSAİİ/diüretik etkileşimleri, eGFR/TSH ve toksisite belirtileri.',
+    subtitleEn: '12-hour trough targets, renal/thyroid monitoring, NSAID/ACEi interactions, and toxicity signs.',
+    clinicalCautionTr: 'Kaba tremor, ataksi, dizartri veya kusma gelişirse acil lityum düzeyi ve hekim başvurusu gerekir.',
+    clinicalCautionEn: 'Coarse tremor, ataxia, confusion, or persistent vomiting warrant urgent serum lithium evaluation.',
+    canonicalTr: '/klinik/tedaviler/lithium',
+    canonicalEn: '/en/clinical/medications/lithium'
+  },
+  {
+    id: 'conv-perinatal-ssri',
+    language: 'tr',
+    expressions: [
+      'gebelikte antidepresan kullanılır mı',
+      'emzirirken psikiyatri ilacı kullanımı',
+      'antidepressants during pregnancy safety',
+      'psychiatric medications while breastfeeding'
+    ],
+    targetPortal: 'professional',
+    targetSection: 'special_areas',
+    targetId: 'perinatal-pregnancy',
+    titleTr: 'Gebelik ve Emzirme Döneminde Psikofarmakoloji — Klinik Rehber',
+    titleEn: 'Perinatal Psychiatry — Medication Safety in Pregnancy & Lactation',
+    subtitleTr: 'Tedavisiz maternal hastalık riski ile SSRI, duygudurum dengeleyici ve antipsikotik kanıtlarının dengelenmesi.',
+    subtitleEn: 'Balancing untreated maternal illness risks with SSRI, mood stabilizer, and lactation safety data.',
+    clinicalCautionTr: 'Gebelik öğrenildiğinde psikiyatrik ilaçlar hekime danışmadan aniden kesilmemelidir.',
+    clinicalCautionEn: 'Do not abruptly discontinue psychiatric medication upon pregnancy discovery without consulting your physician.',
+    canonicalTr: '/klinik/ozel-alanlar/perinatal-pregnancy',
+    canonicalEn: '/en/clinical/special-areas/perinatal-pregnancy'
+  },
+  {
+    id: 'conv-insomnia-cbti',
+    language: 'en',
+    expressions: [
+      'what is cbti for insomnia',
+      'how to treat chronic insomnia without sleeping pills',
+      'uykusuzluk için bdt-i tedavisi',
+      'kronik insomni uyku ilacı olmadan tedavi'
+    ],
+    targetPortal: 'patient',
+    targetId: 'uykusuzluk',
+    titleTr: 'Kronik Uykusuzluk (İnsomni) & BDT-İ Tedavisi Rehberi',
+    titleEn: 'Chronic Insomnia & CBT-I Evidence-Based Guide',
+    subtitleTr: 'Uyaran kontrolü, uyku kısıtlama, sirkadiyen hijyen ve birinci basamak davranışsal insomni tedavisi.',
+    subtitleEn: 'Stimulus control, sleep restriction, sleep hygiene, and first-line cognitive-behavioral insomnia care.',
+    clinicalCautionTr: 'Horlama, nefes durması (apne) veya huzursuz bacak belirtilerinde uyku tıbbı incelemesi gerekir.',
+    clinicalCautionEn: 'Snoring, witnessed apneas, or restless legs require sleep-medicine medical evaluation.',
+    canonicalTr: '/bireysel/hastalik/uykusuzluk',
+    canonicalEn: '/en/everyone/condition/insomnia'
+  },
+  {
+    id: 'conv-catatonia-lorazepam',
+    language: 'en',
+    expressions: [
+      'what is catatonia lorazepam challenge',
+      'malignant catatonia emergency signs',
+      'katatoni nedir lorazepam testi',
+      'malign katatoni acil belirtileri'
+    ],
+    targetPortal: 'patient',
+    targetId: 'belirtiler/katatoni-nedir',
+    titleTr: 'Katatoni Nedir? — Belirtiler, Tıbbi Nedenler & Acil Yaklaşım',
+    titleEn: 'What Is Catatonia? — Motor Signs, Lorazepam & Medical Causes',
+    subtitleTr: 'Mutizm, stupor, balmumu esnekliği, tıbbi/otoimmün ayırıcılar ve acil tedavi yanıtı.',
+    subtitleEn: 'Stupor, mutism, waxy flexibility, autoimmune/medical rule-outs, and rapid benzodiazepine/ECT care.',
+    clinicalCautionTr: 'Ateş, otonom dengesizlik veya katı rijidite eşlik eden katatoni tıbbi acil durumdur.',
+    clinicalCautionEn: 'Catatonia with fever, autonomic instability, or rigidity is a medical emergency requiring urgent hospital care.',
+    canonicalTr: '/bireysel/belirtiler/katatoni-nedir',
+    canonicalEn: '/en/everyone/symptoms/what-is-catatonia'
+  },
+  {
+    id: 'conv-anhedonia-depression',
+    language: 'en',
+    expressions: [
+      'what is anhedonia in depression',
+      'unable to feel pleasure emotional numbness',
+      'anhedoni neden olur nasıl geçer',
+      'zevk alamama duygusal körelme'
+    ],
+    targetPortal: 'patient',
+    targetId: 'belirtiler/anhedoni-nedir',
+    titleTr: 'Anhedoni (Zevk Alamama) Nedir? — Klinik Anlam ve Ayırıcı Tanı',
+    titleEn: 'What Is Anhedonia? — Loss of Pleasure & Clinical Evaluation',
+    subtitleTr: 'Depresyon, tükenmişlik, negatif belirtiler ve ilaç yan etkilerinde anhedoninin klinik ayrımı.',
+    subtitleEn: 'Understanding motivational and consummatory anhedonia across mood disorders and medical rule-outs.',
+    clinicalCautionTr: 'Haftalarca süren zevk alamama ve işlev kaybı hekim değerlendirmesi gerektirir.',
+    clinicalCautionEn: 'Persistent inability to experience pleasure with functional decline warrants clinical assessment.',
+    canonicalTr: '/bireysel/belirtiler/anhedoni-nedir',
+    canonicalEn: '/en/everyone/symptoms/what-is-anhedonia'
+  },
+  {
+    id: 'conv-dpdr-derealization',
+    language: 'en',
+    expressions: [
+      'why does everything feel dreamlike unreal',
+      'depersonalization derealization panic stress',
+      'her şey rüya gibi geliyor gerçek değilmiş gibi',
+      'derealizasyon depersonalizasyon tehlikeli mi'
+    ],
+    targetPortal: 'patient',
+    targetId: 'belirtiler/derealizasyon-nedir',
+    titleTr: 'Derealizasyon & Depersonalizasyon Nedir? — Gerçeklik Testi ve Ayırıcı Tanı',
+    titleEn: 'Depersonalization & Derealization — Non-Psychotic Dissociation Guide',
+    subtitleTr: 'Panik atak, yoğun stres veya uykusuzluk sonrası yabancılaşma hissinin psikozdan klinik farkı.',
+    subtitleEn: 'Why feeling detached or dreamlike with intact insight differs from psychosis, plus medical rule-outs.',
+    clinicalCautionTr: 'Ani baş ağrısı, nöbet veya bilinç kaybı eşlik ediyorsa nörolojik inceleme gerekir.',
+    clinicalCautionEn: 'Sudden onset accompanied by aura, confusion, or seizure-like episodes requires neurological evaluation.',
+    canonicalTr: '/bireysel/belirtiler/derealizasyon-nedir',
+    canonicalEn: '/en/everyone/symptoms/what-is-derealization'
+  },
+  {
+    id: 'conv-tardive-dyskinesia',
+    language: 'en',
+    expressions: [
+      'what is tardive dyskinesia vmat2',
+      'involuntary tongue facial movements antipsychotic',
+      'tardiv diskinezi belirtileri tedavisi',
+      'istemsiz ağız yüz hareketleri ilaç yan etkisi'
+    ],
+    targetPortal: 'patient',
+    targetId: 'belirtiler/tardif-diskinezi',
+    titleTr: 'Tardif Diskinezi Nedir? — AIMS Tarama & VMAT2 Yaklaşımları',
+    titleEn: 'Tardive Dyskinesia — Clinical Features, AIMS & VMAT2 Management',
+    subtitleTr: 'Dopamin reseptör blokerlerine bağlı geç istemsiz hareketlerin erken tanınması ve yönetimi.',
+    subtitleEn: 'Early recognition of late-onset involuntary movements from dopamine blockers and evidence-based options.',
+    clinicalCautionTr: 'Antipsikotik ilacı hekiminize danışmadan aniden kesmeyiniz; ani kesme belirtileri artırabilir.',
+    clinicalCautionEn: 'Do not abruptly stop dopamine-blocking therapy; sudden cessation can worsen withdrawal dyskinesias.',
+    canonicalTr: '/bireysel/belirtiler/tardif-diskinezi',
+    canonicalEn: '/en/everyone/symptoms/tardive-dyskinesia'
   }
 ];

@@ -129,7 +129,7 @@ function tryFormatCore(clean: string, targetCeiling: number, hadEllipsis: boolea
     if (!hasAnyParenImbalance(clean)) {
       const terminated = /[.!?]$/.test(clean) ? clean : `${clean.replace(/[,:;.\-–—\s]+$/g, '')}.`;
       if (
-        terminated.length <= 165 &&
+        terminated.length <= targetCeiling &&
         !DANGLING_TR_RE.test(terminated) &&
         (VALID_EN_ON_PHRASAL_RE.test(terminated) || !DANGLING_EN_RE.test(terminated))
       ) {
@@ -196,7 +196,7 @@ function tryFormatCore(clean: string, targetCeiling: number, hadEllipsis: boolea
   }
 
   // 3. Word-boundary slice with parenthesis safety & dangling-word stripping
-  let sliced = clean.slice(0, Math.min(targetCeiling - 1, 162));
+  let sliced = clean.slice(0, Math.min(targetCeiling - 1, 236));
   const lastSpace = sliced.lastIndexOf(' ');
   if (lastSpace > Math.floor(sliced.length * 0.5)) {
     sliced = sliced.slice(0, lastSpace);
@@ -214,7 +214,7 @@ function tryFormatCore(clean: string, targetCeiling: number, hadEllipsis: boolea
   return /[.!?]$/.test(sliced) ? sliced : `${sliced}.`;
 }
 
-export function formatCleanMetaDescription(text: string, maxLength = 162): string {
+export function formatCleanMetaDescription(text: string, maxLength = 225): string {
   const rawStr = String(text || '');
   const clean = rawStr
     .replace(/\s+/g, ' ')
@@ -222,7 +222,7 @@ export function formatCleanMetaDescription(text: string, maxLength = 162): strin
     .trim();
   if (!clean) return '';
 
-  const targetCeiling = Math.min(165, Math.max(maxLength, 155));
+  const targetCeiling = Math.min(240, Math.max(maxLength, 160));
   const hadEllipsis = /(?:…|\.\.\.)\s*$/.test(rawStr.trim());
 
   let result = tryFormatCore(clean, targetCeiling, hadEllipsis);
@@ -246,6 +246,9 @@ export function formatCleanMetaDescription(text: string, maxLength = 162): strin
   return result;
 }
 
+const GENERIC_BOILERPLATE_META_RE =
+  /(?::\s*clinical definition,\s*differential features(?:,\s*medical rule-outs)?\s+and\s+(?:psychiatric\s+)?evaluation\.|:\s*psikiyatri terminolojisi,\s*klinik anlamı ve ayırıcı değerlendirme\.|:\s*klinik nöropsikiyatri değerlendirmesi,\s*ayırıcı tanı ve tanısal yaklaşım\.)$/i;
+
 export function auditMetaDescriptionQuality(
   desc: string,
   lang: 'tr' | 'en'
@@ -253,10 +256,11 @@ export function auditMetaDescriptionQuality(
   const trimmed = String(desc || '').trim();
   const issues: string[] = [];
   if (trimmed.length < 60) issues.push(`TOO_SHORT:${trimmed.length}`);
-  if (trimmed.length > 165) issues.push(`TOO_LONG:${trimmed.length}`);
+  if (trimmed.length > 245) issues.push(`TOO_LONG:${trimmed.length}`);
   if (!/[.!?]$/.test(trimmed)) issues.push('NO_TERMINAL_PUNCTUATION');
   if (/(?:…|\.\.\.)\s*$/.test(trimmed)) issues.push('TRAILING_ELLIPSIS');
   if (hasAnyParenImbalance(trimmed)) issues.push('UNBALANCED_PARENS');
+  if (GENERIC_BOILERPLATE_META_RE.test(trimmed)) issues.push('GENERIC_BOILERPLATE');
   if (lang === 'en') {
     if (!VALID_EN_ON_PHRASAL_RE.test(trimmed) && DANGLING_EN_RE.test(trimmed)) {
       issues.push('DANGLING_WORD');

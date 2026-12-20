@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 
 export interface SeoLastmodManifestEntry {
   hash: string;
+  clinicalHash?: string;
   lastmod?: string;
 }
 
@@ -35,6 +36,23 @@ export function isValidPastOrPresentIsoDate(dateStr: unknown, todayIso: string):
   return parsed.toISOString().slice(0, 10) === dateStr;
 }
 
+export function computeClinicalContentHash(route: HashableSeoRoute): string {
+  const payload = JSON.stringify({
+    h1: route.h1,
+    lead: route.lead,
+    bullets: route.bullets,
+    summaryMeta: route.summaryMeta,
+    editorialNote: route.editorialNote,
+    warnings: route.warnings,
+    sections: route.sections,
+    tables: route.tables,
+    citations: route.citations,
+    noIndex: Boolean(route.noIndex),
+    canonicalUrl: route.canonicalUrl
+  });
+  return crypto.createHash('sha256').update(payload).digest('hex');
+}
+
 export function computeRouteContentHash(route: HashableSeoRoute): string {
   const payload = JSON.stringify({
     title: route.title,
@@ -58,41 +76,66 @@ export function computeRouteContentHash(route: HashableSeoRoute): string {
 export function reconcileSeoLastmodManifest(params: {
   currentRoutes: HashableSeoRoute[];
   existingManifest?: SeoLastmodManifest;
+  baselineManifest?: SeoLastmodManifest;
   todayIso: string;
 }): {
   manifest: SeoLastmodManifest;
-  stats: { preservedDated: number; updatedToday: number; omittedUndated: number; scrubbedInvalid: number };
+  stats: {
+    preservedDated: number;
+    updatedToday: number;
+    omittedUndated: number;
+    scrubbedInvalid: number;
+    restoredBaseline: number;
+    clinicalUnchangedMetaUpdated: number;
+  };
 } {
-  const { currentRoutes, existingManifest = {}, todayIso } = params;
+  const { currentRoutes, existingManifest = {}, baselineManifest = {}, todayIso } = params;
   const isManifestRecovery = Object.keys(existingManifest).length === 0;
   const nextManifest: SeoLastmodManifest = {};
   let preservedDated = 0;
   let updatedToday = 0;
   let omittedUndated = 0;
   let scrubbedInvalid = 0;
+  let restoredBaseline = 0;
+  let clinicalUnchangedMetaUpdated = 0;
 
   for (const route of currentRoutes) {
     if (route.noIndex) continue;
     const hash = computeRouteContentHash(route);
+    const clinicalHash = computeClinicalContentHash(route);
     const prev = existingManifest[route.path];
+    const base = baselineManifest[route.path];
 
     if (prev) {
       if (prev.hash === hash) {
         if (prev.lastmod !== undefined) {
           if (isValidPastOrPresentIsoDate(prev.lastmod, todayIso)) {
-            nextManifest[route.path] = { hash, lastmod: prev.lastmod };
+            nextManifest[route.path] = { hash, clinicalHash, lastmod: prev.lastmod };
             preservedDated++;
           } else {
-            nextManifest[route.path] = { hash };
+            nextManifest[route.path] = { hash, clinicalHash };
             scrubbedInvalid++;
             omittedUndated++;
           }
         } else {
-          nextManifest[route.path] = { hash };
+          nextManifest[route.path] = { hash, clinicalHash };
           omittedUndated++;
         }
+      } else if (base && base.hash === hash) {
+        if (base.lastmod !== undefined && isValidPastOrPresentIsoDate(base.lastmod, todayIso)) {
+          nextManifest[route.path] = { hash, clinicalHash, lastmod: base.lastmod };
+          preservedDated++;
+          restoredBaseline++;
+        } else {
+          nextManifest[route.path] = { hash, clinicalHash };
+          omittedUndated++;
+          restoredBaseline++;
+        }
       } else {
-        nextManifest[route.path] = { hash, lastmod: todayIso };
+        if (prev.clinicalHash && prev.clinicalHash === clinicalHash) {
+          clinicalUnchangedMetaUpdated++;
+        }
+        nextManifest[route.path] = { hash, clinicalHash, lastmod: todayIso };
         updatedToday++;
       }
       continue;
@@ -100,18 +143,25 @@ export function reconcileSeoLastmodManifest(params: {
 
     if (isManifestRecovery) {
       // Safe recovery when no manifest exists: record content hash without fabricating a bulk lastmod date.
-      nextManifest[route.path] = { hash };
+      nextManifest[route.path] = { hash, clinicalHash };
       omittedUndated++;
       continue;
     }
 
     // Newly added route added to an already-tracked manifest
-    nextManifest[route.path] = { hash, lastmod: todayIso };
+    nextManifest[route.path] = { hash, clinicalHash, lastmod: todayIso };
     updatedToday++;
   }
 
   return {
     manifest: nextManifest,
-    stats: { preservedDated, updatedToday, omittedUndated, scrubbedInvalid }
+    stats: {
+      preservedDated,
+      updatedToday,
+      omittedUndated,
+      scrubbedInvalid,
+      restoredBaseline,
+      clinicalUnchangedMetaUpdated
+    }
   };
 }

@@ -335,11 +335,11 @@ function getCanonicalWebAppNode(lang: AppLanguage) {
   };
 }
 
-function sliceAtWordBoundary(text: string, maxLength = 162): string {
+function sliceAtWordBoundary(text: string, maxLength = 225): string {
   return formatCleanMetaDescription(text, maxLength);
 }
 
-function hasNaturalBoundaryWithinLimit(text: string, limit = 165): boolean {
+function hasNaturalBoundaryWithinLimit(text: string, limit = 235): boolean {
   const clean = String(text || '')
     .replace(/\s+/g, ' ')
     .replace(/(?:…|\.\.\.)+\s*$/g, '')
@@ -367,12 +367,26 @@ function hasNaturalBoundaryWithinLimit(text: string, limit = 165): boolean {
   return false;
 }
 
-function pickCleanMetaDesc(primaryText: string, completeFallback: string, maxLength = 162): string {
+function pickCleanMetaDesc(primaryText: string, completeFallback: string, maxLength = 225): string {
   const clean = String(primaryText || '').replace(/\s+/g, ' ').trim();
-  if (clean && hasNaturalBoundaryWithinLimit(clean, Math.min(165, Math.max(maxLength, 160)))) {
-    const formatted = formatCleanMetaDescription(clean, maxLength);
-    if (formatted.length >= 60 && formatted.length <= 165) {
+  const boundaryLimit = Math.min(240, Math.max(maxLength, 220));
+  if (clean && hasNaturalBoundaryWithinLimit(clean, boundaryLimit)) {
+    const formatted = formatCleanMetaDescription(clean, Math.max(maxLength, 225));
+    if (formatted.length >= 60 && formatted.length <= 240) {
       return formatted;
+    }
+  }
+  if (clean && /\([^)]+\)/.test(clean)) {
+    const noParens = clean
+      .replace(/\s*\([^)]*\)\s*/g, ' ')
+      .replace(/\s+([,.;:!?])/g, '$1')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (noParens && hasNaturalBoundaryWithinLimit(noParens, boundaryLimit)) {
+      const formatted = formatCleanMetaDescription(noParens, Math.max(maxLength, 225));
+      if (formatted.length >= 60 && formatted.length <= 240) {
+        return formatted;
+      }
     }
   }
   return formatCleanMetaDescription(completeFallback, maxLength);
@@ -838,7 +852,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
   ): SeoMetadata => {
     const title = normalizeBrandSuffix(titleRaw);
     const cleanDescription =
-      route.portal === 'home' ? description : formatCleanMetaDescription(description, 165);
+      route.portal === 'home' ? description : formatCleanMetaDescription(description, 225);
     const breadcrumbs = buildBreadcrumbs(route, crumbLabel, canonicalUrl);
     const effectiveNoIndex = overrideNoIndex ?? noIndex;
     const verifiedDateModified = effectiveNoIndex
@@ -1069,10 +1083,13 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
         const citations = art.referenceIds
           .map((id) => ADVERSE_EFFECTS_BIBLIOGRAPHY_ALL[id]?.title)
           .filter((t): t is string => Boolean(t));
-        const descCandidate = /(?:…|\.\.\.)\s*$/.test(art.metaDescriptionTR) ? art.directAnswerTR : art.metaDescriptionTR;
+        const descCandidate =
+          /(?:…|\.\.\.)\s*$/.test(art.metaDescriptionTR) || art.directAnswerTR.length <= 225
+            ? art.directAnswerTR
+            : art.metaDescriptionTR;
         return finalize(
           art.metaTitleTR,
-          pickCleanMetaDesc(descCandidate, `${art.titleTR}: kanıta dayalı psikiyatrik yan etki profili ve klinik güvenlik özeti.`),
+          pickCleanMetaDesc(descCandidate, `${art.titleTR}: kanıta dayalı psikiyatrik yan etki profili ve klinik güvenlik özeti.`, 225),
           'article',
           art.titleTR,
           [],
@@ -1120,7 +1137,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
         `${entry.name.tr} (${entry.clinicalStatus.tr}) — Merak | TRPsikiyatri`,
         pickCleanMetaDesc(
           entry.definition.tr,
-          `${entry.name.tr} (${cat?.tr || 'Merak'}): fenomenolojik tanım, klinik sınırlar ve kaynak bağlantılı analiz.`
+          `${entry.name.tr} (${cat?.tr || 'Merak'}): ${entry.definition.tr}`
         ),
         'article',
         entry.name.tr,
@@ -1191,8 +1208,9 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       return finalize(
         titleText,
         pickCleanMetaDesc(
-          `${matchedPhen.nameTr} (${cat.nameTr}): ${summary.framingBody}`,
-          `${matchedPhen.nameTr} (${cat.nameTr}): Psychopedia Phenomena dizini kapsamında kavramsal kapsam ve ayırıcı notlar.`
+          summary.summaryParagraphs[0],
+          `${matchedPhen.nameTr} (${cat.nameTr}): ${summary.summaryParagraphs[0]}`,
+          225
         ),
         'article',
         matchedPhen.nameTr,
@@ -1329,7 +1347,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       if (topic) {
         return finalize(
           `${topic.titleTr} — Nöropsikiyatri | TRPsikiyatri`,
-          pickCleanMetaDesc(topic.summaryTr, `${topic.titleTr}: klinik nöropsikiyatri değerlendirmesi, ayırıcı tanı ve tanısal yaklaşım.`),
+          pickCleanMetaDesc(topic.summaryTr, `${topic.titleTr}: ${topic.subtitleTr.replace(/\.+$/, '')}.`),
           'article',
           topic.titleTr,
           [],
@@ -1546,7 +1564,10 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
           normalizeBrandSuffix(meta.seoTitleTr),
           pickCleanMetaDesc(
             meta.seoDescriptionTr || meta.shortAnswerTr,
-            `${meta.labelTr}: psikiyatri terminolojisi, klinik anlamı ve ayırıcı değerlendirme.`
+            pickCleanMetaDesc(
+              meta.shortAnswerTr || '',
+              `${meta.medicalTermTr || meta.labelTr} (${meta.englishTerm}): klinik belirtiler, ayırıcı değerlendirme ve psikiyatrik yaklaşım.`
+            )
           ),
           'article',
           meta.labelTr,
@@ -1799,7 +1820,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     if (numId && PSYCHODYNAMIC_TITLES[numId]) {
       const insight = PSYCHODYNAMIC_TITLES[numId];
       const withAttribution = `${insight.summary} Dr. Mehmet Doğuş Sönmez psikodinamik psikiyatri içgörüleri.`;
-      const desc = withAttribution.length <= 162 ? withAttribution : pickCleanMetaDesc(insight.summary, `${insight.title} (${insight.concept}): psikodinamik psikiyatri okumaları.`);
+      const desc = withAttribution.length <= 225 ? withAttribution : pickCleanMetaDesc(insight.summary, `${insight.title} (${insight.concept}): psikodinamik psikiyatri okumaları.`);
       return finalize(
         `#${numId} ${insight.title} (${insight.concept}) | TRPsikiyatri`,
         desc,
@@ -1904,7 +1925,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
           }));
         const trDisorderFallbackWithCat = `${disorder.name} (${disorder.category}): DSM-5-TR/ICD-11 tanı ölçütleri, ayırıcı tanı ve kanıta dayalı tedavi rehberi.`;
         const trDisorderFallback =
-          trDisorderFallbackWithCat.length <= 162
+          trDisorderFallbackWithCat.length <= 225
             ? trDisorderFallbackWithCat
             : `${disorder.name}: DSM-5-TR ve ICD-11 tanı ölçütleri, ayırıcı tanı ve klinik tedavi yaklaşımları.`;
         return finalize(
@@ -1965,7 +1986,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
           `${med.genericName}: psikofarmakoloji endikasyonları, dozaj, CYP450 etkileşimleri ve klinik izlem monografı.`
         ].filter(Boolean);
         const chosenMedDesc =
-          medDescCandidates.find((c) => c.length <= 162) || medDescCandidates[medDescCandidates.length - 1];
+          medDescCandidates.find((c) => c.length <= 220) || medDescCandidates[medDescCandidates.length - 1];
         return finalize(
           `${med.genericName} (${med.drugClass}) Dozaj, CYP450 & Monograf | TRPsikiyatri`,
           chosenMedDesc,
@@ -2278,10 +2299,13 @@ function getEnglishSeoMetadata(
         const citations = art.referenceIds
           .map((id) => ADVERSE_EFFECTS_BIBLIOGRAPHY_ALL[id]?.title)
           .filter((t): t is string => Boolean(t));
-        const descCandidate = /(?:…|\.\.\.)\s*$/.test(art.metaDescriptionEN) ? art.directAnswerEN : art.metaDescriptionEN;
+        const descCandidate =
+          /(?:…|\.\.\.)\s*$/.test(art.metaDescriptionEN) || art.directAnswerEN.length <= 225
+            ? art.directAnswerEN
+            : art.metaDescriptionEN;
         return finalize(
           art.metaTitleEN,
-          pickCleanMetaDesc(descCandidate, `${art.titleEN}: outcome-specific psychiatric safety evidence and monitoring review.`),
+          pickCleanMetaDesc(descCandidate, `${art.titleEN}: outcome-specific psychiatric safety evidence and monitoring review.`, 225),
           'article',
           art.titleEN,
           [],
@@ -2329,7 +2353,7 @@ function getEnglishSeoMetadata(
         `${entry.name.en} (${entry.clinicalStatus.en}) — Curiosity Lab | TRPsikiyatri`,
         pickCleanMetaDesc(
           entry.definition.en,
-          `${entry.name.en} (${cat?.en || 'Curiosity Lab'}): phenomenological definition, clinical boundaries and source-linked analysis.`
+          `${entry.name.en} (${cat?.en || 'Curiosity Lab'}): ${entry.definition.en}`
         ),
         'article',
         entry.name.en,
@@ -2396,8 +2420,9 @@ function getEnglishSeoMetadata(
       return finalize(
         `${matchedPhen.nameEn} — Phenomena | TRPsych Labs`,
         pickCleanMetaDesc(
-          `${matchedPhen.nameEn} (${cat.nameEn}): ${summary.framingBody}`,
-          `${matchedPhen.nameEn} (${cat.nameEn}): Psychopedia Phenomena concept overview and clinical differential framing.`
+          summary.summaryParagraphs[0],
+          `${matchedPhen.nameEn} (${cat.nameEn}): ${summary.summaryParagraphs[0]}`,
+          225
         ),
         'article',
         matchedPhen.nameEn,
@@ -2534,7 +2559,7 @@ function getEnglishSeoMetadata(
       if (topic) {
         return finalize(
           `${topic.titleEn} — Neuropsychiatry | TRPsikiyatri`,
-          pickCleanMetaDesc(topic.summaryEn, `${topic.titleEn}: clinical neuropsychiatry evaluation, differential diagnosis and diagnostic workup.`),
+          pickCleanMetaDesc(topic.summaryEn, `${topic.titleEn}: ${topic.subtitleEn.replace(/\.+$/, '')}.`),
           'article',
           topic.titleEn,
           [],
@@ -2878,9 +2903,10 @@ function getEnglishSeoMetadata(
             '@type': 'DDxElement',
             diagnosis: { '@type': 'MedicalCondition', name: ddx.condition }
           }));
+        const enClinicalDesc = pickCleanMetaDesc(localized.summary, enDisorder.desc, 225);
         return finalize(
           enDisorder.title,
-          enDisorder.desc,
+          enClinicalDesc,
           'article',
           enName,
           [
@@ -2888,7 +2914,7 @@ function getEnglishSeoMetadata(
               '@type': 'MedicalCondition',
               name: enName,
               ...(disorder.name !== enName ? { alternateName: disorder.name } : {}),
-              description: enDisorder.desc,
+              description: enClinicalDesc,
               ...(medicalCodes.length === 1
                 ? { code: medicalCodes[0] }
                 : medicalCodes.length > 1
@@ -2959,7 +2985,7 @@ function getEnglishSeoMetadata(
       if (em) {
         return finalize(
           `${em.title} | Emergency Psychiatry | TRPsikiyatri`,
-          formatCleanMetaDescription(em.desc, 160),
+          formatCleanMetaDescription(em.desc, 225),
           'article',
           em.title,
           [],

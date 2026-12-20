@@ -178,6 +178,6 @@ test('Bilingual RSS feeds, IndexNow key/dry-run config, and /reports public acce
 
   const htaccess = fs.readFileSync(path.resolve(ROOT, 'public/.htaccess'), 'utf-8');
   const serverTs = fs.readFileSync(path.resolve(ROOT, 'server.ts'), 'utf-8');
-  assert.ok(htaccess.includes('reports)/ - [F,L,NC]'));
-  assert.ok(serverTs.includes('^\\/reports(?:\\/|$)'));
+  assert.match(htaccess, /RewriteRule\s+\^\([^)]*\breports\b[^)]*\)\/\s+-\s+\[F,L,NC\]/);
+  assert.ok(serverTs.includes('^\\/(?:reports|editorial-archive)(?:\\/|$)') || serverTs.includes('^\\/reports(?:\\/|$)'));
 });

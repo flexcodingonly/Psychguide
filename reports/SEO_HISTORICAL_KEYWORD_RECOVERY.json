@@ -1,0 +1,396 @@
+{
+  "generatedAt": "2026-12-20T17:34:48.431Z",
+  "engine": "TRPsych Labs SEO Recovery & Expansion Engine 6.0",
+  "commitsCompared": {
+    "preEngine5Baseline": "96b3afa1f64df56ba2deee02e5efaf291692e711",
+    "engine5Head": "ea7251c653f041d5c514a9125cbeb78778c47462",
+    "engine6Current": "workspace-head"
+  },
+  "metricsComparison": {
+    "preEngine5_96b3afa": {
+      "entityRecords": 3622,
+      "uniqueMappedQueries": 42759,
+      "coverageTr": 21055,
+      "coverageEn": 21704,
+      "coreStrategicClusters": 42,
+      "conversationalQueryGroups": 39,
+      "internalSearchSynonymKeys": 94
+    },
+    "engine5_ea7251c": {
+      "entityRecords": 3622,
+      "uniqueMappedQueries": 43861,
+      "coverageTr": 21286,
+      "coverageEn": 22575,
+      "coreStrategicClusters": 50,
+      "conversationalQueryGroups": 44,
+      "internalSearchSynonymKeys": 105
+    },
+    "engine6_recovered": {
+      "entityRecords": 3622,
+      "uniqueMappedQueries": 47818,
+      "distinctSearchIntents": 45065,
+      "coverageTr": 23073,
+      "coverageEn": 24745,
+      "coverageEnGbVariants": 1120,
+      "coreStrategicClusters": 60,
+      "conversationalQueryGroups": 52,
+      "internalSearchSynonymKeys": 121,
+      "editorialPendingReviewCount": 298
+    }
+  },
+  "archiveInventorySummary": {
+    "uniqueHistoricalEntityCount": 3623,
+    "uniqueHistoricalRawExpressionsAllCommits": 39879,
+    "uniqueHistoricalRawExpressions96b3afa": 38350,
+    "totalHistoricalTuples": 51357,
+    "byClassification": {
+      "valid_clinical_search_term": 44995,
+      "valid_medical_abbreviation": 878,
+      "valid_alternative_language_expression": 2146,
+      "valid_long_tail_phrase": 967,
+      "malformed_expression": 144,
+      "valid_typing_or_spelling_variant": 1457,
+      "unsupported_or_misleading_expression": 770
+    },
+    "byCurrentStatus": {
+      "restored_to_active": 3631,
+      "active_in_registry": 40549,
+      "preserved_cross_language": 4818,
+      "archived_duplicate_normalized": 597,
+      "retained_internal_search": 186,
+      "malformed_replaced_in_active": 663,
+      "superseded_by_clinical_update": 143,
+      "excluded_pending_or_non_seo": 770
+    }
+  },
+  "restoredByEntityPrefix": {
+    "disorder": 582,
+    "med": 1292,
+    "scale": 77,
+    "az": 1012,
+    "mse": 6,
+    "calc": 4,
+    "ix": 24,
+    "cyp": 1,
+    "cmp": 24,
+    "guideline": 35,
+    "official": 67,
+    "se": 10,
+    "nmod": 21,
+    "exp": 17,
+    "patient": 141,
+    "ref": 6,
+    "hub": 1,
+    "ebm": 1,
+    "neuropsych": 226,
+    "medpsych": 84
+  },
+  "sampleRestoredTurkishKeywords": [
+    {
+      "entityId": "disorder-tr-mdd",
+      "field": "primaryKeyword",
+      "expression": "major depresif bozukluk (mdb) tanı kriterleri"
+    },
+    {
+      "entityId": "disorder-tr-mdd",
+      "field": "secondaryKeywords",
+      "expression": "Major Depresif Bozukluk (MDB) tedavisi"
+    },
+    {
+      "entityId": "disorder-tr-mdd",
+      "field": "secondaryKeywords",
+      "expression": "Major Depresif Bozukluk (MDB) DSM-5-TR"
+    },
+    {
+      "entityId": "disorder-tr-mdd",
+      "field": "synonyms",
+      "expression": "Duygudurum Bozuklukları"
+    },
+    {
+      "entityId": "disorder-tr-bipolar",
+      "field": "primaryKeyword",
+      "expression": "bipolar i ve ii bozukluk tanı kriterleri"
+    },
+    {
+      "entityId": "disorder-tr-bipolar",
+      "field": "synonyms",
+      "expression": "Duygudurum Bozuklukları"
+    },
+    {
+      "entityId": "disorder-tr-schizophrenia",
+      "field": "primaryKeyword",
+      "expression": "şizofreni ve psikotik bozukluklar tanı kriterleri"
+    },
+    {
+      "entityId": "disorder-tr-schizophrenia",
+      "field": "synonyms",
+      "expression": "Psikotik Bozukluklar"
+    },
+    {
+      "entityId": "disorder-tr-gad",
+      "field": "primaryKeyword",
+      "expression": "yaygın anksiyete bozukluğu (yab) tanı kriterleri"
+    },
+    {
+      "entityId": "disorder-tr-gad",
+      "field": "secondaryKeywords",
+      "expression": "Yaygın Anksiyete Bozukluğu (YAB) tedavisi"
+    },
+    {
+      "entityId": "disorder-tr-gad",
+      "field": "secondaryKeywords",
+      "expression": "Yaygın Anksiyete Bozukluğu (YAB) DSM-5-TR"
+    },
+    {
+      "entityId": "disorder-tr-gad",
+      "field": "synonyms",
+      "expression": "Anksiyete Bozuklukları"
+    },
+    {
+      "entityId": "disorder-tr-panic",
+      "field": "primaryKeyword",
+      "expression": "panik bozukluk ve agorafobi tanı kriterleri"
+    },
+    {
+      "entityId": "disorder-tr-panic",
+      "field": "synonyms",
+      "expression": "Anksiyete Bozuklukları"
+    },
+    {
+      "entityId": "disorder-tr-ocd",
+      "field": "primaryKeyword",
+      "expression": "obsesif kompulsif bozukluk (okb) tanı kriterleri"
+    },
+    {
+      "entityId": "disorder-tr-ocd",
+      "field": "secondaryKeywords",
+      "expression": "Obsesif Kompulsif Bozukluk (OKB) tedavisi"
+    },
+    {
+      "entityId": "disorder-tr-ocd",
+      "field": "secondaryKeywords",
+      "expression": "Obsesif Kompulsif Bozukluk (OKB) DSM-5-TR"
+    },
+    {
+      "entityId": "disorder-tr-ocd",
+      "field": "synonyms",
+      "expression": "Obsesif-Kompulsif ve İlişkili Bozukluklar"
+    },
+    {
+      "entityId": "disorder-tr-ptsd",
+      "field": "primaryKeyword",
+      "expression": "travma sonrası stres bozukluğu (tssb) tanı kriterleri"
+    },
+    {
+      "entityId": "disorder-tr-ptsd",
+      "field": "secondaryKeywords",
+      "expression": "Travma Sonrası Stres Bozukluğu (TSSB) tedavisi"
+    },
+    {
+      "entityId": "disorder-tr-ptsd",
+      "field": "secondaryKeywords",
+      "expression": "Travma Sonrası Stres Bozukluğu (TSSB) DSM-5-TR"
+    },
+    {
+      "entityId": "disorder-tr-ptsd",
+      "field": "synonyms",
+      "expression": "Travma ve Stresörle İlişkili Bozukluklar"
+    },
+    {
+      "entityId": "disorder-tr-adhd",
+      "field": "primaryKeyword",
+      "expression": "erişkin dikkat eksikliği ve hiperaktivite bozukluğu (dehb) tanı kriterleri"
+    },
+    {
+      "entityId": "disorder-tr-adhd",
+      "field": "secondaryKeywords",
+      "expression": "Erişkin Dikkat Eksikliği ve Hiperaktivite Bozukluğu (DEHB) tedavisi"
+    },
+    {
+      "entityId": "disorder-tr-adhd",
+      "field": "secondaryKeywords",
+      "expression": "Erişkin Dikkat Eksikliği ve Hiperaktivite Bozukluğu (DEHB) DSM-5-TR"
+    },
+    {
+      "entityId": "disorder-tr-adhd",
+      "field": "synonyms",
+      "expression": "Nörogelişimsel Bozukluklar"
+    },
+    {
+      "entityId": "disorder-tr-borderline",
+      "field": "primaryKeyword",
+      "expression": "sınırda (borderline) kişilik bozukluğu tanı kriterleri"
+    },
+    {
+      "entityId": "disorder-tr-borderline",
+      "field": "secondaryKeywords",
+      "expression": "Sınırda (Borderline) Kişilik Bozukluğu tedavisi"
+    },
+    {
+      "entityId": "disorder-tr-borderline",
+      "field": "secondaryKeywords",
+      "expression": "Sınırda (Borderline) Kişilik Bozukluğu DSM-5-TR"
+    },
+    {
+      "entityId": "disorder-tr-borderline",
+      "field": "synonyms",
+      "expression": "Kişilik Bozuklukları (Küme B)"
+    }
+  ],
+  "sampleRestoredEnglishKeywords": [
+    {
+      "entityId": "disorder-en-mdd",
+      "field": "primaryKeyword",
+      "expression": "major depressive disorder (mdd) DSM-5-TR criteria"
+    },
+    {
+      "entityId": "disorder-en-mdd",
+      "field": "secondaryKeywords",
+      "expression": "Major Depressive Disorder (MDD) treatment guidelines"
+    },
+    {
+      "entityId": "disorder-en-mdd",
+      "field": "synonyms",
+      "expression": "Mood Disorders"
+    },
+    {
+      "entityId": "disorder-en-bipolar",
+      "field": "primaryKeyword",
+      "expression": "bipolar i & ii disorders DSM-5-TR criteria"
+    },
+    {
+      "entityId": "disorder-en-bipolar",
+      "field": "synonyms",
+      "expression": "Mood Disorders"
+    },
+    {
+      "entityId": "disorder-en-schizophrenia",
+      "field": "primaryKeyword",
+      "expression": "schizophrenia & psychotic disorders DSM-5-TR criteria"
+    },
+    {
+      "entityId": "disorder-en-schizophrenia",
+      "field": "synonyms",
+      "expression": "Psychotic Spectrum"
+    },
+    {
+      "entityId": "disorder-en-gad",
+      "field": "primaryKeyword",
+      "expression": "generalized anxiety disorder (gad) DSM-5-TR criteria"
+    },
+    {
+      "entityId": "disorder-en-gad",
+      "field": "secondaryKeywords",
+      "expression": "Generalized Anxiety Disorder (GAD) treatment guidelines"
+    },
+    {
+      "entityId": "disorder-en-gad",
+      "field": "synonyms",
+      "expression": "Anxiety Disorders"
+    },
+    {
+      "entityId": "disorder-en-panic",
+      "field": "primaryKeyword",
+      "expression": "panic disorder & agoraphobia DSM-5-TR criteria"
+    },
+    {
+      "entityId": "disorder-en-panic",
+      "field": "synonyms",
+      "expression": "Anxiety Disorders"
+    },
+    {
+      "entityId": "disorder-en-ocd",
+      "field": "primaryKeyword",
+      "expression": "obsessive-compulsive disorder (ocd) DSM-5-TR criteria"
+    },
+    {
+      "entityId": "disorder-en-ocd",
+      "field": "secondaryKeywords",
+      "expression": "Obsessive-Compulsive Disorder (OCD) treatment guidelines"
+    },
+    {
+      "entityId": "disorder-en-ocd",
+      "field": "synonyms",
+      "expression": "OCD & Related"
+    },
+    {
+      "entityId": "disorder-en-ptsd",
+      "field": "primaryKeyword",
+      "expression": "post-traumatic stress disorder (ptsd) DSM-5-TR criteria"
+    },
+    {
+      "entityId": "disorder-en-ptsd",
+      "field": "secondaryKeywords",
+      "expression": "Post-Traumatic Stress Disorder (PTSD) treatment guidelines"
+    },
+    {
+      "entityId": "disorder-en-ptsd",
+      "field": "synonyms",
+      "expression": "Trauma & Stressor"
+    },
+    {
+      "entityId": "disorder-en-adhd",
+      "field": "primaryKeyword",
+      "expression": "adult adhd DSM-5-TR criteria"
+    },
+    {
+      "entityId": "disorder-en-adhd",
+      "field": "synonyms",
+      "expression": "Neurodevelopmental"
+    },
+    {
+      "entityId": "disorder-en-borderline",
+      "field": "primaryKeyword",
+      "expression": "borderline personality disorder (bpd) DSM-5-TR criteria"
+    },
+    {
+      "entityId": "disorder-en-borderline",
+      "field": "secondaryKeywords",
+      "expression": "Borderline Personality Disorder (BPD) treatment guidelines"
+    },
+    {
+      "entityId": "disorder-en-borderline",
+      "field": "synonyms",
+      "expression": "Personality Disorders"
+    },
+    {
+      "entityId": "disorder-en-delirium",
+      "field": "primaryKeyword",
+      "expression": "delirium (acute confusional state) DSM-5-TR criteria"
+    },
+    {
+      "entityId": "disorder-en-delirium",
+      "field": "secondaryKeywords",
+      "expression": "Delirium (Acute Confusional State) treatment guidelines"
+    },
+    {
+      "entityId": "disorder-en-delirium",
+      "field": "synonyms",
+      "expression": "Neurocognitive / Emergency"
+    },
+    {
+      "entityId": "disorder-en-bipolar2",
+      "field": "primaryKeyword",
+      "expression": "bipolar ii disorder (hypomania + depression) DSM-5-TR criteria"
+    },
+    {
+      "entityId": "disorder-en-bipolar2",
+      "field": "secondaryKeywords",
+      "expression": "Bipolar II Disorder (Hypomania + Depression) treatment guidelines"
+    },
+    {
+      "entityId": "disorder-en-bipolar2",
+      "field": "synonyms",
+      "expression": "Mood Disorders"
+    },
+    {
+      "entityId": "disorder-en-schizoaffective",
+      "field": "primaryKeyword",
+      "expression": "schizoaffective disorder DSM-5-TR criteria"
+    }
+  ],
+  "entityPresenceParity": {
+    "ea7251cEntitiesPresentInEngine6": 3622,
+    "missingFromEngine6": []
+  }
+}

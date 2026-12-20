@@ -2697,6 +2697,42 @@ const CURATED_EN_SYMPTOMS: Record<string, { label: string; shortAnswer: string }
   'psikiyatri-neye-bakar': {
     label: 'What Conditions Does Psychiatry Treat?',
     shortAnswer: 'Psychiatry evaluates and treats depression, anxiety and panic disorders, bipolar disorder, OCD, adult ADHD, PTSD, schizophrenia-spectrum disorders, sleep disorders, eating disorders, addictions, and neurocognitive conditions.'
+  },
+  'deliryum-nedir': {
+    label: 'What is Delirium?',
+    shortAnswer: 'Delirium is an acute, fluctuating medical emergency of attention, awareness, and cognition developing over hours to days—driven by underlying physiological stressors such as infection, hypoxia, electrolyte shifts, or medication toxicity.'
+  },
+  'akatizi-nedir': {
+    label: 'What is Akathisia?',
+    shortAnswer: 'Akathisia is an intensely distressing inner sensation of motor restlessness paired with a compulsion to pace, rock, or shift legs—most commonly an adverse effect of antipsychotics or occasionally SSRIs, often misdiagnosed as worsening agitation.'
+  },
+  'organik-beyin-sendromu': {
+    label: 'Secondary / Medical Psychiatric Syndromes',
+    shortAnswer: 'Many medical conditions—including thyroid disorders, vitamin B12 or iron deficiency, infections, autoimmune disease, corticosteroids, brain tumors, and epilepsy—can closely mimic depression, panic attacks, mania, or psychosis, making systematic medical exclusion essential.'
+  },
+  'otoimmun-ensefalit-psikoz': {
+    label: 'Autoimmune Encephalitis (e.g., Anti-NMDAR)',
+    shortAnswer: 'Autoimmune encephalitis (most commonly anti-NMDA receptor encephalitis) occurs when antibodies target neuronal receptors, producing rapid-onset psychosis, catatonia, memory loss, seizures, and autonomic instability that can respond dramatically to early immunotherapy.'
+  },
+  'demans-davranissal-belirti': {
+    label: 'Behavioral & Psychological Symptoms of Dementia (BPSD)',
+    shortAnswer: 'Behavioral and Psychological Symptoms of Dementia (BPSD) encompass agitation, evening confusion ("sundowning"), wandering, theft or misidentification delusions, sleep-wake reversal, and mood changes arising during Alzheimer or other dementias.'
+  },
+  'snri-nedir': {
+    label: 'Serotonin-Norepinephrine Reuptake Inhibitor (SNRI)',
+    shortAnswer: 'SNRIs (such as venlafaxine, duloxetine, and desvenlafaxine) inhibit both serotonin and norepinephrine reuptake to treat major depression and anxiety disorders while also modulating descending pain pathways in fibromyalgia and diabetic neuropathy.'
+  },
+  'tedavi-direnci': {
+    label: 'Treatment-Resistant Depression & Schizophrenia',
+    shortAnswer: 'Treatment resistance refers to inadequate symptom response despite at least two medications of different mechanisms given at adequate dose and duration (typically 6–8 weeks), after excluding pseudo-resistance such as unrecognized bipolarity, hypothyroidism, sleep apnea, or non-adherence.'
+  },
+  'tolerans-vs-bagimlilik': {
+    label: 'Tolerance, Physical Dependence vs. Addiction',
+    shortAnswer: 'Tolerance (needing higher doses for the same effect) and physical dependence (transient discontinuation symptoms upon abrupt cessation) differ fundamentally from addiction (substance use disorder), which involves craving, loss of control, and compulsive use despite harm.'
+  },
+  'kesilme-sendromu': {
+    label: 'Antidepressant Discontinuation Syndrome',
+    shortAnswer: 'Antidepressant discontinuation syndrome occurs 1–4 days after abruptly stopping or rapidly tapering regular therapy (most often shorter half-life agents like venlafaxine or paroxetine), causing flu-like malaise, dizziness, nausea, insomnia, and brief electric-shock sensations ("brain zaps").'
   }
 };
 
@@ -2704,18 +2740,19 @@ export function getEnglishSymptomSeo(sym: CommonSymptomTerm): { title: string; d
   const curated = CURATED_EN_SYMPTOMS[sym.slug];
   const enTitleBase = curated?.label || `${sym.englishTerm} — Meaning, Causes & Clinical Context`;
   const catEn = ENGLISH_AZ_CATEGORIES[sym.category] || sym.category;
+  const entryTypeEn = ENGLISH_ENTRY_TYPE_LABELS[sym.entryType] || sym.entryType;
   const title = `${enTitleBase} | Psychiatry A–Z | TRPsikiyatri`;
-  const fallbackWithCat = `${sym.englishTerm} (${catEn}): clinical definition, differential features, medical rule-outs and evaluation.`;
-  const fallbackCompact = `${sym.englishTerm}: clinical definition, differential features and psychiatric evaluation.`;
-  const completeFallback = fallbackWithCat.length <= 165 ? fallbackWithCat : fallbackCompact;
+  const fallbackWithCat = `${sym.englishTerm} (${catEn}): ${entryTypeEn.toLowerCase()} features, medical rule-outs, and psychiatric assessment.`;
+  const fallbackCompact = `${sym.englishTerm}: differential features, medical rule-outs and clinical assessment.`;
+  const completeFallback = fallbackWithCat.length <= 235 ? fallbackWithCat : fallbackCompact;
   let rawDesc = completeFallback;
   if (curated?.shortAnswer) {
     const cleaned = curated.shortAnswer.replace(/\s+/g, ' ').trim();
-    if (cleaned.length <= 165 || /^[^.!?]{59,164}[.!?](?:\s|$)/.test(cleaned) || /^[^;—–]{60,164}(?:;| — | – )/.test(cleaned)) {
+    if (cleaned.length <= 235 || /^[^.!?]{59,234}[.!?](?:\s|$)/.test(cleaned) || /^[^;—–]{60,234}(?:;| — | – )/.test(cleaned)) {
       rawDesc = cleaned;
     }
   }
-  return { title, description: formatCleanMetaDescription(rawDesc, 165) };
+  return { title, description: formatCleanMetaDescription(rawDesc, 235) };
 }
 
 export function getEnglishSymptomView(sym: CommonSymptomTerm): EnglishSymptomDetail {
@@ -2746,11 +2783,11 @@ export function getEnglishDisorderSeo(id: string, fallbackName: string): { title
   const withCat = `${cleanName} (${cat}): DSM-5-TR/ICD-11 criteria, differential diagnosis & first-line treatment.`;
   const withoutCat = `${cleanName}: DSM-5-TR & ICD-11 diagnostic criteria, differential diagnosis and treatment.`;
   const compact = `${cleanName}: DSM-5-TR/ICD-11 criteria, differential diagnosis & clinical care.`;
-  const rawDesc = withCat.length <= 162 ? withCat : withoutCat.length <= 162 ? withoutCat : compact;
+  const rawDesc = withCat.length <= 225 ? withCat : withoutCat.length <= 225 ? withoutCat : compact;
   return {
     title: `${cleanName} (DSM-5-TR / ICD-11) Diagnosis & Treatment | TRPsikiyatri`,
     patientTitle: `${cleanName}: Symptoms, Causes & Treatment Guide | TRPsikiyatri`,
-    desc: formatCleanMetaDescription(rawDesc, 162)
+    desc: formatCleanMetaDescription(rawDesc, 225)
   };
 }
 
@@ -2806,10 +2843,10 @@ export function getEnglishMedicationSeo(id: string, drugClass: string, brandName
     `${name}: psychopharmacology indications, dosing, CYP450 interactions and clinical monitoring.`
   ].filter(Boolean);
 
-  const chosen = candidates.find((c) => c.length <= 162) || candidates[candidates.length - 1];
+  const chosen = candidates.find((c) => c.length <= 225) || candidates[candidates.length - 1];
   return {
     title: `${name} (${enClass}) Dosing, CYP450 & Monograph | TRPsikiyatri`,
-    desc: formatCleanMetaDescription(chosen, 162)
+    desc: formatCleanMetaDescription(chosen, 225)
   };
 }
 

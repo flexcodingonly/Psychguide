@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,6 +12,7 @@ const INDEXNOW_HOST = 'trpsikiyatri.com';
 const INDEXNOW_KEY = 'c4bc19f0ed5871f4c62a076cc2ff09b2';
 const KEY_LOCATION = `https://${INDEXNOW_HOST}/${INDEXNOW_KEY}.txt`;
 const SITEMAP_PATH = path.resolve(ROOT_DIR, 'public/sitemap.xml');
+const SEO_ROUTES_PATH = path.resolve(ROOT_DIR, 'public/seo-routes.json');
 const STATE_PATH = path.resolve(ROOT_DIR, 'reports/indexnow-last-submitted.json');
 const MAX_BATCH_SIZE = 10000;
 
@@ -19,6 +21,7 @@ interface SubmissionState {
   keyLocation: string;
   lastSubmittedAt: string | null;
   submittedUrls: string[];
+  urlHashes?: Record<string, string>;
 }
 
 function extractSitemapUrls(xml: string): string[] {
@@ -36,13 +39,46 @@ function extractSitemapUrls(xml: string): string[] {
   return urls;
 }
 
-function loadPreviousUrls(): Set<string> {
-  if (!fs.existsSync(STATE_PATH)) return new Set();
+function computeCurrentUrlHashes(allUrls: string[]): Record<string, string> {
+  const hashes: Record<string, string> = {};
+  let routeMap: Record<string, { title?: string; description?: string; h1?: string; dateModified?: string }> = {};
+  if (fs.existsSync(SEO_ROUTES_PATH)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(SEO_ROUTES_PATH, 'utf-8')) as {
+        routes?: Record<string, { title?: string; description?: string; h1?: string; dateModified?: string }>;
+      };
+      routeMap = parsed.routes || {};
+    } catch {
+      routeMap = {};
+    }
+  }
+
+  for (const url of allUrls) {
+    const routePath = url.replace(`https://${INDEXNOW_HOST}`, '') || '/';
+    const route = routeMap[routePath];
+    const sig = route
+      ? JSON.stringify({
+          title: route.title || '',
+          description: route.description || '',
+          h1: route.h1 || '',
+          dateModified: route.dateModified || ''
+        })
+      : url;
+    hashes[url] = crypto.createHash('sha256').update(sig).digest('hex').slice(0, 16);
+  }
+  return hashes;
+}
+
+function loadPreviousState(): { urls: Set<string>; hashes: Record<string, string> } {
+  if (!fs.existsSync(STATE_PATH)) return { urls: new Set(), hashes: {} };
   try {
     const parsed = JSON.parse(fs.readFileSync(STATE_PATH, 'utf-8')) as Partial<SubmissionState>;
-    return new Set(Array.isArray(parsed.submittedUrls) ? parsed.submittedUrls : []);
+    return {
+      urls: new Set(Array.isArray(parsed.submittedUrls) ? parsed.submittedUrls : []),
+      hashes: parsed.urlHashes && typeof parsed.urlHashes === 'object' ? parsed.urlHashes : {}
+    };
   } catch {
-    return new Set();
+    return { urls: new Set(), hashes: {} };
   }
 }
 
@@ -62,8 +98,18 @@ async function run(): Promise<void> {
 
   const sitemapXml = fs.readFileSync(SITEMAP_PATH, 'utf-8');
   const allUrls = extractSitemapUrls(sitemapXml);
-  const previousUrls = loadPreviousUrls();
-  const targetUrls = forceAll ? allUrls : allUrls.filter((u) => !previousUrls.has(u));
+  const currentUrlHashes = computeCurrentUrlHashes(allUrls);
+  const prev = loadPreviousState();
+  const currentUrlSet = new Set(allUrls);
+
+  const newUrls = allUrls.filter((u) => !prev.urls.has(u));
+  const materiallyChangedUrls = allUrls.filter(
+    (u) => prev.urls.has(u) && prev.hashes[u] !== undefined && prev.hashes[u] !== currentUrlHashes[u]
+  );
+  const removedUrls = Array.from(prev.urls).filter((u) => !currentUrlSet.has(u));
+  const unchangedUrls = allUrls.filter((u) => prev.urls.has(u) && (!prev.hashes[u] || prev.hashes[u] === currentUrlHashes[u]));
+
+  const targetUrls = forceAll ? allUrls : Array.from(new Set([...newUrls, ...materiallyChangedUrls]));
 
   const batches: string[][] = [];
   for (let i = 0; i < targetUrls.length; i += MAX_BATCH_SIZE) {
@@ -80,7 +126,11 @@ async function run(): Promise<void> {
           keyLocation: KEY_LOCATION,
           localKeyVerified: true,
           sitemapTotalUrls: allUrls.length,
-          previouslySubmittedUrls: previousUrls.size,
+          previouslySubmittedUrls: prev.urls.size,
+          newUrlsCount: newUrls.length,
+          materiallyChangedUrlsCount: materiallyChangedUrls.length,
+          removedUrlsCount: removedUrls.length,
+          unchangedUrlsCount: unchangedUrls.length,
           pendingUrls: targetUrls.length,
           batchCount: batches.length,
           sampleUrls: targetUrls.slice(0, 5)
@@ -93,7 +143,7 @@ async function run(): Promise<void> {
   }
 
   if (targetUrls.length === 0) {
-    console.log('[IndexNow] No new or unsubmitted URLs detected; skipping network submission.');
+    console.log('[IndexNow] No new or materially changed URLs detected; skipping network submission.');
     return;
   }
 
@@ -126,12 +176,12 @@ async function run(): Promise<void> {
   }
 
   fs.mkdirSync(path.dirname(STATE_PATH), { recursive: true });
-  const merged = Array.from(new Set([...previousUrls, ...targetUrls]));
   const state: SubmissionState = {
     host: INDEXNOW_HOST,
     keyLocation: KEY_LOCATION,
     lastSubmittedAt: new Date().toISOString(),
-    submittedUrls: merged
+    submittedUrls: allUrls,
+    urlHashes: currentUrlHashes
   };
   fs.writeFileSync(STATE_PATH, JSON.stringify(state, null, 2), 'utf-8');
 }
