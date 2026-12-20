@@ -291,7 +291,7 @@ const RAW_PATIENT_GUIDES: RawPatientGuideDefinition[] = [
     trName: 'Borderline Kişilik Bozukluğu',
     trSeoTitle: 'Borderline Kişilik Bozukluğu Nedir? | TRPsikiyatri',
     trSeoDesc:
-      'Borderline kişilik bozukluğu, duyguların düzenlenmesi, kendilik algısı ve kişilerarası ilişkilerde süreğen güçlüklerle karakterize bir ruhsal bozukluktur. Uygun psikoterapiyle belirtiler ve işlevsellik önemli ölçüde düzelebilir.',
+      'Borderline kişilik bozukluğu belirtileri, duygu düzenleme güçlüğü, ayırıcı tanı ve psikoterapi (DBT/şema terapi) yaklaşımları rehberi.',
     trKeywords: ['borderline nedir', 'borderline belirtileri', 'sınırda kişilik bozukluğu', 'bipolar borderline farkı', 'terk edilme korkusu'],
     enKeywords: ['borderline personality disorder', 'BPD symptoms', 'BPD vs bipolar', 'emotional dysregulation'],
     contentStatusTr: 'complete',
@@ -307,7 +307,7 @@ const RAW_PATIENT_GUIDES: RawPatientGuideDefinition[] = [
     trName: 'Özgül Fobi',
     trSeoTitle: 'Özgül Fobi Nedir? | TRPsikiyatri',
     trSeoDesc:
-      'Özgül fobi, belirli bir nesne veya durum karşısında gerçek tehlikeyle orantısız korku yaşanmasıdır. Hayvanlar, yükseklik, uçak yolculuğu, enjeksiyonlar ve kapalı alanlar sık görülen örneklerdir.',
+      'Özgül fobi belirtileri, sık görülen fobi türleri (yükseklik, uçak, kapalı alan, iğne) ve maruz bırakma temelli BDT tedavisi.',
     trKeywords: ['fobi nedir', 'özgül fobi', 'uçak korkusu', 'yükseklik korkusu', 'iğne korkusu', 'klostrofobi'],
     enKeywords: ['specific phobia', 'fear of flying', 'fear of heights', 'exposure therapy'],
     contentStatusTr: 'complete',

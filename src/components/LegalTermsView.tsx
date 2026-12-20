@@ -50,8 +50,8 @@ export const LegalTermsView: React.FC<LegalTermsViewProps> = ({
         </h1>
         <p className="text-sm text-[#3B4E5C] leading-relaxed max-w-[70ch]">
           {isEn
-            ? 'Institutional terms, clinical scope boundaries, data privacy commitment (zero personal health data collection), and intellectual property framework for TRPsikiyatri (psikiyatri.io) and TRPsych Labs.'
-            : 'TRPsikiyatri (psikiyatri.io) ve TRPsych Labs yayın ekosistemi için kullanım koşulları, tıbbi kapsam sınırları, kişisel veri toplamama taahhüdü (KVKK/GDPR) ve bilimsel telif ilkeleri.'}
+            ? 'Institutional terms, clinical scope boundaries, data privacy commitment (zero personal health data collection), and intellectual property framework for TRPsikiyatri (trpsikiyatri.com · psikiyatri.io) and TRPsych Labs.'
+            : 'TRPsikiyatri (trpsikiyatri.com · psikiyatri.io) ve TRPsych Labs yayın ekosistemi için kullanım koşulları, tıbbi kapsam sınırları, kişisel veri toplamama taahhüdü (KVKK/GDPR) ve bilimsel telif ilkeleri.'}
         </p>
       </header>
 
@@ -110,8 +110,8 @@ export const LegalTermsView: React.FC<LegalTermsViewProps> = ({
           </div>
           <p className="text-sm text-[#2D3E4A] leading-relaxed">
             {isEn
-              ? 'Content may be consulted and cited for clinical study, teaching, and automated agent indexing with proper attribution to TRPsikiyatri (psikiyatri.io) and primary guideline sources. Automated scraping that degrades service availability or redistributes content as personalized medical advice is prohibited.'
-              : 'İçerikler bilimsel çalışma, eğitim ve indeksleme amacıyla TRPsikiyatri (psikiyatri.io) ve birincil kılavuzlara atıf verilerek incelenebilir. Hizmet erişilebilirliğini bozan otomatik tarama veya içeriklerin bireysel tıbbi tavsiye gibi yeniden dağıtılması yasaktır.'}
+              ? 'Content may be consulted and cited for clinical study, teaching, and automated agent indexing with proper attribution to TRPsikiyatri (trpsikiyatri.com · psikiyatri.io) and primary guideline sources. Automated scraping that degrades service availability or redistributes content as personalized medical advice is prohibited.'
+              : 'İçerikler bilimsel çalışma, eğitim ve indeksleme amacıyla TRPsikiyatri (trpsikiyatri.com · psikiyatri.io) ve birincil kılavuzlara atıf verilerek incelenebilir. Hizmet erişilebilirliğini bozan otomatik tarama veya içeriklerin bireysel tıbbi tavsiye gibi yeniden dağıtılması yasaktır.'}
           </p>
         </section>
       </div>

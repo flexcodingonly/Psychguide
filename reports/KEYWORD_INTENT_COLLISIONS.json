@@ -1,0 +1,858 @@
+{
+  "generatedAt": "2026-12-20T15:46:40.352Z",
+  "cannibalizationAudit": {
+    "status": "PASS",
+    "primaryKeywordCollisionCount": 0,
+    "primaryKeywordCollisions": [],
+    "invalidClusterPaths": [],
+    "invalidConversationalPaths": []
+  },
+  "intentCollisionAudit": {
+    "status": "PASS",
+    "primaryKeywordCollisionCount": 0,
+    "bareDisorderSynonymOnSymptomCount": 0,
+    "highOverlapSecondaryTermCount": 110,
+    "highOverlapSecondaryTerms": [
+      {
+        "language": "tr",
+        "term": "Duygudurum & Affekt",
+        "distinctUrlCount": 22,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/bireysel/belirtiler/mani-nedir",
+          "https://trpsikiyatri.com/bireysel/belirtiler/hipomani-nedir",
+          "https://trpsikiyatri.com/bireysel/belirtiler/depresyon-nedir",
+          "https://trpsikiyatri.com/bireysel/belirtiler/anhedoni-nedir",
+          "https://trpsikiyatri.com/bireysel/belirtiler/uzamis-yas",
+          "https://trpsikiyatri.com/bireysel/belirtiler/intihar-dusuncesi"
+        ],
+        "sampleIds": [
+          "az-tr-mani-nedir",
+          "az-tr-hipomani-nedir",
+          "az-tr-depresyon-nedir",
+          "az-tr-anhedoni-nedir",
+          "az-tr-uzamis-yas",
+          "az-tr-intihar-dusuncesi"
+        ]
+      },
+      {
+        "language": "en",
+        "term": "Mood & Affect",
+        "distinctUrlCount": 22,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/en/everyone/symptoms/what-is-mania",
+          "https://trpsikiyatri.com/en/everyone/symptoms/what-is-hypomania",
+          "https://trpsikiyatri.com/en/everyone/symptoms/major-depression",
+          "https://trpsikiyatri.com/en/everyone/symptoms/what-is-anhedonia",
+          "https://trpsikiyatri.com/en/everyone/symptoms/prolonged-grief-disorder",
+          "https://trpsikiyatri.com/en/everyone/symptoms/suicidal-ideation"
+        ],
+        "sampleIds": [
+          "az-en-what-is-mania",
+          "az-en-what-is-hypomania",
+          "az-en-major-depression",
+          "az-en-what-is-anhedonia",
+          "az-en-prolonged-grief-disorder",
+          "az-en-suicidal-ideation"
+        ]
+      },
+      {
+        "language": "tr",
+        "term": "psikodinamik psikoloji",
+        "distinctUrlCount": 20,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/psikodinamik/makale/1",
+          "https://trpsikiyatri.com/psikodinamik/makale/2",
+          "https://trpsikiyatri.com/psikodinamik/makale/3",
+          "https://trpsikiyatri.com/psikodinamik/makale/4",
+          "https://trpsikiyatri.com/psikodinamik/makale/5",
+          "https://trpsikiyatri.com/psikodinamik/makale/6"
+        ],
+        "sampleIds": [
+          "psychodynamic-art-tr-1",
+          "psychodynamic-art-tr-2",
+          "psychodynamic-art-tr-3",
+          "psychodynamic-art-tr-4",
+          "psychodynamic-art-tr-5",
+          "psychodynamic-art-tr-6"
+        ]
+      },
+      {
+        "language": "en",
+        "term": "psychodynamic theory",
+        "distinctUrlCount": 20,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/en/psychodynamic/article/1",
+          "https://trpsikiyatri.com/en/psychodynamic/article/2",
+          "https://trpsikiyatri.com/en/psychodynamic/article/3",
+          "https://trpsikiyatri.com/en/psychodynamic/article/4",
+          "https://trpsikiyatri.com/en/psychodynamic/article/5",
+          "https://trpsikiyatri.com/en/psychodynamic/article/6"
+        ],
+        "sampleIds": [
+          "psychodynamic-art-en-1",
+          "psychodynamic-art-en-2",
+          "psychodynamic-art-en-3",
+          "psychodynamic-art-en-4",
+          "psychodynamic-art-en-5",
+          "psychodynamic-art-en-6"
+        ]
+      },
+      {
+        "language": "tr",
+        "term": "Betimleyici sendrom",
+        "distinctUrlCount": 20,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/merak/capgras-sendromu",
+          "https://trpsikiyatri.com/merak/fregoli-sendromu",
+          "https://trpsikiyatri.com/merak/intermetamorfoz",
+          "https://trpsikiyatri.com/merak/subjektif-ciftler-sendromu",
+          "https://trpsikiyatri.com/merak/reduplikatif-paramnezi",
+          "https://trpsikiyatri.com/merak/hayali-ev-sakini-sendromu"
+        ],
+        "sampleIds": [
+          "merak-tr-capgras",
+          "merak-tr-fregoli",
+          "merak-tr-intermetamorphosis",
+          "merak-tr-subjective-doubles",
+          "merak-tr-reduplicative-paramnesia",
+          "merak-tr-phantom-boarder"
+        ]
+      },
+      {
+        "language": "en",
+        "term": "Descriptive syndrome",
+        "distinctUrlCount": 20,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/en/curiosity/capgras",
+          "https://trpsikiyatri.com/en/curiosity/fregoli",
+          "https://trpsikiyatri.com/en/curiosity/intermetamorphosis",
+          "https://trpsikiyatri.com/en/curiosity/subjective-doubles",
+          "https://trpsikiyatri.com/en/curiosity/reduplicative-paramnesia",
+          "https://trpsikiyatri.com/en/curiosity/phantom-boarder"
+        ],
+        "sampleIds": [
+          "merak-en-capgras",
+          "merak-en-fregoli",
+          "merak-en-intermetamorphosis",
+          "merak-en-subjective-doubles",
+          "merak-en-reduplicative-paramnesia",
+          "merak-en-phantom-boarder"
+        ]
+      },
+      {
+        "language": "tr",
+        "term": "Atipik Antipsikotik (2./3. Kuşak)",
+        "distinctUrlCount": 19,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/klinik/tedaviler/olanzapine",
+          "https://trpsikiyatri.com/klinik/tedaviler/quetiapine",
+          "https://trpsikiyatri.com/klinik/tedaviler/risperidone",
+          "https://trpsikiyatri.com/klinik/tedaviler/aripiprazole",
+          "https://trpsikiyatri.com/klinik/tedaviler/clozapine",
+          "https://trpsikiyatri.com/klinik/tedaviler/paliperidone"
+        ],
+        "sampleIds": [
+          "med-tr-olanzapine",
+          "med-tr-quetiapine",
+          "med-tr-risperidone",
+          "med-tr-aripiprazole",
+          "med-tr-clozapine",
+          "med-tr-paliperidone"
+        ]
+      },
+      {
+        "language": "en",
+        "term": "Atypical Antipsychotic (2nd/3rd Gen)",
+        "distinctUrlCount": 19,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/en/clinical/medications/olanzapine",
+          "https://trpsikiyatri.com/en/clinical/medications/quetiapine",
+          "https://trpsikiyatri.com/en/clinical/medications/risperidone",
+          "https://trpsikiyatri.com/en/clinical/medications/aripiprazole",
+          "https://trpsikiyatri.com/en/clinical/medications/clozapine",
+          "https://trpsikiyatri.com/en/clinical/medications/paliperidone"
+        ],
+        "sampleIds": [
+          "med-en-olanzapine",
+          "med-en-quetiapine",
+          "med-en-risperidone",
+          "med-en-aripiprazole",
+          "med-en-clozapine",
+          "med-en-paliperidone"
+        ]
+      },
+      {
+        "language": "tr",
+        "term": "Kaygı, Takıntı & Stres",
+        "distinctUrlCount": 19,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/bireysel/belirtiler/panik-atak",
+          "https://trpsikiyatri.com/bireysel/belirtiler/anksiyete-nedir",
+          "https://trpsikiyatri.com/bireysel/belirtiler/takinti-okb",
+          "https://trpsikiyatri.com/bireysel/belirtiler/sosyal-fobi",
+          "https://trpsikiyatri.com/bireysel/belirtiler/travma-tssb",
+          "https://trpsikiyatri.com/bireysel/belirtiler/hastalik-kaygisi"
+        ],
+        "sampleIds": [
+          "az-tr-panik-atak",
+          "az-tr-anksiyete-nedir",
+          "az-tr-takinti-okb",
+          "az-tr-sosyal-fobi",
+          "az-tr-travma-tssb",
+          "az-tr-hastalik-kaygisi"
+        ]
+      },
+      {
+        "language": "en",
+        "term": "Anxiety, Obsessions & Stress",
+        "distinctUrlCount": 19,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/en/everyone/symptoms/panic-attack",
+          "https://trpsikiyatri.com/en/everyone/symptoms/anxiety",
+          "https://trpsikiyatri.com/en/everyone/symptoms/obsessive-compulsive-symptoms",
+          "https://trpsikiyatri.com/en/everyone/symptoms/social-anxiety",
+          "https://trpsikiyatri.com/en/everyone/symptoms/ptsd",
+          "https://trpsikiyatri.com/en/everyone/symptoms/illness-anxiety"
+        ],
+        "sampleIds": [
+          "az-en-panic-attack",
+          "az-en-anxiety",
+          "az-en-obsessive-compulsive-symptoms",
+          "az-en-social-anxiety",
+          "az-en-ptsd",
+          "az-en-illness-anxiety"
+        ]
+      },
+      {
+        "language": "tr",
+        "term": "Kültür, tarih ve araştırma kavramları",
+        "distinctUrlCount": 19,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/merak/koro",
+          "https://trpsikiyatri.com/merak/dhat-sendromu",
+          "https://trpsikiyatri.com/merak/latah",
+          "https://trpsikiyatri.com/merak/ataque-de-nervios",
+          "https://trpsikiyatri.com/merak/taijin-kyofusho",
+          "https://trpsikiyatri.com/merak/khyal-cap"
+        ],
+        "sampleIds": [
+          "merak-tr-koro",
+          "merak-tr-dhat",
+          "merak-tr-latah",
+          "merak-tr-ataque-de-nervios",
+          "merak-tr-taijin-kyofusho",
+          "merak-tr-khyal-cap"
+        ]
+      },
+      {
+        "language": "en",
+        "term": "Culture, history and research constructs",
+        "distinctUrlCount": 19,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/en/curiosity/koro",
+          "https://trpsikiyatri.com/en/curiosity/dhat",
+          "https://trpsikiyatri.com/en/curiosity/latah",
+          "https://trpsikiyatri.com/en/curiosity/ataque-de-nervios",
+          "https://trpsikiyatri.com/en/curiosity/taijin-kyofusho",
+          "https://trpsikiyatri.com/en/curiosity/khyal-cap"
+        ],
+        "sampleIds": [
+          "merak-en-koro",
+          "merak-en-dhat",
+          "merak-en-latah",
+          "merak-en-ataque-de-nervios",
+          "merak-en-taijin-kyofusho",
+          "merak-en-khyal-cap"
+        ]
+      },
+      {
+        "language": "tr",
+        "term": "Bağımlılık Tedavisi / Antidot",
+        "distinctUrlCount": 16,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/klinik/tedaviler/naltrexone",
+          "https://trpsikiyatri.com/klinik/tedaviler/acamprosate",
+          "https://trpsikiyatri.com/klinik/tedaviler/disulfiram",
+          "https://trpsikiyatri.com/klinik/tedaviler/buprenorphine",
+          "https://trpsikiyatri.com/klinik/tedaviler/methadone",
+          "https://trpsikiyatri.com/klinik/tedaviler/varenicline"
+        ],
+        "sampleIds": [
+          "med-tr-naltrexone",
+          "med-tr-acamprosate",
+          "med-tr-disulfiram",
+          "med-tr-buprenorphine",
+          "med-tr-methadone",
+          "med-tr-varenicline"
+        ]
+      },
+      {
+        "language": "en",
+        "term": "Addiction Treatment / Antidote",
+        "distinctUrlCount": 16,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/en/clinical/medications/naltrexone",
+          "https://trpsikiyatri.com/en/clinical/medications/acamprosate",
+          "https://trpsikiyatri.com/en/clinical/medications/disulfiram",
+          "https://trpsikiyatri.com/en/clinical/medications/buprenorphine",
+          "https://trpsikiyatri.com/en/clinical/medications/methadone",
+          "https://trpsikiyatri.com/en/clinical/medications/varenicline"
+        ],
+        "sampleIds": [
+          "med-en-naltrexone",
+          "med-en-acamprosate",
+          "med-en-disulfiram",
+          "med-en-buprenorphine",
+          "med-en-methadone",
+          "med-en-varenicline"
+        ]
+      },
+      {
+        "language": "tr",
+        "term": "Benzodiazepin",
+        "distinctUrlCount": 15,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/klinik/tedaviler/diazepam",
+          "https://trpsikiyatri.com/klinik/tedaviler/alprazolam",
+          "https://trpsikiyatri.com/klinik/tedaviler/lorazepam",
+          "https://trpsikiyatri.com/klinik/tedaviler/clonazepam",
+          "https://trpsikiyatri.com/klinik/tedaviler/oxazepam",
+          "https://trpsikiyatri.com/klinik/tedaviler/midazolam"
+        ],
+        "sampleIds": [
+          "med-tr-diazepam",
+          "med-tr-alprazolam",
+          "med-tr-lorazepam",
+          "med-tr-clonazepam",
+          "med-tr-oxazepam",
+          "med-tr-midazolam"
+        ]
+      },
+      {
+        "language": "en",
+        "term": "Benzodiazepine",
+        "distinctUrlCount": 15,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/en/clinical/medications/diazepam",
+          "https://trpsikiyatri.com/en/clinical/medications/alprazolam",
+          "https://trpsikiyatri.com/en/clinical/medications/lorazepam",
+          "https://trpsikiyatri.com/en/clinical/medications/clonazepam",
+          "https://trpsikiyatri.com/en/clinical/medications/oxazepam",
+          "https://trpsikiyatri.com/en/clinical/medications/midazolam"
+        ],
+        "sampleIds": [
+          "med-en-diazepam",
+          "med-en-alprazolam",
+          "med-en-lorazepam",
+          "med-en-clonazepam",
+          "med-en-oxazepam",
+          "med-en-midazolam"
+        ]
+      },
+      {
+        "language": "tr",
+        "term": "Psikoz, Gerçeklik & Algı",
+        "distinctUrlCount": 15,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/bireysel/belirtiler/psikoz-nedir",
+          "https://trpsikiyatri.com/bireysel/belirtiler/halusinasyon-nedir",
+          "https://trpsikiyatri.com/bireysel/belirtiler/hezeyan-nedir",
+          "https://trpsikiyatri.com/bireysel/belirtiler/illuzyon-nedir",
+          "https://trpsikiyatri.com/bireysel/belirtiler/paranoya-nedir",
+          "https://trpsikiyatri.com/bireysel/belirtiler/referans-dusunceleri"
+        ],
+        "sampleIds": [
+          "az-tr-psikoz-nedir",
+          "az-tr-halusinasyon-nedir",
+          "az-tr-hezeyan-nedir",
+          "az-tr-illuzyon-nedir",
+          "az-tr-paranoya-nedir",
+          "az-tr-referans-dusunceleri"
+        ]
+      },
+      {
+        "language": "en",
+        "term": "Psychosis, Reality & Perception",
+        "distinctUrlCount": 15,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/en/everyone/symptoms/what-is-psychosis",
+          "https://trpsikiyatri.com/en/everyone/symptoms/what-is-hallucination",
+          "https://trpsikiyatri.com/en/everyone/symptoms/what-is-delusion",
+          "https://trpsikiyatri.com/en/everyone/symptoms/illusion",
+          "https://trpsikiyatri.com/en/everyone/symptoms/paranoia",
+          "https://trpsikiyatri.com/en/everyone/symptoms/ideas"
+        ],
+        "sampleIds": [
+          "az-en-what-is-psychosis",
+          "az-en-what-is-hallucination",
+          "az-en-what-is-delusion",
+          "az-en-illusion",
+          "az-en-paranoia",
+          "az-en-ideas"
+        ]
+      },
+      {
+        "language": "tr",
+        "term": "Psikomotor & Katatonik Belirtiler",
+        "distinctUrlCount": 15,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/bireysel/belirtiler/katatoni-nedir",
+          "https://trpsikiyatri.com/bireysel/belirtiler/ajitasyon-nedir",
+          "https://trpsikiyatri.com/bireysel/belirtiler/psikomotor-retardasyon",
+          "https://trpsikiyatri.com/bireysel/belirtiler/stupor-nedir",
+          "https://trpsikiyatri.com/bireysel/belirtiler/akatizi-nedir",
+          "https://trpsikiyatri.com/bireysel/belirtiler/akut-distoni"
+        ],
+        "sampleIds": [
+          "az-tr-katatoni-nedir",
+          "az-tr-ajitasyon-nedir",
+          "az-tr-psikomotor-retardasyon",
+          "az-tr-stupor-nedir",
+          "az-tr-akatizi-nedir",
+          "az-tr-akut-distoni"
+        ]
+      },
+      {
+        "language": "en",
+        "term": "Psychomotor & Catatonic Signs",
+        "distinctUrlCount": 15,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/en/everyone/symptoms/what-is-catatonia",
+          "https://trpsikiyatri.com/en/everyone/symptoms/psychomotor-agitation",
+          "https://trpsikiyatri.com/en/everyone/symptoms/psychomotor-retardation",
+          "https://trpsikiyatri.com/en/everyone/symptoms/stupor",
+          "https://trpsikiyatri.com/en/everyone/symptoms/what-is-akathisia",
+          "https://trpsikiyatri.com/en/everyone/symptoms/acute-dystonia"
+        ],
+        "sampleIds": [
+          "az-en-what-is-catatonia",
+          "az-en-psychomotor-agitation",
+          "az-en-psychomotor-retardation",
+          "az-en-stupor",
+          "az-en-what-is-akathisia",
+          "az-en-acute-dystonia"
+        ]
+      },
+      {
+        "language": "tr",
+        "term": "Düşünce Akışı, İçerik & Konuşma",
+        "distinctUrlCount": 15,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/bireysel/belirtiler/fikir-ucusmasi",
+          "https://trpsikiyatri.com/bireysel/belirtiler/cagrisim-gevsekligi",
+          "https://trpsikiyatri.com/bireysel/belirtiler/dusunce-blokaji",
+          "https://trpsikiyatri.com/bireysel/belirtiler/perseverasyon-nedir",
+          "https://trpsikiyatri.com/bireysel/belirtiler/neolojizm-nedir",
+          "https://trpsikiyatri.com/bireysel/belirtiler/tangansiyalite-nedir"
+        ],
+        "sampleIds": [
+          "az-tr-fikir-ucusmasi",
+          "az-tr-cagrisim-gevsekligi",
+          "az-tr-dusunce-blokaji",
+          "az-tr-perseverasyon-nedir",
+          "az-tr-neolojizm-nedir",
+          "az-tr-tangansiyalite-nedir"
+        ]
+      },
+      {
+        "language": "en",
+        "term": "Thought Process, Content & Speech",
+        "distinctUrlCount": 15,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/en/everyone/symptoms/flight-of-ideas",
+          "https://trpsikiyatri.com/en/everyone/symptoms/loosening-of-associations",
+          "https://trpsikiyatri.com/en/everyone/symptoms/thought-blocking",
+          "https://trpsikiyatri.com/en/everyone/symptoms/perseveration",
+          "https://trpsikiyatri.com/en/everyone/symptoms/neologism",
+          "https://trpsikiyatri.com/en/everyone/symptoms/tangentiality"
+        ],
+        "sampleIds": [
+          "az-en-flight-of-ideas",
+          "az-en-loosening-of-associations",
+          "az-en-thought-blocking",
+          "az-en-perseveration",
+          "az-en-neologism",
+          "az-en-tangentiality"
+        ]
+      },
+      {
+        "language": "tr",
+        "term": "Algı ve imgeleme",
+        "distinctUrlCount": 15,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/merak/alice-harikalar-diyarinda-sendromu",
+          "https://trpsikiyatri.com/merak/mikropsi",
+          "https://trpsikiyatri.com/merak/makropsi",
+          "https://trpsikiyatri.com/merak/teleopsi",
+          "https://trpsikiyatri.com/merak/pelopsi",
+          "https://trpsikiyatri.com/merak/metamorfopsi"
+        ],
+        "sampleIds": [
+          "merak-tr-alice-in-wonderland",
+          "merak-tr-micropsia",
+          "merak-tr-macropsia",
+          "merak-tr-teleopsia",
+          "merak-tr-pelopsia",
+          "merak-tr-metamorphopsia"
+        ]
+      },
+      {
+        "language": "en",
+        "term": "Perception and imagery",
+        "distinctUrlCount": 15,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/en/curiosity/alice-in-wonderland",
+          "https://trpsikiyatri.com/en/curiosity/micropsia",
+          "https://trpsikiyatri.com/en/curiosity/macropsia",
+          "https://trpsikiyatri.com/en/curiosity/teleopsia",
+          "https://trpsikiyatri.com/en/curiosity/pelopsia",
+          "https://trpsikiyatri.com/en/curiosity/metamorphopsia"
+        ],
+        "sampleIds": [
+          "merak-en-alice-in-wonderland",
+          "merak-en-micropsia",
+          "merak-en-macropsia",
+          "merak-en-teleopsia",
+          "merak-en-pelopsia",
+          "merak-en-metamorphopsia"
+        ]
+      },
+      {
+        "language": "tr",
+        "term": "Tipik Antipsikotik (1. Kuşak)",
+        "distinctUrlCount": 14,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/klinik/tedaviler/haloperidol",
+          "https://trpsikiyatri.com/klinik/tedaviler/chlorpromazine",
+          "https://trpsikiyatri.com/klinik/tedaviler/zuclopenthixol",
+          "https://trpsikiyatri.com/klinik/tedaviler/flupenthixol",
+          "https://trpsikiyatri.com/klinik/tedaviler/trifluoperazine",
+          "https://trpsikiyatri.com/klinik/tedaviler/pimozide"
+        ],
+        "sampleIds": [
+          "med-tr-haloperidol",
+          "med-tr-chlorpromazine",
+          "med-tr-zuclopenthixol",
+          "med-tr-flupenthixol",
+          "med-tr-trifluoperazine",
+          "med-tr-pimozide"
+        ]
+      },
+      {
+        "language": "en",
+        "term": "Typical Antipsychotic (1st Gen)",
+        "distinctUrlCount": 14,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/en/clinical/medications/haloperidol",
+          "https://trpsikiyatri.com/en/clinical/medications/chlorpromazine",
+          "https://trpsikiyatri.com/en/clinical/medications/zuclopenthixol",
+          "https://trpsikiyatri.com/en/clinical/medications/flupenthixol",
+          "https://trpsikiyatri.com/en/clinical/medications/trifluoperazine",
+          "https://trpsikiyatri.com/en/clinical/medications/pimozide"
+        ],
+        "sampleIds": [
+          "med-en-haloperidol",
+          "med-en-chlorpromazine",
+          "med-en-zuclopenthixol",
+          "med-en-flupenthixol",
+          "med-en-trifluoperazine",
+          "med-en-pimozide"
+        ]
+      },
+      {
+        "language": "tr",
+        "term": "Psikofarmakoloji, Seyir & Yan Etki",
+        "distinctUrlCount": 14,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/bireysel/belirtiler/bagimlilik",
+          "https://trpsikiyatri.com/bireysel/belirtiler/ssri-nedir",
+          "https://trpsikiyatri.com/bireysel/belirtiler/snri-nedir",
+          "https://trpsikiyatri.com/bireysel/belirtiler/antipsikotik-nedir",
+          "https://trpsikiyatri.com/bireysel/belirtiler/duygudurum-duzenleyici",
+          "https://trpsikiyatri.com/bireysel/belirtiler/augmentasyon-nedir"
+        ],
+        "sampleIds": [
+          "az-tr-bagimlilik",
+          "az-tr-ssri-nedir",
+          "az-tr-snri-nedir",
+          "az-tr-antipsikotik-nedir",
+          "az-tr-duygudurum-duzenleyici",
+          "az-tr-augmentasyon-nedir"
+        ]
+      },
+      {
+        "language": "en",
+        "term": "Psychopharmacology, Course & Side Effects",
+        "distinctUrlCount": 14,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/en/everyone/symptoms/addiction",
+          "https://trpsikiyatri.com/en/everyone/symptoms/selective-serotonin-reuptake-inhibitor",
+          "https://trpsikiyatri.com/en/everyone/symptoms/serotonin-norepinephrine-reuptake-inhibitor",
+          "https://trpsikiyatri.com/en/everyone/symptoms/antipsychotic-medications",
+          "https://trpsikiyatri.com/en/everyone/symptoms/mood-stabilizer",
+          "https://trpsikiyatri.com/en/everyone/symptoms/augmentation-therapy"
+        ],
+        "sampleIds": [
+          "az-en-addiction",
+          "az-en-selective-serotonin-reuptake-inhibitor",
+          "az-en-serotonin-norepinephrine-reuptake-inhibitor",
+          "az-en-antipsychotic-medications",
+          "az-en-mood-stabilizer",
+          "az-en-augmentation-therapy"
+        ]
+      },
+      {
+        "language": "tr",
+        "term": "Beden, benlik ve nöropsikiyatri",
+        "distinctUrlCount": 14,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/merak/otoskopik-halusinasyon",
+          "https://trpsikiyatri.com/merak/heotoskopi",
+          "https://trpsikiyatri.com/merak/beden-disi-deneyim",
+          "https://trpsikiyatri.com/merak/varlik-hissi",
+          "https://trpsikiyatri.com/merak/somatoparafreni",
+          "https://trpsikiyatri.com/merak/yabanci-el-sendromu"
+        ],
+        "sampleIds": [
+          "merak-tr-autoscopic-hallucination",
+          "merak-tr-heautoscopy",
+          "merak-tr-out-of-body",
+          "merak-tr-felt-presence",
+          "merak-tr-somatoparaphrenia",
+          "merak-tr-alien-hand"
+        ]
+      },
+      {
+        "language": "en",
+        "term": "Body, self and neuropsychiatry",
+        "distinctUrlCount": 14,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/en/curiosity/autoscopic-hallucination",
+          "https://trpsikiyatri.com/en/curiosity/heautoscopy",
+          "https://trpsikiyatri.com/en/curiosity/out-of-body",
+          "https://trpsikiyatri.com/en/curiosity/felt-presence",
+          "https://trpsikiyatri.com/en/curiosity/somatoparaphrenia",
+          "https://trpsikiyatri.com/en/curiosity/alien-hand"
+        ],
+        "sampleIds": [
+          "merak-en-autoscopic-hallucination",
+          "merak-en-heautoscopy",
+          "merak-en-out-of-body",
+          "merak-en-felt-presence",
+          "merak-en-somatoparaphrenia",
+          "merak-en-alien-hand"
+        ]
+      },
+      {
+        "language": "tr",
+        "term": "Diğer Antidepresan",
+        "distinctUrlCount": 13,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/klinik/tedaviler/bupropion",
+          "https://trpsikiyatri.com/klinik/tedaviler/mirtazapine",
+          "https://trpsikiyatri.com/klinik/tedaviler/vortioxetine",
+          "https://trpsikiyatri.com/klinik/tedaviler/trazodone",
+          "https://trpsikiyatri.com/klinik/tedaviler/agomelatine",
+          "https://trpsikiyatri.com/klinik/tedaviler/tianeptine"
+        ],
+        "sampleIds": [
+          "med-tr-bupropion",
+          "med-tr-mirtazapine",
+          "med-tr-vortioxetine",
+          "med-tr-trazodone",
+          "med-tr-agomelatine",
+          "med-tr-tianeptine"
+        ]
+      },
+      {
+        "language": "en",
+        "term": "Other Antidepressant",
+        "distinctUrlCount": 13,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/en/clinical/medications/bupropion",
+          "https://trpsikiyatri.com/en/clinical/medications/mirtazapine",
+          "https://trpsikiyatri.com/en/clinical/medications/vortioxetine",
+          "https://trpsikiyatri.com/en/clinical/medications/trazodone",
+          "https://trpsikiyatri.com/en/clinical/medications/agomelatine",
+          "https://trpsikiyatri.com/en/clinical/medications/tianeptine"
+        ],
+        "sampleIds": [
+          "med-en-bupropion",
+          "med-en-mirtazapine",
+          "med-en-vortioxetine",
+          "med-en-trazodone",
+          "med-en-agomelatine",
+          "med-en-tianeptine"
+        ]
+      },
+      {
+        "language": "en",
+        "term": "Clozapine",
+        "distinctUrlCount": 12,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/en/clinical/medications/clozapine",
+          "https://trpsikiyatri.com/en/clinical/calculators",
+          "https://trpsikiyatri.com/en/research",
+          "https://trpsikiyatri.com/en/clinical/medcalc/orthostatic-blood-pressure",
+          "https://trpsikiyatri.com/en/clinical/medcalc/smoking-pack-years",
+          "https://trpsikiyatri.com/en/clinical/laboratory/absolute-neutrophil-count"
+        ],
+        "sampleIds": [
+          "med-en-clozapine",
+          "ix-en-6",
+          "ix-en-7",
+          "ix-en-14",
+          "research-en-catie-lieberman-2005",
+          "medcalc-en-orthostatic-bp"
+        ]
+      },
+      {
+        "language": "tr",
+        "term": "Uyku, Enerji & Biyolojik Ritim",
+        "distinctUrlCount": 12,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/bireysel/belirtiler/uykusuzluk",
+          "https://trpsikiyatri.com/bireysel/belirtiler/tukenmislik",
+          "https://trpsikiyatri.com/bireysel/belirtiler/yeme-bozuklugu",
+          "https://trpsikiyatri.com/bireysel/belirtiler/hipersomni-nedir",
+          "https://trpsikiyatri.com/bireysel/belirtiler/uyku-ihtiyacinda-azalma",
+          "https://trpsikiyatri.com/bireysel/belirtiler/uyku-paralizisi"
+        ],
+        "sampleIds": [
+          "az-tr-uykusuzluk",
+          "az-tr-tukenmislik",
+          "az-tr-yeme-bozuklugu",
+          "az-tr-hipersomni-nedir",
+          "az-tr-uyku-ihtiyacinda-azalma",
+          "az-tr-uyku-paralizisi"
+        ]
+      },
+      {
+        "language": "en",
+        "term": "Sleep, Energy & Biological Rhythms",
+        "distinctUrlCount": 12,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/en/everyone/symptoms/insomnia",
+          "https://trpsikiyatri.com/en/everyone/symptoms/burnout",
+          "https://trpsikiyatri.com/en/everyone/symptoms/eating-disorder-symptoms",
+          "https://trpsikiyatri.com/en/everyone/symptoms/hypersomnia",
+          "https://trpsikiyatri.com/en/everyone/symptoms/decreased-need-for-sleep",
+          "https://trpsikiyatri.com/en/everyone/symptoms/sleep-paralysis"
+        ],
+        "sampleIds": [
+          "az-en-insomnia",
+          "az-en-burnout",
+          "az-en-eating-disorder-symptoms",
+          "az-en-hypersomnia",
+          "az-en-decreased-need-for-sleep",
+          "az-en-sleep-paralysis"
+        ]
+      },
+      {
+        "language": "tr",
+        "term": "Özel Psikiyatrik Sendromlar",
+        "distinctUrlCount": 12,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/bireysel/belirtiler/capgras-sendromu",
+          "https://trpsikiyatri.com/bireysel/belirtiler/fregoli-sendromu",
+          "https://trpsikiyatri.com/bireysel/belirtiler/cotard-sendromu",
+          "https://trpsikiyatri.com/bireysel/belirtiler/othello-sendromu",
+          "https://trpsikiyatri.com/bireysel/belirtiler/erotomani-clerambault",
+          "https://trpsikiyatri.com/bireysel/belirtiler/folie-a-deux"
+        ],
+        "sampleIds": [
+          "az-tr-capgras-sendromu",
+          "az-tr-fregoli-sendromu",
+          "az-tr-cotard-sendromu",
+          "az-tr-othello-sendromu",
+          "az-tr-erotomani-clerambault",
+          "az-tr-folie-a-deux"
+        ]
+      },
+      {
+        "language": "en",
+        "term": "Special Psychiatric Syndromes",
+        "distinctUrlCount": 12,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/en/everyone/symptoms/capgras-delusion",
+          "https://trpsikiyatri.com/en/everyone/symptoms/fregoli-delusion",
+          "https://trpsikiyatri.com/en/everyone/symptoms/cotards-syndrome",
+          "https://trpsikiyatri.com/en/everyone/symptoms/othello-syndrome",
+          "https://trpsikiyatri.com/en/everyone/symptoms/erotomania",
+          "https://trpsikiyatri.com/en/everyone/symptoms/shared-delusional"
+        ],
+        "sampleIds": [
+          "az-en-capgras-delusion",
+          "az-en-fregoli-delusion",
+          "az-en-cotards-syndrome",
+          "az-en-othello-syndrome",
+          "az-en-erotomania",
+          "az-en-shared-delusional"
+        ]
+      },
+      {
+        "language": "en",
+        "term": "Treatment & Clinical Term in Psychiatry",
+        "distinctUrlCount": 12,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/en/everyone/symptoms/selective-serotonin-reuptake-inhibitor",
+          "https://trpsikiyatri.com/en/everyone/symptoms/serotonin-norepinephrine-reuptake-inhibitor",
+          "https://trpsikiyatri.com/en/everyone/symptoms/antipsychotic-medications",
+          "https://trpsikiyatri.com/en/everyone/symptoms/mood-stabilizer",
+          "https://trpsikiyatri.com/en/everyone/symptoms/augmentation-therapy",
+          "https://trpsikiyatri.com/en/everyone/symptoms/cognitive-behavioral-therapy"
+        ],
+        "sampleIds": [
+          "az-en-selective-serotonin-reuptake-inhibitor",
+          "az-en-serotonin-norepinephrine-reuptake-inhibitor",
+          "az-en-antipsychotic-medications",
+          "az-en-mood-stabilizer",
+          "az-en-augmentation-therapy",
+          "az-en-cognitive-behavioral-therapy"
+        ]
+      },
+      {
+        "language": "tr",
+        "term": "Dürtüler ve davranış",
+        "distinctUrlCount": 12,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/merak/mitomani",
+          "https://trpsikiyatri.com/merak/piromani",
+          "https://trpsikiyatri.com/merak/kleptomani",
+          "https://trpsikiyatri.com/merak/trikotillomani",
+          "https://trpsikiyatri.com/merak/deri-yolma-bozuklugu",
+          "https://trpsikiyatri.com/merak/onikofaji"
+        ],
+        "sampleIds": [
+          "merak-tr-mythomania",
+          "merak-tr-pyromania",
+          "merak-tr-kleptomania",
+          "merak-tr-trichotillomania",
+          "merak-tr-excoriation",
+          "merak-tr-onychophagia"
+        ]
+      },
+      {
+        "language": "en",
+        "term": "Impulses and behavior",
+        "distinctUrlCount": 12,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/en/curiosity/mythomania",
+          "https://trpsikiyatri.com/en/curiosity/pyromania",
+          "https://trpsikiyatri.com/en/curiosity/kleptomania",
+          "https://trpsikiyatri.com/en/curiosity/trichotillomania",
+          "https://trpsikiyatri.com/en/curiosity/excoriation",
+          "https://trpsikiyatri.com/en/curiosity/onychophagia"
+        ],
+        "sampleIds": [
+          "merak-en-mythomania",
+          "merak-en-pyromania",
+          "merak-en-kleptomania",
+          "merak-en-trichotillomania",
+          "merak-en-excoriation",
+          "merak-en-onychophagia"
+        ]
+      }
+    ]
+  }
+}

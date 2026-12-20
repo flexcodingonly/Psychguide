@@ -2150,7 +2150,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/belirtiler/cagrisim-gevsekligi",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/symptoms/loosening-of-associations",
       "priority": "0.8",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 6
     },
     {
       "path": "/bireysel/belirtiler/dusunce-blokaji",
@@ -4568,7 +4568,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/belirtiler/fonksiyonel-norolojik-bozukluk-fnd",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/symptoms/functional-neurological-disorder-fnd",
       "priority": "0.7",
-      "relatedLinksCount": 5
+      "relatedLinksCount": 6
     },
     {
       "path": "/bireysel/belirtiler/palinopsi-ve-gorsel-algilama-izleri",
@@ -7467,7 +7467,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/mdd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/mdd",
       "priority": "0.85",
-      "relatedLinksCount": 13
+      "relatedLinksCount": 14
     },
     {
       "path": "/klinik/tanilar/bipolar",
@@ -7493,7 +7493,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/schizophrenia",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/schizophrenia",
       "priority": "0.85",
-      "relatedLinksCount": 12
+      "relatedLinksCount": 13
     },
     {
       "path": "/klinik/tanilar/gad",
@@ -8169,7 +8169,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/fnd_conversion",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/fnd_conversion",
       "priority": "0.85",
-      "relatedLinksCount": 5
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/factitious",
@@ -19843,7 +19843,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/belirtiler/cagrisim-gevsekligi",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/symptoms/loosening-of-associations",
       "priority": "0.8",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 6
     },
     {
       "path": "/en/everyone/symptoms/thought-blocking",
@@ -22261,7 +22261,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/belirtiler/fonksiyonel-norolojik-bozukluk-fnd",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/symptoms/functional-neurological-disorder-fnd",
       "priority": "0.7",
-      "relatedLinksCount": 5
+      "relatedLinksCount": 6
     },
     {
       "path": "/en/everyone/symptoms/palinopsia-visual-afterimages-psychiatry",
@@ -25160,7 +25160,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/mdd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/mdd",
       "priority": "0.85",
-      "relatedLinksCount": 13
+      "relatedLinksCount": 14
     },
     {
       "path": "/en/clinical/disorders/bipolar",
@@ -25186,7 +25186,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/schizophrenia",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/schizophrenia",
       "priority": "0.85",
-      "relatedLinksCount": 12
+      "relatedLinksCount": 13
     },
     {
       "path": "/en/clinical/disorders/gad",
@@ -25862,7 +25862,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/fnd_conversion",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/fnd_conversion",
       "priority": "0.85",
-      "relatedLinksCount": 5
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/factitious",

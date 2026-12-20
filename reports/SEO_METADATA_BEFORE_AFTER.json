@@ -1,0 +1,780 @@
+{
+  "generatedAt": "2026-12-20T15:46:40.308Z",
+  "measuredDemandAvailable": false,
+  "totals": {
+    "indexableRoutesBefore": 2722,
+    "indexableRoutesAfter": 2722,
+    "failingDescriptionsBefore": 1059,
+    "failingDescriptionsAfter": 0,
+    "totalDescriptionsChanged": 1574,
+    "issueBreakdownBefore": {
+      "TOO_LONG:166": 6,
+      "TOO_LONG:177": 7,
+      "TOO_LONG:180": 6,
+      "DANGLING_WORD": 86,
+      "TOO_LONG:193": 7,
+      "TOO_LONG:170": 13,
+      "TOO_LONG:186": 10,
+      "TOO_LONG:200": 12,
+      "TOO_LONG:182": 11,
+      "TOO_LONG:167": 8,
+      "TOO_LONG:168": 8,
+      "TOO_LONG:194": 5,
+      "TOO_LONG:185": 8,
+      "TOO_LONG:222": 7,
+      "TOO_LONG:216": 8,
+      "NO_TERMINAL_PUNCTUATION": 28,
+      "TOO_LONG:171": 7,
+      "TOO_LONG:317": 5,
+      "TOO_LONG:232": 9,
+      "TOO_LONG:320": 1,
+      "TOO_LONG:303": 5,
+      "TOO_LONG:213": 13,
+      "TOO_LONG:198": 9,
+      "TOO_LONG:233": 5,
+      "TOO_LONG:206": 7,
+      "TOO_LONG:229": 7,
+      "TOO_LONG:225": 6,
+      "TOO_LONG:257": 3,
+      "TOO_LONG:228": 7,
+      "TOO_LONG:220": 8,
+      "TOO_LONG:176": 14,
+      "TOO_LONG:284": 6,
+      "TOO_LONG:236": 8,
+      "TOO_LONG:196": 4,
+      "TOO_LONG:226": 7,
+      "TOO_LONG:178": 12,
+      "TOO_LONG:221": 5,
+      "TOO_LONG:275": 6,
+      "TOO_LONG:218": 5,
+      "TOO_LONG:239": 7,
+      "TOO_LONG:179": 10,
+      "TOO_LONG:234": 4,
+      "TOO_LONG:251": 2,
+      "TOO_LONG:195": 12,
+      "TOO_LONG:210": 13,
+      "TOO_LONG:172": 10,
+      "TOO_LONG:255": 7,
+      "TOO_LONG:203": 12,
+      "TOO_LONG:190": 12,
+      "TOO_LONG:217": 8,
+      "TOO_LONG:174": 8,
+      "TOO_LONG:209": 10,
+      "TOO_LONG:288": 10,
+      "TOO_LONG:246": 7,
+      "TOO_LONG:254": 4,
+      "TOO_LONG:197": 9,
+      "TOO_LONG:201": 8,
+      "TOO_LONG:224": 7,
+      "TOO_LONG:204": 9,
+      "TOO_LONG:253": 5,
+      "TOO_LONG:183": 10,
+      "TOO_LONG:189": 9,
+      "TOO_LONG:262": 5,
+      "TOO_LONG:192": 5,
+      "TOO_LONG:215": 3,
+      "TOO_LONG:265": 5,
+      "TOO_LONG:219": 7,
+      "TOO_LONG:306": 6,
+      "TOO_LONG:290": 5,
+      "TOO_LONG:244": 4,
+      "TOO_LONG:259": 7,
+      "TOO_LONG:295": 5,
+      "TOO_LONG:235": 4,
+      "TOO_LONG:267": 3,
+      "TOO_LONG:173": 8,
+      "TOO_LONG:214": 5,
+      "TOO_LONG:181": 6,
+      "TOO_LONG:289": 3,
+      "TOO_LONG:331": 2,
+      "TOO_LONG:242": 7,
+      "TOO_LONG:249": 6,
+      "TOO_LONG:212": 6,
+      "TOO_LONG:302": 6,
+      "TOO_LONG:277": 2,
+      "TOO_LONG:274": 1,
+      "TOO_LONG:245": 8,
+      "TOO_LONG:325": 1,
+      "TOO_LONG:202": 6,
+      "TOO_LONG:301": 3,
+      "TOO_LONG:263": 6,
+      "TOO_LONG:230": 8,
+      "TOO_LONG:300": 1,
+      "TOO_LONG:285": 6,
+      "TOO_LONG:243": 2,
+      "TOO_LONG:278": 5,
+      "TOO_LONG:270": 2,
+      "TOO_LONG:248": 3,
+      "TOO_LONG:308": 4,
+      "TOO_LONG:286": 4,
+      "TOO_LONG:261": 3,
+      "TOO_LONG:240": 5,
+      "TOO_LONG:309": 1,
+      "TOO_LONG:241": 3,
+      "TOO_LONG:238": 6,
+      "TOO_LONG:281": 1,
+      "TOO_LONG:412": 1,
+      "TOO_LONG:386": 2,
+      "TOO_LONG:333": 5,
+      "TOO_LONG:328": 2,
+      "TOO_LONG:305": 2,
+      "TOO_LONG:250": 2,
+      "TOO_LONG:208": 7,
+      "TOO_LONG:271": 3,
+      "TOO_LONG:356": 2,
+      "TOO_LONG:313": 2,
+      "TOO_LONG:199": 6,
+      "TOO_LONG:227": 5,
+      "TOO_LONG:223": 3,
+      "TOO_LONG:252": 8,
+      "TOO_LONG:401": 2,
+      "TOO_LONG:319": 4,
+      "TOO_LONG:280": 4,
+      "TOO_LONG:273": 6,
+      "TOO_LONG:231": 5,
+      "TOO_LONG:323": 4,
+      "TOO_LONG:297": 2,
+      "TOO_LONG:296": 5,
+      "TOO_LONG:332": 2,
+      "TOO_LONG:334": 1,
+      "TOO_LONG:294": 3,
+      "TOO_LONG:324": 2,
+      "TOO_LONG:191": 8,
+      "TOO_LONG:188": 15,
+      "TOO_LONG:247": 4,
+      "TOO_LONG:311": 2,
+      "TOO_LONG:287": 3,
+      "TOO_LONG:307": 3,
+      "TOO_LONG:349": 2,
+      "TOO_LONG:256": 3,
+      "TOO_LONG:340": 2,
+      "TOO_LONG:335": 4,
+      "TOO_LONG:310": 2,
+      "TOO_LONG:211": 7,
+      "TOO_LONG:343": 1,
+      "TOO_LONG:358": 1,
+      "TOO_LONG:293": 4,
+      "TOO_LONG:407": 1,
+      "TOO_LONG:298": 2,
+      "TOO_LONG:416": 1,
+      "TOO_LONG:389": 1,
+      "TOO_LONG:314": 4,
+      "TOO_LONG:276": 2,
+      "TOO_LONG:368": 1,
+      "TOO_LONG:322": 3,
+      "TOO_LONG:337": 1,
+      "TOO_LONG:410": 1,
+      "TOO_LONG:318": 4,
+      "TOO_LONG:347": 2,
+      "TOO_LONG:304": 4,
+      "TOO_LONG:353": 1,
+      "TOO_LONG:282": 4,
+      "TOO_LONG:316": 3,
+      "TOO_LONG:260": 1,
+      "TOO_LONG:369": 1,
+      "TOO_LONG:315": 2,
+      "TOO_LONG:382": 1,
+      "TOO_LONG:326": 1,
+      "TOO_LONG:346": 1,
+      "TOO_LONG:269": 3,
+      "TOO_LONG:362": 1,
+      "TOO_LONG:350": 1,
+      "TOO_LONG:364": 1,
+      "TOO_LONG:330": 1,
+      "TOO_LONG:391": 2,
+      "TOO_LONG:321": 1,
+      "TOO_LONG:291": 3,
+      "TOO_LONG:272": 4,
+      "TOO_LONG:237": 4,
+      "TOO_LONG:184": 7,
+      "TOO_LONG:312": 1,
+      "TOO_LONG:283": 1,
+      "TOO_LONG:205": 6,
+      "TOO_LONG:258": 2,
+      "TOO_LONG:175": 8,
+      "TOO_LONG:169": 9,
+      "TOO_LONG:207": 4,
+      "TOO_LONG:187": 5,
+      "TOO_LONG:366": 2,
+      "TOO_LONG:339": 1,
+      "TOO_LONG:268": 2,
+      "TOO_SHORT:57": 1,
+      "TOO_SHORT:59": 1,
+      "TOO_LONG:378": 1,
+      "TOO_LONG:527": 1,
+      "TOO_LONG:425": 1,
+      "TOO_LONG:506": 1,
+      "TOO_LONG:365": 2,
+      "TOO_LONG:467": 1,
+      "TOO_LONG:405": 1,
+      "TOO_LONG:442": 1,
+      "TOO_LONG:390": 1,
+      "TOO_LONG:414": 1,
+      "TOO_LONG:444": 1,
+      "TOO_LONG:419": 1,
+      "TOO_LONG:399": 2,
+      "TOO_LONG:372": 1,
+      "TOO_LONG:352": 1,
+      "TOO_LONG:385": 1,
+      "TOO_LONG:440": 1,
+      "TOO_LONG:413": 1,
+      "TOO_LONG:424": 1,
+      "TOO_LONG:420": 1,
+      "TOO_LONG:279": 1,
+      "TOO_LONG:264": 1,
+      "TOO_LONG:299": 2,
+      "TOO_LONG:266": 1,
+      "TOO_SHORT:45": 1,
+      "TOO_SHORT:56": 1
+    }
+  },
+  "showcaseSamples": [
+    {
+      "path": "/hikayemiz",
+      "before": "Clinical Pearls DS notlarından PsikiyatriDB, PSYCHDS sürümleri ve bugünkü çift dilli TRPsych Labs bilimsel dijital psikiyatri platformuna uzanan kronolojik yolculuk.",
+      "after": "Clinical Pearls DS notlarından PsikiyatriDB, PSYCHDS sürümleri ve bugünkü çift dilli TRPsych Labs bilimsel dijital psikiyatri platformuna uzanan kronolojik yolculuk.",
+      "beforeIssues": [],
+      "afterValid": true
+    },
+    {
+      "path": "/klinik/olcekler/audit",
+      "before": "Orijinal DSÖ AUDIT ölçeği 10 maddeden (0–40 puan) oluşur.",
+      "after": "Alkol Kullanım Bozuklukları Tanıma Testi (AUDIT): klinik değerlendirme, puanlama kuralları ve kesme eşiği özeti.",
+      "beforeIssues": [
+        "TOO_SHORT:57"
+      ],
+      "afterValid": true
+    },
+    {
+      "path": "/klinik/tedaviler/fluoxetine",
+      "before": "Fluoksetin (Prozac, Depreks, Fulsac): endikasyonlar, başlangıç-hedef doz, yarı ömür (Fluoksetin: 4-6 gün (kronik kullanımda); Aktif metabolit Norfluoksetin: 4-16 gün), CYP metabolizması ve izlem.",
+      "after": "Fluoksetin (Prozac, Depreks): endikasyonlar, başlangıç-hedef doz, yarı ömür (4-6 gün), CYP450 ve izlem.",
+      "beforeIssues": [
+        "TOO_LONG:195"
+      ],
+      "afterValid": true
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-mania",
+      "before": "Mania is an acute medical mood episode characterized by days of persistently elevated, expansive, or intensely irritable mood paired with abnormally increased.",
+      "after": "Mania / Manic Episode (Mood & Affect): clinical definition, differential features and psychiatric evaluation.",
+      "beforeIssues": [],
+      "afterValid": true
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-anhedonia",
+      "before": "Anhedonia is the markedly diminished capacity to feel pleasure, joy, or interest in once-meaningful activities, food, hobbies, or relationships—a core.",
+      "after": "Anhedonia (Mood & Affect): clinical definition, differential features and psychiatric evaluation.",
+      "beforeIssues": [],
+      "afterValid": true
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-delirium",
+      "before": "Delirium is an acute, fluctuating medical emergency of attention, awareness, and cognition developing over hours to days—driven by underlying physiological.",
+      "after": "Delirium (Neuropsychiatry & Medical Differentiation): clinical definition, differential features and psychiatric evaluation.",
+      "beforeIssues": [],
+      "afterValid": true
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-catatonia",
+      "before": "Catatonia is a treatable neuropsychiatric psychomotor syndrome marked by stupor, mutism, rigid posturing, waxy flexibility, negativism, or sudden purposeless.",
+      "after": "Catatonia (Psychomotor & Catatonic Signs): clinical definition, differential features and psychiatric evaluation.",
+      "beforeIssues": [],
+      "afterValid": true
+    }
+  ],
+  "sampleChangedRoutes": [
+    {
+      "path": "/kesfet",
+      "lang": "tr",
+      "before": "TRPsikiyatri Keşfet paneli: 120 tanı rehberi, 159 ilaç monografı, 176 Psikiyatri A–Z kavramı, klinik ölçekler, QTc/CYP450 araçları ve 3D laboratuvarlara hızlı erişim.",
+      "after": "TRPsikiyatri Keşfet: 120 tanı rehberi, 159 ilaç monografı, Psikiyatri A–Z, ölçekler, QTc/CYP450 araçları ve 3D laboratuvarlar.",
+      "beforeIssues": [
+        "TOO_LONG:166"
+      ]
+    },
+    {
+      "path": "/en/explore",
+      "lang": "en",
+      "before": "TRPsikiyatri Explore dashboard: unified navigation across 120 disorder guides, 159 medication monographs, 176 Psychiatry A–Z concepts, clinical scales, calculators, and 3D labs.",
+      "after": "Explore 120 disorder guides, 159 medication monographs, Psychiatry A–Z, clinical scales, calculators and 3D labs.",
+      "beforeIssues": [
+        "TOO_LONG:177"
+      ]
+    },
+    {
+      "path": "/hakkinda",
+      "lang": "tr",
+      "before": "TRPsikiyatri ve TRPsych Labs çatısı altındaki bağımsız, hekim liderliğinde bilimsel psikiyatri platformu (trpsikiyatri.com) ile Psikiyatri Doktoru Dr. Mehmet Doğuş Sönmez hakkında.",
+      "after": "TRPsikiyatri (trpsikiyatri.com) ve TRPsych Labs’ın kurucusu Dr. Mehmet Doğuş Sönmez’in hekim liderliğindeki bilimsel yayın ilkeleri.",
+      "beforeIssues": [
+        "TOO_LONG:180",
+        "DANGLING_WORD"
+      ]
+    },
+    {
+      "path": "/en/about",
+      "lang": "en",
+      "before": "About TRPsikiyatri and TRPsych Labs (trpsikiyatri.com) — an independent physician-led scientific psychiatry initiative founded by Dr. Mehmet Doğuş Sönmez — Medical Doctor Working in Psychiatry.",
+      "after": "About TRPsikiyatri (trpsikiyatri.com) and TRPsych Labs — an independent physician-led scientific psychiatry platform by Dr. Mehmet Doğuş Sönmez.",
+      "beforeIssues": [
+        "TOO_LONG:193"
+      ]
+    },
+    {
+      "path": "/en/journey",
+      "lang": "en",
+      "before": "Chronological origin story of TRPsych Labs: from personal Clinical Pearls DS notes through PsikiyatriDB and PSYCHDS editions to our bilingual scientific digital platform.",
+      "after": "Chronological origin story of TRPsych Labs: from personal Clinical Pearls DS notes through PsikiyatriDB and PSYCHDS editions to our bilingual scientific digital.",
+      "beforeIssues": [
+        "TOO_LONG:170"
+      ]
+    },
+    {
+      "path": "/cocuk-ergen-psikiyatrisi",
+      "lang": "tr",
+      "before": "Çocukluk ve ergenlik dönemindeki ruhsal, davranışsal ve nörogelişimsel güçlüklerin değerlendirilmesine yönelik bilimsel bilgi merkezi: DEHB, otizm, tik bozuklukları ve yaşa göre gelişim.",
+      "after": "Çocukluk ve ergenlik dönemindeki ruhsal, davranışsal ve nörogelişimsel güçlüklerin değerlendirilmesine yönelik bilimsel bilgi merkezi: DEHB, otizm, tik.",
+      "beforeIssues": [
+        "TOO_LONG:186"
+      ]
+    },
+    {
+      "path": "/en/child-adolescent-psychiatry",
+      "lang": "en",
+      "before": "A scientific educational center covering mental health, behavioural and neurodevelopmental difficulties during childhood and adolescence, with age-band parent guides and pediatric clinical references.",
+      "after": "A scientific educational center covering mental health, behavioural and neurodevelopmental difficulties during childhood and adolescence, with age-band parent.",
+      "beforeIssues": [
+        "TOO_LONG:200"
+      ]
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji",
+      "lang": "tr",
+      "before": "Psikoseksüel sağlık, cinsel işlev bozuklukları, psikiyatrik eş tanılar, antidepresanlara bağlı cinsel yan etkiler ve cinsel terapi için 8 modüllü, 64 başlıklı bilimsel bilgi merkezi.",
+      "after": "Psikoseksüel sağlık, cinsel işlev bozuklukları ve antidepresanlara bağlı cinsel yan etkiler için 8 modüllü, 64 başlıklı bilimsel merkez.",
+      "beforeIssues": [
+        "TOO_LONG:182"
+      ]
+    },
+    {
+      "path": "/en/sexuality-and-psychology",
+      "lang": "en",
+      "before": "Evidence-based clinical portal spanning 8 modules and 64 bilingual topics on psychosexual health, sexual dysfunctions, psychiatric comorbidities, SSRI/SNRI sexual side effects, and sex therapy.",
+      "after": "Evidence-based portal with 8 modules and 64 topics on psychosexual health, sexual dysfunctions and SSRI side effects.",
+      "beforeIssues": [
+        "TOO_LONG:193"
+      ]
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/modul/psikoseksuel-temeller",
+      "lang": "tr",
+      "before": "Cinsel sağlığın bütüncül tanımı, cinsel yanıt modelleri (Masters–Johnson, Kaplan, Basson), istek, uyarılma, orgazm, nörobiyoloji, psikoseksüel gelişim ve.",
+      "after": "Psikoseksüel Temeller: psikoseksüel tıp, klinik değerlendirme ve kanıta dayalı yaklaşım modülü.",
+      "beforeIssues": [
+        "DANGLING_WORD"
+      ]
+    },
+    {
+      "path": "/en/sexuality-and-psychology/module/psychosexual-foundations",
+      "lang": "en",
+      "before": "Comprehensive foundations covering sexual health definitions, response cycle models (Masters–Johnson, Kaplan, Basson), desire, arousal, orgasm physiology.",
+      "after": "Psychosexual Foundations: clinical sexual medicine, differential diagnosis and evidence-based care module.",
+      "beforeIssues": []
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/modul/cinsel-islev-bozukluklari",
+      "lang": "tr",
+      "before": "DSM-5-TR ve ICD-11 ayrımlarıyla erektil disfonksiyon, erken ve geç boşalma, hipoaktif cinsel istek, uyarılma, orgazm, genito-pelvik ağrı, vajinismus.",
+      "after": "Cinsel İşlev Bozuklukları: psikoseksüel tıp, klinik değerlendirme ve kanıta dayalı yaklaşım modülü.",
+      "beforeIssues": []
+    },
+    {
+      "path": "/en/sexuality-and-psychology/module/sexual-dysfunctions",
+      "lang": "en",
+      "before": "Diagnostic differentiation and multidisciplinary clinical workup across erectile dysfunction, premature and delayed ejaculation, hypoactive desire, FSIAD.",
+      "after": "Sexual Dysfunctions: clinical sexual medicine, differential diagnosis and evidence-based care module.",
+      "beforeIssues": []
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/modul/psikiyatri-ve-cinsellik",
+      "lang": "tr",
+      "before": "Depresyon, anksiyete, cinsel performans kaygısı, bipolar bozukluk, şizofreni, OKB’de cinsel içerikli obsesyonlar ve TSSB/dissosiyasyon bağlamında.",
+      "after": "Psikiyatri ve Cinsellik: psikoseksüel tıp, klinik değerlendirme ve kanıta dayalı yaklaşım modülü.",
+      "beforeIssues": []
+    },
+    {
+      "path": "/en/sexuality-and-psychology/module/psychiatry-and-sexuality",
+      "lang": "en",
+      "before": "Interactions between major psychiatric conditions and sexuality: depression, anxiety, performance anxiety, bipolar disorder, schizophrenia, sexual.",
+      "after": "Psychiatry and Sexuality: clinical sexual medicine, differential diagnosis and evidence-based care module.",
+      "beforeIssues": []
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/modul/psikofarmakoloji-ve-cinsel-saglik",
+      "lang": "tr",
+      "before": "SSRI/SNRI cinsel yan etkileri, PSSD kanıt ve düzenleyici durumu, antipsikotikler, hiperprolaktinemi, duygudurum dengeleyiciler, karşılaştırmalı antidepresan.",
+      "after": "Psikofarmakoloji ve Cinsel Sağlık: psikoseksüel tıp, klinik değerlendirme ve kanıta dayalı yaklaşım modülü.",
+      "beforeIssues": []
+    },
+    {
+      "path": "/en/sexuality-and-psychology/module/psychopharmacology-and-sexual-health",
+      "lang": "en",
+      "before": "Psychotropic sexual adverse effects covering SSRIs/SNRIs, PSSD evidence and regulatory notices, antipsychotics, hyperprolactinemia, mood stabilizers.",
+      "after": "Psychopharmacology and Sexual Health: clinical sexual medicine, differential diagnosis and evidence-based care module.",
+      "beforeIssues": []
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/modul/cinsel-terapi",
+      "lang": "tr",
+      "before": "Cinsel terapinin etik ve klinik ilkeleri, psikoeğitim, Sensate Focus, bilişsel davranışçı cinsel terapi, çift ve farkındalık temelli yaklaşımlar, travma.",
+      "after": "Cinsel Terapi: psikoseksüel tıp, klinik değerlendirme ve kanıta dayalı yaklaşım modülü.",
+      "beforeIssues": []
+    },
+    {
+      "path": "/en/sexuality-and-psychology/module/sex-therapy",
+      "lang": "en",
+      "before": "Ethical and clinical foundations of sex therapy: psychoeducation, Sensate Focus, CBT for sexual concerns, couple-based and mindfulness interventions.",
+      "after": "Sex Therapy: clinical sexual medicine, differential diagnosis and evidence-based care module.",
+      "beforeIssues": []
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/modul/iliskiler-ve-yakinlik",
+      "lang": "tr",
+      "before": "Bağlanma örüntüleri, partnerler arası istek farklılıkları, duygusal yakınlık, reddedilme hassasiyeti, ilişki çatışmaları ve cinsel doyumun öznel yaşam.",
+      "after": "İlişkiler ve Yakınlık: psikoseksüel tıp, klinik değerlendirme ve kanıta dayalı yaklaşım modülü.",
+      "beforeIssues": []
+    },
+    {
+      "path": "/en/sexuality-and-psychology/module/relationships-and-intimacy",
+      "lang": "en",
+      "before": "Attachment patterns, partner desire discrepancies, emotional intimacy and communication, rejection sensitivity, relational conflict, and subjective sexual.",
+      "after": "Relationships and Intimacy: clinical sexual medicine, differential diagnosis and evidence-based care module.",
+      "beforeIssues": []
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/modul/ozel-klinik-konular",
+      "lang": "tr",
+      "before": "CSBD (ICD-11), parafili vs. parafilik bozukluk ayrımı, cinsel yönelim ve cinsiyet kimliği, cinsel travma, rıza ve güvenlik sınırları, menopoz, perinatal.",
+      "after": "Özel Klinik Konular: psikoseksüel tıp, klinik değerlendirme ve kanıta dayalı yaklaşım modülü.",
+      "beforeIssues": []
+    },
+    {
+      "path": "/en/sexuality-and-psychology/module/special-clinical-topics",
+      "lang": "en",
+      "before": "Compulsive sexual behaviour disorder (ICD-11), paraphilia vs. paraphilic disorder distinction, sexual orientation and gender diversity, sexual trauma.",
+      "after": "Special Clinical Topics: clinical sexual medicine, differential diagnosis and evidence-based care module.",
+      "beforeIssues": []
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/modul/klinik-degerlendirme",
+      "lang": "tr",
+      "before": "Mahremiyete saygılı cinsel öykü alma, 4P biyopsikososyal psikoseksüel formülasyon, 8 eksenli ayırıcı tanı matrisi, değerlendirme ölçekleri.",
+      "after": "Klinik Değerlendirme: psikoseksüel tıp, klinik değerlendirme ve kanıta dayalı yaklaşım modülü.",
+      "beforeIssues": []
+    },
+    {
+      "path": "/en/sexuality-and-psychology/module/clinical-assessment",
+      "lang": "en",
+      "before": "Consent-centered sexual history taking, 4P biopsychosocial formulation, 8-axis differential diagnosis table, psychometric scale summaries.",
+      "after": "Clinical Assessment: clinical sexual medicine, differential diagnosis and evidence-based care module.",
+      "beforeIssues": []
+    },
+    {
+      "path": "/en/research",
+      "lang": "en",
+      "before": "Critical appraisal of EMERGENT KarXT, SKYLARK zuranolone, ELEKT-D ketamine vs ECT, Hendershot semaglutide AUD RCT, CPIC pharmacogenomics, and STAR*D/CATIE/BALANCE.",
+      "after": "Critical appraisal of EMERGENT KarXT, SKYLARK zuranolone, ELEKT-D ketamine vs ECT, semaglutide AUD RCT, CPIC pharmacogenomics, and STAR*D/CATIE.",
+      "beforeIssues": []
+    },
+    {
+      "path": "/kanit-merkezi",
+      "lang": "tr",
+      "before": "Tedavi kılavuzları, APA/CANMAT/NICE/TPD kılavuz karşılaştırmaları, araştırma kütüphanesi, FDA/EMA/MHRA/TİTCK düzenleyici güncellemeleri ve kanıt özetleri tek merkezde.",
+      "after": "APA, CANMAT, NICE ve TPD kılavuz karşılaştırmaları, psikiyatri araştırma kütüphanesi, FDA/EMA/TİTCK güncellemeleri ve kanıt özetleri.",
+      "beforeIssues": [
+        "TOO_LONG:167"
+      ]
+    },
+    {
+      "path": "/en/evidence-hub",
+      "lang": "en",
+      "before": "Unified academic workspace integrating treatment guidelines, APA/CANMAT/NICE/WFSBP guideline comparison, research library, FDA/EMA/MHRA updates, and evidence summaries.",
+      "after": "Academic workspace integrating APA, CANMAT, NICE and WFSBP guideline comparisons, research library, FDA/EMA/MHRA updates and evidence summaries.",
+      "beforeIssues": [
+        "TOO_LONG:168"
+      ]
+    },
+    {
+      "path": "/kanit-agi",
+      "lang": "tr",
+      "before": "Psikiyatrik bozukluklar, belirtiler, psikotrop ilaçlar, nörobiyoloji devreleri, klinik araçlar, kılavuzlar ve akademik kaynaklar arasındaki doğrulanmış ilişkileri etkileşimli ağ olarak keşfedin.",
+      "after": "Psikiyatrik bozukluklar, belirtiler, ilaçlar, nörobiyoloji devreleri, klinik araçlar ve kılavuzlar arasındaki doğrulanmış ilişkileri keşfedin.",
+      "beforeIssues": [
+        "TOO_LONG:194"
+      ]
+    },
+    {
+      "path": "/en/evidence-constellation",
+      "lang": "en",
+      "before": "Explore verified connections across psychiatric disorders, symptoms, psychotropic medications, neurobiology circuits, clinical tools, guidelines, and academic references.",
+      "after": "Explore verified connections across psychiatric disorders, symptoms, medications, neurobiology circuits, clinical tools and academic guidelines.",
+      "beforeIssues": [
+        "TOO_LONG:170"
+      ]
+    },
+    {
+      "path": "/ilaclar",
+      "lang": "tr",
+      "before": "Psikofarmakoloji, tedavi güvenliği, etkileşimler ve bilimsel klinik karar desteği: 159 psikotrop monografı, 24 yan etki incelemesi ve Reçeteleme Asistanı.",
+      "after": "159 psikotrop monografı, 24 yan etki incelemesi, ilaç etkileşimleri ve Reçeteleme Asistanı.",
+      "beforeIssues": []
+    },
+    {
+      "path": "/en/medications-hub",
+      "lang": "en",
+      "before": "Psychopharmacology, medication safety, interactions and evidence-based clinical decision support across 159 psychotropic monographs, 24 adverse-effect reviews and Prescribing Assistant.",
+      "after": "159 psychotropic monographs, 24 adverse-effect reviews, drug interactions and Prescribing Assistant.",
+      "beforeIssues": [
+        "TOO_LONG:185"
+      ]
+    },
+    {
+      "path": "/bireysel",
+      "lang": "tr",
+      "before": "Herkes için anlaşılır, bilimsel ve hekim editörlüğünde hazırlanmış ruh sağlığı rehberi: depresyon, anksiyete, panik atak, terapiler, ilaç SSS ve acil destek hatları.",
+      "after": "Herkes için bilimsel ve hekim editörlüğünde ruh sağlığı rehberi: depresyon, kaygı, terapiler, ilaç SSS ve acil destek hatları.",
+      "beforeIssues": []
+    },
+    {
+      "path": "/bireysel/belirtiler",
+      "lang": "tr",
+      "before": "Psikiyatri nedir, psikiyatrist-psikolog farkı, mani, psikoz, halüsinasyon, hezeyan, anhedoni, katatoni ve dissosiyasyon dahil 458 kavramlık Türkçe psikiyatri ansiklopedisi (176 hekim incelemeli + 282 genişletilmiş kavram).",
+      "after": "Psikiyatri nedir, mani, psikoz, halüsinasyon, hezeyan, anhedoni, katatoni ve dissosiyasyon dahil 458 kavramlık Türkçe psikiyatri ansiklopedisi.",
+      "beforeIssues": [
+        "TOO_LONG:222"
+      ]
+    },
+    {
+      "path": "/en/everyone/symptoms",
+      "lang": "en",
+      "before": "Bilingual A–Z psychiatric encyclopedia covering 458 concepts (176 physician-reviewed core terms + 282 expanded clinical & lay concepts) across mania, psychosis, dissociation, hallucinations, delusions, and catatonia.",
+      "after": "Bilingual Psychiatry A–Z encyclopedia covering 458 clinical concepts across mania, psychosis, dissociation, hallucinations, delusions and catatonia.",
+      "beforeIssues": [
+        "TOO_LONG:216"
+      ]
+    },
+    {
+      "path": "/klinik",
+      "lang": "tr",
+      "before": "Hekimler ve ruh sağlığı profesyonelleri için 120 DSM-5-TR/ICD-11 tanı rehberi, 159 psikotrop ilaç monografı, QTc/CrCl/CYP450 hesaplayıcıları ve valide klinik ölçekler.",
+      "after": "Hekimler için 120 DSM-5-TR/ICD-11 tanı rehberi, 159 psikotrop ilaç monografı, QTc/CrCl araçları ve klinik ölçekler.",
+      "beforeIssues": [
+        "TOO_LONG:167"
+      ]
+    },
+    {
+      "path": "/en/clinical",
+      "lang": "en",
+      "before": "Evidence-based clinical calculators, 120 DSM-5-TR/ICD-11 disorder guides, 159 psychotropic monographs, and validated psychiatric rating scales.",
+      "after": "Clinical calculators, 120 DSM-5-TR/ICD-11 disorder guides, 159 psychotropic monographs, and validated rating scales.",
+      "beforeIssues": []
+    },
+    {
+      "path": "/klinik/olcekler",
+      "lang": "tr",
+      "before": "6 interaktif valide klinik ölçek (PHQ-9, GAD-7, EPDS, ASRS, CGI, FTND) ve 35 referans ölçek özeti ile yapılandırılmış klinik puanlama rehberi.",
+      "after": "6 interaktif valide ölçek (PHQ-9, GAD-7, EPDS, ASRS, CGI, FTND) ve 35 referans ölçek özeti.",
+      "beforeIssues": []
+    },
+    {
+      "path": "/en/clinical/scales",
+      "lang": "en",
+      "before": "6 interactive validated psychiatric scales (PHQ-9, GAD-7, EPDS, ASRS, CGI, FTND) plus 35 reference summaries for standardized clinician assessments.",
+      "after": "6 interactive validated scales (PHQ-9, GAD-7, EPDS, ASRS, CGI, FTND) and 35 reference rating summaries.",
+      "beforeIssues": []
+    },
+    {
+      "path": "/en/everyone/condition/depression",
+      "lang": "en",
+      "before": "Depression is not laziness or a lack of willpower; it reflects interacting biological, psychological, and social influences affecting mood, energy, sleep, and",
+      "after": "Depression (Major Depressive Disorder): accessible patient and family mental health guide covering symptoms, causes and treatment.",
+      "beforeIssues": [
+        "NO_TERMINAL_PUNCTUATION",
+        "DANGLING_WORD"
+      ]
+    },
+    {
+      "path": "/en/everyone/condition/anxiety",
+      "lang": "en",
+      "before": "Anxiety is a natural protective alarm system. In Generalized Anxiety Disorder (GAD), persistent, difficult-to-control worry interferes with everyday functioni",
+      "after": "Anxiety is a natural protective alarm system. In Generalized Anxiety Disorder (GAD), persistent, difficult-to-control worry interferes with everyday functioning.",
+      "beforeIssues": [
+        "NO_TERMINAL_PUNCTUATION"
+      ]
+    },
+    {
+      "path": "/en/everyone/condition/panic",
+      "lang": "en",
+      "before": "Panic symptoms typically peak within minutes, often including pounding heartbeat, chest tightness, and shortness of breath. New, unusual, or severe chest pain",
+      "after": "Panic symptoms typically peak within minutes, often including pounding heartbeat, chest tightness, and shortness of breath.",
+      "beforeIssues": [
+        "NO_TERMINAL_PUNCTUATION"
+      ]
+    },
+    {
+      "path": "/en/everyone/condition/bipolar",
+      "lang": "en",
+      "before": "Bipolar disorder is a biological mood condition. Bipolar I requires a history of mania, whereas major depression is not required; Bipolar II involves hypomani",
+      "after": "Bipolar disorder is a biological mood condition. Bipolar I requires a history of mania, whereas major depression is not required.",
+      "beforeIssues": [
+        "NO_TERMINAL_PUNCTUATION"
+      ]
+    },
+    {
+      "path": "/en/everyone/condition/ocd",
+      "lang": "en",
+      "before": "OCD may involve obsessions, compulsions, or both, and insight varies across individuals. CBT incorporating exposure and response prevention (ERP) and SSRIs ar",
+      "after": "OCD may involve obsessions, compulsions, or both, and insight varies across individuals.",
+      "beforeIssues": [
+        "NO_TERMINAL_PUNCTUATION"
+      ]
+    },
+    {
+      "path": "/en/everyone/condition/adhd",
+      "lang": "en",
+      "before": "ADHD is a neurodevelopmental disorder. Hyperfocus and time-management difficulties may occur, though they are not independent diagnostic criteria; clinical as",
+      "after": "ADHD is a neurodevelopmental disorder. Hyperfocus and time-management difficulties may occur, though they are not independent diagnostic criteria.",
+      "beforeIssues": [
+        "NO_TERMINAL_PUNCTUATION",
+        "DANGLING_WORD"
+      ]
+    },
+    {
+      "path": "/en/everyone/condition/ptsd",
+      "lang": "en",
+      "before": "PTSD may involve re-experiencing, avoidance, and other trauma-related symptoms following terrifying or traumatic events. Trauma-focused psychotherapies are ce",
+      "after": "PTSD may involve re-experiencing, avoidance, and other trauma-related symptoms following terrifying or traumatic events.",
+      "beforeIssues": [
+        "NO_TERMINAL_PUNCTUATION"
+      ]
+    },
+    {
+      "path": "/en/everyone/condition/social-anxiety",
+      "lang": "en",
+      "before": "Social anxiety involves significant distress or avoidance related to fear of negative evaluation in social or performance situations. Disorder-specific CBT is",
+      "after": "Social anxiety involves significant distress or avoidance related to fear of negative evaluation in social or performance situations.",
+      "beforeIssues": [
+        "NO_TERMINAL_PUNCTUATION"
+      ]
+    },
+    {
+      "path": "/en/everyone/condition/insomnia",
+      "lang": "en",
+      "before": "Chronic insomnia generally involves sleep difficulties despite adequate opportunity, with daytime impairment at least three nights weekly for at least three m",
+      "after": "Chronic Insomnia Disorder: accessible patient and family mental health guide covering symptoms, causes and treatment.",
+      "beforeIssues": [
+        "NO_TERMINAL_PUNCTUATION"
+      ]
+    },
+    {
+      "path": "/en/everyone/condition/somatization",
+      "lang": "en",
+      "before": "Somatic symptom disorder does not require medically unexplained symptoms; it centers on distressing physical symptoms and excessive health-related thoughts or",
+      "after": "Somatic symptom disorder does not require medically unexplained symptoms.",
+      "beforeIssues": [
+        "NO_TERMINAL_PUNCTUATION",
+        "DANGLING_WORD"
+      ]
+    },
+    {
+      "path": "/en/everyone/condition/schizophrenia",
+      "lang": "en",
+      "before": "Schizophrenia is a heterogeneous psychiatric disorder affecting perception, thinking, and functioning. Psychosis itself can occur in various psychiatric and m",
+      "after": "Schizophrenia is a heterogeneous psychiatric disorder affecting perception, thinking, and functioning.",
+      "beforeIssues": [
+        "NO_TERMINAL_PUNCTUATION"
+      ]
+    },
+    {
+      "path": "/en/everyone/condition/eating-disorders",
+      "lang": "en",
+      "before": "Eating disorders can occur across body weights and affect physical and mental health. Anorexia nervosa, bulimia nervosa, binge eating disorder, and ARFID are ",
+      "after": "Eating disorders can occur across body weights and affect physical and mental health.",
+      "beforeIssues": [
+        "NO_TERMINAL_PUNCTUATION"
+      ]
+    },
+    {
+      "path": "/en/everyone/condition/burnout",
+      "lang": "en",
+      "before": "ICD-11 classifies burnout as an occupational phenomenon related to unsuccessfully managed chronic workplace stress, not a medical disorder. Depression, anxiet",
+      "after": "ICD-11 classifies burnout as an occupational phenomenon related to unsuccessfully managed chronic workplace stress, not a medical disorder.",
+      "beforeIssues": [
+        "NO_TERMINAL_PUNCTUATION"
+      ]
+    },
+    {
+      "path": "/en/everyone/condition/addiction",
+      "lang": "en",
+      "before": "Addiction is neither moral failure nor lack of character—it is a treatable medical condition involving reward, habit, and impulse-control circuits. Tolerance ",
+      "after": "Addiction is neither moral failure nor lack of character—it is a treatable medical condition involving reward, habit, and impulse-control circuits.",
+      "beforeIssues": [
+        "NO_TERMINAL_PUNCTUATION"
+      ]
+    },
+    {
+      "path": "/en/everyone/condition/grief",
+      "lang": "en",
+      "before": "Prolonged grief disorder differs from normal bereavement. DSM-5-TR specifies at least 12 months after loss for adults and six months for children and adolesce",
+      "after": "Prolonged Grief Disorder & Bereavement: accessible patient and family mental health guide covering symptoms, causes and treatment.",
+      "beforeIssues": [
+        "NO_TERMINAL_PUNCTUATION"
+      ]
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-mania",
+      "lang": "en",
+      "before": "Mania is an acute medical mood episode characterized by days of persistently elevated, expansive, or intensely irritable mood paired with abnormally increased.",
+      "after": "Mania / Manic Episode (Mood & Affect): clinical definition, differential features and psychiatric evaluation.",
+      "beforeIssues": []
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-psychosis",
+      "lang": "en",
+      "before": "Psychosis is a clinical syndrome—not a single disease—in which reality testing becomes impaired, causing hallucinations, fixed false beliefs (delusions), or.",
+      "after": "Psychosis (Psychosis, Reality & Perception): clinical definition, differential features and psychiatric evaluation.",
+      "beforeIssues": [
+        "DANGLING_WORD"
+      ]
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-hallucination",
+      "lang": "en",
+      "before": "A hallucination is a vivid sensory perception (auditory, visual, tactile, or olfactory) occurring without an external physical stimulus—seen in psychotic.",
+      "after": "Hallucination (Psychosis, Reality & Perception): clinical definition, differential features and psychiatric evaluation.",
+      "beforeIssues": []
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-delusion",
+      "lang": "en",
+      "before": "A delusion is a fixed false belief held with firm conviction despite clear contradictory evidence and not explained by cultural or religious norms—requiring.",
+      "after": "Delusion (Psychosis, Reality & Perception): clinical definition, differential features and psychiatric evaluation.",
+      "beforeIssues": []
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-hypomania",
+      "lang": "en",
+      "before": "Hypomania is a milder, shorter-duration elevation in mood, energy, and talkativeness (≥4 consecutive days) without psychosis or hospitalization—a defining.",
+      "after": "Hypomania (Mood & Affect): clinical definition, differential features and psychiatric evaluation.",
+      "beforeIssues": []
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-anhedonia",
+      "lang": "en",
+      "before": "Anhedonia is the markedly diminished capacity to feel pleasure, joy, or interest in once-meaningful activities, food, hobbies, or relationships—a core.",
+      "after": "Anhedonia (Mood & Affect): clinical definition, differential features and psychiatric evaluation.",
+      "beforeIssues": []
+    }
+  ]
+}

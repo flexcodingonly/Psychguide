@@ -190,6 +190,10 @@ Bu klasör ("dist-cpanel"), TRPsikiyatri platformunun iki dilli (TR + EN) statik
 - sitemap.xml, sitemap-tr.xml, sitemap-en.xml, robots.txt, llms.txt, llms-full.txt
 - .htaccess ve htaccess_yedek.txt
 
+ALAN ADI POLİTİKASI:
+- Ana siteler: ${seoRoutesData.primaryDomain.replace(/^https?:\/\//, '')} (birincil kanonik) ve psikiyatri.io (bağımsız ikincil ana site).
+- Yönlendirme alan adları: trpsikiyatri.org ve trpsikiyatri.online (www dahil) .htaccess ile doğrudan ${seoRoutesData.primaryDomain} adresine 301 ile yönlendirilir.
+
 KURULUM:
 1. cPanel -> Dosya Yöneticisi (File Manager) -> public_html dizinine girin.
 2. "dist-cpanel" klasörünün içindeki tüm dosya ve klasörleri public_html içine yükleyin.

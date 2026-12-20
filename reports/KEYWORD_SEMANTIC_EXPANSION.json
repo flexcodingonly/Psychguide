@@ -1,0 +1,255 @@
+{
+  "generatedAt": "2026-12-20T15:46:40.352Z",
+  "measuredDemandAvailable": false,
+  "baselinePreservation": {
+    "entityRecordBaselineMin": 3622,
+    "entityRecordCountAfter": 3622,
+    "coreClustersBefore": 42,
+    "coreClustersAfter": 50,
+    "conversationalQueriesBefore": 0,
+    "conversationalQueriesAfter": 44,
+    "internalSynonymKeysBefore": 94,
+    "internalSynonymKeysAfter": 105,
+    "editorialPendingReviewCount": 298
+  },
+  "qualityRepairBeforeAfter": {
+    "before": {
+      "entityCount": 3622,
+      "coreClusters": 42,
+      "conversationalQueries": 0,
+      "uniqueMappedQueries": 42759,
+      "totalSecondaryKeywords": 35105,
+      "totalSynonyms": 8016,
+      "collapsedSpacingDefects": 32,
+      "oversizedKeywords": 864
+    },
+    "after": {
+      "entityCount": 3622,
+      "coreClusters": 50,
+      "conversationalQueries": 0,
+      "uniqueMappedQueries": 43861,
+      "totalSecondaryKeywords": 34648,
+      "totalSynonyms": 6109,
+      "collapsedSpacingDefects": 0,
+      "oversizedKeywords": 0
+    },
+    "semanticQualityAudit": {
+      "status": "PASS",
+      "collapsedSpacingDefectCount": 0,
+      "crossLanguageLeakCount": 0,
+      "oversizedKeywordCount": 0,
+      "rejectedLowQualityCandidates": 1080,
+      "boilerplateFilteredCount": 491,
+      "movedCrossLanguageToEquivalents": 112,
+      "collapsedParenFixes": 0,
+      "rejectedSamples": [
+        {
+          "id": "disorder-en-panic",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Severity specifiers (mild, moderate, severe) and course/remission qualifiers per DSM-5-TR & ICD-11."
+        },
+        {
+          "id": "disorder-en-panic",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Document relevant clinical specifiers (e.g., insight level, anxious distress, psychotic or catatonic features when appli"
+        },
+        {
+          "id": "disorder-en-adhd",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Severity specifiers (mild, moderate, severe) and course/remission qualifiers per DSM-5-TR & ICD-11."
+        },
+        {
+          "id": "disorder-en-adhd",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Document relevant clinical specifiers (e.g., insight level, anxious distress, psychotic or catatonic features when appli"
+        },
+        {
+          "id": "disorder-en-schizoaffective",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Severity specifiers (mild, moderate, severe) and course/remission qualifiers per DSM-5-TR & ICD-11."
+        },
+        {
+          "id": "disorder-en-schizoaffective",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Document relevant clinical specifiers (e.g., insight level, anxious distress, psychotic or catatonic features when appli"
+        },
+        {
+          "id": "disorder-en-delusional",
+          "reason": "exceeds_95_chars",
+          "value": "Erotomanic type / Grandiose type / Jealous type / Persecutory type / Somatic type / Mixed or Unspecified type"
+        },
+        {
+          "id": "disorder-en-pdd",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Severity specifiers (mild, moderate, severe) and course/remission qualifiers per DSM-5-TR & ICD-11."
+        },
+        {
+          "id": "disorder-en-pdd",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Document relevant clinical specifiers (e.g., insight level, anxious distress, psychotic or catatonic features when appli"
+        },
+        {
+          "id": "disorder-en-social_anxiety",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Severity specifiers (mild, moderate, severe) and course/remission qualifiers per DSM-5-TR & ICD-11."
+        },
+        {
+          "id": "disorder-en-social_anxiety",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Document relevant clinical specifiers (e.g., insight level, anxious distress, psychotic or catatonic features when appli"
+        },
+        {
+          "id": "disorder-en-agoraphobia",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Severity specifiers (mild, moderate, severe) and course/remission qualifiers per DSM-5-TR & ICD-11."
+        },
+        {
+          "id": "disorder-en-agoraphobia",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Document relevant clinical specifiers (e.g., insight level, anxious distress, psychotic or catatonic features when appli"
+        },
+        {
+          "id": "disorder-en-antisocial",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Severity specifiers (mild, moderate, severe) and course/remission qualifiers per DSM-5-TR & ICD-11."
+        },
+        {
+          "id": "disorder-en-antisocial",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Document relevant clinical specifiers (e.g., insight level, anxious distress, psychotic or catatonic features when appli"
+        },
+        {
+          "id": "disorder-en-anorexia",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Severity specifiers (mild, moderate, severe) and course/remission qualifiers per DSM-5-TR & ICD-11."
+        },
+        {
+          "id": "disorder-en-anorexia",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Document relevant clinical specifiers (e.g., insight level, anxious distress, psychotic or catatonic features when appli"
+        },
+        {
+          "id": "disorder-en-bulimia",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Severity specifiers (mild, moderate, severe) and course/remission qualifiers per DSM-5-TR & ICD-11."
+        },
+        {
+          "id": "disorder-en-bulimia",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Document relevant clinical specifiers (e.g., insight level, anxious distress, psychotic or catatonic features when appli"
+        },
+        {
+          "id": "disorder-en-somatic",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Severity specifiers (mild, moderate, severe) and course/remission qualifiers per DSM-5-TR & ICD-11."
+        },
+        {
+          "id": "disorder-en-somatic",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Document relevant clinical specifiers (e.g., insight level, anxious distress, psychotic or catatonic features when appli"
+        },
+        {
+          "id": "disorder-en-alcohol_use",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Severity specifiers (mild, moderate, severe) and course/remission qualifiers per DSM-5-TR & ICD-11."
+        },
+        {
+          "id": "disorder-en-alcohol_use",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Document relevant clinical specifiers (e.g., insight level, anxious distress, psychotic or catatonic features when appli"
+        },
+        {
+          "id": "disorder-en-insomnia",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Severity specifiers (mild, moderate, severe) and course/remission qualifiers per DSM-5-TR & ICD-11."
+        },
+        {
+          "id": "disorder-en-insomnia",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Document relevant clinical specifiers (e.g., insight level, anxious distress, psychotic or catatonic features when appli"
+        },
+        {
+          "id": "disorder-en-brief_psychotic",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Severity specifiers (mild, moderate, severe) and course/remission qualifiers per DSM-5-TR & ICD-11."
+        },
+        {
+          "id": "disorder-en-brief_psychotic",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Document relevant clinical specifiers (e.g., insight level, anxious distress, psychotic or catatonic features when appli"
+        },
+        {
+          "id": "disorder-en-schizophreniform",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Severity specifiers (mild, moderate, severe) and course/remission qualifiers per DSM-5-TR & ICD-11."
+        },
+        {
+          "id": "disorder-en-schizophreniform",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Document relevant clinical specifiers (e.g., insight level, anxious distress, psychotic or catatonic features when appli"
+        },
+        {
+          "id": "disorder-en-substance_psychosis",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Severity specifiers (mild, moderate, severe) and course/remission qualifiers per DSM-5-TR & ICD-11."
+        },
+        {
+          "id": "disorder-en-substance_psychosis",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Document relevant clinical specifiers (e.g., insight level, anxious distress, psychotic or catatonic features when appli"
+        },
+        {
+          "id": "disorder-en-specific_phobia",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Severity specifiers (mild, moderate, severe) and course/remission qualifiers per DSM-5-TR & ICD-11."
+        },
+        {
+          "id": "disorder-en-specific_phobia",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Document relevant clinical specifiers (e.g., insight level, anxious distress, psychotic or catatonic features when appli"
+        },
+        {
+          "id": "disorder-en-separation_anxiety",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Severity specifiers (mild, moderate, severe) and course/remission qualifiers per DSM-5-TR & ICD-11."
+        },
+        {
+          "id": "disorder-en-separation_anxiety",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Document relevant clinical specifiers (e.g., insight level, anxious distress, psychotic or catatonic features when appli"
+        },
+        {
+          "id": "disorder-en-selective_mutism",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Severity specifiers (mild, moderate, severe) and course/remission qualifiers per DSM-5-TR & ICD-11."
+        },
+        {
+          "id": "disorder-en-selective_mutism",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Document relevant clinical specifiers (e.g., insight level, anxious distress, psychotic or catatonic features when appli"
+        },
+        {
+          "id": "disorder-en-trichotillomania",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Severity specifiers (mild, moderate, severe) and course/remission qualifiers per DSM-5-TR & ICD-11."
+        },
+        {
+          "id": "disorder-en-trichotillomania",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Document relevant clinical specifiers (e.g., insight level, anxious distress, psychotic or catatonic features when appli"
+        },
+        {
+          "id": "disorder-en-excoriation",
+          "reason": "boilerplate_or_internal_key",
+          "value": "Severity specifiers (mild, moderate, severe) and course/remission qualifiers per DSM-5-TR & ICD-11."
+        }
+      ]
+    }
+  },
+  "addendum51TopicsAdded": [
+    "Formal Thought Disorder (circumstantiality, tangentiality, derailment, loosening of associations)",
+    "Electroconvulsive Therapy (ECT indications, modern anesthesia, cognitive monitoring)",
+    "Functional Neurological Disorder (FND, functional seizures / PNES, positive neurological signs)",
+    "Salience Network (anterior insula, dACC, aberrant salience, triple-network model)"
+  ]
+}

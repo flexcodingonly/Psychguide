@@ -2704,15 +2704,18 @@ export function getEnglishSymptomSeo(sym: CommonSymptomTerm): { title: string; d
   const curated = CURATED_EN_SYMPTOMS[sym.slug];
   const enTitleBase = curated?.label || `${sym.englishTerm} — Meaning, Causes & Clinical Context`;
   const catEn = ENGLISH_AZ_CATEGORIES[sym.category] || sym.category;
-  const typeEn = ENGLISH_ENTRY_TYPE_LABELS[sym.entryType] || sym.entryType;
   const title = `${enTitleBase} | Psychiatry A–Z | TRPsikiyatri`;
-  const description = curated?.shortAnswer
-    ? formatCleanMetaDescription(curated.shortAnswer, 162)
-    : formatCleanMetaDescription(
-        `${sym.englishTerm} (${catEn}): clear clinical definition, associated psychiatric and medical causes, differential features, and when to seek medical evaluation.`,
-        164
-      );
-  return { title, description };
+  const fallbackWithCat = `${sym.englishTerm} (${catEn}): clinical definition, differential features, medical rule-outs and evaluation.`;
+  const fallbackCompact = `${sym.englishTerm}: clinical definition, differential features and psychiatric evaluation.`;
+  const completeFallback = fallbackWithCat.length <= 165 ? fallbackWithCat : fallbackCompact;
+  let rawDesc = completeFallback;
+  if (curated?.shortAnswer) {
+    const cleaned = curated.shortAnswer.replace(/\s+/g, ' ').trim();
+    if (cleaned.length <= 165 || /^[^.!?]{59,164}[.!?](?:\s|$)/.test(cleaned) || /^[^;—–]{60,164}(?:;| — | – )/.test(cleaned)) {
+      rawDesc = cleaned;
+    }
+  }
+  return { title, description: formatCleanMetaDescription(rawDesc, 165) };
 }
 
 export function getEnglishSymptomView(sym: CommonSymptomTerm): EnglishSymptomDetail {
@@ -2740,10 +2743,14 @@ export function getEnglishDisorderSeo(id: string, fallbackName: string): { title
   const mapped = ENGLISH_DISORDER_NAMES[id];
   const cleanName = mapped ? mapped.name : fallbackName;
   const cat = mapped ? mapped.category : 'Psychiatry';
+  const withCat = `${cleanName} (${cat}): DSM-5-TR/ICD-11 criteria, differential diagnosis & first-line treatment.`;
+  const withoutCat = `${cleanName}: DSM-5-TR & ICD-11 diagnostic criteria, differential diagnosis and treatment.`;
+  const compact = `${cleanName}: DSM-5-TR/ICD-11 criteria, differential diagnosis & clinical care.`;
+  const rawDesc = withCat.length <= 162 ? withCat : withoutCat.length <= 162 ? withoutCat : compact;
   return {
     title: `${cleanName} (DSM-5-TR / ICD-11) Diagnosis & Treatment | TRPsikiyatri`,
     patientTitle: `${cleanName}: Symptoms, Causes & Treatment Guide | TRPsikiyatri`,
-    desc: `${cleanName} (${cat}): DSM-5-TR and ICD-11 criteria, differential diagnosis, safety notices, and first-line evidence-based treatment guidelines.`
+    desc: formatCleanMetaDescription(rawDesc, 162)
   };
 }
 
@@ -2785,11 +2792,24 @@ export function getEnglishMedicationSeo(id: string, drugClass: string, brandName
   const name = ENGLISH_GENERIC_MED_NAMES[id] || id;
   const enClass = ENGLISH_DRUG_CLASS[drugClass] || drugClass;
   const cleanBrands = cleanEnglishBrandList(brandNamesTR);
-  const brands = cleanBrands.length > 0 ? ` (${cleanBrands.slice(0, 3).join(', ')})` : '';
-  const cleanHalfLife = /[çğıöşüÇĞİÖŞÜ]/.test(halfLife) ? 'see monograph' : halfLife;
+  const twoBrands = cleanBrands.slice(0, 2).join(', ');
+  const brands = twoBrands && twoBrands.length <= 26 ? ` (${twoBrands})` : '';
+  const cleanHalfLife = /[çğıöşüÇĞİÖŞÜ]/.test(halfLife) ? '' : halfLife.split(/[.;(]/)[0].trim();
+  const shortHalfLife = cleanHalfLife && cleanHalfLife.length <= 24 ? cleanHalfLife : '';
+
+  const candidates = [
+    shortHalfLife
+      ? `${name}${brands}: ${enClass} dosing, half-life (${shortHalfLife}), CYP450 interactions and monitoring.`
+      : '',
+    `${name}${brands}: ${enClass} monograph covering indications, dosing, CYP450 metabolism and safety monitoring.`,
+    `${name}: ${enClass} indications, dosing, CYP450 interactions and clinical monitoring guidelines.`,
+    `${name}: psychopharmacology indications, dosing, CYP450 interactions and clinical monitoring.`
+  ].filter(Boolean);
+
+  const chosen = candidates.find((c) => c.length <= 162) || candidates[candidates.length - 1];
   return {
     title: `${name} (${enClass}) Dosing, CYP450 & Monograph | TRPsikiyatri`,
-    desc: `${name}${brands}: ${enClass} monograph covering indications, starting/target dosing, half-life (${cleanHalfLife}), CYP metabolism, and monitoring guidelines.`
+    desc: formatCleanMetaDescription(chosen, 162)
   };
 }
 

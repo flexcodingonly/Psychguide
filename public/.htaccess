@@ -81,12 +81,18 @@ ErrorDocument 404 /404.html
   # Dual-domain policy: both https://trpsikiyatri.com (primary canonical) and
   # https://psikiyatri.io (secondary active main domain) remain independently accessible
   # without cross-domain redirects or global noindex.
+  # Companion alias domains (trpsikiyatri.org, trpsikiyatri.online and their www variants)
+  # permanently 301-redirect directly to https://trpsikiyatri.com preserving path and query.
 
   # Legacy sitemap consolidation onto canonical sitemap.xml
   RewriteRule ^sitemap-trpsikiyatri\.xml$ /sitemap.xml [R=301,L,NC]
 
   # Single-hop permanent canonical apex redirect (www.trpsikiyatri.com -> https://trpsikiyatri.com)
   RewriteCond %{HTTP_HOST} ^www\.trpsikiyatri\.com(:\d+)?$ [NC]
+  RewriteRule ^ https://trpsikiyatri.com%{REQUEST_URI} [R=301,L]
+
+  # Single-hop permanent companion domain redirect (trpsikiyatri.org / trpsikiyatri.online -> https://trpsikiyatri.com)
+  RewriteCond %{HTTP_HOST} ^(www\.)?trpsikiyatri\.(org|online)(:\d+)?$ [NC]
   RewriteRule ^ https://trpsikiyatri.com%{REQUEST_URI} [R=301,L]
 
   # Single-hop permanent canonical apex redirect (www.psikiyatri.io -> https://psikiyatri.io)

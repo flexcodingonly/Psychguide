@@ -335,8 +335,47 @@ function getCanonicalWebAppNode(lang: AppLanguage) {
   };
 }
 
-function sliceAtWordBoundary(text: string, maxLength = 155): string {
+function sliceAtWordBoundary(text: string, maxLength = 162): string {
   return formatCleanMetaDescription(text, maxLength);
+}
+
+function hasNaturalBoundaryWithinLimit(text: string, limit = 165): boolean {
+  const clean = String(text || '')
+    .replace(/\s+/g, ' ')
+    .replace(/(?:…|\.\.\.)+\s*$/g, '')
+    .trim();
+  if (!clean) return false;
+  if (clean.length <= limit && !/(?:…|\.\.\.)\s*$/.test(String(text || '').trim())) return true;
+  let depth = 0;
+  const maxScan = Math.min(clean.length, limit);
+  for (let i = 0; i < maxScan; i++) {
+    const ch = clean[i];
+    if (ch === '(') { depth++; continue; }
+    if (ch === ')' && depth > 0) { depth--; continue; }
+    if (depth === 0 && i >= 59 && (ch === '.' || ch === '!' || ch === '?')) {
+      const next = clean[i + 1];
+      if (i === clean.length - 1 || next === ' ' || next === ')' || next === '"' || next === '”') {
+        if (!/(?:^|[\s(])(?:Dr|Prof|Uzm|Doç|vs|etc|ör|vb|bkz|e\.g|i\.e|\d+)\.$/i.test(clean.slice(0, i + 1))) {
+          return true;
+        }
+      }
+    }
+    if (depth === 0 && i >= 60 && (ch === ';' || (ch === ' ' && (clean.slice(i, i + 3) === ' — ' || clean.slice(i, i + 3) === ' – ')))) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function pickCleanMetaDesc(primaryText: string, completeFallback: string, maxLength = 162): string {
+  const clean = String(primaryText || '').replace(/\s+/g, ' ').trim();
+  if (clean && hasNaturalBoundaryWithinLimit(clean, Math.min(165, Math.max(maxLength, 160)))) {
+    const formatted = formatCleanMetaDescription(clean, maxLength);
+    if (formatted.length >= 60 && formatted.length <= 165) {
+      return formatted;
+    }
+  }
+  return formatCleanMetaDescription(completeFallback, maxLength);
 }
 
 function buildBreadcrumbs(route: RouteState, pageLabel: string, canonicalUrl: string): SeoBreadcrumb[] {
@@ -798,6 +837,8 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     dateModified?: string
   ): SeoMetadata => {
     const title = normalizeBrandSuffix(titleRaw);
+    const cleanDescription =
+      route.portal === 'home' ? description : formatCleanMetaDescription(description, 165);
     const breadcrumbs = buildBreadcrumbs(route, crumbLabel, canonicalUrl);
     const effectiveNoIndex = overrideNoIndex ?? noIndex;
     const verifiedDateModified = effectiveNoIndex
@@ -805,7 +846,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       : dateModified ?? SEO_VERIFIED_DATES[currentPath];
     return {
       title,
-      description,
+      description: cleanDescription,
       canonicalUrl,
       ogType,
       lang,
@@ -854,7 +895,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
   if (route.portal === 'explore') {
     return finalize(
       'Keşfet — Tüm Modüller, Klinik Araçlar ve Kaynaklar | TRPsikiyatri',
-      `TRPsikiyatri Keşfet paneli: ${DISORDERS_DATA.length} tanı rehberi, ${MEDICATIONS_DATA.length} ilaç monografı, ${COMMON_SYMPTOMS_DATA.length} Psikiyatri A–Z kavramı, klinik ölçekler, QTc/CYP450 araçları ve 3D laboratuvarlara hızlı erişim.`,
+      `TRPsikiyatri Keşfet: ${DISORDERS_DATA.length} tanı rehberi, ${MEDICATIONS_DATA.length} ilaç monografı, Psikiyatri A–Z, ölçekler, QTc/CYP450 araçları ve 3D laboratuvarlar.`,
       'website',
       'Keşfet'
     );
@@ -897,7 +938,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
   if (route.portal === 'evidence_hub') {
     return finalize(
       'Evidence Hub — Bilimsel Kanıt Merkezi | TRPsych Labs | TRPsikiyatri',
-      'Tedavi kılavuzları, APA/CANMAT/NICE/TPD kılavuz karşılaştırmaları, araştırma kütüphanesi, FDA/EMA/MHRA/TİTCK düzenleyici güncellemeleri ve kanıt özetleri tek merkezde.',
+      'APA, CANMAT, NICE ve TPD kılavuz karşılaştırmaları, psikiyatri araştırma kütüphanesi, FDA/EMA/TİTCK güncellemeleri ve kanıt özetleri.',
       'website',
       'Bilimsel Kanıt Merkezi',
       [],
@@ -914,7 +955,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
   if (route.portal === 'evidence_constellation') {
     return finalize(
       'Kanıt Ağı — Bilimsel Bilgi ve Klinik İlişki Ağı | TRPsikiyatri',
-      'Psikiyatrik bozukluklar, belirtiler, psikotrop ilaçlar, nörobiyoloji devreleri, klinik araçlar, kılavuzlar ve akademik kaynaklar arasındaki doğrulanmış ilişkileri etkileşimli ağ olarak keşfedin.',
+      'Psikiyatrik bozukluklar, belirtiler, ilaçlar, nörobiyoloji devreleri, klinik araçlar ve kılavuzlar arasındaki doğrulanmış ilişkileri keşfedin.',
       'website',
       'Kanıt Ağı',
       [],
@@ -1007,7 +1048,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
   if (route.portal === 'medications_hub') {
     return finalize(
       'Klinik Farmakoloji & Farmakovijilans — Psikofarmakoloji ve İlaç Güvenliği | TRPsikiyatri',
-      `Psikofarmakoloji, tedavi güvenliği, etkileşimler ve bilimsel klinik karar desteği: ${MEDICATIONS_DATA.length} psikotrop monografı, ${PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.length} yan etki incelemesi ve Reçeteleme Asistanı.`,
+      `${MEDICATIONS_DATA.length} psikotrop monografı, ${PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.length} yan etki incelemesi, ilaç etkileşimleri ve Reçeteleme Asistanı.`,
       'website',
       'Farmakoloji',
       [],
@@ -1028,9 +1069,10 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
         const citations = art.referenceIds
           .map((id) => ADVERSE_EFFECTS_BIBLIOGRAPHY_ALL[id]?.title)
           .filter((t): t is string => Boolean(t));
+        const descCandidate = /(?:…|\.\.\.)\s*$/.test(art.metaDescriptionTR) ? art.directAnswerTR : art.metaDescriptionTR;
         return finalize(
           art.metaTitleTR,
-          /(?:…|\.\.\.)\s*$/.test(art.metaDescriptionTR) ? art.directAnswerTR : art.metaDescriptionTR,
+          pickCleanMetaDesc(descCandidate, `${art.titleTR}: kanıta dayalı psikiyatrik yan etki profili ve klinik güvenlik özeti.`),
           'article',
           art.titleTR,
           [],
@@ -1042,7 +1084,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     }
     return finalize(
       'İlaçların Psikiyatrik Yan Etkileri ve Güvenlik Atlası | TRPsikiyatri',
-      `GLP-1, finasterid, izotretinoin, montelukast, kortikosteroidler, florokinolonlar, statinler, beta blokerler, antihistaminikler, antinöbet ve endokrin ilaçlar için ${PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.length} psikiyatrik güvenlik incelemesi.`,
+      `GLP-1, finasterid, izotretinoin, montelukast, steroid, florokinolon, statin ve beta blokerler için ${PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.length} psikiyatrik güvenlik incelemesi.`,
       'website',
       'Psikiyatrik Yan Etkiler Atlası',
       [],
@@ -1076,7 +1118,10 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       const citations = getMerakSourcesForEntry(entry).map((s) => s.title);
       return finalize(
         `${entry.name.tr} (${entry.clinicalStatus.tr}) — Merak | TRPsikiyatri`,
-        `${cat ? `${cat.tr} · ` : ''}${entry.clinicalStatus.tr} (#${entry.indexNumber}): ${entry.definition.tr}`,
+        pickCleanMetaDesc(
+          entry.definition.tr,
+          `${entry.name.tr} (${cat?.tr || 'Merak'}): fenomenolojik tanım, klinik sınırlar ve kaynak bağlantılı analiz.`
+        ),
         'article',
         entry.name.tr,
         [
@@ -1100,7 +1145,10 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       const cat = MERAK_CATEGORIES_MAP[rare25.merakCategoryId];
       return finalize(
         `${rare25.name.tr} — Merak | TRPsikiyatri`,
-        `${cat ? `${cat.tr} · ` : ''}${rare25.clinicalStatusLabel.tr}: ${rare25.intro.tr}`,
+        pickCleanMetaDesc(
+          rare25.intro.tr,
+          `${rare25.name.tr} (${cat?.tr || 'Merak'}): fenomenolojik tanım, klinik çerçeve ve bilimsel özet.`
+        ),
         'article',
         rare25.name.tr,
         [
@@ -1116,7 +1164,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     }
     return finalize(
       'MERAK — Psikiyatri ve Zihin Bilimi Keşif Alanı | TRPsikiyatri',
-      `Midnight Psychology keşif alanı: hekim incelemesi bekleyen ${MERAK_ENTRIES.length} psikopatoloji fenomeni, nöropsikiyatri sendromu ve ${MERAK_SOURCES.length} kaynak bağlantılı eğitsel kavram. ${MERAK_EDITORIAL_NOTE.tr}`,
+      `Midnight Psychology keşif alanı: ${MERAK_ENTRIES.length} psikopatoloji fenomeni, nöropsikiyatri sendromu ve ${MERAK_SOURCES.length} kaynak bağlantılı eğitsel kavram.`,
       'website',
       'Merak'
     );
@@ -1142,7 +1190,10 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
           : `${matchedPhen.nameTr} — Phenomena | TRPsych Labs`;
       return finalize(
         titleText,
-        `${cat.nameTr}: ${summary.summaryParagraphs[0]}`,
+        pickCleanMetaDesc(
+          `${matchedPhen.nameTr} (${cat.nameTr}): ${summary.framingBody}`,
+          `${matchedPhen.nameTr} (${cat.nameTr}): Psychopedia Phenomena dizini kapsamında kavramsal kapsam ve ayırıcı notlar.`
+        ),
         'article',
         matchedPhen.nameTr,
         [
@@ -1167,7 +1218,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
   if (route.portal === 'about') {
     return finalize(
       'Hakkında · TRPsych Labs & Dr. Mehmet Doğuş Sönmez | TRPsikiyatri',
-      `TRPsikiyatri ve TRPsych Labs çatısı altındaki bağımsız, hekim liderliğinde bilimsel psikiyatri platformu (${PRIMARY_DOMAIN_HOST}) ile Psikiyatri Doktoru Dr. Mehmet Doğuş Sönmez hakkında.`,
+      `TRPsikiyatri (${PRIMARY_DOMAIN_HOST}) ve TRPsych Labs’ın kurucusu Dr. Mehmet Doğuş Sönmez’in hekim liderliğindeki bilimsel yayın ilkeleri.`,
       'website',
       'Hakkında'
     );
@@ -1232,7 +1283,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
           const modCitations = mod.keyRefs.map((refId) => SEXUAL_HEALTH_BIBLIOGRAPHY_MAP[refId]?.citationTr).filter(Boolean);
           return finalize(
             `${mod.titleTr} · Cinsellik & Psikoloji | TRPsikiyatri`,
-            sliceAtWordBoundary(`${mod.summaryTr} ${mod.scopeTr}`, 158),
+            pickCleanMetaDesc(mod.summaryTr, `${mod.titleTr}: psikoseksüel tıp, klinik değerlendirme ve kanıta dayalı yaklaşım modülü.`),
             'article',
             mod.titleTr,
             [],
@@ -1246,7 +1297,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
         const topicCitations = topic.references.map((refId) => SEXUAL_HEALTH_BIBLIOGRAPHY_MAP[refId]?.citationTr).filter(Boolean);
         return finalize(
           `${topic.titleTr} — Cinsellik & Psikoloji | TRPsikiyatri`,
-          sliceAtWordBoundary(topic.paragraphsTr.join(' '), 158),
+          pickCleanMetaDesc(topic.paragraphsTr.join(' '), `${topic.titleTr}: psikoseksüel sağlık, ayırıcı tanı ve bilimsel değerlendirme.`),
           'article',
           topic.titleTr,
           [],
@@ -1257,7 +1308,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     }
     return finalize(
       'Cinsellik & Psikoloji — Psikoseksüel Sağlık ve Cinsel Tıp | TRPsikiyatri',
-      `Psikoseksüel sağlık, cinsel işlev bozuklukları, psikiyatrik eş tanılar, antidepresanlara bağlı cinsel yan etkiler ve cinsel terapi için ${SEXUAL_HEALTH_MODULES.length} modüllü, ${SEXUAL_HEALTH_TOPICS.length} başlıklı bilimsel bilgi merkezi.`,
+      `Psikoseksüel sağlık, cinsel işlev bozuklukları ve antidepresanlara bağlı cinsel yan etkiler için ${SEXUAL_HEALTH_MODULES.length} modüllü, ${SEXUAL_HEALTH_TOPICS.length} başlıklı bilimsel merkez.`,
       'website',
       'Cinsellik & Psikoloji',
       [],
@@ -1278,7 +1329,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       if (topic) {
         return finalize(
           `${topic.titleTr} — Nöropsikiyatri | TRPsikiyatri`,
-          sliceAtWordBoundary(`${topic.summaryTr}`, 158),
+          pickCleanMetaDesc(topic.summaryTr, `${topic.titleTr}: klinik nöropsikiyatri değerlendirmesi, ayırıcı tanı ve tanısal yaklaşım.`),
           'article',
           topic.titleTr,
           [],
@@ -1378,7 +1429,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     if (!route.targetId) {
       return finalize(
         'Herkes İçin Psikiyatri — Ruh Sağlığı & Aile Rehberi | TRPsikiyatri',
-        'Herkes için anlaşılır, bilimsel ve hekim editörlüğünde hazırlanmış ruh sağlığı rehberi: depresyon, anksiyete, panik atak, terapiler, ilaç SSS ve acil destek hatları.',
+        'Herkes için bilimsel ve hekim editörlüğünde ruh sağlığı rehberi: depresyon, kaygı, terapiler, ilaç SSS ve acil destek hatları.',
         'website',
         'Herkes İçin Psikiyatri'
       );
@@ -1433,7 +1484,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       const totalAZCount = COMMON_SYMPTOMS_DATA.length + EXPANDED_AZ_ROUTE_META_LIST.length;
       return finalize(
         `Belirtiler & Psikiyatri A–Z (${totalAZCount} Kavram) | TRPsikiyatri`,
-        `Psikiyatri nedir, psikiyatrist-psikolog farkı, mani, psikoz, halüsinasyon, hezeyan, anhedoni, katatoni ve dissosiyasyon dahil ${totalAZCount} kavramlık Türkçe psikiyatri ansiklopedisi (${COMMON_SYMPTOMS_DATA.length} hekim incelemeli + ${EXPANDED_AZ_ROUTE_META_LIST.length} genişletilmiş kavram).`,
+        `Psikiyatri nedir, mani, psikoz, halüsinasyon, hezeyan, anhedoni, katatoni ve dissosiyasyon dahil ${totalAZCount} kavramlık Türkçe psikiyatri ansiklopedisi.`,
         'article',
         'Belirtiler & Psikiyatri A–Z'
       );
@@ -1469,7 +1520,10 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
         }
         return finalize(
           sym.seoTitle,
-          sym.seoDescription,
+          pickCleanMetaDesc(
+            sym.seoDescription,
+            `${sym.label} (${sym.category}): psikiyatrik tanım, ayırt edici özellikler ve klinik değerlendirme.`
+          ),
           'article',
           sym.label,
           extraNodes,
@@ -1490,7 +1544,10 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
         ];
         return finalize(
           normalizeBrandSuffix(meta.seoTitleTr),
-          meta.seoDescriptionTr || meta.shortAnswerTr,
+          pickCleanMetaDesc(
+            meta.seoDescriptionTr || meta.shortAnswerTr,
+            `${meta.labelTr}: psikiyatri terminolojisi, klinik anlamı ve ayırıcı değerlendirme.`
+          ),
           'article',
           meta.labelTr,
           extraNodes,
@@ -1716,7 +1773,10 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     if (clinicalMatch) {
       return finalize(
         `${clinicalMatch.name} Nedir, Belirtileri ve Tedavisi | TRPsikiyatri`,
-        `${clinicalMatch.summary.slice(0, 155)}...`,
+        pickCleanMetaDesc(
+          clinicalMatch.summary,
+          `${clinicalMatch.name} (${clinicalMatch.category}): belirtiler, tanı ölçütleri, ayırıcı tanı ve kanıta dayalı tedavi rehberi.`
+        ),
         'article',
         clinicalMatch.name,
         [{ '@type': 'MedicalCondition', name: clinicalMatch.name, description: clinicalMatch.summary }]
@@ -1725,7 +1785,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
 
     return finalize(
       `${route.targetId} — Ruh Sağlığı Rehberi | TRPsikiyatri`,
-      `${route.targetId} hakkında kanıta dayalı bilgilendirme rehberi.`,
+      `${route.targetId} hakkında kanıta dayalı klinik bilgilendirme, belirtiler, ayırıcı değerlendirme ve tedavi rehberi.`,
       'article',
       route.targetId,
       [],
@@ -1738,9 +1798,11 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     const numId = route.targetId ? parseInt(route.targetId, 10) : null;
     if (numId && PSYCHODYNAMIC_TITLES[numId]) {
       const insight = PSYCHODYNAMIC_TITLES[numId];
+      const withAttribution = `${insight.summary} Dr. Mehmet Doğuş Sönmez psikodinamik psikiyatri içgörüleri.`;
+      const desc = withAttribution.length <= 162 ? withAttribution : pickCleanMetaDesc(insight.summary, `${insight.title} (${insight.concept}): psikodinamik psikiyatri okumaları.`);
       return finalize(
         `#${numId} ${insight.title} (${insight.concept}) | TRPsikiyatri`,
-        `${insight.summary} Dr. Mehmet Doğuş Sönmez psikodinamik psikiyatri içgörüleri.`,
+        desc,
         'article',
         insight.title
       );
@@ -1758,7 +1820,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
   if (!route.section) {
     return finalize(
       'Profesyoneller İçin Klinik Destek Merkezi | TRPsikiyatri',
-      `Hekimler ve ruh sağlığı profesyonelleri için ${DISORDERS_DATA.length} DSM-5-TR/ICD-11 tanı rehberi, ${MEDICATIONS_DATA.length} psikotrop ilaç monografı, QTc/CrCl/CYP450 hesaplayıcıları ve valide klinik ölçekler.`,
+      `Hekimler için ${DISORDERS_DATA.length} DSM-5-TR/ICD-11 tanı rehberi, ${MEDICATIONS_DATA.length} psikotrop ilaç monografı, QTc/CrCl araçları ve klinik ölçekler.`,
       'website',
       'Klinik Portal'
     );
@@ -1796,9 +1858,12 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       const scale = SCALES_DATA.find(s => s.id === route.targetId);
       if (scale) {
         const scaleRefs = scale.reference ? [scale.reference] : undefined;
+        const scaleLabelWithCode = scale.name.includes(`(${scale.code})`) ? scale.name : `${scale.code} (${scale.name})`;
+        const scaleFallback = `${scaleLabelWithCode}: klinik değerlendirme, puanlama kuralları ve kesme eşiği özeti.`;
+        const scaleDesc = pickCleanMetaDesc(scale.description, scaleFallback);
         return finalize(
           `${scale.code} — ${scale.name} Skorlama & Klinik Yorumlama | TRPsikiyatri`,
-          sliceAtWordBoundary(scale.description, 155),
+          scaleDesc.length < 60 ? scaleFallback : scaleDesc,
           'article',
           `${scale.code} (${scale.name})`,
           [],
@@ -1809,7 +1874,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     }
     return finalize(
       'Klinik Psikiyatri Ölçekleri (PHQ-9, GAD-7, EPDS, ASRS, CGI, FTND) | TRPsikiyatri',
-      `${SCALES_DATA.filter((s) => s.scoringEnabled !== false).length} interaktif valide klinik ölçek (PHQ-9, GAD-7, EPDS, ASRS, CGI, FTND) ve ${SCALES_DATA.filter((s) => s.scoringEnabled === false).length} referans ölçek özeti ile yapılandırılmış klinik puanlama rehberi.`,
+      `${SCALES_DATA.filter((s) => s.scoringEnabled !== false).length} interaktif valide ölçek (PHQ-9, GAD-7, EPDS, ASRS, CGI, FTND) ve ${SCALES_DATA.filter((s) => s.scoringEnabled === false).length} referans ölçek özeti.`,
       'website',
       'Klinik Ölçekler'
     );
@@ -1837,9 +1902,14 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
             '@type': 'DDxElement',
             diagnosis: { '@type': 'MedicalCondition', name: ddx.condition }
           }));
+        const trDisorderFallbackWithCat = `${disorder.name} (${disorder.category}): DSM-5-TR/ICD-11 tanı ölçütleri, ayırıcı tanı ve kanıta dayalı tedavi rehberi.`;
+        const trDisorderFallback =
+          trDisorderFallbackWithCat.length <= 162
+            ? trDisorderFallbackWithCat
+            : `${disorder.name}: DSM-5-TR ve ICD-11 tanı ölçütleri, ayırıcı tanı ve klinik tedavi yaklaşımları.`;
         return finalize(
           `${disorder.name} (DSM-5-TR / ICD-11) Tanı & Tedavi | TRPsikiyatri`,
-          sliceAtWordBoundary(disorder.summary, 155),
+          pickCleanMetaDesc(disorder.summary, trDisorderFallback),
           'article',
           disorder.name,
           [
@@ -1874,9 +1944,31 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     if (route.targetId) {
       const med = MEDICATIONS_DATA.find(m => m.id === route.targetId);
       if (med) {
+        const twoBrands = med.brandNamesTR
+          .map((b) => b.replace(/\s*\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim())
+          .filter(Boolean)
+          .slice(0, 2)
+          .join(', ');
+        const brandsPart = twoBrands && twoBrands.length <= 26 ? ` (${twoBrands})` : '';
+        const escapedMedName = med.genericName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const shortHalfLife = med.halfLife
+          .split(/[.;(]/)[0]
+          .replace(new RegExp(`^${escapedMedName}\\s*:\\s*`, 'i'), '')
+          .trim();
+        const halfLifePart = shortHalfLife && shortHalfLife.length <= 24 ? shortHalfLife : '';
+        const medDescCandidates = [
+          halfLifePart
+            ? `${med.genericName}${brandsPart}: endikasyonlar, başlangıç-hedef doz, yarı ömür (${halfLifePart}), CYP450 ve izlem.`
+            : '',
+          `${med.genericName}${brandsPart}: endikasyonlar, başlangıç-hedef doz, CYP450 etkileşimleri ve klinik izlem monografı.`,
+          `${med.genericName} (${med.drugClass}): endikasyonlar, dozaj, CYP450 etkileşimleri ve güvenlik izlemi.`,
+          `${med.genericName}: psikofarmakoloji endikasyonları, dozaj, CYP450 etkileşimleri ve klinik izlem monografı.`
+        ].filter(Boolean);
+        const chosenMedDesc =
+          medDescCandidates.find((c) => c.length <= 162) || medDescCandidates[medDescCandidates.length - 1];
         return finalize(
           `${med.genericName} (${med.drugClass}) Dozaj, CYP450 & Monograf | TRPsikiyatri`,
-          `${med.genericName} (${med.brandNamesTR.slice(0, 3).join(', ')}): endikasyonlar, başlangıç-hedef doz, yarı ömür (${med.halfLife}), CYP metabolizması ve izlem.`,
+          chosenMedDesc,
           'article',
           med.genericName,
           [
@@ -1915,7 +2007,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       if (emergency) {
         return finalize(
           `${emergency.title} Acil Psikiyatri Protokolü | TRPsikiyatri`,
-          sliceAtWordBoundary(emergency.quickSummary, 155),
+          pickCleanMetaDesc(emergency.quickSummary, `${emergency.title}: acil psikiyatrik değerlendirme, güvenlik triyajı ve klinik müdahale protokolü.`),
           'article',
           emergency.title,
           [],
@@ -1941,7 +2033,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       if (special) {
         return finalize(
           `${special.title} Rehberi | TRPsikiyatri`,
-          sliceAtWordBoundary(special.summary, 155),
+          pickCleanMetaDesc(special.summary, `${special.title}: özel klinik popülasyonlar ve konsültasyon-liyezon psikiyatrisi rehberi.`),
           'article',
           special.title
         );
@@ -2012,7 +2104,7 @@ function getEnglishSeoMetadata(
   if (route.portal === 'explore') {
     return finalize(
       'Explore — Clinical Tools, Guides & 3D Labs Directory | TRPsikiyatri',
-      `TRPsikiyatri Explore dashboard: unified navigation across ${DISORDERS_DATA.length} disorder guides, ${MEDICATIONS_DATA.length} medication monographs, ${COMMON_SYMPTOMS_DATA.length} Psychiatry A–Z concepts, clinical scales, calculators, and 3D labs.`,
+      `Explore ${DISORDERS_DATA.length} disorder guides, ${MEDICATIONS_DATA.length} medication monographs, Psychiatry A–Z, clinical scales, calculators and 3D labs.`,
       'website',
       'Explore'
     );
@@ -2038,7 +2130,7 @@ function getEnglishSeoMetadata(
   if (route.portal === 'research') {
     return finalize(
       'Research & Scientific Innovation Hub | Psychiatry Trials & Appraisal | TRPsikiyatri',
-      'Critical appraisal of EMERGENT KarXT, SKYLARK zuranolone, ELEKT-D ketamine vs ECT, Hendershot semaglutide AUD RCT, CPIC pharmacogenomics, and STAR*D/CATIE/BALANCE.',
+      'Critical appraisal of EMERGENT KarXT, SKYLARK zuranolone, ELEKT-D ketamine vs ECT, semaglutide AUD RCT, CPIC pharmacogenomics, and STAR*D/CATIE.',
       'website',
       'Research Hub',
       [],
@@ -2055,7 +2147,7 @@ function getEnglishSeoMetadata(
   if (route.portal === 'evidence_hub') {
     return finalize(
       'Evidence Hub — Clinical Guidelines, Trials & Regulatory Intelligence | TRPsikiyatri',
-      'Unified academic workspace integrating treatment guidelines, APA/CANMAT/NICE/WFSBP guideline comparison, research library, FDA/EMA/MHRA updates, and evidence summaries.',
+      'Academic workspace integrating APA, CANMAT, NICE and WFSBP guideline comparisons, research library, FDA/EMA/MHRA updates and evidence summaries.',
       'website',
       'Evidence Hub',
       [],
@@ -2072,7 +2164,7 @@ function getEnglishSeoMetadata(
   if (route.portal === 'evidence_constellation') {
     return finalize(
       'Evidence Constellation — Psychiatric Knowledge Network | TRPsikiyatri',
-      'Explore verified connections across psychiatric disorders, symptoms, psychotropic medications, neurobiology circuits, clinical tools, guidelines, and academic references.',
+      'Explore verified connections across psychiatric disorders, symptoms, medications, neurobiology circuits, clinical tools and academic guidelines.',
       'website',
       'Evidence Constellation',
       [],
@@ -2165,7 +2257,7 @@ function getEnglishSeoMetadata(
   if (route.portal === 'medications_hub') {
     return finalize(
       'Clinical Pharmacology & Pharmacovigilance — Medication Safety Hub | TRPsikiyatri',
-      `Psychopharmacology, medication safety, interactions and evidence-based clinical decision support across ${MEDICATIONS_DATA.length} psychotropic monographs, ${PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.length} adverse-effect reviews and Prescribing Assistant.`,
+      `${MEDICATIONS_DATA.length} psychotropic monographs, ${PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.length} adverse-effect reviews, drug interactions and Prescribing Assistant.`,
       'website',
       'Pharmacology',
       [],
@@ -2186,9 +2278,10 @@ function getEnglishSeoMetadata(
         const citations = art.referenceIds
           .map((id) => ADVERSE_EFFECTS_BIBLIOGRAPHY_ALL[id]?.title)
           .filter((t): t is string => Boolean(t));
+        const descCandidate = /(?:…|\.\.\.)\s*$/.test(art.metaDescriptionEN) ? art.directAnswerEN : art.metaDescriptionEN;
         return finalize(
           art.metaTitleEN,
-          /(?:…|\.\.\.)\s*$/.test(art.metaDescriptionEN) ? art.directAnswerEN : art.metaDescriptionEN,
+          pickCleanMetaDesc(descCandidate, `${art.titleEN}: outcome-specific psychiatric safety evidence and monitoring review.`),
           'article',
           art.titleEN,
           [],
@@ -2200,7 +2293,7 @@ function getEnglishSeoMetadata(
     }
     return finalize(
       'Psychiatric Side Effects of Medications — Evidence Atlas | TRPsikiyatri',
-      `${PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.length} outcome-specific bilingual evidence reviews evaluating depression, anxiety, mania, psychosis and suicidality across GLP-1, finasteride, isotretinoin, montelukast, steroids, fluoroquinolones, statins, beta-blockers and antiepileptic agents.`,
+      `${PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.length} evidence reviews of depression, anxiety, mania and psychosis risks across GLP-1, finasteride, isotretinoin, steroids and statins.`,
       'website',
       'Psychiatric Side Effects Atlas',
       [],
@@ -2216,7 +2309,7 @@ function getEnglishSeoMetadata(
       if (parsed.page <= 1) {
         return finalize(
           'The Curiosity Archive — 100 Psychiatry & Mind Concepts | TRPsikiyatri',
-          `Alphabetical archive of ${MERAK_ENTRIES.length} bilingual psychiatric phenomena, neuropsychiatric syndromes, and cultural constructs linked to ${MERAK_SOURCES.length} academic sources.`,
+          `Alphabetical archive of ${MERAK_ENTRIES.length} bilingual psychiatric phenomena, neuropsychiatric syndromes, and cultural constructs linked to ${MERAK_SOURCES.length} sources.`,
           'website',
           'Curiosity Archive'
         );
@@ -2234,7 +2327,10 @@ function getEnglishSeoMetadata(
       const citations = getMerakSourcesForEntry(entry).map((s) => s.title);
       return finalize(
         `${entry.name.en} (${entry.clinicalStatus.en}) — Curiosity Lab | TRPsikiyatri`,
-        `${cat ? `${cat.en} · ` : ''}${entry.clinicalStatus.en} (#${entry.indexNumber}): ${entry.definition.en}`,
+        pickCleanMetaDesc(
+          entry.definition.en,
+          `${entry.name.en} (${cat?.en || 'Curiosity Lab'}): phenomenological definition, clinical boundaries and source-linked analysis.`
+        ),
         'article',
         entry.name.en,
         [
@@ -2258,7 +2354,10 @@ function getEnglishSeoMetadata(
       const cat = MERAK_CATEGORIES_MAP[rare25.merakCategoryId];
       return finalize(
         `${rare25.name.en} — Curiosity Lab | TRPsikiyatri`,
-        `${cat ? `${cat.en} · ` : ''}${rare25.clinicalStatusLabel.en}: ${rare25.intro.en}`,
+        pickCleanMetaDesc(
+          rare25.intro.en,
+          `${rare25.name.en} (${cat?.en || 'Curiosity Lab'}): phenomenological scope, differential framing and overview.`
+        ),
         'article',
         rare25.name.en,
         [
@@ -2274,7 +2373,7 @@ function getEnglishSeoMetadata(
     }
     return finalize(
       'The Curiosity Lab — Psychiatry & Mind Phenomena Discovery | TRPsikiyatri',
-      `Midnight Psychology discovery workspace featuring ${MERAK_ENTRIES.length} source-linked psychopathology phenomena and neuropsychiatric constructs awaiting physician review. ${MERAK_EDITORIAL_NOTE.en}`,
+      `Midnight Psychology discovery workspace featuring ${MERAK_ENTRIES.length} source-linked psychopathology phenomena and neuropsychiatric constructs.`,
       'website',
       'The Curiosity Lab'
     );
@@ -2296,7 +2395,10 @@ function getEnglishSeoMetadata(
       const summary = getPhenomenaStandaloneSummary(matchedPhen, 'en');
       return finalize(
         `${matchedPhen.nameEn} — Phenomena | TRPsych Labs`,
-        `${cat.nameEn}: ${summary.summaryParagraphs[0]}`,
+        pickCleanMetaDesc(
+          `${matchedPhen.nameEn} (${cat.nameEn}): ${summary.framingBody}`,
+          `${matchedPhen.nameEn} (${cat.nameEn}): Psychopedia Phenomena concept overview and clinical differential framing.`
+        ),
         'article',
         matchedPhen.nameEn,
         [
@@ -2312,7 +2414,7 @@ function getEnglishSeoMetadata(
     }
     return finalize(
       'Phenomena — Psychopedia Phenomenology Directory | TRPsych Labs',
-      'Beyond the familiar mind. Bilingual editorial inventory of 80 concepts spanning self and consciousness, neuropsychiatry, psychopharmacology, sleep, and cultural psychiatry.',
+      'Editorial inventory of 80 concepts spanning consciousness, neuropsychiatry, psychopharmacology, sleep, and cultural psychiatry.',
       'website',
       'Phenomena'
     );
@@ -2321,7 +2423,7 @@ function getEnglishSeoMetadata(
   if (route.portal === 'about') {
     return finalize(
       'About · TRPsych Labs & Dr. Mehmet Doğuş Sönmez | TRPsikiyatri',
-      `About TRPsikiyatri and TRPsych Labs (${PRIMARY_DOMAIN_HOST}) — an independent physician-led scientific psychiatry initiative founded by Dr. Mehmet Doğuş Sönmez — Medical Doctor Working in Psychiatry.`,
+      `About TRPsikiyatri (${PRIMARY_DOMAIN_HOST}) and TRPsych Labs — an independent physician-led scientific psychiatry platform by Dr. Mehmet Doğuş Sönmez.`,
       'website',
       'About'
     );
@@ -2386,7 +2488,7 @@ function getEnglishSeoMetadata(
           const modCitations = mod.keyRefs.map((refId) => SEXUAL_HEALTH_BIBLIOGRAPHY_MAP[refId]?.citationEn).filter(Boolean);
           return finalize(
             `${mod.titleEn} · Sexuality & Psychology | TRPsikiyatri`,
-            sliceAtWordBoundary(`${mod.summaryEn} ${mod.scopeEn}`, 158),
+            pickCleanMetaDesc(mod.summaryEn, `${mod.titleEn}: clinical sexual medicine, differential diagnosis and evidence-based care module.`),
             'article',
             mod.titleEn,
             [],
@@ -2400,7 +2502,7 @@ function getEnglishSeoMetadata(
         const topicCitations = topic.references.map((refId) => SEXUAL_HEALTH_BIBLIOGRAPHY_MAP[refId]?.citationEn).filter(Boolean);
         return finalize(
           `${topic.titleEn} — Sexuality & Psychology | TRPsikiyatri`,
-          sliceAtWordBoundary(topic.paragraphsEn.join(' '), 158),
+          pickCleanMetaDesc(topic.paragraphsEn.join(' '), `${topic.titleEn}: psychosexual medicine, differential diagnosis and clinical management.`),
           'article',
           topic.titleEn,
           [],
@@ -2411,7 +2513,7 @@ function getEnglishSeoMetadata(
     }
     return finalize(
       'Sexuality & Psychology — Psychosexual Health & Clinical Sexual Medicine | TRPsikiyatri',
-      `Evidence-based clinical portal spanning ${SEXUAL_HEALTH_MODULES.length} modules and ${SEXUAL_HEALTH_TOPICS.length} bilingual topics on psychosexual health, sexual dysfunctions, psychiatric comorbidities, SSRI/SNRI sexual side effects, and sex therapy.`,
+      `Evidence-based portal with ${SEXUAL_HEALTH_MODULES.length} modules and ${SEXUAL_HEALTH_TOPICS.length} topics on psychosexual health, sexual dysfunctions and SSRI side effects.`,
       'website',
       'Sexuality & Psychology',
       [],
@@ -2432,7 +2534,7 @@ function getEnglishSeoMetadata(
       if (topic) {
         return finalize(
           `${topic.titleEn} — Neuropsychiatry | TRPsikiyatri`,
-          sliceAtWordBoundary(`${topic.summaryEn}`, 158),
+          pickCleanMetaDesc(topic.summaryEn, `${topic.titleEn}: clinical neuropsychiatry evaluation, differential diagnosis and diagnostic workup.`),
           'article',
           topic.titleEn,
           [],
@@ -2534,7 +2636,7 @@ function getEnglishSeoMetadata(
       const totalAZCount = COMMON_SYMPTOMS_DATA.length + EXPANDED_AZ_ROUTE_META_LIST.length;
       return finalize(
         `Symptoms & Psychiatry A–Z (${totalAZCount} Clinical Concepts) | TRPsikiyatri`,
-        `Bilingual A–Z psychiatric encyclopedia covering ${totalAZCount} concepts (${COMMON_SYMPTOMS_DATA.length} physician-reviewed core terms + ${EXPANDED_AZ_ROUTE_META_LIST.length} expanded clinical & lay concepts) across mania, psychosis, dissociation, hallucinations, delusions, and catatonia.`,
+        `Bilingual Psychiatry A–Z encyclopedia covering ${totalAZCount} clinical concepts across mania, psychosis, dissociation, hallucinations, delusions and catatonia.`,
         'article',
         'Symptoms & Psychiatry A–Z'
       );
@@ -2585,7 +2687,10 @@ function getEnglishSeoMetadata(
       if (resolvedAZ?.kind === 'expanded') {
         const meta = resolvedAZ.meta;
         const title = normalizeBrandSuffix(meta.seoTitleEn || `${meta.labelEn} | TRPsikiyatri`);
-        const desc = meta.seoDescriptionEn || meta.shortAnswerEn;
+        const desc = pickCleanMetaDesc(
+          meta.seoDescriptionEn || meta.shortAnswerEn,
+          `${meta.labelEn}: psychiatric terminology, clinical meaning and differential context.`
+        );
         const extraNodes: Array<Record<string, unknown>> = [
           {
             '@type': 'DefinedTerm',
@@ -2612,9 +2717,10 @@ function getEnglishSeoMetadata(
     const patientKey = (registryGuide?.enGuideKey || cleanKey) as keyof typeof ENGLISH_DISORDER_GUIDES;
     if (registryGuide && !registryGuide.isIndexable) {
       const draftGuide = ENGLISH_DISORDER_GUIDES[patientKey];
+      const draftFallback = `${draftGuide?.name || route.targetId}: evidence-based patient and family mental health guide covering symptoms and treatment.`;
       return finalize(
         draftGuide ? `${draftGuide.seoHeading} | TRPsikiyatri` : `${route.targetId} — Patient Guide | TRPsikiyatri`,
-        draftGuide?.warmIntro ? draftGuide.warmIntro.slice(0, 165) : 'Evidence-based mental health patient and family overview.',
+        draftGuide?.warmIntro ? pickCleanMetaDesc(draftGuide.warmIntro, draftFallback) : draftFallback,
         'article',
         draftGuide?.name || route.targetId,
         draftGuide ? [{ '@type': 'MedicalCondition', name: draftGuide.name, description: draftGuide.warmIntro }] : [],
@@ -2637,9 +2743,10 @@ function getEnglishSeoMetadata(
           }))
         });
       }
+      const guideFallback = `${g.name}: accessible patient and family mental health guide covering symptoms, causes and treatment.`;
       return finalize(
         `${g.seoHeading} | TRPsikiyatri`,
-        g.warmIntro ? g.warmIntro.slice(0, 158) : `${g.name}: accessible patient and family mental health guide.`,
+        g.warmIntro ? pickCleanMetaDesc(g.warmIntro, guideFallback) : guideFallback,
         'article',
         g.name,
         extraNodes
@@ -2656,7 +2763,7 @@ function getEnglishSeoMetadata(
 
     return finalize(
       `${route.targetId} — Mental Health Guide | TRPsikiyatri`,
-      `Accessible patient and family overview for ${route.targetId}.`,
+      `Accessible, evidence-based patient and family mental health overview for ${route.targetId}.`,
       'article',
       route.targetId,
       [],
@@ -2670,7 +2777,7 @@ function getEnglishSeoMetadata(
       const article = ENGLISH_PSYCHODYNAMIC_ARTICLES[numId];
       return finalize(
         `#${numId} ${article.title} (${article.concept}) | TRPsikiyatri`,
-        `${article.summary.slice(0, 155)}`,
+        pickCleanMetaDesc(article.summary, `${article.title} (${article.concept}): psychodynamic psychiatry reading and clinical reflection.`),
         'article',
         article.title
       );
@@ -2687,7 +2794,7 @@ function getEnglishSeoMetadata(
   if (!route.section) {
     return finalize(
       'Clinical Psychiatry Decision Support Portal | TRPsikiyatri',
-      `Evidence-based clinical calculators, ${DISORDERS_DATA.length} DSM-5-TR/ICD-11 disorder guides, ${MEDICATIONS_DATA.length} psychotropic monographs, and validated psychiatric rating scales.`,
+      `Clinical calculators, ${DISORDERS_DATA.length} DSM-5-TR/ICD-11 disorder guides, ${MEDICATIONS_DATA.length} psychotropic monographs, and validated rating scales.`,
       'website',
       'Clinical Portal'
     );
@@ -2741,7 +2848,7 @@ function getEnglishSeoMetadata(
     }
     return finalize(
       'Clinical Psychiatry Rating Scales (PHQ-9, GAD-7, EPDS, ASRS, CGI, FTND) | TRPsikiyatri',
-      `${SCALES_DATA.filter((s) => s.scoringEnabled !== false).length} interactive validated psychiatric scales (PHQ-9, GAD-7, EPDS, ASRS, CGI, FTND) plus ${SCALES_DATA.filter((s) => s.scoringEnabled === false).length} reference summaries for standardized clinician assessments.`,
+      `${SCALES_DATA.filter((s) => s.scoringEnabled !== false).length} interactive validated scales (PHQ-9, GAD-7, EPDS, ASRS, CGI, FTND) and ${SCALES_DATA.filter((s) => s.scoringEnabled === false).length} reference rating summaries.`,
       'website',
       'Clinical Scales'
     );
@@ -2773,7 +2880,7 @@ function getEnglishSeoMetadata(
           }));
         return finalize(
           enDisorder.title,
-          sliceAtWordBoundary(enDisorder.desc, 160),
+          enDisorder.desc,
           'article',
           enName,
           [

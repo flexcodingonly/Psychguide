@@ -175,6 +175,7 @@ export interface SemanticEntityKeywordRecord {
   primaryKeyword: string;
   secondaryKeywords: string[];
   synonyms: string[];
+  crossLanguageEquivalents?: string[];
   regionalVariants: string[];
   naturalLanguageQuestions?: string[];
   relatedEntities: string[];
@@ -241,6 +242,11 @@ export interface ContentGapItem {
 interface DedupeStats {
   totalCandidates: number;
   duplicatesRemoved: number;
+  rejectedLowQualityCandidates: number;
+  movedCrossLanguageToEquivalents: number;
+  collapsedParenFixes: number;
+  boilerplateFilteredCount: number;
+  rejectedSamples: Array<{ id: string; reason: string; value: string }>;
   globalUniqueQueries: Set<string>;
   distinctIntentKeys: Set<string>;
   categoryUniqueQueries: Record<SemanticCategory, Set<string>>;
@@ -276,6 +282,11 @@ function createEmptyStats(): DedupeStats {
   return {
     totalCandidates: 0,
     duplicatesRemoved: 0,
+    rejectedLowQualityCandidates: 0,
+    movedCrossLanguageToEquivalents: 0,
+    collapsedParenFixes: 0,
+    boilerplateFilteredCount: 0,
+    rejectedSamples: [],
     globalUniqueQueries: new Set<string>(),
     distinctIntentKeys: new Set<string>(),
     categoryUniqueQueries,
@@ -289,7 +300,114 @@ function createEmptyStats(): DedupeStats {
 }
 
 function cleanPhrase(raw: string): string {
-  return (raw || '').replace(/\s+/g, ' ').trim();
+  return (raw || '')
+    .replace(/\s*\([^)]*DİKKAT:[^)]*\)/gi, '')
+    .replace(/\s*\([^)]*Evidence\s*&\s*Consensus\s*Note:[^)]*\)/gi, '')
+    .replace(/([a-zçğıöşüA-ZÇĞİÖŞÜ0-9])\(([A-ZÇĞİÖŞÜa-zçğıöşü])/g, '$1 ($2')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const BOILERPLATE_KEYWORD_PATTERNS: RegExp[] = [
+  /^Severity specifiers\b/i,
+  /^Document relevant clinical specifiers\b/i,
+  /^Mood, anxiety, trauma-related, and psychotic spectrum comorbidities\b/i,
+  /^Substance\/medication-induced syndromes and medical\/neurological mimics\b/i,
+  /^(?:psychodynamic_core|cbt_behavioral|developmental_attachment|cognitive_neuro|trauma_dissociation|phenomenology_existential)$/i,
+  /^(?:Temel Kitap|Kılavuz|Fenomen|Phenomenon|Klinik belirti|Clinical sign \/ symptom|Symptom in Psychiatry|Psychopathologic Phenomenon in Psychiatry|Syndrome \/ Clinical Picture in Psychiatry)$/i,
+  /^https?:\/\//i,
+  /^www\./i
+];
+
+function isTurkishSpecificText(text: string): boolean {
+  if (/[çğıöşüÇĞİÖŞÜ]/.test(text)) return true;
+  return /\b(?:nedir|belirtileri|bozukluğu|psikiyatri|psikiyatrisi|tedavisi|ölçeği|hesaplama|ayırıcı tanı|nasıl|nedeni|ilaçlar|yaklaşımlar|klinik rehberi|hasta rehberi)\b/i.test(
+    text
+  );
+}
+
+function sanitizeKeywordCandidate(
+  raw: string,
+  role: 'primary' | 'secondary' | 'synonym' | 'question' | 'regional',
+  entityId: string,
+  stats: DedupeStats
+): string | null {
+  let cleaned = cleanPhrase(raw);
+  if (!cleaned || cleaned.length < 2) return null;
+
+  // Collapse duplicated acronym/parenthetical nests like "X (rTMS) (rTMS (X))"
+  const doubleParenMatch = cleaned.match(/^(.*?\(([A-Za-z0-9-]{2,12})\))\s*\(\2\s*\([^)]*\)\)(.*)$/);
+  if (doubleParenMatch) {
+    cleaned = `${doubleParenMatch[1]}${doubleParenMatch[3]}`.replace(/\s+/g, ' ').trim();
+    stats.collapsedParenFixes += 1;
+  }
+
+  for (const pat of BOILERPLATE_KEYWORD_PATTERNS) {
+    if (pat.test(cleaned)) {
+      stats.boilerplateFilteredCount += 1;
+      stats.rejectedLowQualityCandidates += 1;
+      if (stats.rejectedSamples.length < 40) {
+        stats.rejectedSamples.push({ id: entityId, reason: 'boilerplate_or_internal_key', value: cleaned.slice(0, 120) });
+      }
+      return null;
+    }
+  }
+
+  // Strip overly verbose parenthetical explanations on secondary/synonym terms when > 85 chars
+  if ((role === 'secondary' || role === 'synonym') && cleaned.length > 85) {
+    const shortenedParen = cleaned.replace(/\s*\([^)]{28,}\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+    if (shortenedParen.length >= 4 && shortenedParen.length <= 92) {
+      cleaned = shortenedParen;
+    }
+  }
+
+  // Reject raw full citations / prose paragraphs / dangling fragments
+  if (/\b(?:Lancet|JAMA Psychiatry|Am J Psychiatry|N Engl J Med|Cochrane Database)\.\s*\d{4};/i.test(cleaned)) {
+    stats.rejectedLowQualityCandidates += 1;
+    if (stats.rejectedSamples.length < 40) {
+      stats.rejectedSamples.push({ id: entityId, reason: 'full_bibliographic_citation', value: cleaned.slice(0, 120) });
+    }
+    return null;
+  }
+
+  const maxLen = role === 'question' ? 140 : role === 'primary' ? 130 : 95;
+  if (cleaned.length > maxLen) {
+    // Allow trimming long trailing clause on semicolon or em-dash if clean phrase <= maxLen remains
+    const clause = cleaned.split(/\s*(?:;|—|–)\s*/)[0]?.trim() || '';
+    if (clause.length >= 6 && clause.length <= maxLen && !/[.…]$/.test(clause)) {
+      cleaned = clause;
+    } else {
+      stats.rejectedLowQualityCandidates += 1;
+      if (stats.rejectedSamples.length < 40) {
+        stats.rejectedSamples.push({ id: entityId, reason: `exceeds_${maxLen}_chars`, value: cleaned.slice(0, 120) });
+      }
+      return null;
+    }
+  }
+
+  // Reject trailing unfinished periods on non-question keyword fragments if multi-word sentence
+  if (role !== 'question' && cleaned.endsWith('.') && cleaned.split(/\s+/).length >= 8) {
+    cleaned = cleaned.replace(/\.+$/, '').trim();
+  }
+
+  return cleaned;
+}
+
+function splitDifferentialCandidates(rawCondition: string, suffix: string): string[] {
+  if (!rawCondition) return [];
+  const trimmed = cleanPhrase(rawCondition);
+  for (const pat of BOILERPLATE_KEYWORD_PATTERNS) {
+    if (pat.test(trimmed)) return [];
+  }
+  if (trimmed.length <= 75 && !trimmed.includes(',')) {
+    return [`${trimmed} ${suffix}`];
+  }
+  return trimmed
+    .split(',')
+    .map(part => cleanPhrase(part))
+    .filter(part => part.length >= 3 && part.length <= 68)
+    .slice(0, 3)
+    .map(part => `${part} ${suffix}`);
 }
 
 function addCandidateList(
@@ -297,12 +415,14 @@ function addCandidateList(
   lang: 'tr' | 'en',
   category: SemanticCategory,
   stats: DedupeStats,
-  seenLocal: Set<string>
+  seenLocal: Set<string>,
+  role: 'primary' | 'secondary' | 'synonym' | 'question' | 'regional' = 'secondary',
+  entityId = 'unknown'
 ): string[] {
   const accepted: string[] = [];
   for (const raw of rawList) {
-    const cleaned = cleanPhrase(raw || '');
-    if (!cleaned || cleaned.length < 2) continue;
+    const cleaned = sanitizeKeywordCandidate(raw || '', role, entityId, stats);
+    if (!cleaned) continue;
     stats.totalCandidates += 1;
     const normKey = normalizeSearchText(cleaned);
     if (!normKey) continue;
@@ -333,6 +453,7 @@ function buildRecord(
     primaryKeyword: string;
     secondaryKeywords: Array<string | undefined | null>;
     synonyms?: Array<string | undefined | null>;
+    crossLanguageEquivalents?: Array<string | undefined | null>;
     naturalLanguageQuestions?: Array<string | undefined | null>;
     relatedEntities?: Array<string | undefined | null>;
     extraRegionalVariants?: string[];
@@ -340,14 +461,48 @@ function buildRecord(
   stats: DedupeStats
 ): SemanticEntityKeywordRecord {
   const seenLocal = new Set<string>();
-  const primaryList = addCandidateList([params.primaryKeyword], params.language, params.category, stats, seenLocal);
+  const primaryList = addCandidateList([params.primaryKeyword], params.language, params.category, stats, seenLocal, 'primary', params.id);
   const primary = primaryList[0] || cleanPhrase(params.primaryKeyword);
 
-  const secondary = addCandidateList(params.secondaryKeywords, params.language, params.category, stats, seenLocal);
-  const synonyms = addCandidateList(params.synonyms || [], params.language, params.category, stats, seenLocal);
+  // Separate any Turkish-script / Turkish-phrase leakage from EN secondaryKeywords/synonyms
+  const crossLangRaw: Array<string | undefined | null> = [...(params.crossLanguageEquivalents || [])];
+  const filteredSecondaryRaw: Array<string | undefined | null> = [];
+  for (const item of params.secondaryKeywords) {
+    if (!item) continue;
+    if (params.language === 'en' && isTurkishSpecificText(item)) {
+      crossLangRaw.push(item);
+      stats.movedCrossLanguageToEquivalents += 1;
+    } else {
+      filteredSecondaryRaw.push(item);
+    }
+  }
+  const filteredSynonymsRaw: Array<string | undefined | null> = [];
+  for (const item of params.synonyms || []) {
+    if (!item) continue;
+    if (params.language === 'en' && isTurkishSpecificText(item)) {
+      crossLangRaw.push(item);
+      stats.movedCrossLanguageToEquivalents += 1;
+    } else {
+      filteredSynonymsRaw.push(item);
+    }
+  }
+
+  const secondary = addCandidateList(filteredSecondaryRaw, params.language, params.category, stats, seenLocal, 'secondary', params.id);
+  const synonyms = addCandidateList(filteredSynonymsRaw, params.language, params.category, stats, seenLocal, 'synonym', params.id);
   const questions = params.naturalLanguageQuestions
-    ? addCandidateList(params.naturalLanguageQuestions, params.language, params.category, stats, seenLocal)
+    ? addCandidateList(params.naturalLanguageQuestions, params.language, params.category, stats, seenLocal, 'question', params.id)
     : undefined;
+
+  const crossLangSet = new Set<string>();
+  const crossLanguageEquivalents: string[] = [];
+  for (const eq of crossLangRaw) {
+    const c = cleanPhrase(eq || '');
+    if (!c || c.length < 2 || c.length > 120) continue;
+    const norm = normalizeSearchText(c);
+    if (!norm || crossLangSet.has(norm) || seenLocal.has(norm)) continue;
+    crossLangSet.add(norm);
+    crossLanguageEquivalents.push(c);
+  }
 
   // Deterministic regional variants:
   // - EN: generate authentic UK (en-GB) <-> US (en-US) spellings
@@ -373,7 +528,9 @@ function buildRecord(
     params.language,
     params.category,
     stats,
-    seenLocal
+    seenLocal,
+    'regional',
+    params.id
   );
 
   if (params.language === 'en') {
@@ -397,6 +554,7 @@ function buildRecord(
     primaryKeyword: primary,
     secondaryKeywords: secondary,
     synonyms,
+    ...(crossLanguageEquivalents.length > 0 ? { crossLanguageEquivalents } : {}),
     regionalVariants,
     ...(questions && questions.length > 0 ? { naturalLanguageQuestions: questions } : {}),
     relatedEntities: Array.from(new Set((params.relatedEntities || []).filter((x): x is string => Boolean(x && x.trim()))))
@@ -438,13 +596,15 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
     const enMeta = ENGLISH_DISORDER_NAMES[d.id];
     const enName = enLoc.name || enMeta?.name || d.name;
     const enCat = enLoc.category || enMeta?.category || 'Psychiatry';
-    const baseTr = d.name.replace(/\s*\([^)]*\)\s*/g, '').trim();
-    const baseEn = enName.replace(/\s*\([^)]*\)\s*/g, '').trim();
+    const baseTr = d.name.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+    const baseEn = enName.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
 
-    const diffTr = (d.differentialDiagnosis || []).map(x => `${x.condition} ayırıcı tanı`).slice(0, 4);
+    const diffTr = (d.differentialDiagnosis || [])
+      .flatMap(x => splitDifferentialCandidates(x.condition, 'ayırıcı tanı'))
+      .slice(0, 5);
     const diffEn = (enLoc.differentialDiagnosis || d.differentialDiagnosis || [])
-      .map(x => `${x.condition} differential diagnosis`)
-      .slice(0, 4);
+      .flatMap(x => splitDifferentialCandidates(x.condition, 'differential diagnosis'))
+      .slice(0, 5);
 
     const recTr = buildRecord(
       {
@@ -477,7 +637,17 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           d.icd11Code,
           ...diffTr
         ],
-        synonyms: [d.category, enName, baseEn, ...(d.subtypesOrSpecifiers || []).slice(0, 3)],
+        synonyms: [
+          `${baseTr} tanı ölçütleri`,
+          `${baseTr} klinik rehberi`,
+          `${baseTr} tanı ve tedavi`,
+          ...(d.subtypesOrSpecifiers || []).slice(0, 3)
+        ],
+        crossLanguageEquivalents: [enName, baseEn, enCat],
+        naturalLanguageQuestions: [
+          `${baseTr} DSM-5-TR tanı kriterleri nelerdir?`,
+          `${baseTr} tedavisinde birinci basamak yaklaşım nedir?`
+        ],
         relatedEntities: [d.category, d.dsmCode, d.icd11Code]
       },
       stats
@@ -515,7 +685,17 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           enLoc.icd11Code,
           ...diffEn
         ],
-        synonyms: [enCat, d.name, baseTr, ...(enLoc.subtypesOrSpecifiers || []).slice(0, 3)],
+        synonyms: [
+          `${baseEn} clinical guide`,
+          `${baseEn} diagnostic criteria`,
+          `${baseEn} management guidelines`,
+          ...(enLoc.subtypesOrSpecifiers || []).slice(0, 3)
+        ],
+        crossLanguageEquivalents: [d.name, baseTr, d.category],
+        naturalLanguageQuestions: [
+          `What are the DSM-5-TR criteria for ${baseEn}?`,
+          `How is ${baseEn} differentiated and treated?`
+        ],
         relatedEntities: [enCat, enLoc.dsmCode, enLoc.icd11Code]
       },
       stats
@@ -652,7 +832,16 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           ...m.metabolismEnzymes.slice(0, 4).map(e => `${m.genericName} ${e}`),
           ...conditionalTr
         ],
-        synonyms: [enName, enClass, ...m.indications.slice(0, 4)],
+        synonyms: [
+          `${m.genericName} monografı`,
+          `${m.genericName} psikofarmakoloji`,
+          ...m.indications.slice(0, 3).map(ind => `${m.genericName} ${ind}`)
+        ],
+        crossLanguageEquivalents: [enName, enClass],
+        naturalLanguageQuestions: [
+          `${m.genericName} başlangıç ve hedef dozu nedir?`,
+          `${m.genericName} yan etkileri ve izlem gereksinimleri nelerdir?`
+        ],
         relatedEntities: [m.drugClass, ...m.indications.slice(0, 3)]
       },
       stats
@@ -686,7 +875,16 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           ...enMed.metabolismEnzymes.slice(0, 4).map(e => `${enName} ${e}`),
           ...conditionalEn
         ],
-        synonyms: [m.genericName, ...(enMed.indications || []).slice(0, 4)],
+        synonyms: [
+          `${enName} prescribing monograph`,
+          `${enName} receptor profile`,
+          ...(enMed.indications || []).slice(0, 3).map(ind => `${enName} ${ind}`)
+        ],
+        crossLanguageEquivalents: [m.genericName, m.drugClass],
+        naturalLanguageQuestions: [
+          `What is the dosing and monitoring schedule for ${enName}?`,
+          `What are the key drug interactions and side effects of ${enName}?`
+        ],
         relatedEntities: [enClass, ...(enMed.indications || []).slice(0, 3)]
       },
       stats
@@ -770,10 +968,12 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           `${sym.medicalTerm} ilişkili durumlar`,
           `${sym.medicalTerm} değerlendirme`,
           `${sym.medicalTerm} ne zaman doktora başvurulmalı`,
+          ...(sym.associatedConditions?.psychiatric || []).slice(0, 3).map(cond => `${sym.medicalTerm} ve ${cond}`),
           ...(nonPathTr.length > 0 ? [`${sym.medicalTerm} normal ve patolojik olmayan durumlar`] : []),
           sym.category
         ],
-        synonyms: [...sym.laySynonyms, sym.englishTerm, ...(sym.associatedConditions?.psychiatric || []).slice(0, 3)],
+        synonyms: [...sym.laySynonyms, `${sym.medicalTerm} anlamı`],
+        crossLanguageEquivalents: [sym.englishTerm, locEn.label],
         naturalLanguageQuestions: (sym.faqs || []).map(f => f.q),
         relatedEntities: sym.relatedSlugs || []
       },
@@ -801,10 +1001,12 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           `${sym.englishTerm} associated conditions`,
           `${sym.englishTerm} psychiatric evaluation`,
           `${sym.englishTerm} when to seek help`,
+          ...(locEn.associatedConditions?.psychiatric || []).slice(0, 3).map(cond => `${sym.englishTerm} in ${cond}`),
           ...(nonPathEn.length > 0 ? [`${sym.englishTerm} non-pathological variants`] : []),
-          locEn.category
+          ENGLISH_AZ_CATEGORIES[sym.category] || locEn.category
         ],
-        synonyms: [...locEn.laySynonyms, sym.label, sym.medicalTerm, ...(locEn.associatedConditions?.psychiatric || []).slice(0, 3)],
+        synonyms: [...locEn.laySynonyms, `${sym.englishTerm} in psychiatry`],
+        crossLanguageEquivalents: [sym.label, sym.medicalTerm],
         naturalLanguageQuestions: (locEn.faqs || []).map(f => f.q),
         relatedEntities: sym.relatedSlugs || []
       },
@@ -881,7 +1083,11 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           ...exp.searchQueriesTr,
           ...(exp.associatedConditionsTr.nonPathological?.length ? [`${exp.medicalTermTr} normal varyasyonlar`] : [])
         ],
-        synonyms: [...exp.laySynonymsTr, exp.englishTerm],
+        synonyms: [
+          ...exp.laySynonymsTr.filter(s => normalizeSearchText(s) !== 'narkolepsi'),
+          `${exp.medicalTermTr} psikiyatri`
+        ],
+        crossLanguageEquivalents: [exp.englishTerm, exp.labelEn],
         relatedEntities: exp.relatedSlugs
       },
       stats
@@ -908,7 +1114,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           ...exp.searchQueriesEn,
           ...(exp.associatedConditionsEn.nonPathological?.length ? [`${exp.englishTerm} non-pathological variants`] : [])
         ],
-        synonyms: [...exp.laySynonymsEn, exp.medicalTermTr],
+        synonyms: [...exp.laySynonymsEn, `${exp.englishTerm} clinical psychiatry`],
+        crossLanguageEquivalents: [exp.medicalTermTr, exp.labelTr],
         relatedEntities: exp.relatedSlugs
       },
       stats
@@ -984,7 +1191,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           canonicalUrl: `${primaryDomain}/klinik/degerlendirme`,
           primaryKeyword: `Ruhsal Durum Muayenesi (MSE): ${grp.title}`,
           secondaryKeywords: [grp.title, `${grp.title} psikopatoloji terimleri`, 'MSE epikriz şablonu', ...termsTr.slice(0, 12)],
-          synonyms: [enGrp?.title, 'Mental Status Examination'],
+          synonyms: ['Ruhsal Durum Muayenesi', `${grp.title} psikiyatrik muayene`],
+          crossLanguageEquivalents: [enGrp?.title, 'Mental Status Examination'],
           relatedEntities: termsTr.slice(0, 6)
         },
         stats
@@ -1000,7 +1208,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           canonicalUrl: `${primaryDomain}/en/clinical/assessment`,
           primaryKeyword: `Mental Status Examination (MSE): ${enGrp?.title || grp.title}`,
           secondaryKeywords: [enGrp?.title || grp.title, `${enGrp?.title || grp.title} psychopathology terms`, 'MSE documentation template', ...termsEn.slice(0, 12)],
-          synonyms: [grp.title, 'Ruhsal Durum Muayenesi'],
+          synonyms: ['Mental Status Exam', 'Mental State Examination', `${enGrp?.title || grp.title} psychiatric exam`],
+          crossLanguageEquivalents: [grp.title, 'Ruhsal Durum Muayenesi'],
           relatedEntities: termsEn.slice(0, 6)
         },
         stats
@@ -1112,7 +1321,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
             `${s.code} lisans ve sınırlılıklar`,
             ...s.interpretation.slice(0, 4).map(i => `${s.code} ${i.severity}`)
           ],
-          synonyms: [enTitle, s.targetCondition],
+          synonyms: [`${s.code} klinik ölçek`, `${s.code} ${s.targetCondition}`],
+          crossLanguageEquivalents: [enTitle, enCode],
           relatedEntities: [s.targetCondition, s.category]
         },
         stats
@@ -1136,7 +1346,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
             `${enCode} licensing limitations`,
             `${enCode} cutoff interpretation`
           ],
-          synonyms: [s.name, s.targetCondition],
+          synonyms: [`${enCode} clinical scale`, `${enTitle} assessment`],
+          crossLanguageEquivalents: [s.name, s.targetCondition],
           relatedEntities: [enCode, s.category]
         },
         stats
@@ -1242,7 +1453,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           canonicalUrl: `${primaryDomain}/klinik/tablolar`,
           primaryKeyword: calc.trTitle,
           secondaryKeywords: calc.trKeywords,
-          synonyms: [calc.enTitle],
+          synonyms: [`${calc.trTitle} aracı`],
+          crossLanguageEquivalents: [calc.enTitle],
           relatedEntities: ['Klinik Hesaplayıcılar', 'Psikofarmakoloji']
         },
         stats
@@ -1258,7 +1470,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           canonicalUrl: `${primaryDomain}/en/clinical/calculators`,
           primaryKeyword: calc.enTitle,
           secondaryKeywords: calc.enKeywords,
-          synonyms: [calc.trTitle],
+          synonyms: [`${calc.enTitle} tool`],
+          crossLanguageEquivalents: [calc.trTitle],
           relatedEntities: ['Clinical Calculators', 'Psychopharmacology']
         },
         stats
@@ -1296,7 +1509,63 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
   // =========================================================================
   // 6. DRUG INTERACTIONS & DIFFERENTIAL COMPARISONS
   // =========================================================================
+  const translateTrDrugLabelToEn = (s: string) =>
+    (s || '')
+      .replace(/İrreversibl MAO İnhibitörleri/g, 'Irreversible MAOIs')
+      .replace(/Reversibl MAO-A İnhibitörü/g, 'Reversible MAO-A Inhibitor')
+      .replace(/IV Metilen Mavisi/g, 'IV Methylene Blue')
+      .replace(/ACE İnhibitörleri ve ARB'ler/g, 'ACE Inhibitors and ARBs')
+      .replace(/Tiyazid ve Benzeri Diüretikler/g, 'Thiazide Diuretics')
+      .replace(/Opioid Analjezikler \/ OUD İlaçları/g, 'Opioid Analgesics')
+      .replace(/Diğer QTc Uzatan İlaçlar/g, 'QTc-Prolonging Agents')
+      .replace(/SSRI \/ SNRI Antidepresanlar/g, 'SSRI / SNRI Antidepressants')
+      .replace(/NSAİİ/g, 'NSAIDs')
+      .replace(/Antikoagülanlar/g, 'Anticoagulants')
+      .replace(/Benzodiazepinler/g, 'Benzodiazepines')
+      .replace(/Fluoksetin/g, 'Fluoxetine')
+      .replace(/Sertralin/g, 'Sertraline')
+      .replace(/Paroksetin/g, 'Paroxetine')
+      .replace(/Essitalopram/g, 'Escitalopram')
+      .replace(/Sitalopram/g, 'Citalopram')
+      .replace(/Venlafaksin/g, 'Venlafaxine')
+      .replace(/Duloksetin/g, 'Duloxetine')
+      .replace(/Fenelzin/g, 'Phenelzine')
+      .replace(/Tranilsipromin/g, 'Tranylcypromine')
+      .replace(/Moklobemid/g, 'Moclobemide')
+      .replace(/Lityum/g, 'Lithium')
+      .replace(/İbuprofen/g, 'Ibuprofen')
+      .replace(/Naproksen/g, 'Naproxen')
+      .replace(/Diklofenak/g, 'Diclofenac')
+      .replace(/Meloksikam/g, 'Meloxicam')
+      .replace(/Selekoksib/g, 'Celecoxib')
+      .replace(/Kandesartan/g, 'Candesartan')
+      .replace(/Hidroklorotiyazid/g, 'Hydrochlorothiazide')
+      .replace(/İndapamid/g, 'Indapamide')
+      .replace(/Klortalidon/g, 'Chlorthalidone')
+      .replace(/Klonazepam/g, 'Clonazepam')
+      .replace(/Morfin/g, 'Morphine')
+      .replace(/Fentanil/g, 'Fentanyl')
+      .replace(/Metadon/g, 'Methadone')
+      .replace(/Buprenorfin/g, 'Buprenorphine')
+      .replace(/Ketiapin/g, 'Quetiapine')
+      .replace(/Florokinolonlar/g, 'Fluoroquinolones')
+      .replace(/Makrolidler/g, 'Macrolides')
+      .replace(/Karbamazepin/g, 'Carbamazepine')
+      .replace(/Valproat/g, 'Valproate')
+      .replace(/Lamotrijin/g, 'Lamotrigine')
+      .replace(/Klozapin/g, 'Clozapine')
+      .replace(/Olanzapin/g, 'Olanzapine')
+      .replace(/Risperidon/g, 'Risperidone')
+      .replace(/Aripiprazol/g, 'Aripiprazole')
+      .replace(/Fluvoksamin/g, 'Fluvoxamine')
+      .replace(/Bupropion/g, 'Bupropion')
+      .replace(/Trazodon/g, 'Trazodone')
+      .replace(/Mirtazapin/g, 'Mirtazapine');
+
   DRUG_INTERACTIONS_DATA.forEach((ix, idx) => {
+    const enInteractionSummary = ENGLISH_INTERACTION_SUMMARIES[idx];
+    const enDrugA = translateTrDrugLabelToEn(ix.drugA);
+    const enDrugB = translateTrDrugLabelToEn(ix.drugB);
     entityKeywords.push(
       buildRecord(
         {
@@ -1322,9 +1591,14 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           searchIntent: 'medication_information',
           indexingStatus: 'indexable',
           canonicalUrl: `${primaryDomain}/en/clinical/calculators`,
-          primaryKeyword: `${ix.drugA} and ${ix.drugB} drug interaction`,
-          secondaryKeywords: [ix.drugA, ix.drugB, `${ix.drugA} ${ix.drugB} contraindication`, `${ix.severity} psychiatric drug interaction`],
-          relatedEntities: [ix.drugA, ix.drugB]
+          primaryKeyword: enInteractionSummary?.title || `${enDrugA} and ${enDrugB} drug interaction`,
+          secondaryKeywords: [
+            enDrugA,
+            enDrugB,
+            `${enDrugA} ${enDrugB} contraindication`,
+            `${ix.severity} psychiatric drug interaction`
+          ],
+          relatedEntities: [enDrugA, enDrugB]
         },
         stats
       )
@@ -1415,7 +1689,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           canonicalUrl: `${primaryDomain}/bireysel/belirtiler?tab=comparisons`,
           primaryKeyword: `${c.titleTr} farkı ve ayırıcı tanı`,
           secondaryKeywords: [c.titleTr, c.entityATr, c.entityBTr, `${c.entityATr} ile ${c.entityBTr} farkı`],
-          synonyms: [c.titleEn, c.entityAEn, c.entityBEn],
+          synonyms: [`${c.entityATr} ${c.entityBTr} karşılaştırması`],
+          crossLanguageEquivalents: [c.titleEn, c.entityAEn, c.entityBEn],
           relatedEntities: [c.entityATr, c.entityBTr]
         },
         stats
@@ -1431,7 +1706,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           canonicalUrl: `${primaryDomain}/en/everyone/symptoms?tab=comparisons`,
           primaryKeyword: `${c.titleEn} comparison and differential diagnosis`,
           secondaryKeywords: [c.titleEn, c.entityAEn, c.entityBEn, `difference between ${c.entityAEn} and ${c.entityBEn}`],
-          synonyms: [c.titleTr, c.entityATr, c.entityBTr],
+          synonyms: [`${c.entityAEn} vs ${c.entityBEn}`],
+          crossLanguageEquivalents: [c.titleTr, c.entityATr, c.entityBTr],
           relatedEntities: [c.entityAEn, c.entityBEn]
         },
         stats
@@ -1495,7 +1771,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
             g.sourceReference,
             ...g.algorithmSteps.map(s => `${g.shortTitle} ${s.stepTitle}`)
           ],
-          synonyms: [enG?.title, enG?.shortTitle],
+          synonyms: [`${g.shortTitle} klinik kılavuzu`],
+          crossLanguageEquivalents: [enG?.title, enG?.shortTitle],
           relatedEntities: [g.category, g.sourceReference]
         },
         stats
@@ -1516,7 +1793,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
             enG?.sourceReference || g.sourceReference,
             ...(enG?.algorithmSteps || []).map(s => `${enG.shortTitle} ${s.stepTitle}`)
           ],
-          synonyms: [g.title, g.shortTitle],
+          synonyms: [`${enG?.shortTitle || g.shortTitle} clinical guideline`],
+          crossLanguageEquivalents: [g.title, g.shortTitle],
           relatedEntities: [enG?.category || g.category, enG?.sourceReference || g.sourceReference]
         },
         stats
@@ -1551,8 +1829,40 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
     });
   });
 
+  const translateGlCategoryToEn = (s: string) =>
+    (s || '')
+      .replace(/Konsültasyon-Liyezon & Tıbbi Kılavuzlar/g, 'Consultation-Liaison & Medical Guidelines')
+      .replace(/Madde & Alkol Kullanım Bozuklukları/g, 'Substance & Alcohol Use Disorders')
+      .replace(/Obsesif Kompulsif Bozukluklar/g, 'OCD & Related Disorders')
+      .replace(/Kadın Ruh Sağlığı & PMDB/g, "Women's Mental Health & PMDD")
+      .replace(/Acil Psikiyatri & Özkıyım/g, 'Emergency Psychiatry & Suicide Prevention')
+      .replace(/Çocuk, Ergen & Nörogelişim/g, 'Child, Adolescent & Neurodevelopmental')
+      .replace(/Travma & Stres \(PTSD\)/g, 'Trauma & PTSD')
+      .replace(/Anksiyete Bozuklukları/g, 'Anxiety Disorders')
+      .replace(/Kişilik Bozuklukları/g, 'Personality Disorders')
+      .replace(/Bipolar Bozukluk/g, 'Bipolar Disorder')
+      .replace(/Yeme Bozuklukları/g, 'Eating Disorders')
+      .replace(/Uyku Bozuklukları/g, 'Sleep Disorders')
+      .replace(/Depresyon/g, 'Depression')
+      .replace(/Şizofreni/g, 'Schizophrenia')
+      .replace(/Aşılmış Eski Baskı/g, 'Superseded Archive')
+      .replace(/Güncellenen Bölümler/g, 'Updated Sections')
+      .replace(/Çalışma Birimi Yayınları/g, 'Working Group Editions')
+      .replace(/Uzmanlık Serisi/g, 'Specialty Series')
+      .replace(/Güncel Seri/g, 'Current Series')
+      .replace(/Tarihsel Arşiv/g, 'Historical Archive')
+      .replace(/Yıllık Güncelleme/g, 'Annual Update')
+      .replace(/Yıllık Updated/g, 'Annual Update')
+      .replace(/Güncelleme/g, 'Updated')
+      .replace(/Yayınları/g, 'Editions')
+      .replace(/Yayın/g, 'Published');
+
   OFFICIAL_GUIDELINES_REGISTRY.forEach((og, idx) => {
     const enOg = OFFICIAL_GUIDELINES_REGISTRY_EN[idx];
+    const enGlCat = translateGlCategoryToEn(enOg?.category || og.category);
+    const enGlYear = translateGlCategoryToEn(String(og.year));
+    const enGlOrg = translateGlCategoryToEn(enOg?.organizationAcronym || og.organizationAcronym);
+    const enGlSub = translateGlCategoryToEn(enOg?.subCategory || og.subCategory || '');
     entityKeywords.push(
       buildRecord(
         {
@@ -1578,9 +1888,9 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           searchIntent: 'academic_research',
           indexingStatus: 'indexable',
           canonicalUrl: `${primaryDomain}/en/clinical/guidelines`,
-          primaryKeyword: `${enOg?.organizationAcronym || og.organizationAcronym} ${enOg?.category || og.category} official guideline (${og.year})`,
-          secondaryKeywords: [enOg?.guidelineName || og.guidelineName, og.organizationAcronym, enOg?.category || og.category, enOg?.subCategory],
-          relatedEntities: [og.organizationAcronym, enOg?.category || og.category]
+          primaryKeyword: `${enGlOrg} ${enGlCat} official guideline (${enGlYear})`,
+          secondaryKeywords: [enOg?.guidelineName || og.guidelineName, og.organizationAcronym, enGlCat, enGlSub],
+          relatedEntities: [og.organizationAcronym, enGlCat]
         },
         stats
       )
@@ -1631,7 +1941,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
             `${th.name} hangi durumlarda etkilidir`,
             ...th.bestFor
           ],
-          synonyms: [enTh?.name, enTh?.code, 'psikoterapi ekolleri'],
+          synonyms: ['psikoterapi ekolleri', `${th.name} psikoterapi`],
+          crossLanguageEquivalents: [enTh?.name, enTh?.code],
           relatedEntities: th.bestFor
         },
         stats
@@ -1657,7 +1968,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
               `${enTh.name} indications`,
               ...enTh.bestFor
             ],
-            synonyms: [th.name, th.code, 'talking therapies', 'psychotherapy'],
+            synonyms: ['talking therapies', 'psychotherapy', `${enTh.name} evidence`],
+            crossLanguageEquivalents: [th.name, th.code],
             relatedEntities: enTh.bestFor
           },
           stats
@@ -1730,6 +2042,11 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
   });
 
   SIDE_EFFECT_MANAGEMENT_DATA.forEach((se, idx) => {
+    const antidoteTerms = se.pharmacologicalAntidote
+      .split(/[,;/()]+/)
+      .map(s => s.trim())
+      .filter(s => s.length >= 4 && s.length <= 42 && /[A-ZÇĞİÖŞÜ]/.test(s))
+      .slice(0, 3);
     entityKeywords.push(
       buildRecord(
         {
@@ -1741,7 +2058,13 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           indexingStatus: 'indexable',
           canonicalUrl: `${primaryDomain}/klinik/tedaviler`,
           primaryKeyword: `${se.syndrome} yan etki yönetimi`,
-          secondaryKeywords: [se.syndrome, ...se.culpritDrugs.slice(0, 4), se.firstLineAction, se.pharmacologicalAntidote],
+          secondaryKeywords: [
+            se.syndrome,
+            `${se.syndrome} tedavisi`,
+            `${se.syndrome} ilk müdahale`,
+            ...se.culpritDrugs.slice(0, 4),
+            ...antidoteTerms
+          ],
           relatedEntities: se.culpritDrugs.slice(0, 3)
         },
         stats
@@ -1767,7 +2090,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           canonicalUrl: `${primaryDomain}/psikodinamik/makale/${idStr}`,
           primaryKeyword: p.concept,
           secondaryKeywords: [p.title, p.concept, insight?.categoryLabel, 'psikodinamik psikoloji'],
-          synonyms: [enArt?.concept, enArt?.title],
+          synonyms: [`${p.concept} psikodinamik yaklaşım`],
+          crossLanguageEquivalents: [enArt?.concept, enArt?.title],
           relatedEntities: [p.concept]
         },
         stats
@@ -1783,7 +2107,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           canonicalUrl: `${primaryDomain}/en/psychodynamic/article/${idStr}`,
           primaryKeyword: enArt?.concept || p.concept,
           secondaryKeywords: [enArt?.title || p.title, enArt?.categoryLabel, 'psychodynamic theory'],
-          synonyms: [p.concept, p.title],
+          synonyms: [`${enArt?.concept || p.concept} psychodynamic psychology`],
+          crossLanguageEquivalents: [p.concept, p.title],
           relatedEntities: [enArt?.concept || p.concept]
         },
         stats
@@ -1830,7 +2155,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           indexingStatus: 'indexable',
           canonicalUrl: `${primaryDomain}/psikodinamik`,
           primaryKeyword: `${def.turkishName} (${def.name}) savunma mekanizması`,
-          secondaryKeywords: [def.turkishName, def.name, def.level, `${def.turkishName} klinik örneği`],
+          secondaryKeywords: [def.turkishName, def.level, `${def.turkishName} klinik örneği`],
+          crossLanguageEquivalents: [def.name],
           relatedEntities: [def.level]
         },
         stats
@@ -1846,7 +2172,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           canonicalUrl: `${primaryDomain}/en/psychodynamic`,
           primaryKeyword: `${def.name} ego defense mechanism`,
           secondaryKeywords: [def.name, `${def.name} psychodynamic defense`, `${def.name} clinical example`],
-          synonyms: [def.turkishName],
+          synonyms: [`${def.name} defence mechanism`],
+          crossLanguageEquivalents: [def.turkishName],
           relatedEntities: [def.name]
         },
         stats
@@ -1926,8 +2253,9 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           indexingStatus: 'indexable',
           canonicalUrl: `${primaryDomain}/psikodinamik`,
           primaryKeyword: pc.titleTr,
-          secondaryKeywords: [pc.titleTr, pc.frameworkLabelTr, pc.domain],
-          synonyms: [pc.titleEn],
+          secondaryKeywords: [pc.titleTr, pc.frameworkLabelTr],
+          synonyms: [`${pc.titleTr} (${pc.frameworkLabelTr})`],
+          crossLanguageEquivalents: [pc.titleEn, pc.frameworkLabelEn],
           relatedEntities: [pc.frameworkLabelTr]
         },
         stats
@@ -1942,8 +2270,9 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           indexingStatus: 'indexable',
           canonicalUrl: `${primaryDomain}/en/psychodynamic`,
           primaryKeyword: pc.titleEn,
-          secondaryKeywords: [pc.titleEn, pc.frameworkLabelEn, pc.domain],
-          synonyms: [pc.titleTr],
+          secondaryKeywords: [pc.titleEn, pc.frameworkLabelEn],
+          synonyms: [`${pc.titleEn} (${pc.frameworkLabelEn})`],
+          crossLanguageEquivalents: [pc.titleTr, pc.frameworkLabelTr],
           relatedEntities: [pc.frameworkLabelEn]
         },
         stats
@@ -1967,7 +2296,7 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           canonicalUrl: `${primaryDomain}/bireysel/belirtiler?tab=neuroscience`,
           primaryKeyword: nm.titleTr,
           secondaryKeywords: [nm.titleTr, `${nm.titleTr} nörobilim`, `${nm.titleTr} klinik bağlantısı`],
-          synonyms: [nm.titleEn],
+          crossLanguageEquivalents: [nm.titleEn],
           relatedEntities: nm.references.slice(0, 3)
         },
         stats
@@ -1983,7 +2312,7 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           canonicalUrl: `${primaryDomain}/en/everyone/symptoms?tab=neuroscience`,
           primaryKeyword: nm.titleEn,
           secondaryKeywords: [nm.titleEn, `${nm.titleEn} neuroscience`, `${nm.titleEn} clinical neurobiology`],
-          synonyms: [nm.titleTr],
+          crossLanguageEquivalents: [nm.titleTr],
           relatedEntities: nm.references.slice(0, 3)
         },
         stats
@@ -1993,6 +2322,18 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
 
   NEUROMODULATION_DATA.forEach((nmod, idx) => {
     const enNmod = NEUROMODULATION_DATA_EN[idx];
+    const cleanTrPrimary = nmod.name.includes(nmod.modality.split(' ')[0]) ? `${nmod.name} protokolü` : `${nmod.name} (${nmod.modality}) protokolü`;
+    const stripTrModalityParen = (val: string) =>
+      val
+        .replace(/\s*\(EKT\s*\([^)]*\)\)\s*/gi, '')
+        .replace(/\s*\(rTMS\s*\([^)]*\)\)\s*/gi, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    const enNameMod = stripTrModalityParen(enNmod?.name || nmod.name);
+    const enModality = stripTrModalityParen(enNmod?.modality || nmod.modality);
+    const cleanEnPrimary = stripTrModalityParen(
+      enNameMod.includes(enModality.split(' ')[0]) ? `${enNameMod} protocol` : `${enNameMod} (${enModality}) protocol`
+    );
     entityKeywords.push(
       buildRecord(
         {
@@ -2003,8 +2344,13 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           searchIntent: 'physician_clinical_reference',
           indexingStatus: 'indexable',
           canonicalUrl: `${primaryDomain}/klinik/tedaviler`,
-          primaryKeyword: `${nmod.name} (${nmod.modality}) protokolü`,
-          secondaryKeywords: [nmod.modality, ...nmod.keyIndications, ...nmod.contraindications],
+          primaryKeyword: cleanTrPrimary,
+          secondaryKeywords: [
+            nmod.name,
+            ...nmod.keyIndications,
+            `${nmod.name} endikasyonları ve güvenlik`
+          ],
+          crossLanguageEquivalents: [enNameMod],
           relatedEntities: nmod.keyIndications
         },
         stats
@@ -2018,8 +2364,13 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           searchIntent: 'physician_clinical_reference',
           indexingStatus: 'indexable',
           canonicalUrl: `${primaryDomain}/en/clinical/medications`,
-          primaryKeyword: `${enNmod?.name || nmod.name} (${enNmod?.modality || nmod.modality}) protocol`,
-          secondaryKeywords: [enNmod?.modality || nmod.modality, ...(enNmod?.keyIndications || []), ...(enNmod?.contraindications || [])],
+          primaryKeyword: cleanEnPrimary,
+          secondaryKeywords: [
+            enNameMod,
+            ...(enNmod?.keyIndications || []),
+            `${enNameMod} indications and safety`
+          ],
+          crossLanguageEquivalents: [nmod.name],
           relatedEntities: enNmod?.keyIndications || nmod.keyIndications
         },
         stats
@@ -2044,14 +2395,12 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           canonicalUrl: `${primaryDomain}/deneysel/${exp.trSlug}`,
           primaryKeyword: `Deneysel 3D Nörobiyoloji: ${trLabelClean}`,
           secondaryKeywords: [
-            `3D ${exp.trSlug}`,
             `3D ${trLabelClean}`,
             `${trLabelClean} simülasyonu`,
             'interaktif 3D psikiyatri laboratuvarı',
-            'nörobilim ve psikofarmakoloji 3D model',
-            exp.label,
-            exp.caption
+            'nörobilim ve psikofarmakoloji 3D model'
           ],
+          crossLanguageEquivalents: [exp.label],
           relatedEntities: ['TRPsych Labs', '3D Nörobiyoloji']
         },
         stats
@@ -2068,12 +2417,12 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           primaryKeyword: `Interactive 3D Neurobiology Lab: ${exp.label}`,
           secondaryKeywords: [
             exp.label,
-            exp.caption,
             `3D ${exp.label} simulation`,
             `${exp.label} interactive neuroscience model`,
             'psychiatry medical student 3D laboratory',
             'TRPsych Labs 3D'
           ],
+          crossLanguageEquivalents: [trLabelClean],
           relatedEntities: ['TRPsych Labs', 'Interactive 3D Neuroscience']
         },
         stats
@@ -2127,7 +2476,7 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           canonicalUrl: `${primaryDomain}/klinik/ozel-alanlar/${sa.id}`,
           primaryKeyword: `${sa.title} klinik rehberi`,
           secondaryKeywords: [sa.title, sa.category, ...sa.clinicalMatrix.map(m => m.label)],
-          synonyms: [enTitle],
+          crossLanguageEquivalents: [enTitle],
           relatedEntities: [sa.category]
         },
         stats
@@ -2143,7 +2492,7 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           canonicalUrl: `${primaryDomain}/en/clinical/special-areas/${sa.id}`,
           primaryKeyword: `${enTitle} clinical guide`,
           secondaryKeywords: [enTitle, enSa?.category || sa.category, ...(enSa?.clinicalMatrix || []).map(m => m.label)],
-          synonyms: [sa.title],
+          crossLanguageEquivalents: [sa.title],
           relatedEntities: [enSa?.category || sa.category]
         },
         stats
@@ -2297,7 +2646,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           canonicalUrl: `${primaryDomain}/klinik/acil/${em.id}`,
           primaryKeyword: `${em.title} acil psikiyatri protokolü`,
           secondaryKeywords: [em.title, em.category, ...em.pharmacotherapyDosing.map(p => p.drug)],
-          synonyms: [enTitle, '112 acil psikiyatri'],
+          synonyms: ['112 acil psikiyatri', `${em.title} acil müdahale`],
+          crossLanguageEquivalents: [enTitle],
           relatedEntities: [em.category]
         },
         stats
@@ -2313,7 +2663,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           canonicalUrl: `${primaryDomain}/en/clinical/emergency/${em.id}`,
           primaryKeyword: `${enTitle} emergency psychiatry protocol`,
           secondaryKeywords: [enTitle, enEm?.category || em.category, ...(enEm?.pharmacotherapyDosing || []).map(p => p.drug)],
-          synonyms: [em.title, '988 crisis lifeline', 'NHS 111 mental health', '999 emergency', '911 emergency'],
+          synonyms: ['988 crisis lifeline', 'NHS 111 mental health', '999 emergency', '911 emergency'],
+          crossLanguageEquivalents: [em.title],
           relatedEntities: [enEm?.category || em.category]
         },
         stats
@@ -2408,7 +2759,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
             `${guide.trSlug.replace(/-/g, ' ')} belirtileri`,
             `${guide.trSlug.replace(/-/g, ' ')} tedavi ve aile desteği`
           ],
-          synonyms: [enGuide?.name, guide.enSlug, ...guide.enKeywords.slice(0, 2)],
+          synonyms: [`${guide.trName} bilgilendirme`, `${guide.trSlug.replace(/-/g, ' ')} rehberi`],
+          crossLanguageEquivalents: [enGuide?.name, guide.enSlug, ...guide.enKeywords.slice(0, 2)],
           relatedEntities: [guide.key]
         },
         stats
@@ -2427,11 +2779,10 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
             enGuide?.name || guide.enSlug,
             ...guide.enKeywords,
             `${enGuide?.name || guide.enSlug} symptoms`,
-            `${enGuide?.name || guide.enSlug} family support`,
-            ...(enGuide?.symptomsEmotions || []).slice(0, 3),
-            ...(enGuide?.symptomsMind || []).slice(0, 2)
+            `${enGuide?.name || guide.enSlug} family support`
           ],
-          synonyms: [guide.trName, guide.trSlug.replace(/-/g, ' '), ...guide.trKeywords.slice(0, 2)],
+          synonyms: [`${enGuide?.name || guide.enSlug} guide`, `${guide.enSlug.replace(/-/g, ' ')} mental health`],
+          crossLanguageEquivalents: [guide.trName, guide.trSlug.replace(/-/g, ' '), ...guide.trKeywords.slice(0, 2)],
           naturalLanguageQuestions: (enGuide?.faqs || []).map(f => f.q),
           relatedEntities: [guide.key]
         },
@@ -2573,8 +2924,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           indexingStatus: 'indexable',
           canonicalUrl: `${primaryDomain}/arastirmalar`,
           primaryKeyword: st.title.tr,
-          secondaryKeywords: [st.journalOrAuthority, st.citation, ...st.tags, st.pmid ? `PMID ${st.pmid}` : undefined, st.doi],
-          synonyms: [st.title.en],
+          secondaryKeywords: [st.journalOrAuthority, ...st.tags, st.pmid ? `PMID ${st.pmid}` : undefined, st.doi],
+          crossLanguageEquivalents: [st.title.en],
           relatedEntities: st.tags
         },
         stats
@@ -2589,8 +2940,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           indexingStatus: 'indexable',
           canonicalUrl: `${primaryDomain}/en/research`,
           primaryKeyword: st.title.en,
-          secondaryKeywords: [st.journalOrAuthority, st.citation, ...st.tags, st.pmid ? `PMID ${st.pmid}` : undefined, st.doi],
-          synonyms: [st.title.tr],
+          secondaryKeywords: [st.journalOrAuthority, ...st.tags, st.pmid ? `PMID ${st.pmid}` : undefined, st.doi],
+          crossLanguageEquivalents: [st.title.tr],
           relatedEntities: st.tags
         },
         stats
@@ -2611,7 +2962,7 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           canonicalUrl: `${primaryDomain}/arastirmalar`,
           primaryKeyword: `${rm.titleTr} kanıta dayalı tıp`,
           secondaryKeywords: [rm.titleTr, ...rm.references],
-          synonyms: [rm.titleEn],
+          crossLanguageEquivalents: [rm.titleEn],
           relatedEntities: rm.references
         },
         stats
@@ -2627,7 +2978,7 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           canonicalUrl: `${primaryDomain}/en/research`,
           primaryKeyword: `${rm.titleEn} evidence-based medicine`,
           secondaryKeywords: [rm.titleEn, ...rm.references],
-          synonyms: [rm.titleTr],
+          crossLanguageEquivalents: [rm.titleTr],
           relatedEntities: rm.references
         },
         stats
@@ -3945,7 +4296,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
             `${calc.titleTr} hesaplama formülü`,
             `${calc.titleTr} klinik yorum`
           ],
-          synonyms: [calc.titleEn, ...calc.keywordsEn.slice(0, 2)],
+          synonyms: [`${calc.titleTr} klinik aracı`],
+          crossLanguageEquivalents: [calc.titleEn, ...calc.keywordsEn.slice(0, 2)],
           relatedEntities: [calc.category]
         },
         stats
@@ -3965,7 +4317,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
             `${calc.titleEn} clinical calculator`,
             `${calc.titleEn} formula interpretation`
           ],
-          synonyms: [calc.titleTr, ...calc.keywordsTr.slice(0, 2)],
+          synonyms: [`${calc.titleEn} equation`],
+          crossLanguageEquivalents: [calc.titleTr, ...calc.keywordsTr.slice(0, 2)],
           relatedEntities: [calc.category]
         },
         stats
@@ -4018,7 +4371,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
             `${lab.nameTr} psikotrop ilaç takibi`,
             `${lab.abbreviation} laboratuvar değeri`
           ],
-          synonyms: [lab.nameEn, ...lab.aliasesEn.slice(0, 2)],
+          synonyms: [`${lab.abbreviation} normal değerleri`],
+          crossLanguageEquivalents: [lab.nameEn, ...lab.aliasesEn.slice(0, 2)],
           relatedEntities: [lab.category]
         },
         stats
@@ -4040,7 +4394,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
             `${lab.nameEn} reference interval`,
             `${lab.abbreviation} psychiatric monitoring`
           ],
-          synonyms: [lab.nameTr, ...lab.aliasesTr.slice(0, 2)],
+          synonyms: [`${lab.nameEn} normal range`],
+          crossLanguageEquivalents: [lab.nameTr, ...lab.aliasesTr.slice(0, 2)],
           relatedEntities: [lab.category]
         },
         stats
@@ -4092,7 +4447,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
             `${topic.titleTr} organik ayırıcı tanı`,
             `${topic.titleTr} konsültasyon liyezon`
           ],
-          synonyms: [topic.titleEn, ...topic.keywordsEn.slice(0, 2)],
+          synonyms: [`${topic.titleTr} tıbbi psikiyatri`],
+          crossLanguageEquivalents: [topic.titleEn, ...topic.keywordsEn.slice(0, 2)],
           relatedEntities: [topic.category, topic.evidenceClass]
         },
         stats
@@ -4109,10 +4465,11 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           primaryKeyword: topic.titleEn,
           secondaryKeywords: [
             ...topic.keywordsEn,
-            `${topic.titleEn} organic differential diagnosis`,
-            `${topic.titleEn} consultation liaison psychiatry`
+            `${topic.titleEn} organic differential`,
+            `${topic.titleEn} consultation psychiatry`
           ],
-          synonyms: [topic.titleTr, ...topic.keywordsTr.slice(0, 2)],
+          synonyms: [`${topic.titleEn} medical psychiatry`],
+          crossLanguageEquivalents: [topic.titleTr, ...topic.keywordsTr.slice(0, 2)],
           relatedEntities: [topic.category, topic.evidenceClass]
         },
         stats
@@ -4428,7 +4785,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
             `${entry.name.tr} nedir`,
             `${entry.name.tr} psikopatoloji ayırıcı tanı`
           ],
-          synonyms: [entry.name.en, entry.slugTr.replace(/-/g, ' ')],
+          synonyms: [entry.slugTr.replace(/-/g, ' '), `${entry.name.tr} anlamı`],
+          crossLanguageEquivalents: [entry.name.en],
           relatedEntities: [entry.categoryId]
         },
         stats
@@ -4450,7 +4808,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
             `what is ${entry.name.en}`,
             `${entry.name.en} psychopathology differential`
           ],
-          synonyms: [entry.name.tr, entry.slugEn.replace(/-/g, ' ')],
+          synonyms: [entry.slugEn.replace(/-/g, ' '), `${entry.name.en} psychiatry`],
+          crossLanguageEquivalents: [entry.name.tr],
           relatedEntities: [entry.categoryId]
         },
         stats
@@ -4503,7 +4862,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
             cat?.tr || 'Merak',
             ...cand.searchIntentsTr
           ],
-          synonyms: [cand.name.en, cand.slugTr.replace(/-/g, ' ')],
+          synonyms: [cand.slugTr.replace(/-/g, ' '), `${cand.name.tr} nedir`],
+          crossLanguageEquivalents: [cand.name.en],
           relatedEntities: [cand.merakCategoryId]
         },
         stats
@@ -4524,7 +4884,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
             cat?.en || 'Curiosity Lab',
             ...cand.searchIntentsEn
           ],
-          synonyms: [cand.name.tr, cand.slugEn.replace(/-/g, ' ')],
+          synonyms: [cand.slugEn.replace(/-/g, ' '), `what is ${cand.name.en}`],
+          crossLanguageEquivalents: [cand.name.tr],
           relatedEntities: [cand.merakCategoryId]
         },
         stats
@@ -4719,7 +5080,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           canonicalUrl: `${primaryDomain}/phenomena/${term.id}`,
           primaryKeyword: `${term.nameTr} phenomena fenomenolojik kavram`,
           secondaryKeywords: [term.nameTr, cat.nameTr, ...aliases],
-          synonyms: [term.nameEn, term.id.replace(/-/g, ' ')],
+          synonyms: [term.id.replace(/-/g, ' '), `${term.nameTr} fenomeni`],
+          crossLanguageEquivalents: [term.nameEn],
           relatedEntities: [term.categoryId, 'phenomena']
         },
         stats
@@ -4735,7 +5097,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           canonicalUrl: `${primaryDomain}/en/phenomena/${term.id}`,
           primaryKeyword: `${term.nameEn} phenomena conceptual index`,
           secondaryKeywords: [term.nameEn, cat.nameEn, ...aliases],
-          synonyms: [term.nameTr, term.id.replace(/-/g, ' ')],
+          synonyms: [term.id.replace(/-/g, ' '), `${term.nameEn} phenomenology`],
+          crossLanguageEquivalents: [term.nameTr],
           relatedEntities: [term.categoryId, 'phenomena']
         },
         stats
@@ -4887,7 +5250,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
             `${topic.titleTr} nöropsikiyatrik değerlendirme`,
             `${topic.titleTr} MRI EEG biyobelirteç`
           ],
-          synonyms: [topic.titleEn, topic.trSlug.replace(/-/g, ' ')],
+          synonyms: [topic.trSlug.replace(/-/g, ' '), `${topic.titleTr} nöropsikiyatri`],
+          crossLanguageEquivalents: [topic.titleEn],
           relatedEntities: [cat?.nameTr || 'Nöropsikiyatri', ...topic.references.slice(0, 2)]
         },
         stats
@@ -4910,7 +5274,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
             `${topic.titleEn} neuropsychiatric evaluation`,
             `${topic.titleEn} neuroimaging EEG workup`
           ],
-          synonyms: [topic.enSlug.replace(/-/g, ' ')],
+          synonyms: [topic.enSlug.replace(/-/g, ' '), `${topic.titleEn} clinical dossier`],
+          crossLanguageEquivalents: [topic.titleTr],
           relatedEntities: [cat?.nameEn || 'Neuropsychiatry', ...topic.references.slice(0, 2)]
         },
         stats
@@ -5101,6 +5466,108 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
     (entry) => entry.reviewStatus === 'pending_physician_review'
   ).length / 2;
 
+  // Build-time Intent-Collision & Semantic Hygiene Audit (Engine 5.0)
+  const secondaryPhraseUrls = new Map<string, { term: string; lang: 'tr' | 'en'; urls: Set<string>; ids: string[] }>();
+  let crossLanguageLeakCount = 0;
+  let collapsedSpacingDefectCount = 0;
+  let oversizedKeywordCount = 0;
+  let bareDisorderSynonymOnSymptomCount = 0;
+
+  const disorderExactNamesNorm = new Set<string>();
+  for (const d of DISORDERS_DATA) {
+    const enLoc = getLocalizedDisorder(d, 'en');
+    const enName = enLoc.name || ENGLISH_DISORDER_NAMES[d.id]?.name || d.name;
+    for (const nm of [d.name, enName]) {
+      const clean = nm.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+      const norm = normalizeSearchText(clean);
+      if (norm && norm.length >= 6) disorderExactNamesNorm.add(norm);
+    }
+  }
+
+  for (const entity of entityKeywords) {
+    const cleanUrl = entity.canonicalUrl.split('?')[0];
+    const allPublicTerms = [entity.primaryKeyword, ...entity.secondaryKeywords, ...entity.synonyms];
+    for (const term of allPublicTerms) {
+      if (/SınırdaKişilik|SanrılıBozukluk/.test(term)) {
+        collapsedSpacingDefectCount += 1;
+      }
+      if (entity.language === 'en') {
+        const withoutLoanwords = term.replace(/Fagerström|Sjögren|Klüver|Ménière|Müller/gi, '');
+        if (/[çğıöşüÇĞİÖŞÜ]/.test(withoutLoanwords)) {
+          crossLanguageLeakCount += 1;
+        }
+      }
+      if (term.length > 95 && term !== entity.primaryKeyword) {
+        oversizedKeywordCount += 1;
+      }
+    }
+    if (entity.category === 'PSYCHIATRY_AZ') {
+      for (const syn of entity.synonyms) {
+        if (disorderExactNamesNorm.has(normalizeSearchText(syn))) {
+          bareDisorderSynonymOnSymptomCount += 1;
+        }
+      }
+    }
+    if (entity.indexingStatus !== 'indexable') continue;
+    for (const term of [...entity.secondaryKeywords, ...entity.synonyms]) {
+      const norm = normalizeSearchText(term);
+      if (!norm || norm.length < 4) continue;
+      const bKey = `${entity.language}:${norm}`;
+      const bucket = secondaryPhraseUrls.get(bKey) || {
+        term,
+        lang: entity.language,
+        urls: new Set<string>(),
+        ids: []
+      };
+      bucket.urls.add(cleanUrl);
+      if (bucket.ids.length < 12) bucket.ids.push(entity.id);
+      secondaryPhraseUrls.set(bKey, bucket);
+    }
+  }
+
+  const highOverlapSecondaryTerms = Array.from(secondaryPhraseUrls.values())
+    .filter(b => b.urls.size >= 8)
+    .sort((a, b) => b.urls.size - a.urls.size)
+    .slice(0, 40)
+    .map(b => ({
+      language: b.lang,
+      term: b.term,
+      distinctUrlCount: b.urls.size,
+      sampleUrls: Array.from(b.urls).slice(0, 6),
+      sampleIds: b.ids.slice(0, 6)
+    }));
+
+  const intentCollisionAudit = {
+    status:
+      primaryKeywordCollisions.length === 0 &&
+      bareDisorderSynonymOnSymptomCount === 0 &&
+      collapsedSpacingDefectCount === 0
+        ? 'PASS'
+        : 'WARN',
+    primaryKeywordCollisionCount: primaryKeywordCollisions.length,
+    bareDisorderSynonymOnSymptomCount,
+    highOverlapSecondaryTermCount: Array.from(secondaryPhraseUrls.values()).filter(b => b.urls.size >= 8).length,
+    highOverlapSecondaryTerms
+  };
+
+  const semanticQualityAudit = {
+    status:
+      collapsedSpacingDefectCount === 0 &&
+      crossLanguageLeakCount === 0 &&
+      oversizedKeywordCount === 0 &&
+      bareDisorderSynonymOnSymptomCount === 0
+        ? 'PASS'
+        : 'WARN',
+    collapsedSpacingDefectCount,
+    crossLanguageLeakCount,
+    oversizedKeywordCount,
+    rejectedLowQualityCandidates: stats.rejectedLowQualityCandidates,
+    boilerplateFilteredCount: stats.boilerplateFilteredCount,
+    movedCrossLanguageToEquivalents: stats.movedCrossLanguageToEquivalents,
+    collapsedParenFixes: stats.collapsedParenFixes,
+    rejectedSamples: stats.rejectedSamples
+  };
+
   const cannibalizationAudit = {
     status:
       primaryKeywordCollisions.length === 0 &&
@@ -5138,12 +5605,16 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
     supplementalSearchIndexEntriesEn: searchIndexEn.length,
     destinationAudit: destinationCounts,
     cannibalizationAuditStatus: cannibalizationAudit.status,
-    primaryKeywordCollisionCount: cannibalizationAudit.primaryKeywordCollisionCount
+    primaryKeywordCollisionCount: cannibalizationAudit.primaryKeywordCollisionCount,
+    semanticQualityStatus: semanticQualityAudit.status,
+    rejectedLowQualityCandidates: stats.rejectedLowQualityCandidates,
+    crossLanguageLeakCount
   };
 
   const registryPayload = {
     generatedAt,
     engineVersion: '4.0-global-intelligence',
+    seoEngine5Revision: '5.1-bilingual-semantic-hygiene',
     brand: {
       primaryName: 'TRPsikiyatri',
       canonicalDomain: primaryDomain,
@@ -5155,6 +5626,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
     summary,
     destinationAudit,
     cannibalizationAudit,
+    intentCollisionAudit,
+    semanticQualityAudit,
     searchConsoleOpportunities,
     coreStrategicClusters: CORE_SEO_KEYWORD_CLUSTERS.map(c => ({
       ...c,

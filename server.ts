@@ -399,6 +399,13 @@ const LIVE_CANONICAL_HOSTS = new Set<string>([
   'www.psikiyatri.io'
 ]);
 
+const REDIRECT_TO_PRIMARY_ALIAS_HOSTS = new Set<string>([
+  'trpsikiyatri.org',
+  'www.trpsikiyatri.org',
+  'trpsikiyatri.online',
+  'www.trpsikiyatri.online'
+]);
+
 const ALLOWED_MCP_HOSTS = new Set<string>([
   PRIMARY_HOSTNAME,
   `www.${PRIMARY_HOSTNAME}`,
@@ -679,6 +686,9 @@ async function startServer() {
       const hostHeader = String(req.headers.host || '').trim();
       const hostOnly = extractHostname(hostHeader);
       if (hostOnly === 'www.trpsikiyatri.com') {
+        return res.redirect(301, `https://trpsikiyatri.com${req.originalUrl}`);
+      }
+      if (REDIRECT_TO_PRIMARY_ALIAS_HOSTS.has(hostOnly)) {
         return res.redirect(301, `https://trpsikiyatri.com${req.originalUrl}`);
       }
       if (hostOnly === 'www.psikiyatri.io') {

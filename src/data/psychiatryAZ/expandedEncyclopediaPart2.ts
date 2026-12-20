@@ -843,8 +843,8 @@ export const EXPANDED_ENCYCLOPEDIA_PART2: ExpandedAZEntry[] = [
     medEn: ['Delirium, cognitive decline'],
     mechTr: 'Prefrontal çalışma belleğinin konuşma hedefini (goal-maintenance) tutma gücündeki dereceli kayıp.',
     mechEn: 'Graded failure of working-memory discourse goal maintenance.',
-    searchTr: ['çevresellik teğetsellik raydan çıkma farkı'],
-    searchEn: ['circumstantial vs tangential vs derailment MSE'],
+    searchTr: ['çevresellik teğetsellik raydan çıkma farkı', 'formal düşünce bozukluğu', 'düşünce bozukluğu'],
+    searchEn: ['circumstantial vs tangential vs derailment MSE', 'formal thought disorder'],
     disorderKey: 'schizophrenia',
     relatedSlugs: ['cevresellik-nedir', 'tangansiyalite-nedir', 'cagrisim-gevsekligi'],
     refs: ['Andreasen TLC Criteria', 'Fish Clinical Psychopathology']

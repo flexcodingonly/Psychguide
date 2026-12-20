@@ -16,6 +16,7 @@ import {
   type HashableSeoRoute,
   type SeoLastmodManifest
 } from './seoLastmodHelper';
+import { auditMetaDescriptionQuality } from '../src/utils/seoDescHelper';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -609,7 +610,10 @@ const hasActiveCrossDomainRedirect = htaccessLines.some((line, idx) => {
       /https:\/\/trpsikiyatri\.com%\{REQUEST_URI\}/i.test(t)) ||
     (/^RewriteCond\s+%\{HTTP_HOST\}\s+\^www\\\.psikiyatri\\\.io/i.test(prevCond) &&
       /https:\/\/psikiyatri\.io%\{REQUEST_URI\}/i.test(t));
-  return !isSameDomainWwwCanon;
+  const isAllowedCompanionAliasRedirect =
+    /^RewriteCond\s+%\{HTTP_HOST\}\s+\^\(www\\\.\)\?trpsikiyatri\\\.\(org\|online\)/i.test(prevCond) &&
+    /https:\/\/trpsikiyatri\.com%\{REQUEST_URI\}/i.test(t);
+  return !isSameDomainWwwCanon && !isAllowedCompanionAliasRedirect;
 });
 
 const markdownNoIndexOk =
@@ -770,6 +774,49 @@ record(
   'Clinical Expansion Search Integrity, Review Status Honesty & Cross-Links',
   expansionSearchOk && enSearchClean,
   expansionDetails
+);
+
+// 15. Engine 5.0 Meta-Description Quality & Semantic Keyword Hygiene Gates
+const metaDescFails = routes.filter(r => !auditMetaDescriptionQuality(r.description, r.lang).valid);
+record(
+  'CHK-19',
+  'Meta Description Quality Audit (Length, Terminal Punctuation, Balanced Parens, Zero Truncation)',
+  metaDescFails.length === 0,
+  metaDescFails.length === 0
+    ? `All ${routes.length} indexable routes passed meta description quality gates (0 failures).`
+    : `${metaDescFails.length} failures (first: ${metaDescFails[0].path} -> ${auditMetaDescriptionQuality(metaDescFails[0].description, metaDescFails[0].lang).issues.join(', ')})`
+);
+
+let engine5SemanticOk = false;
+let engine5Details = 'missing SEO_KEYWORD_REGISTRY.json';
+if (fs.existsSync(registryFilePath)) {
+  try {
+    const reg = JSON.parse(fs.readFileSync(registryFilePath, 'utf-8'));
+    const sq = reg?.semanticQualityAudit;
+    const ic = reg?.intentCollisionAudit;
+    const pendingCount = reg?.summary?.editorialPendingReviewCount;
+    const entityCount = Array.isArray(reg?.entityKeywords) ? reg.entityKeywords.length : 0;
+    engine5SemanticOk =
+      sq?.status === 'PASS' &&
+      sq?.crossLanguageLeakCount === 0 &&
+      sq?.collapsedSpacingDefectCount === 0 &&
+      sq?.oversizedKeywordCount === 0 &&
+      ic?.status === 'PASS' &&
+      ic?.primaryKeywordCollisionCount === 0 &&
+      ic?.bareDisorderSynonymOnSymptomCount === 0 &&
+      pendingCount === 298 &&
+      entityCount >= 3622;
+    engine5Details = `semanticQuality=${sq?.status} (leaks=${sq?.crossLanguageLeakCount}, spacing=${sq?.collapsedSpacingDefectCount}, oversized=${sq?.oversizedKeywordCount}), intentCollision=${ic?.status} (collisions=${ic?.primaryKeywordCollisionCount}, bareSym=${ic?.bareDisorderSynonymOnSymptomCount}), entities=${entityCount}, pendingReview=${pendingCount}`;
+  } catch {
+    engine5SemanticOk = false;
+  }
+}
+
+record(
+  'CHK-20',
+  'Engine 5.0 Semantic Keyword Hygiene, Cross-Language Isolation & Intent Collision Guard',
+  engine5SemanticOk,
+  engine5Details
 );
 
 // Write SEO_VALIDATION_REPORT.md

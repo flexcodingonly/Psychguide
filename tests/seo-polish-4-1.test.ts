@@ -8,16 +8,21 @@ import { extractVerifiedAcademicLinks } from '../src/utils/verifiedAcademicLinks
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
-test('Domain normalization configures single-hop www.trpsikiyatri.com -> https://trpsikiyatri.com while keeping psikiyatri.io independent', () => {
+test('Domain normalization configures single-hop www.trpsikiyatri.com and .org/.online -> https://trpsikiyatri.com while keeping psikiyatri.io independent', () => {
   const htaccess = fs.readFileSync(path.resolve(ROOT, 'public/.htaccess'), 'utf-8');
   const serverTs = fs.readFileSync(path.resolve(ROOT, 'server.ts'), 'utf-8');
 
   assert.ok(htaccess.includes('RewriteCond %{HTTP_HOST} ^www\\.trpsikiyatri\\.com(:\\d+)?$ [NC]'));
+  assert.ok(htaccess.includes('RewriteCond %{HTTP_HOST} ^(www\\.)?trpsikiyatri\\.(org|online)(:\\d+)?$ [NC]'));
   assert.ok(htaccess.includes('RewriteRule ^ https://trpsikiyatri.com%{REQUEST_URI} [R=301,L]'));
   assert.ok(htaccess.includes('RewriteCond %{HTTP_HOST} ^(trpsikiyatri\\.com|(www\\.)?psikiyatri\\.io)(:\\d+)?$ [NC]'));
   assert.equal(/RewriteCond %\{HTTP_HOST\}[^]*psikiyatri\\\.io[^]*RewriteRule \^ https:\/\/trpsikiyatri\.com/i.test(htaccess), false);
 
   assert.ok(serverTs.includes("if (hostOnly === 'www.trpsikiyatri.com')"));
+  assert.ok(serverTs.includes("'trpsikiyatri.org'"));
+  assert.ok(serverTs.includes("'www.trpsikiyatri.org'"));
+  assert.ok(serverTs.includes("'trpsikiyatri.online'"));
+  assert.ok(serverTs.includes("'www.trpsikiyatri.online'"));
   assert.ok(serverTs.includes('return res.redirect(301, `https://trpsikiyatri.com${req.originalUrl}`);'));
 });
 

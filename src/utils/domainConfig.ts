@@ -5,6 +5,17 @@
 
 export const DEFAULT_PRIMARY_DOMAIN = 'https://trpsikiyatri.com';
 export const SECONDARY_MAIN_DOMAIN = 'https://psikiyatri.io';
+export const REDIRECT_ALIAS_DOMAINS = [
+  'https://trpsikiyatri.org',
+  'https://trpsikiyatri.online'
+] as const;
+export const REDIRECT_TO_PRIMARY_HOSTNAMES = new Set<string>([
+  'www.trpsikiyatri.com',
+  'trpsikiyatri.org',
+  'www.trpsikiyatri.org',
+  'trpsikiyatri.online',
+  'www.trpsikiyatri.online'
+]);
 export const EDITORIAL_CONTACT_EMAIL = 'dogussonmez@trpsikiyatri.com';
 
 export const ALLOWED_ECOSYSTEM_HOSTS = [

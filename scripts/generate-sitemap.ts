@@ -452,12 +452,12 @@ const routeSpecs: RoutePairSpec[] = [
     leadEn: 'TRPsikiyatri is an independent physician-led scientific psychiatry education and clinical reference initiative developed under TRPsych Labs by Dr. Mehmet Doğuş Sönmez — Medical Doctor Working in Psychiatry.',
     bulletsTr: [
       'Bağımsız bilimsel yayın ve eğitim girişimi (kamu kurumu, hastane veya üniversite bağlılığı iddiası taşımaz)',
-      `Birincil kanonik alan adı: ${PRIMARY_HOST} (ikincil aktif alan adı: psikiyatri.io)`,
+      `Birincil kanonik alan adı: ${PRIMARY_HOST} (ikincil aktif ana alan adı: psikiyatri.io; trpsikiyatri.org ve trpsikiyatri.online doğrudan ${PRIMARY_HOST} adresine 301 ile yönlendirilir)`,
       'DSM-5-TR, ICD-11, Maudsley, Stahl, APA, CANMAT, NICE ve TPD kaynaklarıyla uyumlu içerik politikası'
     ],
     bulletsEn: [
       'Independent physician-led scientific and educational platform (not affiliated with any ministry, hospital, or university authority)',
-      `Primary canonical domain: ${PRIMARY_HOST} (secondary active domain: psikiyatri.io)`,
+      `Primary canonical domain: ${PRIMARY_HOST} (secondary active main domain: psikiyatri.io; trpsikiyatri.org and trpsikiyatri.online 301-redirect directly to ${PRIMARY_HOST})`,
       'Evidence-based editorial methodology grounded in DSM-5-TR, ICD-11, Maudsley, Stahl, APA, CANMAT, NICE, and WHO guidance'
     ],
     relatedTr: [

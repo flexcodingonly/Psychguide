@@ -132,8 +132,8 @@ export const AboutStudioView: React.FC<AboutStudioViewProps> = ({
           </div>
           <p className="text-xs text-[#4E616E]">
             {isEn
-              ? 'You can reach the project through these addresses.'
-              : 'Projeye bu adreslerden ulaşabilirsiniz.'}
+              ? 'Main sites: trpsikiyatri.com and psikiyatri.io. trpsikiyatri.org and trpsikiyatri.online redirect directly to trpsikiyatri.com.'
+              : 'Ana siteler: trpsikiyatri.com ve psikiyatri.io. trpsikiyatri.org ve trpsikiyatri.online doğrudan trpsikiyatri.com adresine yönlenir.'}
           </p>
         </div>
 

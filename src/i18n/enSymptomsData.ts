@@ -889,12 +889,16 @@ export function getLocalizedSymptom(sym: CommonSymptomTerm, lang: AppLanguage): 
     : template.whenToSeekHelp;
 
   const firstSentence = shortAnswer.split(/(?<=[.!?])\s+/)[0] || shortAnswer;
-  const fallbackSeoDesc = `${cleanTerm} (${categoryEn}): clinical definition, differential features, medical rule-outs, and psychiatric evaluation.`;
-  const cleanSeoDescription = curated?.shortAnswer
-    ? formatCleanMetaDescription(curated.shortAnswer, 162)
-    : firstSentence.length <= 165
+  const fallbackWithCat = `${cleanTerm} (${categoryEn}): clinical definition, differential features and psychiatric evaluation.`;
+  const fallbackCompact = `${cleanTerm}: clinical definition, differential features and psychiatric evaluation.`;
+  const fallbackSeoDesc = fallbackWithCat.length <= 165 ? fallbackWithCat : fallbackCompact;
+  const hasClauseBreak = /^[^;—–]{60,164}(?:;| — | – )/.test(shortAnswer.replace(/\s+/g, ' ').trim());
+  const cleanSeoDescription =
+    firstSentence.length >= 60 && firstSentence.length <= 165
       ? formatCleanMetaDescription(firstSentence, 165)
-      : formatCleanMetaDescription(fallbackSeoDesc, 164);
+      : hasClauseBreak
+        ? formatCleanMetaDescription(shortAnswer, 165)
+        : formatCleanMetaDescription(fallbackSeoDesc, 165);
 
   return {
     ...sym,

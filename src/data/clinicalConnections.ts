@@ -276,7 +276,8 @@ export const SYMPTOM_DISCOVERY_CONNECTIONS: Record<string, ClinicalConnectionLin
   'katatoni-nedir': [
     buildDisorderLink('schizophrenia', 'Şizofreni & Katatonik Özellikler', 'Schizophrenia & Catatonic Features', 'associated_condition'),
     buildDisorderLink('bipolar', 'Bipolar Bozukluk', 'Bipolar Disorder', 'associated_condition'),
-    buildMedPsychLink('autoimmune-encephalitis', 'otoimmun-ensefalit', 'autoimmune-encephalitis', 'MedPsych: Otoimmün Ensefalit Ayırıcı Tanısı', 'MedPsych: Autoimmune Encephalitis', 'differential_diagnosis')
+    buildMedPsychLink('autoimmune-encephalitis', 'otoimmun-ensefalit', 'autoimmune-encephalitis', 'MedPsych: Otoimmün Ensefalit Ayırıcı Tanısı', 'MedPsych: Autoimmune Encephalitis', 'differential_diagnosis'),
+    buildSymptomLink('kardiyak-elektrokonvulsif-tedavi-mitleri', 'ect-myths-vs-modern-anesthesia-evidence', 'Elektrokonvülsif Terapi (EKT) Kanıt Özeti', 'Electroconvulsive Therapy (ECT) Evidence', 'treatment_relationship')
   ],
   'deliryum-nedir': [
     buildDisorderLink('delirium', 'Deliryum Klinik Tanı Rehberi', 'Delirium Clinical Guide', 'differential_diagnosis'),
@@ -322,6 +323,31 @@ export const SYMPTOM_DISCOVERY_CONNECTIONS: Record<string, ClinicalConnectionLin
     buildDisorderLink('panic', 'Panik Bozukluk', 'Panic Disorder', 'educational_relevance'),
     buildDisorderLink('adhd', 'Dikkat Eksikliği Hiperaktivite Bozukluğu (DEHB)', 'ADHD', 'educational_relevance'),
     buildDisorderLink('insomnia', 'Uyku Bozuklukları (İnsomni)', 'Insomnia Disorder', 'educational_relevance')
+  ],
+  'kardiyak-paraklinik-parafazi-konfab': [
+    buildDisorderLink('schizophrenia', 'Şizofreni & Formal Düşünce Bozukluğu', 'Schizophrenia & Formal Thought Disorder', 'differential_diagnosis'),
+    buildDisorderLink('bipolar', 'Bipolar Mani & Fikir Uçuşması', 'Bipolar Mania & Flight of Ideas', 'differential_diagnosis'),
+    buildSymptomLink('cagrisim-gevsekligi', 'loosening-of-associations', 'Çağrışım Gevşekliği (A–Z Rehberi)', 'Loosening of Associations (A–Z)', 'educational_relevance')
+  ],
+  'cagrisim-gevsekligi': [
+    buildSymptomLink('kardiyak-paraklinik-parafazi-konfab', 'tangential-vs-circumstantial-vs-derailment', 'Formal Düşünce Bozukluğu MSE Karşılaştırması', 'Formal Thought Disorder MSE Comparison', 'educational_relevance'),
+    buildDisorderLink('schizophrenia', 'Şizofreni Spektrumu Tanı Rehberi', 'Schizophrenia Spectrum Clinical Guide', 'differential_diagnosis'),
+    buildSymptomLink('fikir-ucusmasi', 'flight-of-ideas', 'Fikir Uçuşması vs Çağrışım Gevşekliği', 'Flight of Ideas vs Loosening', 'differential_diagnosis')
+  ],
+  'kardiyak-elektrokonvulsif-tedavi-mitleri': [
+    buildDisorderLink('mdd', 'Dirençli Depresyon & Tedavi Seçenekleri', 'Major Depressive Disorder Clinical Guide', 'treatment_relationship'),
+    buildDisorderLink('bipolar', 'Bipolar Bozukluk & Ağır Mani/Depresyon', 'Bipolar Disorder Clinical Guide', 'treatment_relationship'),
+    buildSymptomLink('katatoni-nedir', 'what-is-catatonia', 'Katatoni & Acil EKT Endikasyonları', 'Catatonia & Urgent ECT Indications', 'treatment_relationship')
+  ],
+  'fonksiyonel-norolojik-bozukluk-fnd': [
+    buildDisorderLink('fnd_conversion', 'Fonksiyonel Nörolojik Bozukluk (FND) Klinik Tanı', 'Functional Neurological Disorder (FND) Guide', 'differential_diagnosis'),
+    buildMedPsychLink('epilepsy', 'epilepsi-psikiyatri', 'epilepsy-psychiatry', 'MedPsych: Epilepsi & PNES Ayırıcı Tanısı', 'MedPsych: Epilepsy vs PNES Differential', 'differential_diagnosis'),
+    buildSymptomLink('dissosiyasyon-nedir', 'what-is-dissociation', 'Dissosiyasyon & Konversiyon İlişkisi', 'Dissociation & Functional Symptoms', 'educational_relevance')
+  ],
+  'salience-agi-belirginlik': [
+    buildSymptomLink('varsayilan-mod-agi-dmn', 'default-mode-network-dmn', 'Varsayılan Mod Ağı (DMN) & Ruminasyon', 'Default Mode Network (DMN)', 'educational_relevance'),
+    buildSymptomLink('yurutucu-kontrol-agi-cen', 'central-executive-network-dlpfc', 'Yürütücü Kontrol Ağı (CEN / dlPFC)', 'Central Executive Network (CEN)', 'educational_relevance'),
+    buildDisorderLink('schizophrenia', 'Şizofreni & Aberran Belirginlik Hipotezi', 'Schizophrenia & Aberrant Salience', 'educational_relevance')
   ]
 };
 
@@ -331,7 +357,8 @@ export const DISORDER_CLINICAL_CONNECTIONS: Record<string, ClinicalConnectionLin
     buildLabAtlasLink('tsh', 'tsh', 'tsh', 'LabAtlas: TSH (Tiroid Dışlaması)', 'LabAtlas: TSH (Thyroid Rule-Out)', 'differential_diagnosis'),
     buildLabAtlasLink('ferritin', 'ferritin', 'ferritin', 'LabAtlas: Ferritin', 'LabAtlas: Ferritin', 'differential_diagnosis'),
     buildMedPsychLink('hypothyroidism', 'hipotiroidi', 'hypothyroidism', 'MedPsych: Hipotiroidi & Depresyon', 'MedPsych: Hypothyroidism & Depression', 'differential_diagnosis'),
-    buildSymptomLink('anhedoni-nedir', 'what-is-anhedonia', 'Anhedoni Nedir?', 'What Is Anhedonia?', 'educational_relevance')
+    buildSymptomLink('anhedoni-nedir', 'what-is-anhedonia', 'Anhedoni Nedir?', 'What Is Anhedonia?', 'educational_relevance'),
+    buildSymptomLink('kardiyak-elektrokonvulsif-tedavi-mitleri', 'ect-myths-vs-modern-anesthesia-evidence', 'Elektrokonvülsif Terapi (EKT) Kanıt Özeti', 'Electroconvulsive Therapy (ECT) Evidence', 'treatment_relationship')
   ],
   bipolar: [
     buildMedicationLink('lithium', 'Lityum Klinik Monografı', 'Lithium Clinical Monograph', 'treatment_relationship'),
@@ -348,7 +375,13 @@ export const DISORDER_CLINICAL_CONNECTIONS: Record<string, ClinicalConnectionLin
     buildMedicationLink('clozapine', 'Klozapin Klinik Monografı', 'Clozapine Clinical Monograph', 'treatment_relationship'),
     buildLabAtlasLink('anc', 'mutlak-notrofil-sayisi-anc', 'absolute-neutrophil-count', 'LabAtlas: Mutlak Nötrofil Sayısı (ANC)', 'LabAtlas: Absolute Neutrophil Count (ANC)', 'clinical_monitoring'),
     buildLabAtlasLink('hba1c', 'hba1c', 'hba1c', 'LabAtlas: HbA1c Metabolik İzlem', 'LabAtlas: HbA1c Metabolic Monitoring', 'clinical_monitoring'),
-    buildExistingCalcLink('qtc', 'QTc Hesaplayıcı (Bazett / Fridericia)', 'QTc Calculator (Bazett / Fridericia)', 'drug_safety')
+    buildExistingCalcLink('qtc', 'QTc Hesaplayıcı (Bazett / Fridericia)', 'QTc Calculator (Bazett / Fridericia)', 'drug_safety'),
+    buildSymptomLink('kardiyak-paraklinik-parafazi-konfab', 'tangential-vs-circumstantial-vs-derailment', 'Formal Düşünce Bozukluğu & MSE Karşılaştırması', 'Formal Thought Disorder & MSE Comparison', 'educational_relevance')
+  ],
+  fnd_conversion: [
+    buildSymptomLink('fonksiyonel-norolojik-bozukluk-fnd', 'functional-neurological-disorder-fnd', 'Fonksiyonel Nörolojik Bozukluk (FND) Rehberi', 'Functional Neurological Disorder (FND) Guide', 'educational_relevance'),
+    buildMedPsychLink('epilepsy', 'epilepsi-psikiyatri', 'epilepsy-psychiatry', 'MedPsych: Epilepsi & PNES Ayırıcı Tanısı', 'MedPsych: Epilepsy vs PNES Differential', 'differential_diagnosis'),
+    buildSymptomLink('dissosiyasyon-nedir', 'what-is-dissociation', 'Dissosiyasyon & Konversiyon Spektrumu', 'Dissociation & Functional Symptoms', 'educational_relevance')
   ],
   gad: [
     buildScaleLink('gad7', 'GAD-7 Anksiyete Ölçeği', 'GAD-7 Anxiety Scale', 'clinical_monitoring'),

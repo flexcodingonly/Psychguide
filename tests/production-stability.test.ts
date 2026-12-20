@@ -289,6 +289,25 @@ test('node server.ts runs cleanly in Node v22 production mode without NODE_ENV a
     assert.equal(secondaryRes.statusCode, 200);
     assert.ok(!secondaryRes.body.includes('noindex'));
 
+    for (const aliasHost of [
+      'trpsikiyatri.org',
+      'www.trpsikiyatri.org',
+      'trpsikiyatri.online',
+      'www.trpsikiyatri.online'
+    ]) {
+      const aliasRedirectRes = await httpRequest({
+        port,
+        path: '/klinik/tanilar/mdd?ref=alias',
+        headers: { Host: aliasHost, 'X-Forwarded-Proto': 'https' }
+      });
+      assert.equal(aliasRedirectRes.statusCode, 301, `${aliasHost} must return 301`);
+      assert.equal(
+        aliasRedirectRes.headers.location,
+        'https://trpsikiyatri.com/klinik/tanilar/mdd?ref=alias',
+        `${aliasHost} must redirect to https://trpsikiyatri.com preserving path and query`
+      );
+    }
+
     const googlebotRes = await httpRequest({
       port,
       path: '/bireysel',

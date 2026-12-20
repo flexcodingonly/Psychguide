@@ -338,8 +338,8 @@ export const ContactView: React.FC<ContactViewProps> = ({
               </h3>
               <p className="text-xs text-[#4E616E]">
                 {isEn
-                  ? 'All four domains connect to the same TRPsikiyatri / TRPsych Labs platform.'
-                  : 'Dört alan adı da aynı TRPsikiyatri / TRPsych Labs platformuna yönlenir.'}
+                  ? 'Active main sites are trpsikiyatri.com and psikiyatri.io; trpsikiyatri.org and trpsikiyatri.online redirect directly to trpsikiyatri.com.'
+                  : 'Ana siteler trpsikiyatri.com ve psikiyatri.io’dur; trpsikiyatri.org ve trpsikiyatri.online doğrudan trpsikiyatri.com adresine yönlenir.'}
               </p>
             </div>
 

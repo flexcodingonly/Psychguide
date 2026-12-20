@@ -159,7 +159,18 @@ export const INTERNAL_SEARCH_SYNONYM_MAP: Record<string, string[]> = {
   'serotonin sendromu': ['serotonin sendromu', 'serotonin syndrome', 'klonus', 'hiperrefleksi', 'hunter'],
   'serotonin syndrome': ['serotonin syndrome', 'serotonin sendromu', 'clonus', 'hunter criteria'],
   cobenfy: ['cobenfy', 'karxt', 'xanomeline', 'trospium', 'muskarinik'],
-  fnd: ['fnd', 'fonksiyonel norolojik bozukluk', 'functional neurological disorder', 'hoover sign'],
+  fnd: ['fnd', 'fonksiyonel norolojik bozukluk', 'functional neurological disorder', 'hoover sign', 'konversiyon'],
+  'functional neurological disorder': ['fnd', 'functional neurological disorder', 'fonksiyonel norolojik bozukluk', 'conversion disorder', 'pnes'],
+  'fonksiyonel norolojik bozukluk': ['fnd', 'fonksiyonel norolojik bozukluk', 'functional neurological disorder', 'konversiyon', 'hoover bulgusu'],
+  'conversion disorder': ['fnd', 'functional neurological disorder', 'konversiyon bozuklugu', 'fonksiyonel norolojik bozukluk'],
+  'thought disorder': ['thought disorder', 'formal thought disorder', 'dusunce bozuklugu', 'tangentiality', 'circumstantiality', 'derailment', 'loosening of associations'],
+  'dusunce bozuklugu': ['dusunce bozuklugu', 'formal dusunce bozuklugu', 'thought disorder', 'cagrisim gevsekligi', 'tegetsel konusma'],
+  'electroconvulsive therapy': ['ect', 'electroconvulsive therapy', 'ekt', 'elektrokonvulsif terapi', 'neuromodulation'],
+  'elektrokonvulsif terapi': ['ekt', 'elektrokonvulsif terapi', 'ect', 'electroconvulsive therapy', 'noromodulasyon'],
+  ect: ['ect', 'ekt', 'electroconvulsive therapy', 'elektrokonvulsif terapi'],
+  'salience network': ['salience network', 'belirginlik agi', 'insula', 'dacc', 'triple network model'],
+  'belirginlik agi': ['belirginlik agi', 'salience network', 'insula', 'dacc', 'uclu ag modeli'],
+  dmn: ['default mode network', 'varsayilan mod agi', 'dmn', 'salience network', 'triple network'],
   psikoseksuel: ['psikoseksuel', 'cinsellik', 'vajinismus', 'erektil', 'ssri cinsel'],
   psychosexual: ['psychosexual', 'sexual medicine', 'erectile dysfunction', 'vaginismus']
 };
@@ -1172,6 +1183,178 @@ export const CORE_SEO_KEYWORD_CLUSTERS: KeywordCluster[] = [
     synonyms: ['pediatric psychiatry portal', 'paediatric child and adolescent mental health'],
     naturalLanguageQuestions: ['How are pediatric ADHD, autism spectrum, and adolescent mood presentations assessed?'],
     relatedEntities: ['adhd', 'autism', 'adolescent']
+  },
+  {
+    id: 'thought-disorder-tr',
+    category: 'PSYCHOPATHOLOGY_MSE',
+    language: 'tr',
+    audience: 'both',
+    searchIntent: 'physician_clinical_reference',
+    canonicalPath: '/bireysel/belirtiler/kardiyak-paraklinik-parafazi-konfab',
+    primaryKeyword: 'düşünce bozukluğu ve formal düşünce süreci muayenesi',
+    secondaryKeywords: [
+      'formal düşünce bozukluğu belirtileri',
+      'teğetsel konuşma çevresel düşünce raydan çıkma',
+      'çağrışım gevşekliği ve düşünce akışı',
+      'ruhsal durum muayenesinde düşünce değerlendirmesi'
+    ],
+    abbreviations: ['MSE', 'RDM'],
+    synonyms: ['düşünce akışı bozukluğu', 'formal düşünce bozuklukları'],
+    naturalLanguageQuestions: [
+      'Formal düşünce bozukluğu nedir ve MSE muayenesinde nasıl ayrıştırılır?',
+      'Teğetsel düşünce ile çevresel düşünce arasındaki fark nedir?'
+    ],
+    relatedEntities: ['schizophrenia', 'catatonia', 'mse']
+  },
+  {
+    id: 'thought-disorder-en',
+    category: 'PSYCHOPATHOLOGY_MSE',
+    language: 'en',
+    audience: 'both',
+    searchIntent: 'physician_clinical_reference',
+    canonicalPath: '/en/everyone/symptoms/tangential-vs-circumstantial-vs-derailment',
+    primaryKeyword: 'formal thought disorder and speech disorganization in psychiatry',
+    secondaryKeywords: [
+      'thought disorder symptoms clinical definition',
+      'tangential vs circumstantial thinking derailment',
+      'loosening of associations flight of ideas',
+      'mental status examination thought process'
+    ],
+    abbreviations: ['MSE', 'FTD'],
+    synonyms: ['formal thought disorder', 'disorganized thought process'],
+    naturalLanguageQuestions: [
+      'What is formal thought disorder in psychiatry?',
+      'How do tangentiality, circumstantiality, and derailment differ on the MSE?'
+    ],
+    relatedEntities: ['schizophrenia', 'catatonia', 'mse']
+  },
+  {
+    id: 'ect-neuromodulation-tr',
+    category: 'NEUROSCIENCE_PHARMACOLOGY',
+    language: 'tr',
+    audience: 'both',
+    searchIntent: 'patient_education',
+    canonicalPath: '/bireysel/belirtiler/kardiyak-elektrokonvulsif-tedavi-mitleri',
+    primaryKeyword: 'elektrokonvülsif terapi (EKT) endikasyonları ve güvenliği',
+    secondaryKeywords: [
+      'elektrokonvülsif tedavi nedir nasıl uygulanır',
+      'EKT modern anestezi ve kas gevşetici güvenliği',
+      'dirençli depresyon katatoni ve ağır manide EKT',
+      'EKT bilişsel bellek yan etkileri ve kılavuz kanıtları'
+    ],
+    abbreviations: ['EKT', 'rTMS'],
+    synonyms: ['elektrokonvülsif tedavi', 'EKT tedavisi'],
+    naturalLanguageQuestions: [
+      'Elektrokonvülsif terapi (EKT) nedir ve hangi durumlarda uygulanır?',
+      'Modern EKT tedavisi güvenli midir?'
+    ],
+    relatedEntities: ['catatonia', 'mdd', 'neuromodulation']
+  },
+  {
+    id: 'ect-neuromodulation-en',
+    category: 'NEUROSCIENCE_PHARMACOLOGY',
+    language: 'en',
+    audience: 'both',
+    searchIntent: 'patient_education',
+    canonicalPath: '/en/everyone/symptoms/ect-myths-vs-modern-anesthesia-evidence',
+    primaryKeyword: 'electroconvulsive therapy (ECT) clinical evidence and safety',
+    secondaryKeywords: [
+      'what is electroconvulsive therapy ECT',
+      'modern modified ECT anesthesia and muscle relaxation',
+      'ECT indications treatment-resistant depression catatonia',
+      'electroconvulsive therapy cognitive side effects evidence'
+    ],
+    abbreviations: ['ECT', 'rTMS'],
+    synonyms: ['electroconvulsive treatment', 'modified ECT'],
+    naturalLanguageQuestions: [
+      'What is electroconvulsive therapy (ECT) and when is it recommended?',
+      'How safe is modern electroconvulsive therapy with anesthesia?'
+    ],
+    relatedEntities: ['catatonia', 'mdd', 'neuromodulation']
+  },
+  {
+    id: 'fnd-disorder-tr',
+    category: 'CLINICAL_DISORDER',
+    language: 'tr',
+    audience: 'clinician',
+    searchIntent: 'physician_clinical_reference',
+    canonicalPath: '/klinik/tanilar/fnd_conversion',
+    primaryKeyword: 'fonksiyonel nörolojik bozukluk (FND / konversiyon) tanı ve yaklaşım',
+    secondaryKeywords: [
+      'fonksiyonel nörolojik semptom bozukluğu DSM-5-TR',
+      'Hoover bulgusu pozitif klinik işaretler',
+      'fonksiyonel nöbetler PNES ayırıcı tanısı',
+      'konversiyon bozukluğu tanı iletişimi ve rehabilitasyon'
+    ],
+    abbreviations: ['FND', 'PNES', 'DSM-5-TR', 'ICD-11'],
+    synonyms: ['konversiyon bozukluğu', 'fonksiyonel nörolojik semptom bozukluğu'],
+    naturalLanguageQuestions: [
+      'Fonksiyonel nörolojik bozukluk (FND) nasıl tanınır ve Hoover bulgusu nedir?'
+    ],
+    relatedEntities: ['neuropsychiatry', 'pnes', 'dissociation']
+  },
+  {
+    id: 'fnd-disorder-en',
+    category: 'CLINICAL_DISORDER',
+    language: 'en',
+    audience: 'clinician',
+    searchIntent: 'physician_clinical_reference',
+    canonicalPath: '/en/clinical/disorders/fnd_conversion',
+    primaryKeyword: 'functional neurological disorder (FND / conversion) diagnosis and management',
+    secondaryKeywords: [
+      'functional disorder neurology psychiatry intersection',
+      'functional neurological symptom disorder DSM-5-TR',
+      'Hoover sign and positive rule-in clinical signs',
+      'functional seizures PNES differential diagnosis'
+    ],
+    abbreviations: ['FND', 'PNES', 'DSM-5-TR', 'ICD-11'],
+    synonyms: ['functional disorder', 'conversion disorder', 'functional neurological symptom disorder'],
+    naturalLanguageQuestions: [
+      'What is functional neurological disorder (FND) and how are positive signs evaluated?'
+    ],
+    relatedEntities: ['neuropsychiatry', 'pnes', 'dissociation']
+  },
+  {
+    id: 'salience-network-tr',
+    category: 'NEUROSCIENCE_PHARMACOLOGY',
+    language: 'tr',
+    audience: 'both',
+    searchIntent: 'medical_student_education',
+    canonicalPath: '/bireysel/belirtiler/salience-agi-belirginlik',
+    primaryKeyword: 'belirginlik ağı (salience network) ve üçlü beyin ağı modeli',
+    secondaryKeywords: [
+      'anterior insula ve dorsal anterior singulat korteks dACC',
+      'DMN ve yürütücü kontrol ağı CEN geçiş anahtarı',
+      'psikiyatride üçlü ağ modeli nörobiyolojisi',
+      'anksiyete psikoz ve depresyonda belirginlik ağı'
+    ],
+    abbreviations: ['SN', 'DMN', 'CEN', 'dACC'],
+    synonyms: ['salience ağı', 'belirginlik ağı nörobiyolojisi'],
+    naturalLanguageQuestions: [
+      'Belirginlik ağı (salience network) nedir ve DMN ile CEN arasında nasıl geçiş sağlar?'
+    ],
+    relatedEntities: ['dmn', 'cen', 'neuroscience']
+  },
+  {
+    id: 'salience-network-en',
+    category: 'NEUROSCIENCE_PHARMACOLOGY',
+    language: 'en',
+    audience: 'both',
+    searchIntent: 'medical_student_education',
+    canonicalPath: '/en/everyone/symptoms/salience-network-insula-dacc',
+    primaryKeyword: 'salience network (anterior insula and dACC) triple network model',
+    secondaryKeywords: [
+      'salience network neurobiology in psychiatry',
+      'triple network model DMN salience CEN switching',
+      'anterior insula dorsal anterior cingulate cortex',
+      'aberrant salience network psychosis anxiety mood'
+    ],
+    abbreviations: ['SN', 'DMN', 'CEN', 'dACC'],
+    synonyms: ['brain salience network', 'Menon triple network model'],
+    naturalLanguageQuestions: [
+      'What is the salience network in neuroscience and psychiatry?'
+    ],
+    relatedEntities: ['dmn', 'cen', 'neuroscience']
   }
 ];
 
@@ -1843,5 +2026,107 @@ export const CONVERSATIONAL_QUERY_MAPPINGS: ConversationalQueryMapping[] = [
     clinicalCautionEn: 'Pediatric assessment requires multi-informant developmental evaluation by qualified specialists.',
     canonicalTr: '/cocuk-ergen-psikiyatrisi',
     canonicalEn: '/en/child-adolescent-psychiatry'
+  },
+  {
+    id: 'conv-thought-disorder',
+    language: 'en',
+    expressions: [
+      'what is thought disorder',
+      'formal thought disorder in psychiatry',
+      'tangential vs circumstantial speech',
+      'düşünce bozukluğu nedir',
+      'formal düşünce bozukluğu belirtileri'
+    ],
+    targetPortal: 'patient',
+    targetId: 'belirtiler/kardiyak-paraklinik-parafazi-konfab',
+    titleTr: 'Formal Düşünce Bozukluğu: Teğetsellik, Çevresellik & Raydan Çıkma',
+    titleEn: 'Formal Thought Disorder: Tangential, Circumstantial & Derailment',
+    subtitleTr: 'Ruhsal durum muayenesinde konuşma ve düşünce akışı düzeninin anksiyete, mani ve psikoz açısından klinik ayrımı.',
+    subtitleEn: 'Distinguishing over-detailed speech from formal thought disorder across anxiety, mania, and psychotic conditions.',
+    clinicalCautionTr: 'Konuşma örüntüsü tek başına tanı koydurmaz; klinik bağlam, uyku ve tıbbi nedenlerle birlikte değerlendirilir.',
+    clinicalCautionEn: 'Speech pattern observations require comprehensive clinical, neurological, and longitudinal context.',
+    canonicalTr: '/bireysel/belirtiler/kardiyak-paraklinik-parafazi-konfab',
+    canonicalEn: '/en/everyone/symptoms/tangential-vs-circumstantial-vs-derailment'
+  },
+  {
+    id: 'conv-ect-evidence',
+    language: 'en',
+    expressions: [
+      'what is electroconvulsive therapy',
+      'is ect safe modern anesthesia',
+      'elektrokonvülsif terapi nedir',
+      'ekt tedavisi zararlı mı'
+    ],
+    targetPortal: 'patient',
+    targetId: 'belirtiler/kardiyak-elektrokonvulsif-tedavi-mitleri',
+    titleTr: 'Elektrokonvülsif Terapi (EKT): Modern Kanıtlar ve Güvenlik',
+    titleEn: 'Electroconvulsive Therapy (ECT): Clinical Evidence & Modern Safety',
+    subtitleTr: 'Genel anestezi ve kas gevşetici eşliğinde uygulanan EKT tedavisinin dirençli depresyon, katatoni ve ağır manideki yeri.',
+    subtitleEn: 'Evidence-based overview of modified ECT under anesthesia for severe treatment-resistant mood and catatonic syndromes.',
+    clinicalCautionTr: 'EKT endikasyonu ve risk-yarar değerlendirmesi uzman psikiyatrist ve anestezi ekibince bireysel olarak yapılır.',
+    clinicalCautionEn: 'ECT candidacy and risk-benefit counseling are determined individually by psychiatry and anesthesiology teams.',
+    canonicalTr: '/bireysel/belirtiler/kardiyak-elektrokonvulsif-tedavi-mitleri',
+    canonicalEn: '/en/everyone/symptoms/ect-myths-vs-modern-anesthesia-evidence'
+  },
+  {
+    id: 'conv-fnd-symptoms',
+    language: 'en',
+    expressions: [
+      'what is functional neurological disorder',
+      'functional disorder symptoms neurology',
+      'fonksiyonel nörolojik bozukluk nedir',
+      'konversiyon bozukluğu belirtileri'
+    ],
+    targetPortal: 'professional',
+    targetSection: 'disorders',
+    targetId: 'fnd_conversion',
+    titleTr: 'Fonksiyonel Nörolojik Bozukluk (FND / Konversiyon) Klinik Rehberi',
+    titleEn: 'Functional Neurological Disorder (FND) — Clinical Diagnostic Guide',
+    subtitleTr: 'Pozitif nörolojik muayene bulguları (Hoover), fonksiyonel nöbetler (PNES) ve DSM-5-TR / ICD-11 yaklaşımı.',
+    subtitleEn: 'Positive clinical rule-in signs, functional seizures (PNES), DSM-5-TR/ICD-11 criteria, and multidisciplinary care.',
+    clinicalCautionTr: 'FND tanısı dışlama değil, tutarlı pozitif nörolojik muayene bulgularının saptanmasıyla konur.',
+    clinicalCautionEn: 'FND is diagnosed via positive neurological rule-in signs alongside appropriate medical exclusion.',
+    canonicalTr: '/klinik/tanilar/fnd_conversion',
+    canonicalEn: '/en/clinical/disorders/fnd_conversion'
+  },
+  {
+    id: 'conv-salience-network',
+    language: 'en',
+    expressions: [
+      'what is salience network',
+      'salience network insula dacc',
+      'belirginlik ağı nedir',
+      'üçlü beyin ağı modeli'
+    ],
+    targetPortal: 'patient',
+    targetId: 'belirtiler/salience-agi-belirginlik',
+    titleTr: 'Belirginlik Ağı (Salience Network) & Üçlü Beyin Ağı Modeli',
+    titleEn: 'Salience Network (Insula & dACC) & Triple Network Model',
+    subtitleTr: 'Anterior insula ve dACC devresinin içsel DMN ile görev odaklı CEN ağları arasındaki anahtar rolü.',
+    subtitleEn: 'How anterior insula and dorsal ACC regulate switching between the Default Mode and Central Executive Networks.',
+    clinicalCautionTr: 'Nörogörüntüleme ağ modelleri araştırma düzeyinde kavramsal çerçeve sunar; tek başına klinik tanı aracı değildir.',
+    clinicalCautionEn: 'Brain network connectivity models inform neurobiology research and do not serve as standalone clinical diagnostics.',
+    canonicalTr: '/bireysel/belirtiler/salience-agi-belirginlik',
+    canonicalEn: '/en/everyone/symptoms/salience-network-insula-dacc'
+  },
+  {
+    id: 'conv-nonpsych-drug-side-effects',
+    language: 'tr',
+    expressions: [
+      'psikiyatri dışı ilaçların ruhsal yan etkileri',
+      'glp-1 depresyon intihar riski',
+      'izotretinoin finasterid montelukast depresyon',
+      'psychiatric side effects of non-psychiatric medications',
+      'steroids glp-1 montelukast psychiatric risk'
+    ],
+    targetPortal: 'patient',
+    titleTr: 'İlaçların Psikiyatrik Yan Etkileri ve Güvenlik Kanıt Atlası',
+    titleEn: 'Psychiatric Side Effects of Non-Psychiatric Medications — Evidence Atlas',
+    subtitleTr: 'GLP-1, finasterid, izotretinoin, montelukast, kortikosteroidler ve sistemik ilaçların ruhsal yan etki incelemeleri.',
+    subtitleEn: 'Pharmacovigilance evidence syntheses on GLP-1, finasteride, isotretinoin, montelukast, steroids, and varenicline.',
+    clinicalCautionTr: 'Hiçbir sistemik ilacı hekiminize danışmadan ani kesmeyiniz; yeni ruhsal belirtilerde reçeteleyen hekime başvurunuz.',
+    clinicalCautionEn: 'Do not discontinue prescribed systemic medications abruptly; report new mood or behavioral changes to your physician.',
+    canonicalTr: '/ilaclarin-psikiyatrik-yan-etkileri',
+    canonicalEn: '/en/psychiatric-side-effects-of-medications'
   }
 ];
