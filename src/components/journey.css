@@ -1,4 +1,4 @@
-/* Locally scoped animations and editorial motion utilities for JourneyView */
+/* Locally scoped animations and archival museum utilities for JourneyView */
 
 @keyframes journeyOrbitSlow {
   from {
@@ -21,19 +21,19 @@
 @keyframes journeyPulseAura {
   0%,
   100% {
-    opacity: 0.55;
-    transform: scale(0.97);
+    opacity: 0.42;
+    transform: scale(0.99);
   }
   50% {
-    opacity: 0.95;
-    transform: scale(1.04);
+    opacity: 0.68;
+    transform: scale(1.02);
   }
 }
 
 @keyframes journeyFadeUp {
   from {
     opacity: 0;
-    transform: translate3d(0, 26px, 0);
+    transform: translate3d(0, 18px, 0);
   }
   to {
     opacity: 1;
@@ -44,87 +44,132 @@
 @keyframes journeyScrollCue {
   0%,
   100% {
-    opacity: 0.45;
+    opacity: 0.55;
     transform: translate3d(0, 0, 0);
   }
   50% {
     opacity: 1;
-    transform: translate3d(0, 7px, 0);
+    transform: translate3d(0, 5px, 0);
+  }
+}
+
+@keyframes journeySpineFlow {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, 10px, 0);
   }
 }
 
 .journey-orbit-slow {
-  animation: journeyOrbitSlow 32s linear infinite;
+  animation: journeyOrbitSlow 64s linear infinite;
   transform-origin: center;
 }
 
 .journey-orbit-reverse {
-  animation: journeyOrbitReverse 44s linear infinite;
+  animation: journeyOrbitReverse 88s linear infinite;
   transform-origin: center;
 }
 
 .journey-ambient-aura {
-  animation: journeyPulseAura 8s ease-in-out infinite;
+  animation: journeyPulseAura 11s ease-in-out infinite;
   transform-origin: center;
 }
 
 .journey-hero-stagger-1 {
-  animation: journeyFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: journeyFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .journey-hero-stagger-2 {
-  animation: journeyFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+  animation: journeyFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
 }
 
 .journey-hero-stagger-3 {
-  animation: journeyFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
+  animation: journeyFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
 }
 
 .journey-scroll-cue {
-  animation: journeyScrollCue 1.9s ease-in-out infinite;
+  animation: journeyScrollCue 2.4s ease-in-out infinite;
+}
+
+.journey-spine-pulse {
+  animation: journeySpineFlow 2.6s ease-in-out infinite;
 }
 
 .journey-reveal {
   opacity: 0;
-  transform: translate3d(0, 44px, 0) scale(0.982);
+  transform: translate3d(0, 24px, 0);
   transition:
-    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
 .journey-reveal-visible {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: translate3d(0, 0, 0);
 }
 
 .journey-frame-reveal {
   opacity: 0;
-  transform: translate3d(0, 32px, 0) scale(0.968);
+  transform: translate3d(0, 18px, 0);
   transition:
-    opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.14s,
-    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.14s;
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.08s,
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.08s;
   will-change: opacity, transform;
 }
 
 .journey-reveal-visible .journey-frame-reveal {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: translate3d(0, 0, 0);
 }
 
 .journey-zoom-img {
-  transition: transform 0.7s ease-out;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .group:hover .journey-zoom-img {
-  transform: scale(1.02);
+  transform: scale(1.015);
 }
 
-/* User-toggled orbital pause */
+/* Subtle architectural blueprint rules for museum frames */
+.journey-archival-grid {
+  background-image:
+    linear-gradient(to right, rgba(154, 180, 206, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(154, 180, 206, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Contained historical Cyan Edition atmospheric halo (Chapter 02 only) */
+.journey-cyan-halo {
+  background: radial-gradient(
+    ellipse 62% 52% at 50% 48%,
+    rgba(34, 211, 238, 0.08) 0%,
+    rgba(6, 182, 212, 0.03) 48%,
+    rgba(0, 0, 0, 0) 78%
+  );
+}
+
+/* Mobile horizontal chapter strip scrollbar concealment */
+.journey-scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.journey-scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* User-toggled orbital & ambient motion pause */
 .journey-motion-paused .journey-orbit-slow,
 .journey-motion-paused .journey-orbit-reverse,
 .journey-motion-paused .journey-ambient-aura,
-.journey-motion-paused .journey-scroll-cue {
+.journey-motion-paused .journey-scroll-cue,
+.journey-motion-paused .journey-spine-pulse {
   animation-play-state: paused !important;
 }
 

@@ -436,7 +436,7 @@ test('Our Journey chronicle covers Chapters 00-05, preserves archival image asse
   assert.equal(JOURNEY_MILESTONES.length, 6);
   assert.equal(JOURNEY_MILESTONES[0].chapterCode, 'CHAPTER 00');
   assert.equal(JOURNEY_MILESTONES[0].artifact?.isHistoricalUnreviewed, true);
-  assert.ok(JOURNEY_OPENING.headline.en.includes('clinical pearl'));
+  assert.ok(JOURNEY_OPENING.headline.en.includes('clinical note'));
   assert.ok(JOURNEY_OPENING.headline.tr.includes('klinik notla'));
   assert.ok(JOURNEY_CLOSING.headline.en.includes('Work on the project continues'));
   assert.ok(JOURNEY_CLOSING.headline.tr.includes('Geliştirmeye devam ediyoruz'));
@@ -513,6 +513,16 @@ test('Our Journey chronicle covers Chapters 00-05, preserves archival image asse
   assert.ok(journeyCss.includes('prefers-reduced-motion: reduce'));
   assert.ok(journeyCss.includes('.journey-motion-paused'));
   assert.ok(journeyCss.includes('.journey-zoom-img'));
+  assert.ok(journeySrc.includes('CyanVsMonochromeComparator'));
+  assert.ok(journeySrc.includes('ArtifactInspectorFrame'));
+  assert.ok(journeySrc.includes('role="slider"'));
+  assert.ok(journeySrc.includes('LIVING_PLATFORM_BENTO_TILES'));
+  for (const idx of [1, 2, 3]) {
+    assert.ok(
+      (JOURNEY_MILESTONES[idx].artifact?.annotations?.length || 0) >= 3,
+      `Missing verified annotations on milestone ${idx}`
+    );
+  }
 });
 
 test('Confirmed scientific corrections, 15 pending_review bilingual patient guides, and disease JSON-LD stay enforced', () => {
