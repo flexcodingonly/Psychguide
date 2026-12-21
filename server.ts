@@ -220,43 +220,47 @@ const CLINICAL_SHORTCUT_PREFIX_RE =
 
 function resolveLegacyRedirectTarget(reqPathRaw: string): string | null {
   const normalized = normalizePath(reqPathRaw);
-  const direct = LEGACY_PATH_ALIASES[normalized];
-  if (direct && direct !== normalized) {
+  const lower = normalized.toLowerCase();
+  const direct = LEGACY_PATH_ALIASES[lower];
+  if (direct && direct !== lower) {
     return direct;
   }
-  const psychTrMatch = normalized.match(/^\/psikodinamik\/([0-9]+)$/i);
+  const psychTrMatch = lower.match(/^\/psikodinamik\/([0-9]+)$/i);
   if (psychTrMatch) {
     return `/psikodinamik/makale/${psychTrMatch[1]}`;
   }
-  const psychEnMatch = normalized.match(/^\/en\/psychodynamic\/([0-9]+)$/i);
+  const psychEnMatch = lower.match(/^\/en\/psychodynamic\/([0-9]+)$/i);
   if (psychEnMatch) {
     return `/en/psychodynamic/article/${psychEnMatch[1]}`;
   }
-  const enClinicalTables = normalized.match(/^\/en\/clinical\/tables(\/.*)?$/i);
+  const enClinicalTables = lower.match(/^\/en\/clinical\/tables(\/.*)?$/i);
   if (enClinicalTables) {
     return `/en/clinical/calculators${enClinicalTables[1] || ''}`;
   }
-  const enClinicalTreatments = normalized.match(/^\/en\/clinical\/treatments(\/.*)?$/i);
+  const enClinicalTreatments = lower.match(/^\/en\/clinical\/treatments(\/.*)?$/i);
   if (enClinicalTreatments) {
     return `/en/clinical/medications${enClinicalTreatments[1] || ''}`;
   }
-  const enClinicalSpecial = normalized.match(/^\/en\/clinical\/special_areas(\/.*)?$/i);
+  const enClinicalSpecial = lower.match(/^\/en\/clinical\/special_areas(\/.*)?$/i);
   if (enClinicalSpecial) {
     return `/en/clinical/special-areas${enClinicalSpecial[1] || ''}`;
   }
-  const trClinicalSpecial = normalized.match(/^\/klinik\/special_areas(\/.*)?$/i);
+  const trClinicalSpecial = lower.match(/^\/klinik\/special_areas(\/.*)?$/i);
   if (trClinicalSpecial) {
     return `/klinik/ozel-alanlar${trClinicalSpecial[1] || ''}`;
   }
-  const shortcutMatch = normalized.match(CLINICAL_SHORTCUT_PREFIX_RE);
+  const shortcutMatch = lower.match(CLINICAL_SHORTCUT_PREFIX_RE);
   if (shortcutMatch) {
     return `/klinik/${shortcutMatch[1].toLowerCase()}${shortcutMatch[2] || ''}`;
+  }
+  if (normalized !== lower && (SEO_ROUTES_DATA.routes[lower] || SEO_ROUTES_DATA.noIndexRoutes[lower])) {
+    return lower;
   }
   return null;
 }
 
 function resolveRouteFromCatalog(rawUrl: string): { route: SerializedSeoRoute; is404: boolean } {
-  const cleanPath = normalizePath(rawUrl);
+  const cleanPath = normalizePath(rawUrl).toLowerCase();
   const resolvedAlias = LEGACY_PATH_ALIASES[cleanPath] || cleanPath;
 
   const exact = SEO_ROUTES_DATA.routes[resolvedAlias];
@@ -586,7 +590,8 @@ function evaluateProductionReadiness(cachedTemplate: string | null): {
   };
 }
 
-async function startServer() {
+export async function createApp(options?: { isProductionOverride?: boolean }) {
+  const effectiveProduction = options?.isProductionOverride ?? isProduction;
   const app = express();
 
   const textFileCache = new ByteBoundedStringCache();
@@ -595,7 +600,7 @@ async function startServer() {
   const searchIndexCache = new Map<AppLanguage, SearchIndexRecord[]>();
 
   let cachedDistTemplate: string | null = null;
-  if (isProduction) {
+  if (effectiveProduction) {
     if (fs.existsSync(distIndexPath)) {
       try {
         cachedDistTemplate = fs.readFileSync(distIndexPath, 'utf-8');
@@ -608,16 +613,16 @@ async function startServer() {
   }
 
   const startupReadiness = evaluateProductionReadiness(cachedDistTemplate);
-  if (isProduction && !startupReadiness.healthy) {
+  if (effectiveProduction && !startupReadiness.healthy) {
     console.error(`[server] Production readiness degraded: ${startupReadiness.issues.join(', ')}`);
   }
 
   function loadCachedPublicFile(relPath: string): string | null {
-    if (isProduction) {
+    if (effectiveProduction) {
       const cached = textFileCache.get(relPath);
       if (cached !== undefined) return cached;
     }
-    const candidates = isProduction
+    const candidates = effectiveProduction
       ? [path.resolve(distDir, relPath), path.resolve(__dirname, 'public', relPath)]
       : [path.resolve(__dirname, 'public', relPath), path.resolve(distDir, relPath)];
 
@@ -625,7 +630,7 @@ async function startServer() {
       try {
         if (fs.existsSync(target) && fs.statSync(target).isFile()) {
           const content = fs.readFileSync(target, 'utf-8');
-          if (isProduction) {
+          if (effectiveProduction) {
             textFileCache.set(relPath, content);
           }
           return content;
@@ -638,7 +643,7 @@ async function startServer() {
   }
 
   function loadApprovedSearchIndex(lang: AppLanguage): SearchIndexRecord[] {
-    if (isProduction) {
+    if (effectiveProduction) {
       const cached = searchIndexCache.get(lang);
       if (cached) return cached;
     }
@@ -654,11 +659,11 @@ async function startServer() {
           : Array.isArray((parsed as { items?: SearchIndexRecord[] })?.items)
             ? (parsed as { items: SearchIndexRecord[] }).items
             : [];
-      const approvedList = list.filter(isApprovedSearchIndexEntry);
-      if (isProduction) {
-        searchIndexCache.set(lang, approvedList);
-      }
-      return approvedList;
+    const approvedList = list.filter(isApprovedSearchIndexEntry);
+    if (effectiveProduction) {
+      searchIndexCache.set(lang, approvedList);
+    }
+    return approvedList;
     } catch {
       return [];
     }
@@ -677,7 +682,7 @@ async function startServer() {
     const isHttpsRequest = req.secure || rawForwardedProto === 'https';
 
     if (
-      isProduction &&
+      effectiveProduction &&
       !isIframeSandbox &&
       (req.method === 'GET' || req.method === 'HEAD') &&
       req.path !== '/health' &&
@@ -703,7 +708,7 @@ async function startServer() {
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     res.setHeader('Permissions-Policy', 'geolocation=(), microphone=(), camera=()');
 
-    if (isProduction && !isIframeSandbox) {
+    if (effectiveProduction && !isIframeSandbox) {
       res.setHeader('X-Frame-Options', 'SAMEORIGIN');
       res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
       res.setHeader('Content-Security-Policy', productionCsp);
@@ -723,7 +728,7 @@ async function startServer() {
         reqPath
       ) || /^\/(?:reports|editorial-archive)(?:\/|$)/i.test(reqPath);
     const isProductionOnlyBlockedPath =
-      isProduction &&
+      effectiveProduction &&
       (/\/\.(?!well-known(?:\/|$))/i.test(reqPath) ||
         /^\/(src|scripts|tests|node_modules)\//i.test(reqPath) ||
         /\.md$/i.test(reqPath) ||
@@ -744,7 +749,7 @@ async function startServer() {
       res.setHeader('X-Robots-Tag', 'noindex');
       return res.status(readiness.healthy ? 200 : 503).json({
         status: readiness.healthy ? 'ok' : 'degraded',
-        mode: isProduction ? 'production' : 'development',
+        mode: effectiveProduction ? 'production' : 'development',
         routesLoaded: readiness.routesLoaded,
         templateReady: readiness.templateReady,
         artifactsReady: readiness.artifactsReady,
@@ -1382,7 +1387,7 @@ async function startServer() {
   // 3. Setup Vite (Development) vs Express Static (Production)
   let viteDevServer: any = null;
 
-  if (!isProduction) {
+  if (!effectiveProduction) {
     const { createServer: createViteServer } = await import('vite');
     viteDevServer = await createViteServer({
       server: { middlewareMode: true, host: '0.0.0.0', port: PORT, hmr: false, ws: false },
@@ -1448,7 +1453,7 @@ async function startServer() {
     }
 
     // Reload SEO route catalog in dev if regenerated during session
-    if (!isProduction && Object.keys(SEO_ROUTES_DATA.routes).length === 0) {
+    if (!effectiveProduction && Object.keys(SEO_ROUTES_DATA.routes).length === 0) {
       SEO_ROUTES_DATA = loadSeoRoutes();
     }
 
@@ -1476,7 +1481,7 @@ async function startServer() {
         }
 
         let markdown: string | undefined;
-        if (isProduction && !is404) {
+        if (effectiveProduction && !is404) {
           const mdRel = route.path === '/' ? 'index.md' : `${route.path.replace(/^\/+/, '')}/index.md`;
           markdown = prerenderMdCache.get(mdRel);
           if (markdown === undefined) {
@@ -1500,7 +1505,7 @@ async function startServer() {
           .send(markdown);
       }
 
-      if (isProduction && !is404) {
+      if (effectiveProduction && !is404) {
         const htmlRel = route.path === '/' ? 'index.html' : `${route.path.replace(/^\/+/, '')}/index.html`;
         let cachedHtml = prerenderHtmlCache.get(htmlRel);
         if (cachedHtml === undefined) {
@@ -1523,7 +1528,7 @@ async function startServer() {
       }
 
       let rawTemplate = '';
-      if (!isProduction && viteDevServer) {
+      if (!effectiveProduction && viteDevServer) {
         const indexPath = path.resolve(__dirname, 'index.html');
         rawTemplate = fs.readFileSync(indexPath, 'utf-8');
         rawTemplate = await viteDevServer.transformIndexHtml(url, rawTemplate);
@@ -1538,7 +1543,7 @@ async function startServer() {
 
       const htmlWithSeo = renderStaticRouteHtml(rawTemplate, route, PRODUCTION_DOMAIN, is404);
 
-      if (isProduction) {
+      if (effectiveProduction) {
         res.setHeader('Cache-Control', is404 ? 'no-store' : 'no-cache, must-revalidate');
       }
 
@@ -1550,7 +1555,7 @@ async function startServer() {
         })
         .send(htmlWithSeo);
     } catch (err) {
-      if (!isProduction && viteDevServer) {
+      if (!effectiveProduction && viteDevServer) {
         viteDevServer.ssrFixStacktrace(err as Error);
       }
       next(err);
@@ -1579,9 +1584,27 @@ async function startServer() {
     }
   });
 
+  return {
+    app,
+    isProduction: effectiveProduction,
+    close: async () => {
+      if (viteDevServer && typeof viteDevServer.close === 'function') {
+        try {
+          await viteDevServer.close();
+        } catch {
+          // ignore close errors during shutdown
+        }
+      }
+    }
+  };
+}
+
+async function startServer() {
+  const { app, isProduction: effectiveProduction, close } = await createApp();
+
   const server = app.listen(PORT, '0.0.0.0', () => {
     console.log(
-      `TRPsikiyatri bilingual SEO server running on http://0.0.0.0:${PORT} [mode: ${isProduction ? 'production' : 'development'}, routes: ${Object.keys(SEO_ROUTES_DATA.routes).length}${portGuardTriggered ? ', portGuard: fallbackFromNgxMatch' : ''}]`
+      `TRPsikiyatri bilingual SEO server running on http://0.0.0.0:${PORT} [mode: ${effectiveProduction ? 'production' : 'development'}, routes: ${Object.keys(SEO_ROUTES_DATA.routes).length}${portGuardTriggered ? ', portGuard: fallbackFromNgxMatch' : ''}]`
     );
   });
 
@@ -1590,13 +1613,7 @@ async function startServer() {
     if (shuttingDown) return;
     shuttingDown = true;
     server.close(async () => {
-      if (viteDevServer && typeof viteDevServer.close === 'function') {
-        try {
-          await viteDevServer.close();
-        } catch {
-          // ignore close errors during shutdown
-        }
-      }
+      await close();
       process.exit(0);
     });
     setTimeout(() => process.exit(0), 3000).unref();
@@ -1606,7 +1623,12 @@ async function startServer() {
   process.once('SIGINT', handleShutdown);
 }
 
-startServer().catch((err) => {
-  console.error('Failed to start server:', err);
-  process.exit(1);
-});
+const isMainModule =
+  Boolean(process.argv[1]) && path.resolve(process.argv[1]) === __filename;
+
+if (isMainModule) {
+  startServer().catch((err) => {
+    console.error('Failed to start server:', err);
+    process.exit(1);
+  });
+}

@@ -101,11 +101,11 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
       {activeTab === 'psychotherapy' && (
         <div className="space-y-6">
           <div className="p-5 sm:p-6 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl">
-            <h4 className="font-serif font-semibold text-xl text-[#0F1C2E]">
+            <h2 className="font-serif font-semibold text-xl text-[#0F1C2E]">
               {isEn
                 ? 'Evidence-Based Psychotherapies & Clinical Practice Principles'
                 : 'Kanıta Dayalı Psikoterapiler & Klinik Uygulama İlkeleri'}
-            </h4>
+            </h2>
             <p className="text-sm text-[#4E616E] mt-1 leading-relaxed">
               {isEn
                 ? 'Core mechanisms and clinical case techniques across CBT, DBT, and ACT. Indication and session planning are individualized by a specialist clinician.'
@@ -176,11 +176,11 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
       {activeTab === 'neuromodulation' && (
         <div className="space-y-6">
           <div className="p-5 sm:p-6 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl">
-            <h4 className="font-serif font-semibold text-xl text-[#0F1C2E]">
+            <h2 className="font-serif font-semibold text-xl text-[#0F1C2E]">
               {isEn
                 ? 'Interventional Psychiatry & Neuromodulation Protocols'
                 : 'Girişimsel Psikiyatri & Nöromodülasyon Protokolleri'}
-            </h4>
+            </h2>
             <p className="text-sm text-[#4E616E] mt-1 leading-relaxed">
               {isEn
                 ? 'ECT, repetitive TMS (rTMS), and ketamine/esketamine protocols for treatment-resistant depression, severe catatonia, and acute suicidal crisis. Verify local regulatory approvals and center protocols.'
@@ -249,11 +249,11 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
       {activeTab === 'side_effects' && (
         <div className="space-y-5">
           <div className="p-5 sm:p-6 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl">
-            <h4 className="font-serif font-semibold text-xl text-[#0F1C2E]">
+            <h2 className="font-serif font-semibold text-xl text-[#0F1C2E]">
               {isEn
                 ? 'Management of High-Impact Psychopharmacologic Adverse Effects'
                 : 'Psikofarmakolojide Kritik Yan Etkilerin Yönetimi'}
-            </h4>
+            </h2>
             <p className="text-sm text-[#4E616E] mt-1 leading-relaxed">
               {isEn
                 ? 'Overview of extrapyramidal symptoms (akathisia, acute dystonia, tardive dyskinesia), hyperprolactinemia, and antipsychotic-associated weight gain. Prescribing changes require physician oversight and local regulatory verification.'
@@ -265,7 +265,7 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
             {sideEffects.map((se, idx) => (
               <div key={idx} className="p-6 bg-white border border-[#D5DEE7] space-y-4 rounded-2xl">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#D5DEE7] pb-3 gap-2">
-                  <h4 className="font-serif font-semibold text-lg text-[#0F1C2E]">{se.syndrome}</h4>
+                  <h3 className="font-serif font-semibold text-lg text-[#0F1C2E]">{se.syndrome}</h3>
                   <div className="flex flex-wrap gap-1.5">
                     {se.culpritDrugs.map((drug, i) => (
                       <span key={i} className="text-[11px] font-mono px-2.5 py-0.5 bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] rounded-md">

@@ -442,10 +442,10 @@ test('Prescribing Assistant is nested inside Clinical Tools and absent from init
     assert.ok(embeddedHtml.includes('Hepatic'));
     assert.ok(embeddedHtml.includes('Cardiac'));
 
-    // Verify mandatory medication-first hierarchy order:
-    // Label -> <h1> Medication Name -> Search input -> Organ tablist -> Organ clinical info -> Calculator -> Clinical References -> Footer counters
+    // Verify mandatory medication-first hierarchy order (h2 when embedded under section h1):
+    // Label -> <h2> Medication Name -> Search input -> Organ tablist -> Organ clinical info -> Calculator -> Clinical References -> Footer counters
     const labelIdx = embeddedHtml.indexOf('TRPSYCH LABS');
-    const medH1Idx = embeddedHtml.indexOf('<h1');
+    const medH1Idx = embeddedHtml.indexOf('<h2');
     const searchIdx = embeddedHtml.indexOf('role="combobox"');
     const tablistIdx = embeddedHtml.indexOf('role="tablist"');
     const clinicalIdx = embeddedHtml.indexOf(lang === 'en' ? 'Dose &amp; Restrictions' : 'Doz ve Kısıtlamalar');

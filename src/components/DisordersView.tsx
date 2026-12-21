@@ -411,9 +411,9 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
                           <div className="space-y-1.5 min-w-0 flex-1">
                             <div className="flex items-center gap-2 min-w-0">
                               <DisorderClinicalGlyph id={disorder.id} category={disorder.category} size="xs" />
-                              <h3 className="font-serif font-semibold text-base sm:text-lg text-[#0F1C2E] group-hover:text-[#1B2A41] transition-colors">
+                              <h2 className="font-serif font-semibold text-base sm:text-lg text-[#0F1C2E] group-hover:text-[#1B2A41] transition-colors">
                                 {getDisorderName(disorder)}
-                              </h3>
+                              </h2>
                             </div>
 
                             <p className="text-xs sm:text-[13px] text-[#4E616E] line-clamp-2 leading-relaxed">
@@ -527,11 +527,11 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
                       {disorder.dsmCode}
                     </span>
                   </div>
-                  <h3 className={`font-serif font-semibold text-[15px] mt-1 line-clamp-1 ${
+                  <span className={`block font-serif font-semibold text-[15px] mt-1 line-clamp-1 ${
                     isSelected ? 'text-white' : 'text-[#1B2A41]'
                   }`}>
                     {getDisorderName(disorder)}
-                  </h3>
+                  </span>
                   <p className={`text-xs line-clamp-2 mt-1 leading-relaxed ${
                     isSelected ? 'text-[#DCE4ED]' : 'text-[#4E616E]'
                   }`}>
@@ -798,9 +798,9 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
                 <div className="space-y-3">
                   {activeDisorder.differentialDiagnosis.map((item, idx) => (
                     <div key={idx} className="p-4 border border-[#D5DEE7] bg-white rounded-xl">
-                      <h4 className="font-serif font-semibold text-base text-[#0F1C2E]">
+                      <h3 className="font-serif font-semibold text-base text-[#0F1C2E]">
                         {item.condition}
-                      </h4>
+                      </h3>
                       <p className="text-xs sm:text-sm text-[#3B4E5C] mt-1.5 leading-relaxed">
                         {item.distinguishingFeatures}
                       </p>
@@ -849,9 +849,9 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
             {activeTab === 'pearls' && (
               <div className="space-y-3">
                 <div className="p-4 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl">
-                  <h4 className="font-serif font-semibold text-base text-[#0F1C2E]">
+                  <h3 className="font-serif font-semibold text-base text-[#0F1C2E]">
                     {isEn ? 'Clinical Practice Pearls & Consultation Notes' : 'Klinik Pratik Notları & Konsültasyon İpuçları'}
-                  </h4>
+                  </h3>
                   <p className="text-xs sm:text-[13px] text-[#4E616E] mt-0.5 leading-relaxed">
                     {isEn
                       ? 'High-yield practical points to verify during diagnostic assessment and treatment follow-up:'
@@ -876,9 +876,9 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
               if (relatedToolLinks.length === 0) return null;
               return (
                 <div className="mt-6 pt-5 border-t border-[#D5DEE7]">
-                  <h4 className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#566A77] mb-3">
+                  <h3 className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#566A77] mb-3">
                     {isEn ? 'Related Clinical Tools & Connections' : 'İlgili Klinik Araçlar ve Bağlantılar'}
-                  </h4>
+                  </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {relatedToolLinks.slice(0, 6).map((item) => (
                       <a

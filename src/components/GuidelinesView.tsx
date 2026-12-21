@@ -295,11 +295,11 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
                           </span>
                         </div>
                         <div className="flex items-center gap-1.5">
-                          <h3 className={`text-[13.5px] font-serif font-semibold truncate ${
+                          <span className={`block text-[13.5px] font-serif font-semibold truncate ${
                             isSelected ? 'text-white' : 'text-[#1B2A41]'
                           }`}>
                             {guideline.shortTitle}
-                          </h3>
+                          </span>
                           {bookmarked && (
                             <BookmarkCheck className={`w-3.5 h-3.5 shrink-0 ${isSelected ? 'text-white' : 'text-[#1B2A41]'}`} />
                           )}
@@ -637,9 +637,9 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
               </div>
 
               <div>
-                <h4 className="text-xs font-bold text-[#566A77] uppercase tracking-wider mb-3 font-mono">
+                <h3 className="text-xs font-bold text-[#566A77] uppercase tracking-wider mb-3 font-mono">
                   {isEn ? 'Next Steps When Resistance Is Confirmed' : 'Direnç Saptandığında İzlenecek Adımlar'}
-                </h4>
+                </h3>
                 <div className="space-y-2.5">
                   {activeGuideline.treatmentResistance.nextSteps.map((step, idx) => (
                     <div
@@ -666,7 +666,7 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
                   >
                     <div className="flex items-center gap-2">
                       <AlertTriangle className="w-4 h-4 text-[#724e10]" />
-                      <h4 className="text-sm font-serif font-semibold text-[#0F1C2E]">{pop.population}</h4>
+                      <h3 className="text-sm font-serif font-semibold text-[#0F1C2E]">{pop.population}</h3>
                     </div>
                     <p className="text-xs sm:text-[13px] text-[#3B4E5C] leading-relaxed">
                       {pop.recommendation}

@@ -496,11 +496,11 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
                   </div>
                   <div className="flex items-center gap-2 mt-1">
                     <MedicationClinicalGlyph drugClass={med.drugClass} size="xs" inverted={isSelected} />
-                    <h3 className={`font-serif font-semibold text-base ${
+                    <span className={`block font-serif font-semibold text-base ${
                       isSelected ? 'text-white' : 'text-[#1B2A41]'
                     }`}>
                       {getMedName(med)}
-                    </h3>
+                    </span>
                   </div>
                   <div className="flex flex-wrap gap-1 mt-1.5 items-center">
                     {med.clinicalStatus && med.clinicalStatus !== 'standard_approved' && (() => {

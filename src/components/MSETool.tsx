@@ -244,9 +244,9 @@ export const MSETool: React.FC = () => {
             <span className="text-[#566A77]">·</span>
             <span className="text-[#566A77]">{isEn ? 'Fish & Jaspers Standards' : 'Fish & Jaspers Standartları'}</span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-bold text-[#0F1C2E] mt-1.5 tracking-tight font-serif">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#0F1C2E] mt-1.5 tracking-tight font-serif">
             {isEn ? 'Mental Status Examination (MSE) & Dynamic Clinical Note Atlas' : 'Ruhsal Durum Muayenesi (MSE) & Dinamik Epikriz Atlası'}
-          </h1>
+          </h2>
           <p className="text-xs sm:text-sm text-[#3B4E5C] mt-1 max-w-3xl leading-relaxed">
             {isEn
               ? 'Consciousness, appearance, psychomotor behavior, mood/affect, thought process and content, perception, cognition, insight, and medicolegal judgment parameters.'
@@ -640,9 +640,9 @@ export const MSETool: React.FC = () => {
           <div className="p-5 bg-[#fdf3f2] border border-[#ebcbc8] text-xs sm:text-sm text-[#6b221e] rounded-2xl flex items-start gap-3">
             <AlertTriangle className="w-5 h-5 text-[#8c2d29] shrink-0 mt-0.5" />
             <div>
-              <h4 className="font-bold text-[#8c2d29] font-serif text-base">
+              <h3 className="font-bold text-[#8c2d29] font-serif text-base">
                 {isEn ? 'Urgent Red Flags & Immediate Clinical Actions' : 'Acil Kırmızı Bayraklar ve Eylemler'}
-              </h4>
+              </h3>
               <p className="text-xs sm:text-sm text-[#6b221e] mt-1 leading-relaxed">
                 {isEn
                   ? 'When the following findings emerge during a mental status examination, routine outpatient flow must be paused to initiate urgent medical exclusion or safety protocols.'
@@ -688,11 +688,11 @@ export const MSETool: React.FC = () => {
       {activeTab === 'medicolegal' && (
         <div className="space-y-6">
           <div className="p-5 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl">
-            <h4 className="font-bold text-[#0F1C2E] font-serif text-lg">
+            <h3 className="font-bold text-[#0F1C2E] font-serif text-lg">
               {isEn
                 ? 'MSE in the Context of Turkish Civil Code (TMK) & Penal Code (TCK)'
                 : 'Türk Medeni Kanunu (TMK) ve Türk Ceza Kanunu (TCK) Bağlamında MSE'}
-            </h4>
+            </h3>
             <p className="text-xs sm:text-sm text-[#3B4E5C] mt-1 leading-relaxed">
               {isEn
                 ? 'The clinician’s MSE record serves as primary evidence before courts and forensic authorities for guardianship, legal capacity, involuntary hospitalization, and criminal responsibility assessments.'
@@ -739,7 +739,7 @@ export const MSETool: React.FC = () => {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#D5DEE7] pb-3.5 gap-2">
                   <div>
                     <span className="text-[11px] font-mono font-bold uppercase text-[#566A77]">{c.clinicalImpression}</span>
-                    <h4 className="text-base sm:text-lg font-bold text-[#0F1C2E] font-serif mt-0.5">{c.title}</h4>
+                    <h3 className="text-base sm:text-lg font-bold text-[#0F1C2E] font-serif mt-0.5">{c.title}</h3>
                     <p className="text-xs text-[#3B4E5C] mt-0.5">{c.vignette}</p>
                   </div>
                   <button
@@ -777,9 +777,9 @@ export const MSETool: React.FC = () => {
         <div className="space-y-4">
           <div className="p-4 sm:p-5 bg-[#E9EEF3] border border-[#D5DEE7] flex flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl">
             <div>
-              <h4 className="font-bold text-base text-[#0F1C2E] font-serif">
+              <h3 className="font-bold text-base text-[#0F1C2E] font-serif">
                 {isEn ? 'Descriptive Psychopathology Glossary' : 'Deskriptif Psikopatoloji Sözlüğü'}
-              </h4>
+              </h3>
               <p className="text-xs text-[#3B4E5C]">
                 {isEn ? 'All MSE terms and clinical definitions' : 'Tüm MSE terimleri ve klinik karşılıkları'}
               </p>
@@ -800,9 +800,9 @@ export const MSETool: React.FC = () => {
             {allGlossaryTerms.map((item, idx) => (
               <div key={idx} className="p-4 sm:p-5 bg-white border border-[#D5DEE7] hover:border-[#D5DEE7] transition-colors space-y-2.5 rounded-2xl">
                 <div className="flex items-center justify-between gap-2">
-                  <h5 className="font-bold text-sm text-[#0F1C2E] font-serif">
+                  <h4 className="font-bold text-sm text-[#0F1C2E] font-serif">
                     {item.term}
-                  </h5>
+                  </h4>
                   {item.anchorScore !== undefined && (
                     <span className={`font-mono tabular-nums text-[10px] px-2 py-0.5 border rounded-md shrink-0 ${
                       item.anchorScore === 3 ? 'bg-[#8c2d29] text-white border-[#8c2d29] font-bold' :

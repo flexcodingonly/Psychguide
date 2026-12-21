@@ -64,9 +64,9 @@ export const AssessmentMSEView: React.FC = () => {
       {activeTab === 'interview' && (
         <div className="space-y-4">
           <div className="p-5 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl">
-            <h4 className="font-serif text-lg font-bold text-[#0F1C2E]">
+            <h2 className="font-serif text-lg font-bold text-[#0F1C2E]">
               {isEn ? 'Psychiatric Clinical Interview & History-Taking Guide' : 'Psikiyatrik Klinik Görüşme ve Anamnez Rehberi (Genel Klinik Çerçeve)'}
-            </h4>
+            </h2>
             <p className="text-xs sm:text-sm text-[#3B4E5C] mt-1 leading-relaxed">
               {isEn
                 ? 'Structured educational inquiry steps covering therapeutic alliance, developmental/premorbid baseline, and family genetic risk.'
@@ -84,10 +84,10 @@ export const AssessmentMSEView: React.FC = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-1">
                   <div>
-                    <h5 className="text-[11px] font-mono text-[#566A77] uppercase font-semibold mb-2 flex items-center gap-1.5">
+                    <h3 className="text-[11px] font-mono text-[#566A77] uppercase font-semibold mb-2 flex items-center gap-1.5">
                       <ClipboardList className="w-3.5 h-3.5 text-[#1B2A41]" />
                       <span>{isEn ? 'Interview Goals' : 'Görüşme Hedefleri'}</span>
-                    </h5>
+                    </h3>
                     <ul className="space-y-1.5 text-xs sm:text-sm text-[#3B4E5C] list-disc list-inside">
                       {guide.goals.map((g, i) => (
                         <li key={i} className="leading-relaxed">{g}</li>
@@ -96,10 +96,10 @@ export const AssessmentMSEView: React.FC = () => {
                   </div>
 
                   <div>
-                    <h5 className="text-[11px] font-mono text-[#566A77] uppercase font-semibold mb-2 flex items-center gap-1.5">
+                    <h3 className="text-[11px] font-mono text-[#566A77] uppercase font-semibold mb-2 flex items-center gap-1.5">
                       <HelpCircle className="w-3.5 h-3.5 text-[#1B2A41]" />
                       <span>{isEn ? 'Key Prompts & Questions' : 'Kilit Sorular & İpuçları'}</span>
-                    </h5>
+                    </h3>
                     <ul className="space-y-1.5 text-xs sm:text-sm text-[#3B4E5C] italic">
                       {guide.keyQuestions.map((q, i) => (
                         <li key={i} className="leading-relaxed">"{q}"</li>
@@ -128,9 +128,9 @@ export const AssessmentMSEView: React.FC = () => {
       {activeTab === 'risk' && (
         <div className="space-y-6">
           <div className="p-5 bg-[#fdf3f2] border border-[#ebcbc8] rounded-2xl">
-            <h4 className="font-serif text-lg font-bold text-[#8c2d29]">
+            <h2 className="font-serif text-lg font-bold text-[#8c2d29]">
               {isEn ? 'Suicide & Violence Risk Assessment (SAFE-T Triage Matrix)' : 'İntihar ve Şiddet Risk Değerlendirmesi (SAFE-T Triyaj Matrisi)'}
-            </h4>
+            </h2>
             <p className="text-xs sm:text-sm text-[#6b221e] mt-1 leading-relaxed">
               {isEn
                 ? 'International clinical framework for evaluating suicidal ideation, planning, and intent; final triage and legal decisions rely on direct physician assessment.'
@@ -177,14 +177,14 @@ export const AssessmentMSEView: React.FC = () => {
 
           {/* Stanley-Brown Safety Plan Guide */}
           <div className="p-5 sm:p-6 bg-[#F7F8F6] border border-[#D5DEE7] space-y-4 rounded-2xl">
-            <h4 className="font-serif text-base font-bold text-[#0F1C2E] flex items-center gap-2">
+            <h3 className="font-serif text-base font-bold text-[#0F1C2E] flex items-center gap-2">
               <ShieldAlert className="w-4 h-4 text-[#1B2A41]" />
               <span>
                 {isEn
                   ? 'Stanley-Brown Suicide Safety Planning Intervention (6 Steps)'
                   : 'Stanley-Brown İntihar Güvenlik Planı (Safety Planning Intervention) 6 Adım'}
               </span>
-            </h4>
+            </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
               <div className="p-3.5 bg-white border border-[#D5DEE7] rounded-xl">
                 <span className="text-[#1B2A41] font-mono font-bold block mb-1">
@@ -243,9 +243,9 @@ export const AssessmentMSEView: React.FC = () => {
       {activeTab === 'workup' && (
         <div className="space-y-4">
           <div className="p-5 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl">
-            <h4 className="font-serif text-lg font-bold text-[#0F1C2E]">
+            <h2 className="font-serif text-lg font-bold text-[#0F1C2E]">
               {isEn ? 'Organic & Medical Work-Up in Psychiatry' : 'Psikiyatride Organik ve Tıbbi Work-Up (Etiyoloji Araştırma Panelleri)'}
-            </h4>
+            </h2>
             <p className="text-xs sm:text-sm text-[#3B4E5C] mt-1 leading-relaxed">
               {isEn
                 ? 'Excluding underlying medical/neurological causes is foundational. Atypical age of onset, visual hallucinations, fluctuating cognition, or treatment resistance warrant physician-directed testing.'
@@ -260,16 +260,16 @@ export const AssessmentMSEView: React.FC = () => {
                   <span className="text-[11px] font-mono font-bold text-[#566A77] uppercase tracking-wider">
                     {isEn ? 'Clinical Indication & Scenario' : 'Klinik Endikasyon & Senaryo'}
                   </span>
-                  <h4 className="font-serif text-lg font-bold text-[#0F1C2E] mt-0.5">{panel.panelName}</h4>
+                  <h3 className="font-serif text-lg font-bold text-[#0F1C2E] mt-0.5">{panel.panelName}</h3>
                   <p className="text-xs sm:text-sm text-[#3B4E5C] mt-1">{panel.indication}</p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {/* Mandatory Tests */}
                   <div className="space-y-2">
-                    <h5 className="text-[11px] font-mono text-[#0F1C2E] uppercase font-bold tracking-wider">
+                    <h4 className="text-[11px] font-mono text-[#0F1C2E] uppercase font-bold tracking-wider">
                       {isEn ? 'Mandatory Baseline Tests' : 'Zorunlu Temel Tetkikler (Mandatory)'}
-                    </h5>
+                    </h4>
                     <div className="space-y-2">
                       {panel.mandatoryTests.map((t, i) => (
                         <div key={i} className="p-3 bg-[#E9EEF3] border border-[#D5DEE7] text-xs rounded-xl">
@@ -282,9 +282,9 @@ export const AssessmentMSEView: React.FC = () => {
 
                   {/* Extended Tests */}
                   <div className="space-y-2">
-                    <h5 className="text-[11px] font-mono text-[#566A77] uppercase font-bold tracking-wider">
+                    <h4 className="text-[11px] font-mono text-[#566A77] uppercase font-bold tracking-wider">
                       {isEn ? 'Extended / Specialized Tests' : 'Genişletilmiş / İleri Tetkikler (Extended)'}
-                    </h5>
+                    </h4>
                     <div className="space-y-2">
                       {panel.extendedTests.map((t, i) => (
                         <div key={i} className="p-3 bg-[#F7F8F6] border border-[#D5DEE7] text-xs rounded-xl">

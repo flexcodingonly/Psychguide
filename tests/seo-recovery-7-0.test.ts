@@ -1,0 +1,341 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import http from 'node:http';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { LanguageProvider } from '../src/i18n/LanguageContext';
+import { ClinicalTablesView } from '../src/components/ClinicalTablesView';
+import { AssessmentMSEView } from '../src/components/AssessmentMSEView';
+import { ScalesView } from '../src/components/ScalesView';
+import { DisordersView } from '../src/components/DisordersView';
+import { TreatmentsView } from '../src/components/TreatmentsView';
+import { EmergencyPsychiatryView } from '../src/components/EmergencyPsychiatryView';
+import { SpecialAreasView } from '../src/components/SpecialAreasView';
+import { AcademicReferencesView } from '../src/components/AcademicReferencesView';
+import { PrescribingAssistantView } from '../src/components/PrescribingAssistantView';
+import { createApp } from '../server';
+import { auditMetaDescriptionQuality } from '../src/utils/seoDescHelper';
+
+const ROOT = process.cwd();
+
+interface HeadingInfo {
+  level: number;
+  text: string;
+}
+
+function extractHeadings(html: string): HeadingInfo[] {
+  const headings: HeadingInfo[] = [];
+  const re = /<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi;
+  let match: RegExpExecArray | null;
+  while ((match = re.exec(html)) !== null) {
+    const level = Number(match[1]);
+    const text = match[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    headings.push({ level, text });
+  }
+  return headings;
+}
+
+function assertValidHeadingHierarchy(html: string, label: string) {
+  const headings = extractHeadings(html);
+  const h1Count = headings.filter((h) => h.level === 1).length;
+  assert.equal(h1Count, 1, `${label}: expected strictly 1 <h1>, got ${h1Count} (${JSON.stringify(headings.slice(0, 8))})`);
+  assert.equal(headings[0]?.level, 1, `${label}: first heading must be <h1>, got <h${headings[0]?.level}> (${headings[0]?.text})`);
+  for (let i = 1; i < headings.length; i++) {
+    const prev = headings[i - 1].level;
+    const curr = headings[i].level;
+    assert.ok(
+      curr <= prev + 1,
+      `${label}: skipped heading level <h${prev}> -> <h${curr}> at "${headings[i - 1].text}" -> "${headings[i].text}"`
+    );
+  }
+}
+
+function renderWithLang(lang: 'tr' | 'en', node: React.ReactElement, wrapSectionH1Title?: string): string {
+  const wrapped = wrapSectionH1Title
+    ? React.createElement(
+        React.Fragment,
+        null,
+        React.createElement('h1', null, wrapSectionH1Title),
+        node
+      )
+    : node;
+
+  return renderToStaticMarkup(
+    React.createElement(LanguageProvider, { lang, setLanguage: () => {} }, wrapped)
+  );
+}
+
+test('SEO Recovery 7.0: all clinical views and hubs enforce single visible <h1> and strict heading hierarchy in TR & EN', () => {
+  const noopNav = () => {};
+
+  const hubSrc = fs.readFileSync(path.resolve(ROOT, 'src/components/ClinicalHubView.tsx'), 'utf-8');
+  const hubHeadingMatches = Array.from(hubSrc.matchAll(/<h([1-6])\b/gi)).map((m) => Number(m[1]));
+  assert.equal(hubHeadingMatches.filter((lvl) => lvl === 1).length, 1, 'ClinicalHubView must contain exactly 1 <h1>');
+  assert.equal(hubHeadingMatches[0], 1, 'ClinicalHubView first heading must be <h1>');
+  for (let i = 1; i < hubHeadingMatches.length; i++) {
+    assert.ok(
+      hubHeadingMatches[i] <= hubHeadingMatches[i - 1] + 1,
+      `ClinicalHubView skipped heading <h${hubHeadingMatches[i - 1]}> -> <h${hubHeadingMatches[i]}>`
+    );
+  }
+
+  for (const lang of ['tr', 'en'] as const) {
+    const labelSuffix = lang.toUpperCase();
+
+    // Standalone prescribing assistant (renders its own <h1>)
+    assertValidHeadingHierarchy(
+      renderWithLang(
+        lang,
+        React.createElement(PrescribingAssistantView, {
+          embedded: false,
+          onNavigatePortal: noopNav,
+          onOpenClinicalTool: () => {},
+          onOpenEvidenceHub: () => {}
+        })
+      ),
+      `PrescribingAssistantView standalone (${labelSuffix})`
+    );
+
+    // Embedded clinical section modules (rendered inside App's single section <h1>)
+    const sectionChecks: Array<[string, React.ReactElement]> = [
+      ['ClinicalTablesView (calculators)', React.createElement(ClinicalTablesView, { requestedTool: 'calculators', onNavigatePortal: noopNav })],
+      ['ClinicalTablesView (prescribing)', React.createElement(ClinicalTablesView, { requestedTool: 'prescribing', onNavigatePortal: noopNav })],
+      ['ClinicalTablesView (qtc)', React.createElement(ClinicalTablesView, { requestedTool: 'qtc', onNavigatePortal: noopNav })],
+      ['ClinicalTablesView (cyp)', React.createElement(ClinicalTablesView, { requestedTool: 'cyp', onNavigatePortal: noopNav })],
+      ['ClinicalTablesView (monitoring)', React.createElement(ClinicalTablesView, { requestedTool: 'monitoring', onNavigatePortal: noopNav })],
+      ['AssessmentMSEView', React.createElement(AssessmentMSEView)],
+      ['ScalesView (index)', React.createElement(ScalesView, {})],
+      ['ScalesView (detail: phq9)', React.createElement(ScalesView, { selectedScaleId: 'phq9' })],
+      ['DisordersView (index)', React.createElement(DisordersView, { onNavigatePortal: noopNav })],
+      ['DisordersView (detail: mdd)', React.createElement(DisordersView, { selectedDisorderId: 'mdd', onNavigatePortal: noopNav })],
+      ['TreatmentsView (medications)', React.createElement(TreatmentsView, { selectedMedicationId: 'sertraline', onNavigatePortal: noopNav })],
+      ['TreatmentsView (guidelines)', React.createElement(TreatmentsView, { selectedGuidelineId: 'mdd-guideline', onNavigatePortal: noopNav })],
+      ['EmergencyPsychiatryView', React.createElement(EmergencyPsychiatryView, {})],
+      ['SpecialAreasView', React.createElement(SpecialAreasView, {})],
+      ['AcademicReferencesView', React.createElement(AcademicReferencesView, { onNavigatePortal: noopNav })]
+    ];
+
+    for (const [name, element] of sectionChecks) {
+      assertValidHeadingHierarchy(
+        renderWithLang(lang, element, `${name} Section Title`),
+        `${name} (${labelSuffix})`
+      );
+    }
+  }
+});
+
+test('SEO Recovery 7.0: App clinical shell renders visible <h1> on professional sections and clears metadata on 404 in navigation.ts', () => {
+  const appSrc = fs.readFileSync(path.resolve(ROOT, 'src/App.tsx'), 'utf-8');
+  assert.match(appSrc, /userMode === 'professional' && activeSection/);
+  assert.match(appSrc, /<h1\b[^>]*>\s*\{sectionMeta\[activeSection\]\.title\}/);
+  assert.match(appSrc, /syncSeoMetadata\(\s*\{\s*portal:\s*'home',\s*lang:\s*'tr'\s*\}/);
+
+  const navSrc = fs.readFileSync(path.resolve(ROOT, 'src/utils/navigation.ts'), 'utf-8');
+  assert.match(navSrc, /if\s*\(route\.isNotFound\)\s*\{[\s\S]*?removeLinkTag\('canonical'\)/);
+  assert.match(navSrc, /if\s*\(route\.isNotFound\)\s*\{[\s\S]*?upsertJsonLdScript\(undefined\)/);
+});
+
+test('SEO Recovery 7.0: .htaccess and _redirects maintain full legacy 301 redirect parity without unsafe wildcard collisions', () => {
+  const htaccess = fs.readFileSync(path.resolve(ROOT, 'public/.htaccess'), 'utf-8');
+  const redirects = fs.readFileSync(path.resolve(ROOT, 'public/_redirects'), 'utf-8');
+
+  const expectedRules = [
+    '/sitemap-trpsikiyatri.xml /sitemap.xml 301',
+    '/hakkimizda /hakkinda 301',
+    '/kanit-takimyildizi /kanit-agi 301',
+    '/en/clinical/tables /en/clinical/calculators 301',
+    '/en/clinical/treatments /en/clinical/medications 301',
+    '/en/clinical/special_areas /en/clinical/special-areas 301',
+    '/klinik/references /klinik/kilavuzlar 301',
+    '/tablolar /klinik/tablolar 301',
+    '/psikopedi /psychopedia 301',
+    '/psychopedia/phenomena /phenomena 301',
+    '/ilaclarin-psikiyatrik-yan-etkileri/levetirasetam-kepprarage-irritabilite /ilaclarin-psikiyatrik-yan-etkileri/levetirasetam-keppra-ofke-irritabilite 301',
+    '/* /404.html 404'
+  ];
+
+  for (const rule of expectedRules) {
+    assert.ok(redirects.includes(rule), `Missing expected rule in public/_redirects: ${rule}`);
+  }
+  assert.ok(!/\/psikodinamik\/:[a-z]+/i.test(redirects), 'Must not add unconstrained :id wildcard on /psikodinamik/:id in _redirects');
+  assert.match(htaccess, /ErrorDocument 404 \/404\.html/);
+  assert.match(htaccess, /RewriteCond %\{HTTP_HOST\} \^\(www\\\.\)\?trpsikiyatri\\\.\(org\|online\)/);
+  assert.match(htaccess, /RewriteCond %\{HTTP_HOST\} \^www\\\.psikiyatri\\\.io/);
+});
+
+async function httpGetRaw(
+  port: number,
+  reqPath: string,
+  headers: Record<string, string> = {}
+): Promise<{ status: number; headers: http.IncomingHttpHeaders; body: string }> {
+  return new Promise((resolve, reject) => {
+    const req = http.request(
+      {
+        hostname: '127.0.0.1',
+        port,
+        path: reqPath,
+        method: 'GET',
+        headers
+      },
+      (res) => {
+        const chunks: Buffer[] = [];
+        res.on('data', (chunk) => chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk)));
+        res.on('end', () => {
+          resolve({
+            status: res.statusCode || 0,
+            headers: res.headers,
+            body: Buffer.concat(chunks).toString('utf8')
+          });
+        });
+      }
+    );
+    req.on('error', reject);
+    req.end();
+  });
+}
+
+test('SEO Recovery 7.0: Express server enforces dual-domain 200/301, companion alias 301s, lowercase canonical redirects, and true 404s', async () => {
+  const prevCsp = process.env.CSP_HEADER_VALUE;
+  delete process.env.CSP_HEADER_VALUE;
+  const hasDist = fs.existsSync(path.resolve(ROOT, 'dist/index.html'));
+  const { app, close } = await createApp({ isProductionOverride: hasDist });
+  const server = await new Promise<http.Server>((resolve) => {
+    const s = app.listen(0, '127.0.0.1', () => resolve(s));
+  });
+
+  try {
+    const addr = server.address();
+    assert.ok(addr && typeof addr === 'object');
+    const port = addr.port;
+
+    // 1. Both main domains serve 200 independently
+    for (const host of ['trpsikiyatri.com', 'psikiyatri.io']) {
+      for (const reqPath of ['/', '/en', '/klinik', '/en/clinical', '/psychopedia', '/en/psychopedia', '/phenomena', '/en/phenomena']) {
+        const res = await httpGetRaw(port, reqPath, { Host: host, 'X-Forwarded-Proto': 'https' });
+        assert.equal(res.status, 200, `Expected 200 for https://${host}${reqPath}, got ${res.status}`);
+      }
+    }
+
+    // 2. Host canonical 301 redirects (only active in production build)
+    if (hasDist) {
+      const hostRedirects: Array<[string, string, string]> = [
+        ['www.trpsikiyatri.com', '/klinik/tanilar/mdd?tab=dx', 'https://trpsikiyatri.com/klinik/tanilar/mdd?tab=dx'],
+        ['trpsikiyatri.org', '/bireysel/hastalik/depresyon', 'https://trpsikiyatri.com/bireysel/hastalik/depresyon'],
+        ['www.trpsikiyatri.org', '/en', 'https://trpsikiyatri.com/en'],
+        ['trpsikiyatri.online', '/klinik', 'https://trpsikiyatri.com/klinik'],
+        ['www.trpsikiyatri.online', '/psychopedia', 'https://trpsikiyatri.com/psychopedia'],
+        ['www.psikiyatri.io', '/klinik/tanilar', 'https://psikiyatri.io/klinik/tanilar']
+      ];
+      for (const [host, reqPath, expectedLoc] of hostRedirects) {
+        const res = await httpGetRaw(port, reqPath, { Host: host, 'X-Forwarded-Proto': 'https' });
+        assert.equal(res.status, 301, `Expected 301 for ${host}${reqPath}`);
+        assert.equal(res.headers.location, expectedLoc);
+      }
+    }
+
+    // 3. Legacy & uppercase path canonical 301 redirects
+    const pathRedirects: Array<[string, string]> = [
+      ['/hakkimizda', '/hakkinda'],
+      ['/kanit-takimyildizi', '/kanit-agi'],
+      ['/en/clinical/tables', '/en/clinical/calculators'],
+      ['/tablolar', '/klinik/tablolar'],
+      ['/EN/About', '/en/about'],
+      ['/Klinik/Tanilar/MDD', '/klinik/tanilar/mdd']
+    ];
+    for (const [reqPath, expectedLoc] of pathRedirects) {
+      const res = await httpGetRaw(port, reqPath, { Host: 'trpsikiyatri.com', 'X-Forwarded-Proto': 'https' });
+      assert.equal(res.status, 301, `Expected 301 for ${reqPath}, got ${res.status}`);
+      assert.equal(res.headers.location, expectedLoc);
+    }
+
+    // 4. True HTTP 404s for unknown routes & missing static assets
+    for (const missingPath of ['/bilinmeyen-rotam-777', '/en/does-not-exist-777', '/assets/missing-bundle-xyz.js']) {
+      const res = await httpGetRaw(port, missingPath, { Host: 'trpsikiyatri.com', 'X-Forwarded-Proto': 'https' });
+      assert.equal(res.status, 404, `Expected 404 for ${missingPath}, got ${res.status}`);
+    }
+  } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+    await close();
+    if (prevCsp !== undefined) {
+      process.env.CSP_HEADER_VALUE = prevCsp;
+    }
+  }
+});
+
+test('SEO Recovery 7.0: generated route baseline maintains zero-loss identity, hashes, and repaired description', () => {
+  const baseline = JSON.parse(
+    fs.readFileSync(path.resolve(ROOT, 'reports/seo-recovery-baseline.json'), 'utf-8')
+  ) as {
+    counts: { indexableTotal: number; noIndexTotal: number };
+    perRouteBaseline: Record<string, { hash?: string; lastmod?: string; titleLen: number; descLen: number }>;
+  };
+
+  const current = JSON.parse(
+    fs.readFileSync(path.resolve(ROOT, 'public/seo-routes.json'), 'utf-8')
+  ) as {
+    counts: { indexableTotal: number; noIndexTotal: number };
+    routes: Record<string, { path: string; lang: 'tr' | 'en'; title: string; description: string }>;
+  };
+
+  const lastmodManifest = JSON.parse(
+    fs.readFileSync(path.resolve(ROOT, 'src/data/seoLastmodManifest.json'), 'utf-8')
+  ) as Record<string, { hash?: string; lastmod?: string }>;
+
+  assert.equal(current.counts.indexableTotal, baseline.counts.indexableTotal);
+  assert.equal(current.counts.noIndexTotal, 0);
+
+  for (const [routePath, baseInfo] of Object.entries(baseline.perRouteBaseline)) {
+    const curRoute = current.routes[routePath];
+    assert.ok(curRoute, `Missing baseline route ${routePath}`);
+    assert.equal(curRoute.title.length, baseInfo.titleLen, `Unexpected title length drift on ${routePath}`);
+    assert.equal(
+      lastmodManifest[routePath]?.lastmod ?? null,
+      baseInfo.lastmod ?? null,
+      `Unexpected lastmod drift on ${routePath}`
+    );
+    if (routePath === '/noropsikiyatri/antikolinerjik-bilissel-yuk-ve-deliryum') {
+      assert.ok(curRoute.description.length >= 200, `Expected full unclipped description >= 200 chars, got ${curRoute.description.length}`);
+    } else {
+      assert.equal(lastmodManifest[routePath]?.hash, baseInfo.hash, `Unexpected hash drift on ${routePath}`);
+      assert.equal(curRoute.description.length, baseInfo.descLen, `Unexpected description length drift on ${routePath}`);
+    }
+    assert.equal(auditMetaDescriptionQuality(curRoute.description, curRoute.lang).valid, true);
+  }
+});
+
+test('SEO Recovery 7.0: built dist static prerender HTML maintains canonical, reciprocal hreflang, valid JSON-LD, and single <h1>', () => {
+  const sampleHtmlPaths: Array<[string, string]> = [
+    ['dist/index.html', 'https://trpsikiyatri.com/'],
+    ['dist/en/index.html', 'https://trpsikiyatri.com/en'],
+    ['dist/klinik/index.html', 'https://trpsikiyatri.com/klinik'],
+    ['dist/en/clinical/index.html', 'https://trpsikiyatri.com/en/clinical'],
+    ['dist/klinik/tanilar/mdd/index.html', 'https://trpsikiyatri.com/klinik/tanilar/mdd'],
+    ['dist/klinik/tedaviler/sertraline/index.html', 'https://trpsikiyatri.com/klinik/tedaviler/sertraline'],
+    ['dist/psychopedia/index.html', 'https://trpsikiyatri.com/psychopedia'],
+    ['dist/phenomena/index.html', 'https://trpsikiyatri.com/phenomena']
+  ];
+
+  for (const [relFile, expectedCanonical] of sampleHtmlPaths) {
+    const fullPath = path.resolve(ROOT, relFile);
+    if (!fs.existsSync(fullPath)) continue;
+    const html = fs.readFileSync(fullPath, 'utf-8');
+    assert.ok(
+      html.includes(`rel="canonical" href="${expectedCanonical}"`),
+      `${relFile} missing canonical ${expectedCanonical}`
+    );
+    assert.match(html, /rel="alternate" hreflang="tr"/);
+    assert.match(html, /rel="alternate" hreflang="en"/);
+    assert.match(html, /rel="alternate" hreflang="x-default"/);
+
+    const h1Count = (html.match(/<h1\b/gi) || []).length;
+    assert.equal(h1Count, 1, `${relFile} expected 1 static <h1>, got ${h1Count}`);
+
+    const ldMatches = Array.from(html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi));
+    assert.ok(ldMatches.length >= 1, `${relFile} expected at least 1 JSON-LD block`);
+    for (const m of ldMatches) {
+      assert.doesNotThrow(() => JSON.parse(m[1]), `${relFile} has invalid JSON-LD`);
+    }
+  }
+});

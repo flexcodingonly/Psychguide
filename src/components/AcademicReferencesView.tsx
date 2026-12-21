@@ -652,9 +652,9 @@ export const AcademicReferencesView: React.FC<AcademicReferencesViewProps> = ({
                     />
                   </div>
 
-                  <h3 className="font-serif font-semibold text-[#0F1C2E] text-lg leading-snug max-w-3xl">
+                  <h2 className="font-serif font-semibold text-[#0F1C2E] text-lg leading-snug max-w-3xl">
                     {ref.title}
-                  </h3>
+                  </h2>
 
                   <div className="text-xs sm:text-[13px] text-[#4E616E]">
                     <span>{ref.authors}</span>

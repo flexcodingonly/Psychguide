@@ -280,6 +280,13 @@ export function syncSeoMetadata(
     if (customTitle) {
       document.title = customTitle;
     }
+    if (route.isNotFound) {
+      removeLinkTag('canonical');
+      removeLinkTag('alternate', 'tr');
+      removeLinkTag('alternate', 'en');
+      removeLinkTag('alternate', 'x-default');
+      upsertJsonLdScript(undefined);
+    }
 
     const canonicalHref = document.querySelector('link[rel="canonical"]')?.getAttribute('href') || '';
     const expectedHomePath = syncLang === 'en' ? '/en' : '/';

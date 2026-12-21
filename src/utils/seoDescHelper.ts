@@ -148,6 +148,10 @@ function tryFormatCore(clean: string, targetCeiling: number, hadEllipsis: boolea
     }
   }
 
+  // If a complete sentence ends cleanly just above targetCeiling (<= 232), prefer it
+  // over a short (< 65 char) semicolon fragment.
+  const extendedSentenceEnds = collectSentenceEnds(clean, 232).filter((pos) => pos >= 60);
+
   // 2. Clause boundary (; or — or –) outside parentheses in [60, targetCeiling - 1]
   let depth = 0;
   let bestMajorClauseEnd = -1;
@@ -181,6 +185,12 @@ function tryFormatCore(clean: string, targetCeiling: number, hadEllipsis: boolea
     const clause = stripTrailingDanglingWords(
       stripUnmatchedClosingParens(clean.slice(0, bestMajorClauseEnd))
     );
+    if (clause.length < 65 && extendedSentenceEnds.length > 0) {
+      const fullSent = clean.slice(0, extendedSentenceEnds[extendedSentenceEnds.length - 1]).trim();
+      if (!hasAnyParenImbalance(fullSent)) {
+        return fullSent;
+      }
+    }
     if (clause.length >= 58 && !hasAnyParenImbalance(clause)) {
       return /[.!?]$/.test(clause) ? clause : `${clause}.`;
     }

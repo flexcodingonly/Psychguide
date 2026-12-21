@@ -123,11 +123,11 @@ export const EmergencyPsychiatryView: React.FC<EmergencyPsychiatryViewProps> = (
                     {isEn ? (EMERGENCY_URGENCY_EN[topic.urgencyLevel] || topic.urgencyLevel) : topic.urgencyLevel}
                   </span>
                 </div>
-                <h4 className={`font-serif font-bold text-sm sm:text-base mt-1.5 ${
+                <span className={`block font-serif font-bold text-sm sm:text-base mt-1.5 ${
                   isSelected ? 'text-white' : 'text-[#1B2A41]'
                 }`}>
                   {topic.title}
-                </h4>
+                </span>
                 <p className={`text-xs mt-1 line-clamp-2 leading-relaxed ${
                   isSelected ? 'text-white/80' : 'text-[#3B4E5C]'
                 }`}>
@@ -160,10 +160,10 @@ export const EmergencyPsychiatryView: React.FC<EmergencyPsychiatryViewProps> = (
 
           {/* 1. Kilit Güvenlik Kontrol Listesi */}
           <div className="space-y-2.5">
-            <h4 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] flex items-center gap-2 tracking-wider">
+            <h3 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] flex items-center gap-2 tracking-wider">
               <FileCheck className="w-4 h-4 text-[#1B2A41]" />
               <span>{isEn ? 'First 5-Minute Safety & Triage Checklist' : 'İlk 5 Dakika Kilit Güvenlik & Triyaj Kontrol Listesi'}</span>
-            </h4>
+            </h3>
             <div className="grid grid-cols-1 gap-2">
               {currentTopic.coreChecklist.map((item, idx) => (
                 <div key={idx} className="flex items-start gap-2.5 p-3.5 bg-[#F7F8F6] border border-[#D5DEE7] text-xs sm:text-sm text-[#0F1C2E] rounded-xl">
@@ -176,10 +176,10 @@ export const EmergencyPsychiatryView: React.FC<EmergencyPsychiatryViewProps> = (
 
           {/* 2. Tanı Kriterleri & Eşikler */}
           <div className="space-y-2.5">
-            <h4 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] flex items-center gap-2 tracking-wider">
+            <h3 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] flex items-center gap-2 tracking-wider">
               <Activity className="w-4 h-4 text-[#1B2A41]" />
               <span>{isEn ? 'Diagnostic Thresholds & Scoring Criteria' : 'Tanısal Eşikler & Skorlama Kriterleri'}</span>
-            </h4>
+            </h3>
             <ul className="space-y-1.5 text-xs sm:text-sm text-[#3B4E5C] bg-[#F7F8F6] p-4 border border-[#D5DEE7] list-disc list-inside rounded-xl">
               {currentTopic.diagnosticCriteria.map((crit, idx) => (
                 <li key={idx} className="leading-relaxed">{crit}</li>
@@ -189,10 +189,10 @@ export const EmergencyPsychiatryView: React.FC<EmergencyPsychiatryViewProps> = (
 
           {/* 3. Birinci Basamak Müdahale Adımları */}
           <div className="space-y-3">
-            <h4 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] flex items-center gap-2 tracking-wider">
+            <h3 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] flex items-center gap-2 tracking-wider">
               <Zap className="w-4 h-4 text-[#1B2A41]" />
               <span>{isEn ? 'First-Line Clinical Management Steps' : 'Birinci Basamak Müdahale Adımları'}</span>
-            </h4>
+            </h3>
             <div className="space-y-2.5">
               {currentTopic.firstLineManagement.map((step, idx) => (
                 <div key={idx} className="p-4 bg-white border border-[#D5DEE7] space-y-1.5 rounded-xl">
@@ -213,10 +213,10 @@ export const EmergencyPsychiatryView: React.FC<EmergencyPsychiatryViewProps> = (
 
           {/* 4. Farmakoterapi Dozlama Tablosu */}
           <div className="space-y-2.5">
-            <h4 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] flex items-center gap-2 tracking-wider">
+            <h3 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] flex items-center gap-2 tracking-wider">
               <Syringe className="w-4 h-4 text-[#1B2A41]" />
               <span>{isEn ? 'Emergency Pharmacotherapy Dosing Table' : 'Acil Farmakoterapi İlaç Doz Tablosu'}</span>
-            </h4>
+            </h3>
             <div className="overflow-x-auto border border-[#D5DEE7]/85 rounded-xl">
               <table className="min-w-full text-xs text-left divide-y divide-[#E9EEF3]">
                 <thead className="bg-[#E9EEF3] text-[#0F1C2E] font-mono text-[11px] uppercase tracking-[0.06em]">
@@ -246,10 +246,10 @@ export const EmergencyPsychiatryView: React.FC<EmergencyPsychiatryViewProps> = (
           {/* 5. Kontrendikasyonlar, Tuzaklar & İzlem Parametreleri */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
             <div className="p-4 bg-[#fdf3f2] border border-[#ebcbc8] space-y-2 rounded-xl">
-              <h5 className="text-[11px] font-mono font-semibold text-[#8c2d29] uppercase tracking-wider flex items-center gap-1.5">
+              <h4 className="text-[11px] font-mono font-semibold text-[#8c2d29] uppercase tracking-wider flex items-center gap-1.5">
                 <AlertOctagon className="w-3.5 h-3.5 text-[#8c2d29]" />
                 <span>{isEn ? 'Critical Traps & Contraindications' : 'Kritik Tuzaklar & Kontrendikasyonlar'}</span>
-              </h5>
+              </h4>
               <ul className="space-y-1.5 text-xs text-[#6b221e] list-disc list-inside">
                 {currentTopic.contraindicationsAndTraps.map((trap, idx) => (
                   <li key={idx} className="leading-relaxed">{trap}</li>
@@ -258,10 +258,10 @@ export const EmergencyPsychiatryView: React.FC<EmergencyPsychiatryViewProps> = (
             </div>
 
             <div className="p-4 bg-[#F7F8F6] border border-[#D5DEE7] space-y-2 rounded-xl">
-              <h5 className="text-[11px] font-mono font-semibold text-[#0F1C2E] uppercase tracking-wider flex items-center gap-1.5">
+              <h4 className="text-[11px] font-mono font-semibold text-[#0F1C2E] uppercase tracking-wider flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5 text-[#1B2A41]" />
                 <span>{isEn ? 'Monitoring & Vital Signs' : 'Takip & Vital Monitorizasyon'}</span>
-              </h5>
+              </h4>
               <ul className="space-y-1.5 text-xs text-[#3B4E5C] list-disc list-inside">
                 {currentTopic.monitoringParameters.map((mon, idx) => (
                   <li key={idx} className="leading-relaxed">{mon}</li>

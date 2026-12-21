@@ -711,9 +711,9 @@ export const ClinicalCalculators: React.FC<ClinicalCalculatorsProps> = ({ reques
 
             <aside className="lg:col-span-4 space-y-4">
               <div className="bg-white border border-[#D5DEE7] rounded-2xl p-5 sm:p-6 space-y-3">
-                <h4 className="font-serif font-semibold text-lg text-[#0F1C2E] border-b border-[#D5DEE7] pb-2">
+                <h3 className="font-serif font-semibold text-lg text-[#0F1C2E] border-b border-[#D5DEE7] pb-2">
                   {isEn ? 'Formula Selection & Clinical Approach' : 'Formül Seçimi & Klinik Yaklaşım'}
-                </h4>
+                </h3>
                 <ul className="space-y-2 text-xs sm:text-[13px] text-[#3B4E5C] leading-relaxed">
                   <li>
                     <strong className="font-medium text-[#0F1C2E]">Fridericia (QTcF):</strong>{' '}
@@ -734,7 +734,7 @@ export const ClinicalCalculators: React.FC<ClinicalCalculatorsProps> = ({ reques
                 </ul>
               </div>
               <div className="bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl p-5 sm:p-6 space-y-2 text-xs text-[#4E616E]">
-                <h4 className="font-serif font-semibold text-base text-[#0F1C2E]">{isEn ? 'References' : 'Kaynaklar'}</h4>
+                <h3 className="font-serif font-semibold text-base text-[#0F1C2E]">{isEn ? 'References' : 'Kaynaklar'}</h3>
                 <div>CredibleMeds® QT Drug Lists</div>
                 <div>Drew BJ, et al. Circulation. 2010;121:1047–1060.</div>
               </div>

@@ -488,6 +488,12 @@ export default function App() {
         setPrescribingCompareIds([]);
         setPrescribingCompareMode(false);
         setPrescribingQueryActive(false);
+        syncSeoMetadata(
+          { portal: 'home', lang: 'tr' },
+          undefined,
+          undefined,
+          window.location.search
+        );
       }
     };
     window.addEventListener('popstate', handlePopState);
@@ -2121,6 +2127,15 @@ export default function App() {
                     {sectionMeta[activeSection].short}
                   </span>
                 </nav>
+
+                <div className="pt-0.5 pb-1 border-b border-[#D5DEE7]/70">
+                  <h1 className="font-serif font-semibold text-2xl sm:text-[28px] leading-tight text-[#0F1C2E] tracking-tight">
+                    {sectionMeta[activeSection].title}
+                  </h1>
+                  <p className="text-xs sm:text-sm text-[#4E616E] mt-1">
+                    {sectionMeta[activeSection].subtitle}
+                  </p>
+                </div>
 
                 {/* Single-row horizontal switcher across clinical modules (wraps cleanly on desktop) */}
                 <div className="bg-white border border-[#D5DEE7] rounded-xl p-1 flex items-center gap-1 overflow-x-auto md:overflow-visible md:flex-wrap scrollbar-none">

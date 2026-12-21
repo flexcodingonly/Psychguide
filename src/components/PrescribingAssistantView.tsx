@@ -97,6 +97,9 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
   onOpenEvidenceHub
 }) => {
   const { lang, isEn } = useLanguage();
+  const IdentityHeading = embedded ? 'h2' : 'h1';
+  const SectionHeading = embedded ? 'h3' : 'h2';
+  const CardHeading = embedded ? 'h4' : 'h3';
 
   const [selectedMedId, setSelectedMedId] = useState<string>(() => {
     if (initialMedicationId && MEDICATIONS_DATA.some((m) => m.id === initialMedicationId)) {
@@ -863,9 +866,9 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
         <section className="bg-white border border-[#D5DEE7] rounded-2xl px-4 py-4 sm:px-5 sm:py-5 shadow-[0_1px_3px_rgba(21,36,56,0.04)] space-y-3">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 space-y-1">
-              <h1 className="font-sans font-bold text-3xl sm:text-[36px] text-[#152438] tracking-tight leading-[1.12] break-words">
+              <IdentityHeading className="font-sans font-bold text-3xl sm:text-[36px] text-[#152438] tracking-tight leading-[1.12] break-words">
                 {getMedName(selectedMedication)}
-              </h1>
+              </IdentityHeading>
               <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm text-[#52677F]">
                 <span>{getMedClass(selectedMedication)}</span>
                 {selectedAtcCode && (
@@ -1264,11 +1267,11 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
                     ? `Medication Comparison · ${activeOrganTitle}`
                     : `İlaç Karşılaştırma · ${activeOrganTitle}`}
                 </div>
-                <h2 className="font-sans font-bold text-lg text-[#152438]">
+                <SectionHeading className="font-sans font-bold text-lg text-[#152438]">
                   {isEn
                     ? 'Organ Profile Comparison'
                     : 'Organ Profillerini Karşılaştır'}
-                </h2>
+                </SectionHeading>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
@@ -1464,9 +1467,9 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
         {/* 5. SELECTED ORGAN'S CLINICAL INFORMATION (INDIVIDUAL WHITE CARDS ON #F2F3F5) */}
         <section className="space-y-3 pt-1">
           <div className="flex flex-wrap items-baseline justify-between gap-2 px-0.5">
-            <h2 className="font-sans font-bold text-xl sm:text-2xl text-[#152438] tracking-tight">
+            <SectionHeading className="font-sans font-bold text-xl sm:text-2xl text-[#152438] tracking-tight">
               {isEn ? `${activeOrganTitle} Profile` : `${activeOrganTitle} Profili`}
-            </h2>
+            </SectionHeading>
             {renderVerificationStatusText(activeOrganStatus, activeCandidateProfile)}
           </div>
 
@@ -1475,11 +1478,11 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6ECF2] pb-2.5">
                 <div className="flex items-center gap-2">
                   <Info className="w-4 h-4 text-[#724e10] shrink-0" />
-                  <h3 className="font-sans font-bold text-sm text-[#152438]">
+                  <CardHeading className="font-sans font-bold text-sm text-[#152438]">
                     {isEn
                       ? `US Regulatory Label Candidate (${activeCandidateProfile.formulation})`
                       : `ABD Ürün Bilgisi Adayı (${activeCandidateProfile.formulation})`}
-                  </h3>
+                  </CardHeading>
                 </div>
                 <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-[#f6ecd6] border border-[#e6d5ad] font-mono text-[10.5px] font-medium text-[#724e10]">
                   {isEn ? 'Pending physician review' : 'Hekim incelemesi bekliyor'}
@@ -1578,9 +1581,9 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
                     >
                       <div className="space-y-1.5">
                         {renderCardIcon(grp.icon)}
-                        <h3 className="font-sans font-bold text-sm sm:text-base text-[#152438]">
+                        <CardHeading className="font-sans font-bold text-sm sm:text-base text-[#152438]">
                           {grp.title}
-                        </h3>
+                        </CardHeading>
                       </div>
 
                       <dl className="space-y-2">
@@ -1904,9 +1907,9 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6ECF2] pb-2.5">
             <div className="flex items-center gap-2">
               <BookOpen className="w-4 h-4 text-[#52677F]" />
-              <h2 className="font-sans font-bold text-sm sm:text-base text-[#152438]">
+              <SectionHeading className="font-sans font-bold text-sm sm:text-base text-[#152438]">
                 {isEn ? 'Clinical References & Evidence' : 'Klinik Kaynaklar ve Kanıtlar'}
-              </h2>
+              </SectionHeading>
             </div>
             <button
               type="button"

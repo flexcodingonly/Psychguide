@@ -1,4 +1,7 @@
-# Legacy 301 Redirects
+# Legacy Sitemap Redirect
+/sitemap-trpsikiyatri.xml /sitemap.xml 301
+
+# Legacy Core & Portal 301 Redirects
 /hakkimizda /hakkinda 301
 /en/hakkimizda /en/about 301
 /hikaye /hikayemiz 301
@@ -10,12 +13,98 @@
 /bireysel/belirtiler/avolisyon-nedir /bireysel/belirtiler/avolisiyon-nedir 301
 /bireysel/disorders /bireysel/hastaliklar 301
 /en/everyone/disorders /en/everyone/conditions 301
+
+# Legal & Terms 301 Redirects
+/yasal /kullanim-kosullari 301
+/yasal-uyari /kullanim-kosullari 301
+/gizlilik /kullanim-kosullari 301
+/terms /kullanim-kosullari 301
+/legal /kullanim-kosullari 301
+/privacy /kullanim-kosullari 301
+/en/legal /en/terms 301
+/en/privacy /en/terms 301
+
+# Legacy Patient Condition Slug 301 Redirects
+/bireysel/hastalik/depression /bireysel/hastalik/depresyon 301
+/bireysel/hastalik/anxiety /bireysel/hastalik/anksiyete 301
+/bireysel/hastalik/yab /bireysel/hastalik/anksiyete 301
+/bireysel/hastalik/panic /bireysel/hastalik/panik-atak 301
+/bireysel/hastalik/panik /bireysel/hastalik/panik-atak 301
+/bireysel/hastalik/ocd /bireysel/hastalik/okb 301
+/bireysel/hastalik/adhd /bireysel/hastalik/dehb 301
+/bireysel/hastalik/ptsd /bireysel/hastalik/tssb 301
+/bireysel/hastalik/travma /bireysel/hastalik/tssb 301
+/bireysel/hastalik/social_anxiety /bireysel/hastalik/sosyal-kaygi 301
 /bireysel/hastalik/social-anxiety /bireysel/hastalik/sosyal-kaygi 301
+/bireysel/hastalik/sosyal-fobi /bireysel/hastalik/sosyal-kaygi 301
+/bireysel/hastalik/sosyal_fobi /bireysel/hastalik/sosyal-kaygi 301
+/bireysel/hastalik/sosyalfobi /bireysel/hastalik/sosyal-kaygi 301
+/bireysel/hastalik/insomnia /bireysel/hastalik/uykusuzluk 301
+/bireysel/hastalik/uyku /bireysel/hastalik/uykusuzluk 301
+/bireysel/hastalik/insomni /bireysel/hastalik/uykusuzluk 301
+/bireysel/hastalik/somatization /bireysel/hastalik/bedensellestirme 301
+/bireysel/hastalik/hipokondriazis /bireysel/hastalik/bedensellestirme 301
+/bireysel/hastalik/hastalik-kaygisi /bireysel/hastalik/bedensellestirme 301
+/bireysel/hastalik/somatic /bireysel/hastalik/bedensellestirme 301
+/bireysel/hastalik/illness_anxiety /bireysel/hastalik/bedensellestirme 301
+/bireysel/hastalik/schizophrenia /bireysel/hastalik/sizofreni 301
+/bireysel/hastalik/psikoz /bireysel/hastalik/sizofreni 301
+/bireysel/hastalik/eating_disorders /bireysel/hastalik/yeme-bozuklugu 301
 /bireysel/hastalik/eating-disorders /bireysel/hastalik/yeme-bozuklugu 301
+/bireysel/hastalik/yeme_bozukluklari /bireysel/hastalik/yeme-bozuklugu 301
+/bireysel/hastalik/anoreksiya /bireysel/hastalik/yeme-bozuklugu 301
+/bireysel/hastalik/bulimiya /bireysel/hastalik/yeme-bozuklugu 301
+/bireysel/hastalik/burnout /bireysel/hastalik/tukenmislik 301
+/bireysel/hastalik/tukenmislik-sendromu /bireysel/hastalik/tukenmislik 301
+/bireysel/hastalik/addiction /bireysel/hastalik/bagimlilik 301
+/bireysel/hastalik/alkol-bagimliligi /bireysel/hastalik/bagimlilik 301
+/bireysel/hastalik/grief /bireysel/hastalik/yas 301
+/bireysel/hastalik/komplike-yas /bireysel/hastalik/yas 301
+/bireysel/hastalik/uzamis-yas /bireysel/hastalik/yas 301
+/bireysel/hastalik/prolonged_grief /bireysel/hastalik/yas 301
+/bireysel/hastalik/sinir-kisilik /bireysel/hastalik/borderline 301
+/bireysel/hastalik/specific_phobia /bireysel/hastalik/ozgul-fobi 301
+/bireysel/hastalik/childhood_adhd /bireysel/hastalik/cocuk-dehb 301
+/bireysel/hastalik/tourette_tic /bireysel/hastalik/tourette-tik 301
+/bireysel/hastalik/binge_eating /bireysel/hastalik/tikinircasina-yeme 301
+/bireysel/hastalik/postpartum_psychosis /bireysel/hastalik/postpartum-psikoz 301
+/en/everyone/condition/social_anxiety /en/everyone/condition/social-anxiety 301
+/en/everyone/condition/eating_disorders /en/everyone/condition/eating-disorders 301
+/en/everyone/condition/specific_phobia /en/everyone/condition/specific-phobia 301
+/en/everyone/condition/childhood_adhd /en/everyone/condition/childhood-adhd 301
+/en/everyone/condition/tourette_tic /en/everyone/condition/tourette-tic 301
+/en/everyone/condition/binge_eating /en/everyone/condition/binge-eating 301
+/en/everyone/condition/postpartum_psychosis /en/everyone/condition/postpartum-psychosis 301
+
+# Legacy Clinical Section Path 301 Redirects
+/en/clinical/tables /en/clinical/calculators 301
 /en/clinical/tables/* /en/clinical/calculators/:splat 301
+/en/clinical/treatments /en/clinical/medications 301
 /en/clinical/treatments/* /en/clinical/medications/:splat 301
+/en/clinical/special_areas /en/clinical/special-areas 301
 /en/clinical/special_areas/* /en/clinical/special-areas/:splat 301
 /en/clinical/references /en/clinical/guidelines 301
+/klinik/special_areas /klinik/ozel-alanlar 301
+/klinik/special_areas/* /klinik/ozel-alanlar/:splat 301
+/klinik/references /klinik/kilavuzlar 301
+
+# Top-level Clinical Shortcut 301 Redirects
+/tablolar /klinik/tablolar 301
+/tablolar/* /klinik/tablolar/:splat 301
+/degerlendirme /klinik/degerlendirme 301
+/degerlendirme/* /klinik/degerlendirme/:splat 301
+/olcekler /klinik/olcekler 301
+/olcekler/* /klinik/olcekler/:splat 301
+/tanilar /klinik/tanilar 301
+/tanilar/* /klinik/tanilar/:splat 301
+/tedaviler /klinik/tedaviler 301
+/tedaviler/* /klinik/tedaviler/:splat 301
+/acil /klinik/acil 301
+/acil/* /klinik/acil/:splat 301
+/ozel-alanlar /klinik/ozel-alanlar 301
+/ozel-alanlar/* /klinik/ozel-alanlar/:splat 301
+/kilavuzlar /klinik/kilavuzlar 301
+/kilavuzlar/* /klinik/kilavuzlar/:splat 301
 
 # Legacy Psychopedia, Phenomena & Adverse Effects 301 redirects
 /psikopedi /psychopedia 301

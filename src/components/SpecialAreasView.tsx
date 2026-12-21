@@ -158,9 +158,9 @@ export const SpecialAreasView: React.FC<SpecialAreasViewProps> = ({
 
         {/* Core Principles */}
         <div className="space-y-2.5">
-          <h4 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] tracking-wider">
+          <h3 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] tracking-wider">
             {isEn ? 'Core Clinical Principles & Approach' : 'Temel Klinik İlkeler & Yaklaşım'}
-          </h4>
+          </h3>
           <div className="grid grid-cols-1 gap-2">
             {currentArea.corePrinciples.map((cp, idx) => (
               <div key={idx} className="flex items-start gap-2.5 p-3.5 bg-[#F7F8F6] border border-[#D5DEE7] text-xs sm:text-sm text-[#0F1C2E] rounded-xl">
@@ -173,14 +173,14 @@ export const SpecialAreasView: React.FC<SpecialAreasViewProps> = ({
 
         {/* Clinical Matrix / Specific Sub-Entities */}
         <div className="space-y-3">
-          <h4 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] tracking-wider">
+          <h3 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] tracking-wider">
             {isEn ? 'Clinical Condition Matrix & Evidence-Based Recommendations' : 'Klinik Durum Matrisi & Kanıta Dayalı Öneriler'}
-          </h4>
+          </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
             {currentArea.clinicalMatrix.map((item, idx) => (
               <div key={idx} className="p-4 bg-[#F7F8F6] border border-[#D5DEE7] space-y-3 flex flex-col justify-between rounded-xl">
                 <div>
-                  <h5 className="font-semibold text-sm text-[#0F1C2E] font-serif">{item.label}</h5>
+                  <h4 className="font-semibold text-sm text-[#0F1C2E] font-serif">{item.label}</h4>
                   <p className="text-xs text-[#3B4E5C] mt-1.5 leading-relaxed">{item.description}</p>
                 </div>
                 <div className="p-3 bg-[#E9EEF3] border border-[#D5DEE7] text-xs text-[#0F1C2E] rounded-lg">
@@ -196,9 +196,9 @@ export const SpecialAreasView: React.FC<SpecialAreasViewProps> = ({
 
         {/* High Yield Pearls */}
         <div className="p-4 sm:p-5 bg-[#F7F8F6] border border-[#D5DEE7] space-y-2.5 rounded-xl">
-          <h4 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] tracking-wider">
+          <h3 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] tracking-wider">
             {isEn ? 'High-Yield Clinical Pearls & Consultation Notes' : 'Klinik Pratikte Yüksek Değerli İpuçları & Konsültasyon Notları'}
-          </h4>
+          </h3>
           <ul className="space-y-1.5 text-xs sm:text-sm text-[#3B4E5C] list-disc list-inside">
             {currentArea.highYieldPearls.map((pearl, idx) => (
               <li key={idx} className="leading-relaxed">{pearl}</li>

@@ -299,9 +299,9 @@ export const OfficialGuidelinesMatrix: React.FC<OfficialGuidelinesMatrixProps> =
                           {[item.subCategory, item.specialty].filter(Boolean).join(' · ')}
                         </div>
                       )}
-                      <h3 className="text-base font-serif font-semibold text-[#0F1C2E] leading-snug">
+                      <h2 className="text-base font-serif font-semibold text-[#0F1C2E] leading-snug">
                         {item.guidelineName}
-                      </h3>
+                      </h2>
                     </div>
 
                     {/* First-Line Therapy Highlight */}

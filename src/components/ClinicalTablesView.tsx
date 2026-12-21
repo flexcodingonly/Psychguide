@@ -379,11 +379,11 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({
         {activeTool === 'qtc' && (
           <div className="bg-white border border-[#D5DEE7] rounded-2xl p-6 sm:p-7 space-y-5">
             <div className="border-b border-[#D5DEE7] pb-4">
-              <h3 className="font-serif font-semibold text-xl text-[#0F1C2E]">
+              <h2 className="font-serif font-semibold text-xl text-[#0F1C2E]">
                 {isEn
                   ? 'Psychotropic QTc Prolongation & Torsades de Pointes (TdP) Risk Table'
                   : 'Psikotrop İlaçlarda QTc Uzaması ve Torsades de Pointes (TdP) Risk Tablosu'}
-              </h3>
+              </h2>
               <p className="text-sm text-[#4E616E] mt-1">
                 {isEn
                   ? 'Psychotropic cardiac risk stratification aligned with CredibleMeds and international cardiotoxicity consensus data.'
@@ -431,11 +431,11 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({
         {activeTool === 'cyp' && (
           <div className="bg-white border border-[#D5DEE7] rounded-2xl p-6 sm:p-7 space-y-5">
             <div className="border-b border-[#D5DEE7] pb-4">
-              <h3 className="font-serif font-semibold text-xl text-[#0F1C2E]">
+              <h2 className="font-serif font-semibold text-xl text-[#0F1C2E]">
                 {isEn
                   ? 'Cytochrome P450 (CYP450) Drug Interaction Matrix'
                   : 'Sitokrom P450 (CYP450) İlaç Etkileşim Matrisi'}
-              </h3>
+              </h2>
               <p className="text-sm text-[#4E616E] mt-1">
                 {isEn
                   ? 'Reference map of strong inhibitors, inducers, and major substrates across CYP1A2, CYP2D6, CYP3A4, and CYP2C19.'
@@ -486,11 +486,11 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({
         {activeTool === 'renal_hepatic' && (
           <div className="bg-white border border-[#D5DEE7] rounded-2xl p-6 sm:p-7 space-y-5">
             <div className="border-b border-[#D5DEE7] pb-4">
-              <h3 className="font-serif font-semibold text-xl text-[#0F1C2E]">
+              <h2 className="font-serif font-semibold text-xl text-[#0F1C2E]">
                 {isEn
                   ? 'Psychotropic Dosing Adjustments in Renal & Hepatic Impairment'
                   : 'Böbrek ve Karaciğer Yetmezliğinde Psikotrop Doz Ayarlamaları'}
-              </h3>
+              </h2>
               <p className="text-sm text-[#4E616E] mt-1">
                 {isEn
                   ? 'GFR / CrCl-based dose reductions, hemodialysis dialyzability, and Child-Pugh hepatic rules.'
@@ -530,11 +530,11 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({
         {activeTool === 'benzo' && (
           <div className="bg-white border border-[#D5DEE7] rounded-2xl p-6 sm:p-7 space-y-5">
             <div className="border-b border-[#D5DEE7] pb-4">
-              <h3 className="font-serif font-semibold text-xl text-[#0F1C2E]">
+              <h2 className="font-serif font-semibold text-xl text-[#0F1C2E]">
                 {isEn
                   ? 'Benzodiazepine Equivalents & Ashton Tapering Reference'
                   : 'Benzodiazepin Eşdeğerlikleri ve Ashton Protokolü'}
-              </h3>
+              </h2>
               <p className="text-sm text-[#4E616E] mt-1">
                 {isEn
                   ? 'Approximate diazepam 10 mg oral equivalents, elimination half-lives, and gradual tapering principles.'
@@ -573,9 +573,9 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({
         {activeTool === 'monitoring' && (
           <div className="bg-white border border-[#D5DEE7] rounded-2xl p-6 sm:p-7 space-y-5">
             <div className="border-b border-[#D5DEE7] pb-4">
-              <h3 className="font-serif font-semibold text-xl text-[#0F1C2E]">
+              <h2 className="font-serif font-semibold text-xl text-[#0F1C2E]">
                 {metabolicProtocol.title}
-              </h3>
+              </h2>
               <p className="text-sm text-[#4E616E] mt-1">
                 {metabolicProtocol.description}
               </p>
