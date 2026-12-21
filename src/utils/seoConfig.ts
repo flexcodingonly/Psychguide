@@ -22,6 +22,7 @@ import {
   getEnglishDisorderSeo,
   getEnglishMedicationSeo
 } from '../i18n/enContentMap';
+import { SELECTIVE_META_DESC_OVERRIDES } from './selectiveMetaOverrides';
 import {
   findAnyAZEntryBySlug,
   getLocalizedSymptom
@@ -851,8 +852,12 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     dateModified?: string
   ): SeoMetadata => {
     const title = normalizeBrandSuffix(titleRaw);
+    const selectiveOverride = SELECTIVE_META_DESC_OVERRIDES[currentPath];
+    const effectiveDescription = selectiveOverride ?? description;
     const cleanDescription =
-      route.portal === 'home' ? description : formatCleanMetaDescription(description, 225);
+      route.portal === 'home'
+        ? effectiveDescription
+        : formatCleanMetaDescription(effectiveDescription, selectiveOverride ? 235 : 225);
     const breadcrumbs = buildBreadcrumbs(route, crumbLabel, canonicalUrl);
     const effectiveNoIndex = overrideNoIndex ?? noIndex;
     const verifiedDateModified = effectiveNoIndex
@@ -875,7 +880,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
         : buildRouteJsonLd(
             route,
             title,
-            description,
+            effectiveDescription,
             canonicalUrl,
             breadcrumbs,
             extraNodes,
@@ -2967,7 +2972,9 @@ function getEnglishSeoMetadata(
           cleanBrands,
           localized.halfLife,
           localized.indications?.[0],
-          localized.metabolismEnzymes?.[0]
+          localized.metabolismEnzymes?.[0],
+          localized.metabolismEnzymes,
+          localized.monitoringLabs?.[0]
         );
         const enName = ENGLISH_GENERIC_MED_NAMES[med.id] || med.genericName;
         const enClass = ENGLISH_DRUG_CLASS[med.drugClass] || med.drugClass;

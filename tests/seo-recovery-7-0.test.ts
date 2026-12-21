@@ -17,6 +17,7 @@ import { AcademicReferencesView } from '../src/components/AcademicReferencesView
 import { PrescribingAssistantView } from '../src/components/PrescribingAssistantView';
 import { createApp } from '../server';
 import { auditMetaDescriptionQuality } from '../src/utils/seoDescHelper';
+import { SELECTIVE_META_DESC_OVERRIDES } from '../src/utils/selectiveMetaOverrides';
 
 const ROOT = process.cwd();
 
@@ -281,7 +282,7 @@ test('SEO Recovery 7.0: generated route baseline maintains zero-loss identity, h
 
   const lastmodManifest = JSON.parse(
     fs.readFileSync(path.resolve(ROOT, 'src/data/seoLastmodManifest.json'), 'utf-8')
-  ) as Record<string, { hash?: string; lastmod?: string }>;
+  ) as Record<string, { hash?: string; clinicalHash?: string; lastmod?: string }>;
 
   assert.equal(current.counts.indexableTotal, baseline.counts.indexableTotal);
   assert.equal(current.counts.noIndexTotal, 0);
@@ -295,8 +296,19 @@ test('SEO Recovery 7.0: generated route baseline maintains zero-loss identity, h
       baseInfo.lastmod ?? null,
       `Unexpected lastmod drift on ${routePath}`
     );
+    const isIntentionalRepair71MetaUpdate =
+      routePath.startsWith('/en/clinical/medications/') ||
+      Object.prototype.hasOwnProperty.call(SELECTIVE_META_DESC_OVERRIDES, routePath);
+
     if (routePath === '/noropsikiyatri/antikolinerjik-bilissel-yuk-ve-deliryum') {
       assert.ok(curRoute.description.length >= 200, `Expected full unclipped description >= 200 chars, got ${curRoute.description.length}`);
+    } else if (isIntentionalRepair71MetaUpdate) {
+      assert.ok(lastmodManifest[routePath]?.clinicalHash, `Missing clinicalHash on Repair 7.1 route ${routePath}`);
+      assert.doesNotMatch(
+        curRoute.description,
+        /\bCYP450 interactions and monitoring\b/i,
+        `Generic CYP450 fallback remained on ${routePath}`
+      );
     } else {
       assert.equal(lastmodManifest[routePath]?.hash, baseInfo.hash, `Unexpected hash drift on ${routePath}`);
       assert.equal(curRoute.description.length, baseInfo.descLen, `Unexpected description length drift on ${routePath}`);

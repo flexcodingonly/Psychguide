@@ -1,0 +1,30 @@
+{
+  "sourceCommit": "9c33f5bb8c25774ea7bbd568b8e9a79c041e958f",
+  "scope": "Curated high-priority examples from 1,044 shorter meta descriptions. These are REVIEW candidates, not automatic restoration instructions. The analyzer generates complete inventory from repository historical baseline.",
+  "priorityRoutes": [
+    {"path":"/bireysel/belirtiler/normal-yaslanma-vs-mci-vs-demans","reason":"MCI-versus-dementia functional distinction missing from short meta; old clinical detail survives in page lead"},
+    {"path":"/bireysel/belirtiler/gebelikte-psikotrop-karar-dengesi","reason":"Pregnancy risk-benefit and shared decision detail needs review"},
+    {"path":"/en/everyone/symptoms/valproate-reproductive-safety-restrictions","reason":"Regulatory reproductive safety qualifier removed from meta; present in page lead"},
+    {"path":"/bireysel/belirtiler/atipik-depresyon-ozellikleri","reason":"Specifier examples removed from meta; verify they remain in body"},
+    {"path":"/bireysel/belirtiler/karma-ozellikli-duygudurum-donemi","reason":"Specific opposite-pole features and nonspecific agitation distinction removed from meta; present in lead"},
+    {"path":"/bireysel/belirtiler/duygu-durum-uyumlu-vs-uyumsuz-psikoz","reason":"Mood-incongruent examples removed from meta"},
+    {"path":"/bireysel/belirtiler/farkindalik-mindfulness-ve-klinik-sinirlari","reason":"Clinical cautions omitted from meta; check body and supporting sources"},
+    {"path":"/bireysel/belirtiler/kardiyak-noroleptik-malign-vs-serotonin","reason":"Emergency differential features require precision"},
+    {"path":"/bireysel/belirtiler/klozapin-anc-konstipasyon-rems-guncel","reason":"High-risk medication monitoring; verify no misleading omission"},
+    {"path":"/bireysel/belirtiler/kardiyak-intihar-ve-koruyucu-faktorler","reason":"Safety-sensitive text; preserve nuance"},
+    {"path":"/bireysel/belirtiler/guvenlik-plani-klinik","reason":"Safety planning; clinically important details and risks"},
+    {"path":"/bireysel/belirtiler/kardiyak-ikincil-kazanc-ve-yapay-temaruz","reason":"FND versus factitious disorder versus malingering distinction omitted from meta"},
+    {"path":"/bireysel/belirtiler/kardiyak-psikiyatrik-genetik-kalitim","reason":"Polygenic risk and environmental factors omitted from meta"},
+    {"path":"/bireysel/belirtiler/kardiyak-polyvagal-gercek-sinirbilim","reason":"Distinguish established autonomic physiology from contested claims"},
+    {"path":"/bireysel/belirtiler/kardiyak-ekstrapiramidal-tardif-ayrim","reason":"Adverse-effect differential requires precision"},
+    {"path":"/en/everyone/symptoms/alzheimers-vs-vascular-vs-dlb-vs-ftd","reason":"Dementia differential examples removed from meta"},
+    {"path":"/en/everyone/symptoms/clinical-response-vs-remission-vs-recovery","reason":"Response, remission and recovery distinction must be clear"},
+    {"path":"/bireysel/belirtiler/korku-sartlanmasi-ve-sonme-ogrenmesi","reason":"Exposure learning conceptual distinction"},
+    {"path":"/bireysel/belirtiler/valproat-reproduktif-guvenlik","reason":"Regulatory and reproductive safety significance"},
+    {"path":"/bireysel/belirtiler/kimyasal-dengesizlik-miti-vs-bilim","reason":"Scientific claim precision and interpretive caution"},
+    {"path":"/merak/limerence","reason":"Meta short but full explanation survives in page lead; do NOT restore long meta automatically"},
+    {"path":"/merak/orthosomnia","reason":"Meta short but full explanation survives in page lead; likely metadata-only shortening"},
+    {"path":"/klinik/tedaviler/naloxone","reason":"Half-life and recurrent respiratory depression safety detail omitted from meta but in page content"},
+    {"path":"/en/clinical/medications/lithium","reason":"Generic CYP450 wording factually misleading; medication repair stream"}
+  ]
+}

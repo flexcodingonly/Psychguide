@@ -7,7 +7,7 @@ const NON_TERMINAL_ABBR_RE =
   /(?:^|[\s(])(?:Dr|Prof|Uzm|Doç|Mr|Mrs|Ms|St|vs|etc|ör|vb|bkz|approx|ca|fig|no|vol|ed|pp|e\.g|i\.e|et\s+al|\d+)\.$/i;
 
 const DANGLING_TR_RE =
-  /(?:^|[\s(\["'“‘.,;:-])(ve|veya|ile|için|ancak|fakat|ama|ya|da|de|olarak|ilgili|karşı|yönelik|üzere|kapsamında|nedeniyle|sonucu|hakkında|içeren|karakterize|geliştirilmiş|olan|oranında|bulunan|sağlayan|destekleyen|görülen|ilişkili|arasında|üzerinde|altında|sonrasında|öncesinde|alanında|konusunda|bölümü|bir|iki|bu|şu|o|her|hem|ne|gibi|kadar|daha|en|çok|az|üzere|göre|ragmen|rağmen)\.?$/iu;
+  /(?:^|[\s(\["'“‘.,;:-])(ve|veya|ile|için|ancak|fakat|ama|ya|da|de|olarak|ilgili|karşı|yönelik|üzere|kapsamında|nedeniyle|sonucu|hakkında|içeren|karakterize|geliştirilmiş|olan|oranında|bulunan|sağlayan|destekleyen|görülen|ilişkili|arasında|üzerinde|altında|sonrasında|öncesinde|alanında|konusunda|bölümü|bir|iki|bu|şu|o|her|hem|ne|gibi|kadar|daha|en|çok|az|üzere|göre|ragmen|rağmen|değil|yerine|aksine|olduğu|bozulduğu|hazırladığı|fırladığında|olmaksızın|kişi)\.?$/iu;
 
 const DANGLING_EN_RE =
   /(?:^|[\s(\["'“‘.,;:-])(and|or|but|with|for|of|in|on|at|to|from|by|as|into|via|including|without|within|through|between|regarding|across|around|the|a|an|that|which|whose|his|her|their|its|our|your|this|these|those|such|both|either|neither|evidence-based|non-psychiatric)\.?$/i;
@@ -74,7 +74,7 @@ function stripTrailingDanglingWords(input: string): string {
     const isEnValidOn = VALID_EN_ON_PHRASAL_RE.test(withDot);
     if (DANGLING_TR_RE.test(withDot)) {
       const next = out.replace(
-        /(?:^|[\s(\["'“‘.,;:-])(ve|veya|ile|için|ancak|fakat|ama|ya|da|de|olarak|ilgili|karşı|yönelik|üzere|kapsamında|nedeniyle|sonucu|hakkında|içeren|karakterize|geliştirilmiş|olan|oranında|bulunan|sağlayan|destekleyen|görülen|ilişkili|arasında|üzerinde|altında|sonrasında|öncesinde|alanında|konusunda|bölümü|bir|iki|bu|şu|o|her|hem|ne|gibi|kadar|daha|en|çok|az|üzere|göre|ragmen|rağmen)$/iu,
+        /(?:^|[\s(\["'“‘.,;:-])(ve|veya|ile|için|ancak|fakat|ama|ya|da|de|olarak|ilgili|karşı|yönelik|üzere|kapsamında|nedeniyle|sonucu|hakkında|içeren|karakterize|geliştirilmiş|olan|oranında|bulunan|sağlayan|destekleyen|görülen|ilişkili|arasında|üzerinde|altında|sonrasında|öncesinde|alanında|konusunda|bölümü|bir|iki|bu|şu|o|her|hem|ne|gibi|kadar|daha|en|çok|az|üzere|göre|ragmen|rağmen|değil|yerine|aksine|olduğu|bozulduğu|hazırladığı|fırladığında|olmaksızın|kişi)$/iu,
         ''
       );
       const cleaned = next.replace(/[,:;.\-–—(\s]+$/g, '').trim();
@@ -97,6 +97,10 @@ function stripTrailingDanglingWords(input: string): string {
   return out;
 }
 
+function hasOddAsciiQuotes(input: string): boolean {
+  return ((input.match(/"/g) || []).length % 2) === 1;
+}
+
 function collectSentenceEnds(clean: string, maxScan: number): number[] {
   const ends: number[] = [];
   let depth = 0;
@@ -113,12 +117,14 @@ function collectSentenceEnds(clean: string, maxScan: number): number[] {
     }
     if (depth === 0 && (ch === '.' || ch === '!' || ch === '?')) {
       const nextCh = clean[i + 1];
+      const isQuoteClose = nextCh === '"' || nextCh === '”';
       const isBoundary =
-        i === clean.length - 1 || nextCh === ' ' || nextCh === ')' || nextCh === '"' || nextCh === '”';
+        i === clean.length - 1 || nextCh === ' ' || nextCh === ')' || isQuoteClose;
       if (!isBoundary) continue;
       const prefix = clean.slice(0, i + 1);
       if (NON_TERMINAL_ABBR_RE.test(prefix)) continue;
-      ends.push(i + 1);
+      const endPos = isQuoteClose && i + 2 <= maxScan ? i + 2 : i + 1;
+      ends.push(endPos);
     }
   }
   return ends;
@@ -126,8 +132,8 @@ function collectSentenceEnds(clean: string, maxScan: number): number[] {
 
 function tryFormatCore(clean: string, targetCeiling: number, hadEllipsis: boolean): string {
   if (clean.length <= targetCeiling && !hadEllipsis) {
-    if (!hasAnyParenImbalance(clean)) {
-      const terminated = /[.!?]$/.test(clean) ? clean : `${clean.replace(/[,:;.\-–—\s]+$/g, '')}.`;
+    if (!hasAnyParenImbalance(clean) && !hasOddAsciiQuotes(clean)) {
+      const terminated = /[.!?]$|[.!?]["”]$/.test(clean) ? clean : `${clean.replace(/[,:;.\-–—\s]+$/g, '')}.`;
       if (
         terminated.length <= targetCeiling &&
         !DANGLING_TR_RE.test(terminated) &&
@@ -140,10 +146,10 @@ function tryFormatCore(clean: string, targetCeiling: number, hadEllipsis: boolea
 
   // 1. Prefer longest complete sentence(s) ending outside parentheses in [60, targetCeiling]
   const sentenceEnds = collectSentenceEnds(clean, targetCeiling);
-  const preferredEnds = sentenceEnds.filter((pos) => pos >= 60);
+  const preferredEnds = sentenceEnds.filter((pos) => pos >= 60 && !hasOddAsciiQuotes(clean.slice(0, pos)));
   if (preferredEnds.length > 0) {
     const candidate = clean.slice(0, preferredEnds[preferredEnds.length - 1]).trim();
-    if (!hasAnyParenImbalance(candidate)) {
+    if (!hasAnyParenImbalance(candidate) && !hasOddAsciiQuotes(candidate)) {
       return candidate;
     }
   }
@@ -257,7 +263,7 @@ export function formatCleanMetaDescription(text: string, maxLength = 225): strin
 }
 
 const GENERIC_BOILERPLATE_META_RE =
-  /(?::\s*clinical definition,\s*differential features(?:,\s*medical rule-outs)?\s+and\s+(?:psychiatric\s+)?evaluation\.|:\s*psikiyatri terminolojisi,\s*klinik anlamı ve ayırıcı değerlendirme\.|:\s*klinik nöropsikiyatri değerlendirmesi,\s*ayırıcı tanı ve tanısal yaklaşım\.)$/i;
+  /(?::\s*clinical definition,\s*differential features(?:,\s*medical rule-outs)?\s+and\s+(?:psychiatric\s+)?evaluation\.|:\s*psychiatric terminology,\s*clinical meaning and differential context\.|:\s*psikiyatri terminolojisi,\s*klinik anlamı ve ayırıcı değerlendirme\.|:\s*klinik belirtiler,\s*ayırıcı değerlendirme ve psikiyatrik yaklaşım\.|:\s*klinik nöropsikiyatri değerlendirmesi,\s*ayırıcı tanı ve tanısal yaklaşım\.)$/i;
 
 export function auditMetaDescriptionQuality(
   desc: string,
@@ -267,9 +273,10 @@ export function auditMetaDescriptionQuality(
   const issues: string[] = [];
   if (trimmed.length < 60) issues.push(`TOO_SHORT:${trimmed.length}`);
   if (trimmed.length > 245) issues.push(`TOO_LONG:${trimmed.length}`);
-  if (!/[.!?]$/.test(trimmed)) issues.push('NO_TERMINAL_PUNCTUATION');
+  if (!/(?:[.!?]|[.!?]["”])$/.test(trimmed)) issues.push('NO_TERMINAL_PUNCTUATION');
   if (/(?:…|\.\.\.)\s*$/.test(trimmed)) issues.push('TRAILING_ELLIPSIS');
   if (hasAnyParenImbalance(trimmed)) issues.push('UNBALANCED_PARENS');
+  if (hasOddAsciiQuotes(trimmed)) issues.push('UNBALANCED_QUOTES');
   if (GENERIC_BOILERPLATE_META_RE.test(trimmed)) issues.push('GENERIC_BOILERPLATE');
   if (lang === 'en') {
     if (!VALID_EN_ON_PHRASAL_RE.test(trimmed) && DANGLING_EN_RE.test(trimmed)) {

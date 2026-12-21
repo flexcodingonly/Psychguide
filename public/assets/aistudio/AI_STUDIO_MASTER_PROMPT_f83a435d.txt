@@ -1,0 +1,108 @@
+# TRPSYCHIATRI — TARGETED SEO DATA REPAIR 7.1 (NO-LOSS, NO-REBUILD)
+
+REPOSITORY: flexcodingonly/Psychguide
+AUDITED GITHUB BASE COMMIT: 9c33f5bb8c25774ea7bbd568b8e9a79c041e958f (2026-12-21)
+PRIMARY CANONICAL: https://trpsikiyatri.com
+SECOND ACTIVE DOMAIN: https://psikiyatri.io
+
+TASK: Implement ONLY three source-verified, narrowly scoped SEO-data quality repairs described below. Do NOT repeat broad SEO Recovery 7.0, domain migration, technical SEO rebuild, site redesign, route remapping, or large content generation. Preserve the entire existing clinical and bilingual platform. The attached review kit includes:
+- SEO_TARGETS_148.json — the exact 148 source-audited English drug IDs with generic CYP450 descriptions.
+- PRIORITY_META_ROUTES.json — manually selected clinically sensitive old-versus-new meta cases.
+- seo_zero_loss_review.mjs — executable, read-only audit generator with exact 51,357 historical-record comparison, 2,722-route meta diff, and a non-destructive baseline gate.
+- SEO_REPAIR_SPEC.md — technical and clinical acceptance rules.
+
+DO NOT IGNORE THE ATTACHED FILES. Place the three JSON/JS audit files together temporarily in the workspace (e.g., tools/seo-targeted-review/) and run:
+  node tools/seo-targeted-review/seo_zero_loss_review.mjs .
+
+The script writes reports to `.seo-targeted-review/`. Read its reports BEFORE making changes. If the workspace differs from the audited commit, audit actual values and report the drift; never blindly patch stale line numbers. If the attachments cannot be read, report the blocker and DO NOT guess 148 or 527 inputs.
+
+## HARD PRESERVATION RULES
+
+NEVER remove or shorten user-facing clinical content, citations, source datasets, tables, dose/safety warnings, medication entries, diagnoses, patient guides, A–Z entries, Psychopedia, Phenomena, search functions, tools, route slugs, internal links, or both language versions.
+NEVER globally rewrite titles, descriptions, SEO data or keyword lists.
+NEVER modify the canonical domain strategy, .io/.com accessibility, robots/noindex policies, sitemap inventory, redirect rules, hreflang mappings or homepage.
+NEVER apply a global 150/160-character truncation cap to descriptions. Good descriptive metadata may exceed these lengths.
+NEVER restore dangerous, context-free or clinically false legacy keyword phrases merely to achieve a zero-loss score.
+NEVER add hidden keyword dumps, duplicate SEO pages, unverified clinical claims, nonexistent references or fabricated reviewedBy.
+Preserve 2,722 indexable routes (1,361 TR, 1,361 EN), zero unexpected noindex, 3,622 entity IDs, 48,141 mapped queries and existing 45,180 intent mappings, unless a clinically justified exception is individually documented and explicitly approved. If a fix affects these invariants unexpectedly, revert that fix only.
+Do not change branding, existing design, web components, or functionality.
+
+## FIX 1 — 148 ENGLISH MEDICATION META DESCRIPTIONS
+
+Confirmed source defect: `src/i18n/enContentMap.ts` in `getEnglishMedicationSeo()` generates a first-priority candidate containing `${name}: ${enClass} dosing, half-life (...), CYP450 interactions and monitoring.` It chooses this whenever a short half-life exists, even for medications for which the source pharmacokinetics indicate renal clearance, non-CYP metabolism, or glucuronidation. The `isNonCyp` variable is currently applied to the TITLE, not that description candidate.
+
+At the audited commit, exactly 148 of 159 English medication pages display this generic phrase. `SEO_TARGETS_148.json` provides all IDs. All 159 must be checked for accuracy, with only real defects changed.
+
+Implement a deterministic, source-grounded English metadata builder at the narrowest existing location, preferably by updating `getEnglishMedicationSeo()` and passing richer existing LOCALIZED medication fields from `src/utils/seoConfig.ts` only when necessary. Read `MEDICATIONS_DATA`, `getLocalizedMedication(med, 'en')`, `metabolismEnzymes`, `halfLife`, `indications`, and existing monitoring fields. Use only validated source statements. Never translate an uncertain drug-specific clinical claim with guesswork.
+
+Classification:
+(A) CYP-mediated metabolism: name the correctly documented enzyme(s) (e.g., CYP1A2/2D6/3A4) when source data establishes them. Avoid blanket CYP claims.
+(B) UGT/glucuronidation predominant: say glucuronidation or UGT if established. Avoid presenting it as CYP oxidation.
+(C) Predominantly renal/unmetabolized: focus on renal elimination and appropriate monitoring where supported; do NOT imply clinically meaningful CYP metabolism.
+(D) Antidotes/emergency treatments or complex biologics: prioritize accurate distinctive mechanism, administration/indication and safety significance rather than a false common pharmacokinetic template.
+(E) Conflicting, incompletely translated or ambiguous input: do not hallucinate. Use a truthful neutral English description about documented indication, dosing and safety, and flag the medication for physician review.
+
+Priority high-risk IDs: lithium, pregabalin, gabapentin, lamotrigine, lorazepam, oxazepam, valproate, amisulpride, sulpiride, paliperidone_lai_1m, naloxone, olanzapine.
+Eliminate mixed Turkish in English metadata, notably `Minimal hepatik metabolizma clearance` on the English paliperidone page, and prevent similar phrases. Avoid truncating a sentence mid-word.
+Keep each English description accurate, route-specific, natural, non-duplicated and well-formed, preferably approximately 110–220 characters when feasible without omitting essential meaning. Length is a readability choice, NOT a ranking rule.
+Do not modify actual dosing/medical data to make a generated description pass. Modify the generator, not the scientific facts.
+
+## FIX 2 — 527 HISTORICAL KEYWORD EXCEPTIONS
+
+The historical file contains 51,357 tuples. The relevant current/historical comparison produces 44,180 records labeled `active_in_registry` or `restored_to_active`:
+- 43,653 exact normalized same-entity matches,
+- 254 missing from their original entity but present on another active entity,
+- 273 absent from active entity keyword fields.
+Thus 527 mismatches exist, and all are currently exempt in the existing test because they belong to `med-en-*` or `az-en-*` groups. The current CHK-21 checks `missing_in_current` status labels, not every actual active-value match. Do NOT call this zero genuine keyword loss based only on the old label.
+
+Use `.seo-targeted-review/02_historical_keyword_527_exceptions.json` to classify EACH exception with a clear, reasoned disposition:
+- valid, relevant and safe term missing from correct entity -> selectively restore or map as a clinically appropriate field, avoiding collisions;
+- valid term correctly moved to another entity -> preserve there and record an explicit equivalence/mapping;
+- generic boilerplate, irrelevant or clinically misleading former synonym -> retain in private history but DO NOT reintroduce to active keywords;
+- mixed-language contamination -> replace only with medically accurate English and maintain TR language counterpart;
+- stale historical status label or ambiguous term -> record explicit review status and source evidence in a new sidecar audit; do not erase history.
+
+Do not blindly modify all 527. Do not delete archival source records. Do not change 48,141 mapped queries just to make counts bigger. Tighten test coverage: require verified matches or clinically justified explicit recorded dispositions, not blanket `med-en-*` / `az-en-*` exemptions and not only a self-reported `currentStatus`. Never weaken tests or set success flags by fiat.
+
+## FIX 3 — SELECTIVE LOST-MEANING META REVIEW
+
+Source comparison across the SAME 2,722 routes before Engine 5 and now found:
+- 1,112 identical descriptions;
+- 1,044 currently shorter;
+- 566 longer;
+- 943 shorter by >=30 chars, 547 by >=70 chars.
+These shorter meta strings are not automatically content loss; for example, important extended A–Z, valproate, naloxone, MCI/dementia and limerence information survives in current `lead`, `sections` or data. The current route body is generally more important than a verbose SERP snippet.
+
+Read `.seo-targeted-review/03_meta_1044_shorter.csv` and `04_meta_prioritized_120.csv`, plus `PRIORITY_META_ROUTES.json`. Review every curated priority example and the high-risk candidates. For each, compare the old description with the current description AND the preserved current source page body. Correct ONLY clearly misleading, incomplete, clinically ambiguous, truncated or generic meta summaries. Preserve concise descriptions when the shortened description is correct and the clinical nuance remains in the actual page content. NEVER simply restore all old descriptions: some historical originals were 300–527 chars and should not be reintroduced automatically. Prefer purposeful, succinct descriptions that retain the essential distinguishing claim or critical warning.
+
+Do not touch title/H1 or source clinical text unless a proven clinical error is separately authorized. No bulk meta-regeneration beyond the narrow 148 medication issue.
+
+## TESTS / ZERO-REGRESSION
+
+Before edits, run the supplied audit script to create immutable `.seo-targeted-review/00_immutable_prechange_snapshot.json`. Do not delete or regenerate this snapshot later.
+After each repair, regenerate existing SEO artifacts using the project's supported commands and rerun the audit script. Report diffs from the original snapshot.
+Check: zero lost URLs, zero unexpected `noindex`, canonical and hreflang unchanged, TR/EN route pairing intact, exact keyword/intent inventory changes itemized, body leads/bullets/sections/tables/citations/related links preserved, no wrong medical metabolism claims, no language mixing, no duplicate titles/descriptions, no missing JSON-LD, no invented lastmod dates.
+
+Run (using repo package scripts):
+  npm run lint
+  npm test
+  npm run build
+  npm run build:cpanel
+  npm run seo:validate
+  npm run seo:audit
+
+Add focused automated tests for (a) no-CYP vs UGT vs CYP metadata, (b) 527 historical exception dispositions and (c) selective description preservation. Tests must assert computed content rather than trusting a status flag.
+
+When tests fail, repair only the verified defect. Do not delete data or dilute checks to turn red into green. Missing live Google/Hostinger validation should be reported as NOT VERIFIED, never PASS.
+
+## DELIVERABLES
+
+1. Applied minimal source changes to the workspace (not just an analysis report).
+2. `reports/SEO_TARGETED_REPAIR_7_1.md` with all 148 drugs: old/new descriptions, actual source justification and any physician-review flags.
+3. `reports/SEO_527_EXCEPTION_DISPOSITIONS.json` with all exceptions and substantiated decision; no unreviewed records silently marked resolved.
+4. `reports/SEO_SELECTIVE_META_DECISIONS.json` including all 24 priority examples, each marked KEEP/REPAIR/NEEDS_REVIEW with before/after, meaning rationale and body-preservation evidence.
+5. Before/after source audit summary with route count, exact keyword set changes, preserved body hashes, modified URL list and test results.
+
+Do not automatically commit/push to `main` or deploy. Provide a concise pass/fail report, exact files changed, unresolved clinical items, and a recommendation READY FOR CONTROLLED SYNC or NOT READY. Do not claim that source changes guarantee Google indexing or ranking recovery.
+
+EXECUTE FOCUSED CHANGES NOW. Keep code changes minimal and prioritize user trust, source fidelity and medical accuracy over cosmetic SEO scores.

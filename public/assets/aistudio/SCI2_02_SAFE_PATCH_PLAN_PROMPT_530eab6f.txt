@@ -1,0 +1,9 @@
+TRPSYCHIATRI — SCIENTIFIC INTEGRITY 2.0, STAGE 02 — SAFE CLINICAL PATCH PLAN ONLY
+
+Use the attached independent audit reports SCI2_01_AUDIT.json and SCI2_01_AUDIT.md, based on GitHub SHA 9c33f5bb8c25774ea7bbd568b8e9a79c041e958f.
+
+CRITICAL: Do not implement anything before checking the CURRENT HEAD and whether SEO Recovery 7.1 has been synced. The baseline audit predates 7.1. Resolve each changed-file overlap in favor of newer verified 7.1 corrections.
+
+Prepare a read-only fix plan for P0 issues in order: QTc baseline-method comparison, QTc mode switching, emergency haloperidol/lorazepam dose interval and max-source provenance, IM olanzapine/parenteral BZD jurisdiction rules, 159-drug TR regulatory verification, and medication EN metadata only if still affected after 7.1.
+
+Classify every finding as confirmed code error, confirmed external conflict, or not-yet-verified. Do not change code or clinical copy for source-unverified matters. Never guess dose or local KUB. Propose exact minimal patch locations, source URLs, executable regression tests, TR/EN diff and rollback. Clinical sign-off remains human-only. Preserve both domains, all URLs, 48,141 keyword mappings, clinical texts, active scales and site design. No commits, pushes or deployments. Stop with an implementable reviewable patch specification and a list of unresolved source questions.

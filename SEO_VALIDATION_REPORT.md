@@ -1,6 +1,6 @@
 # TRPsikiyatri — Automated SEO Validation Report
 
-- **Generated:** 2026-12-21T17:20:35.981Z
+- **Generated:** 2026-12-21T22:06:04.729Z
 - **Primary Canonical Domain:** `https://trpsikiyatri.com`
 - **Summary:** **21 PASS** · **0 WARN** · **0 FAIL** (21 total checks)
 

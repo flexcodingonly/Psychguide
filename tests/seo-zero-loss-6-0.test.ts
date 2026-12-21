@@ -304,8 +304,30 @@ test('Engine 6.1: all 159 medications translate cleanly to English without gener
   }
 });
 
-test('Engine 6.1: independent string verification of active & restored historical keywords in SEO_KEYWORD_REGISTRY', async () => {
+test('Engine 6.1 / Repair 7.1: independent verification of all active/restored historical keywords and all 527 substantiated exception dispositions', async () => {
   const { normalizeSearchText } = await import('../src/utils/searchNormalization');
+  const dispositionsDoc = JSON.parse(
+    fs.readFileSync(path.resolve(ROOT, 'reports/SEO_527_EXCEPTION_DISPOSITIONS.json'), 'utf-8')
+  ) as {
+    totalExceptionsEvaluated: number;
+    records: Array<{
+      entityId: string;
+      expression: string;
+      disposition: string;
+      matchedOtherEntityIds: string[];
+      rationale: string;
+    }>;
+  };
+
+  const VALID_DISPOSITIONS = new Set([
+    'VALID_RESTORE',
+    'VALID_MAPPED_ELSEWHERE',
+    'INVALID_BOILERPLATE',
+    'CROSS_LANGUAGE_LEAK',
+    'STALE_ARCHIVE_STATUS',
+    'REQUIRES_CLINICAL_REVIEW'
+  ]);
+
   const byEntity = new Map<string, Set<string>>();
   for (const ent of registry.entityKeywords as Array<Record<string, unknown>>) {
     const set = new Set<string>();
@@ -328,21 +350,53 @@ test('Engine 6.1: independent string verification of active & restored historica
     byEntity.set(String(ent.id), set);
   }
 
+  const dispositionByKey = new Map<string, (typeof dispositionsDoc.records)[number]>();
+  for (const rec of dispositionsDoc.records) {
+    assert.ok(VALID_DISPOSITIONS.has(rec.disposition), `Invalid disposition ${rec.disposition}`);
+    assert.ok(rec.rationale && rec.rationale.length >= 20, `Missing rationale for ${rec.entityId}: ${rec.expression}`);
+    dispositionByKey.set(`${rec.entityId}|||${normalizeSearchText(rec.expression)}`, rec);
+  }
+
   let verifiedCount = 0;
+  let explainedExceptions = 0;
   const unexpectedMissing: string[] = [];
   for (const r of inventory.records) {
     if (r.currentStatus === 'active_in_registry' || r.currentStatus === 'restored_to_active') {
       const entitySet = byEntity.get(r.entityId);
       assert.ok(entitySet && entitySet.size > 0, `Missing entity ${r.entityId} in SEO_KEYWORD_REGISTRY for ${r.expression}`);
-      if (entitySet.has(normalizeSearchText(r.expression))) {
+      const normExpr = normalizeSearchText(r.expression);
+      if (entitySet.has(normExpr)) {
         verifiedCount++;
-      } else if (!r.entityId.startsWith('med-en-') && !r.entityId.startsWith('az-en-')) {
-        // Non-remediated entities must have 100% verbatim normalized match; med-en/az-en superseded generic/misassociated placeholders in Engine 6.1
-        unexpectedMissing.push(`${r.entityId}: ${r.expression}`);
+      } else {
+        const disp = dispositionByKey.get(`${r.entityId}|||${normExpr}`);
+        if (!disp) {
+          unexpectedMissing.push(`${r.entityId}: ${r.expression}`);
+        } else {
+          if (disp.disposition === 'VALID_MAPPED_ELSEWHERE') {
+            assert.ok(
+              disp.matchedOtherEntityIds.length > 0 &&
+                disp.matchedOtherEntityIds.some((otherId) => byEntity.get(otherId)?.has(normExpr)),
+              `VALID_MAPPED_ELSEWHERE failed live registry proof for ${r.entityId}: ${r.expression}`
+            );
+          } else if (disp.disposition === 'CROSS_LANGUAGE_LEAK') {
+            assert.ok(
+              /[ğışçöüĞİŞÇÖÜ]|\b(ve|yol|Mide asidinde|aktif|hidroksilasyon)\b/i.test(r.expression),
+              `CROSS_LANGUAGE_LEAK claim unsupported for ${r.entityId}: ${r.expression}`
+            );
+          } else if (disp.disposition === 'INVALID_BOILERPLATE') {
+            assert.ok(
+              /verify interaction matrix|Evidence-based clinical indications/i.test(r.expression),
+              `INVALID_BOILERPLATE claim unsupported for ${r.entityId}: ${r.expression}`
+            );
+          }
+          explainedExceptions++;
+        }
       }
     }
   }
-  assert.deepEqual(unexpectedMissing, [], `Unexpected missing historical keywords: ${unexpectedMissing.slice(0, 5).join('; ')}`);
-  assert.ok(verifiedCount >= 43600, `Expected >=43,600 verified active/restored keywords, got ${verifiedCount}`);
+  assert.deepEqual(unexpectedMissing, [], `Unexpected unverified historical keywords: ${unexpectedMissing.slice(0, 5).join('; ')}`);
+  assert.equal(explainedExceptions, dispositionsDoc.totalExceptionsEvaluated);
+  assert.equal(explainedExceptions, 527);
+  assert.ok(verifiedCount >= 43653, `Expected >=43,653 verified same-entity keywords, got ${verifiedCount}`);
 });
 

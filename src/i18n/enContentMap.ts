@@ -2685,54 +2685,260 @@ export function cleanEnglishBrandList(brandNamesTR: string[]): string[] {
   return out;
 }
 
+function sanitizeEnglishMedSeoText(raw: string): string {
+  return String(raw || '')
+    .replace(/\s+/g, ' ')
+    .replace(/%(\d+(?:[–-]\d+)?)/g, '$1%')
+    .replace(/\bactiand\b/gi, 'active')
+    .replace(/\binactiand\b/gi, 'inactive')
+    .replace(/\bleandls\b/gi, 'levels')
+    .replace(/\bconandrsion\b/gi, 'conversion')
+    .replace(/\bconandrted\b/gi, 'converted')
+    .replace(/\bhaland\b/gi, 'halve')
+    .replace(/desmethylandnlafaxine/gi, 'desmethylvenlafaxine')
+    .replace(/\bMinimal hepatik metabolizma\b/gi, 'Minimal hepatic metabolism')
+    .replace(/\baktif olmayan metabolitler\b/gi, 'inactive metabolites')
+    .replace(/\bhidroksilasyon\b/gi, 'hydroxylation')
+    .replace(/\bana metaboliti setirizindir\b/gi, 'active metabolite cetirizine')
+    .replace(/\bbu nedenle daysde 2–3 kez verilir\b/gi, 'divided 2–3 times daily')
+    .replace(/\bS-izomer ketamin; pik plazma 20–40 dk\b/gi, 'S-ketamine')
+    .replace(/\baktif norketamin and hidroksinorketamin\b/gi, 'active norketamine and hydroxynorketamine')
+    .replace(/\bamitriptilinin aktif sekonder amin metabolitidir\b/gi, 'active secondary amine metabolite of amitriptyline')
+    .replace(/\bInhibitorleriyle\b/gi, 'inhibitors')
+    .replace(/\bInhibitor olabilir!?\b/gi, 'inhibitor')
+    .replace(/\byoluyla\b/gi, 'via')
+    .replace(/\bkarbamazepin with\b/gi, 'carbamazepine')
+    .replace(/\bandya\b/gi, 'or')
+    .replace(/\bfluoksetin\/paroksetin\/bupropion\b/gi, 'fluoxetine/paroxetine/bupropion')
+    .replace(/\bfluvoksamin\b/gi, 'fluvoxamine')
+    .replace(/\bVenlafaksin:\s*/gi, 'Venlafaxine: ')
+    .replace(/\bKariprazin:\s*/gi, 'Cariprazine: ')
+    .replace(/Mide asidinde nordazepama hidroliz/gi, 'Gastric acid hydrolysis to nordazepam')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function extractDecimalSafeHalfLife(name: string, rawHalfLife: string): string {
+  const sanitized = sanitizeEnglishMedSeoText(rawHalfLife);
+  if (!sanitized || /[çğıöşüÇĞİÖŞÜ]/.test(sanitized)) return '';
+  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const withoutName = sanitized.replace(new RegExp(`^${escaped}\\s*:\\s*`, 'i'), '').trim();
+  const primarySegment = withoutName
+    .split(/(?<!\d)\.(?!\d)|[;(]/)[0]
+    .split('·')[0]
+    .replace(/\b1 hours\b/gi, '1 hour')
+    .replace(/!+$/g, '')
+    .trim();
+  if (!primarySegment || /[çğıöşüÇĞİÖŞÜ]/.test(primarySegment)) return '';
+  return primarySegment.length <= 26 ? primarySegment : '';
+}
+
+function extractOrderedCypEnzymes(metJoined: string): string[] {
+  const matches = metJoined.match(/CYP(?:1A2|2A6|2B6|2C8|2C9|2C19|2D6|2E1|3A4|3A5)/gi) || [];
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const raw of matches) {
+    const upper = raw.toUpperCase();
+    if (!seen.has(upper)) {
+      seen.add(upper);
+      out.push(upper);
+    }
+  }
+  return out;
+}
+
+const ENGLISH_MED_SOURCE_CLAUSES: Record<string, string> = {
+  // Category D — Antidotes, biologics, buffers, cofactors & specialized non-CYP pathways
+  naloxone: 'opioid receptor reversal; 30–90 min half-life (UGT2B7 glucuronidation) and repeat monitoring for recurrent respiratory depression with longer-acting opioids',
+  flumazenil: 'competitive benzodiazepine reversal; 40–80 min half-life (hepatic esterase hydrolysis), re-sedation and seizure risk monitoring',
+  thiamine: 'Vitamin B1 (TPP cofactor requiring magnesium) parenteral dosing before glucose to prevent or treat Wernicke encephalopathy',
+  sodium_bicarbonate: 'IV alkalinizing buffer and Na+ gradient antidote for TCA cardiotoxicity (QRS >=100 ms); pH, serum K+ and ECG monitoring',
+  acetylcysteine: 'hepatic deacetylation to cysteine/glutathione precursor (~5.6h half-life); dosing, anaphylactoid safety and LFT monitoring',
+  lecanemab: 'anti-amyloid IgG1 antibody cleared via proteolytic catabolism (~5–7d half-life, no CYP450 interactions); ARIA MRI and APOE monitoring',
+  donanemab: 'anti-amyloid monoclonal antibody cleared via proteolytic catabolism (~12d half-life, no CYP450 interactions); ARIA MRI and infusion monitoring',
+  l_methylfolate: 'active CSF one-carbon donor bypassing MTHFR/DHFR (~3–5h half-life, no CYP450 interactions); adjunctive MDD dosing and B12 exclusion',
+  dantrolene: 'ryanodine receptor blocker for neuroleptic malignant syndrome (~4–8h IV half-life; hepatic 5-hydroxylation/CYP3A4), LFT and respiratory monitoring',
+  disulfiram: 'irreversible ALDH inhibitor (60–120h half-life; 7–14d recovery) plus CYP2E1/CYP2C9 inhibition; ethanol-reaction, LFT and warfarin monitoring',
+  sodium_oxybate: 'GHB dehydrogenase metabolism (~30–60 min half-life, non-CYP; valproate raises levels); split nocturnal dosing, respiratory and REMS monitoring',
+  cyproheptadine: '5-HT2/H1 antagonist for serotonin syndrome (~8–16h half-life; hepatic glucuronidation and oxidation); dosing, sedation and anticholinergic monitoring',
+  bromocriptine: 'dopamine agonist for NMS (~6–15h half-life; primary CYP3A4 metabolism); dosing, hypotension safety and strong CYP3A4 inhibitor precautions',
+
+  // Category C — Predominantly renal / minimal hepatic metabolism
+  lithium: 'unchanged renal elimination (not hepatically metabolized, 18–24h half-life); serum lithium, renal/thyroid monitoring and NSAID/thiazide/ACEi precautions',
+  pregabalin: 'unchanged renal excretion (no hepatic CYP450 metabolism, 6h half-life); renal dose adjustment, sedation and respiratory-depression monitoring',
+  gabapentin: 'unchanged renal excretion (no hepatic CYP450 metabolism, 5–7h half-life); renal dose adjustment, sedation and respiratory-depression monitoring',
+  amisulpride: 'predominantly unchanged renal elimination (minimal hepatic metabolism, 12h half-life); renal dosing, QTc prolongation and prolactin monitoring',
+  sulpiride: 'predominantly unchanged renal elimination (minimal hepatic metabolism, 6–8h half-life); renal dosing, prolactin and QTc safety monitoring',
+  paliperidone: 'minimal hepatic metabolism (~59% unchanged renal excretion; minor CYP2D6/3A4, 23h oral half-life); renal dosing, metabolic and prolactin monitoring',
+  paliperidone_lai_1m: 'minimal hepatic metabolism (~59% unchanged renal excretion, 25–49d half-life); deltoid initiation, renal adjustment and metabolic/prolactin monitoring',
+  paliperidone_lai_3m: 'minimal hepatic metabolism with unchanged renal excretion (84–139d half-life); prior PP1M stabilization, injection intervals and metabolic monitoring',
+  acamprosate: 'no hepatic metabolism (unchanged renal excretion, 20–33h half-life; safe in liver disease); renal dose adjustment and abstinence monitoring',
+  varenicline: 'minimal hepatic metabolism (~92% unchanged renal excretion, no CYP450 interactions, 24h half-life); renal dosing and nausea/neuropsychiatric monitoring',
+  memantine: 'minimal hepatic metabolism with predominantly renal clearance (60–80h half-life); renal dose adjustment in severe impairment and tolerability monitoring',
+  solriamfetol: 'minimal hepatic metabolism (~95% unchanged renal excretion, ~7.1h half-life, zero CYP450 induction); renal adjustment, BP and heart-rate monitoring',
+  amantadine: '>90% unchanged renal excretion (10–17h half-life); renal dose adjustment, anticholinergic/CNS effects and abrupt-withdrawal monitoring',
+  pramipexole: '>90% unchanged renal tubular secretion (minimal CYP metabolism, 8–12h half-life); renal dosing, impulse-control and orthostatic monitoring',
+  cytisine: 'unchanged renal excretion (~4.8h half-life, zero CYP450 drug interactions); 25-day taper dosing, renal precautions and cessation monitoring',
+  topiramate: 'predominantly unchanged renal excretion (~70%, 21h half-life) plus weak CYP3A4 induction >=200 mg/day; contraceptive, acidosis and pregnancy precautions',
+  desvenlafaxine: 'UGT glucuronidation and ~45% unchanged renal excretion (CYP2D6-independent, 11h half-life); renal adjustment, BP and taper monitoring',
+  milnacipran: '~50–60% unchanged renal excretion and carbamoyl glucuronidation (minimal CYP450 interactions, 6–8h half-life); renal dosing, BP and heart-rate monitoring',
+
+  // Category B — UGT / glucuronidation / esterase / non-CYP hepatic pathways
+  lamotrigine: 'UGT1A4 glucuronidation (25–33h half-life); slow titration, valproate/carbamazepine UGT interactions and SJS/TEN rash precautions',
+  valproate: 'UGT glucuronidation, beta-oxidation and CYP2C9 (inhibits lamotrigine UGT clearance); LFTs, ammonia, platelets and pregnancy-prevention precautions',
+  lorazepam: 'direct UGT glucuronidation (CYP-independent, 10–20h half-life; liver-sparing LOT agent); sedation, dependence and taper monitoring',
+  oxazepam: 'direct UGT glucuronidation (CYP-independent, 5–15h half-life; liver-sparing LOT agent); sedation, dependence and withdrawal monitoring',
+  temazepam: 'UGT2B7 direct glucuronidation (CYP-independent, 8–15h half-life, no active metabolites); next-day sedation and dependence monitoring',
+  oxcarbazepine: 'hepatic cytosolic reduction and UGT glucuronidation (8–10h half-life; weak CYP3A4 inducer/CYP2C19 inhibitor); sodium/hyponatremia and HLA-B*1502 monitoring',
+  rivastigmine: 'target cholinesterase hydrolysis (CYP450-independent, minimal drug interactions); oral/patch titration, GI tolerability and bradycardia monitoring',
+  methylphenidate: 'CES1A1 esterase hydrolysis to ritalinic acid (minimal CYP450 metabolism); formulation kinetics, BP/HR and pediatric growth monitoring',
+  dexmethylphenidate: 'CES1A1 de-esterification (minimal CYP450 metabolism, ~2.2–3h IR half-life); XR kinetics, blood pressure, heart rate and growth monitoring',
+  lisdexamfetamine: 'CYP450-independent erythrocyte hydrolysis to active d-amphetamine (CYP2D6/renal pH clearance); BP/HR, appetite and pediatric growth monitoring',
+  naltrexone: 'hepatic cytosolic dihydrodiol dehydrogenase (CYP450-independent, 4h oral/13h 6-beta-naltrexol); opioid-free verification and LFT monitoring',
+  brexanolone: 'extrahepatic keto-reduction, glucuronidation and sulfation (CYP-independent, ~9h half-life); 60h IV protocol and REMS sedation/hypoxia monitoring',
+  liothyronine: 'hepatic deiodination and glucuronidation (non-CYP, ~1–2.5d half-life); T3 dosing, cardiac arrhythmia and TSH suppression monitoring',
+  levothyroxine: 'peripheral T4-to-T3 deiodination (~6–7d half-life; carbamazepine/phenytoin/sertraline may raise dose needs); TSH and cardiac monitoring',
+  tianeptine: 'hepatic beta-oxidation and N-demethylation (minimal CYP450 dependence, 2.5–3h half-life); TID dosing, hepatotoxicity and misuse precautions',
+  asenapine: 'direct UGT1A4 glucuronidation and CYP1A2 (24h half-life; fluvoxamine raises levels); sublingual administration, EPS and metabolic monitoring',
+  olanzapine: 'UGT1A4 glucuronidation and CYP1A2 (smoking/fluvoxamine alter levels, 21–54h half-life); weight, glucose, lipid and sedation monitoring',
+  olanzapine_lai: 'UGT1A4 glucuronidation and CYP1A2 (~30d half-life; smoking lowers levels); 3h post-injection PDSS observation and metabolic monitoring',
+  olanzapine_samidorphan: 'CYP1A2/UGT1A4 (olanzapine) and CYP3A4 (samidorphan) clearance; opioid-free initiation, metabolic weight/glucose/lipid and sedation monitoring',
+  viloxazine: 'CYP2D6/UGT1A9/2B15 metabolism (~7h half-life) and strong CYP1A2 inhibition (raises clozapine/duloxetine/melatonin); BP/HR and suicidality monitoring',
+  buprenorphine: 'CYP3A4 and UGT1A1/1A3 metabolism (24–42h sublingual half-life); precipitated-withdrawal precautions, CNS depressant interactions and LFTs',
+  trifluoperazine: 'hepatic glucuronidation and CYP1A2/CYP2D6 metabolism (12–24h half-life); dosing, EPS/tardive dyskinesia and metabolic monitoring',
+  fluphenazine: 'CYP2D6 and UGT metabolism (15h oral; 7–10d decanoate half-life; CYP2D6 inhibitors raise levels); EPS and tardive dyskinesia monitoring',
+  zaleplon: 'primary aldehyde oxidase and minor CYP3A4 metabolism (~1h ultra-short half-life); dosing, complex sleep behaviors and dependence monitoring',
+  ziprasidone: 'aldehyde oxidase (~2/3) and CYP3A4 (~1/3) metabolism (7h oral half-life); >=500 kcal meal absorption, QTc and electrolyte monitoring',
+  clonidine: '~50% hepatic (minor CYP2D6) and ~50% unchanged renal excretion (12–16h half-life); BP/bradycardia and rebound-hypertension taper monitoring',
+  xanomeline_trospium: 'CYP2D6/FMO (xanomeline ~5h) and unchanged renal tubular secretion (trospium ~6h); fasted dosing, GI/anticholinergic and renal/LFT monitoring',
+
+  // Category A high-nuance agents (critical interaction / metabolite safety)
+  clozapine: 'CYP1A2 (primary; smoking/fluvoxamine alter levels) and CYP3A4/CYP2D6 metabolism; ANC, myocarditis, ileus and plasma-level monitoring',
+  carbamazepine: 'strong CYP3A4, CYP2C9, CYP1A2 and UGT inducer with autoinduction; HLA-B*1502 screening, CBC/sodium and drug-interaction monitoring',
+  fluvoxamine: 'CYP1A2/CYP2D6 metabolism and strong CYP1A2/CYP2C19 inhibition (raises clozapine/melatonin/ramelteon); dosing and interaction monitoring',
+  fluoxetine: 'CYP2D6/CYP2C9 metabolism and strong CYP2D6 inhibition (norfluoxetine half-life 7–15 days); washout and drug-interaction monitoring',
+  paroxetine: 'CYP2D6 metabolism and strong CYP2D6 inhibition (21h half-life); anticholinergic load, pregnancy caution and discontinuation monitoring',
+  bupropion: 'CYP2B6 metabolism (21h half-life) and strong CYP2D6 inhibition; dose-dependent seizure threshold and drug-interaction monitoring',
+  thioridazine: 'CYP2D6 metabolism (21–24h half-life; contraindicated with CYP2D6 inhibitors or poor metabolizers due to QTc arrhythmia risk); ECG monitoring',
+  methadone: 'CYP3A4, CYP2B6 and CYP2C19 metabolism (wide 8–59h half-life); QTc prolongation, respiratory depression and drug-interaction monitoring',
+  clorazepate: 'gastric hydrolysis to active nordazepam (40–100+h half-life) with CYP3A4/CYP2C19 clearance; dosing, sedation and dependence monitoring',
+  nicotine_replacement: 'CYP2A6 metabolism (~2h half-life; pure NRT does not induce CYP1A2 unlike tobacco smoke PAHs); dosing and cardiovascular monitoring',
+  dextromethorphan_bupropion: 'CYP2D6 (intentionally inhibited by bupropion) and CYP2B6 metabolism (~22h half-life); seizure threshold, BP and interaction monitoring',
+  dextromethorphan_quinidine: 'CYP2D6 (blocked by low-dose quinidine) and CYP3A4 metabolism (~13h half-life); QTc prolongation and drug-interaction monitoring',
+  modafinil: 'CYP3A4 substrate/inducer (reduces hormonal contraception) and CYP2C19 inhibitor (12–15h half-life); rash and cardiovascular monitoring',
+  armodafinil: 'hepatic hydrolysis and CYP3A4 induction (reduces hormonal contraception) plus CYP2C19 inhibition (~15h half-life); rash and BP monitoring',
+  pitolisant: 'CYP2D6 (major) and CYP3A4 metabolism plus CYP3A4 induction (10–20h half-life; reduces hormonal contraception); QTc and dosing monitoring',
+  riluzole: 'CYP1A2 (primary; fluvoxamine raises levels) and glucuronidation (~12h half-life); dosing, LFT/transaminase and neutropenia monitoring',
+  esketamine: 'CYP2B6 and CYP3A4 metabolism to noresketamine (7–12h half-life); REMS blood-pressure, dissociation and sedation monitoring',
+  racemic_ketamine: 'CYP2B6, CYP3A4 and CYP2C9 metabolism to active norketamine (2.5–3h half-life); hemodynamic, dissociation and bladder-safety monitoring',
+  clobazam: 'CYP3A4 and CYP2C19 metabolism (active N-desmethylclobazam 71–82h; CBD/fluvoxamine raise levels); sedation and taper monitoring',
+  medazepam: 'CYP3A4 and CYP2C19 prodrug conversion to diazepam/nordazepam (36–200h active metabolite half-life); accumulation and sedation monitoring',
+  flurazepam: 'CYP3A4/hepatic oxidation to active N-desalkylflurazepam (47–100+h half-life); next-day sedation, falls and elderly accumulation risk',
+  chlordiazepoxide: 'CYP3A4/hepatic oxidation to long-acting metabolites (36–200+h duration); hepatic accumulation, sedation and withdrawal monitoring',
+
+  // Category E — Hepatic oxidation/hydroxylation/MAO without single dominant CYP isoform in monograph (flagged for clinical review)
+  biperiden: 'hepatic hydroxylation (18–24h half-life); anticholinergic dosing, cognitive/urinary side effects and narrow-angle glaucoma precautions',
+  trihexyphenidyl: 'hepatic hydroxylation (6–10h half-life); anticholinergic dosing, delirium/urinary retention precautions and narrow-angle glaucoma screening',
+  benztropine: 'hepatic metabolism (~12–24h half-life); anticholinergic dosing, synergistic anticholinergic toxicity precautions and glaucoma screening',
+  prazosin: 'extensive hepatic metabolism (2–3h half-life); low-dose initiation, first-dose orthostatic hypotension and blood-pressure monitoring',
+  molindone: 'extensive hepatic metabolism (~1.5–2h half-life); dosing, EPS/tardive dyskinesia and metabolic/prolactin monitoring',
+  tranylcypromine: 'hepatic metabolism and irreversible MAO-A/MAO-B inhibition (~2.5h half-life; 14d recovery); tyramine diet, washout and BP monitoring',
+  phenelzine: 'acetylation and MAO oxidation (~11.6h half-life; 14d pharmacodynamic effect); tyramine dietary precautions, washout and BP monitoring',
+  hydroxyzine: 'hepatic alcohol dehydrogenase oxidation to cetirizine with minor CYP3A4/2D6 (14–25h half-life); QTc, sedation and anticholinergic monitoring',
+  flupenthixol: 'partial hepatic CYP450 and glucuronidation metabolism (35h oral; 17d depot half-life); dosing, EPS/tardive dyskinesia and metabolic monitoring',
+  pericyazine: 'hepatic oxidation and conjugation (CYP2D6/3A4, ~12h half-life); dosing, sedation, orthostasis and EPS monitoring'
+};
+
 export function getEnglishMedicationSeo(
   id: string,
   drugClass: string,
   brandNamesTR: string[],
   halfLife: string,
   indication0?: string,
-  metabolism0?: string
+  metabolism0?: string,
+  metabolismAll?: string[],
+  _monitoring0?: string
 ): { title: string; desc: string } {
   const name = ENGLISH_GENERIC_MED_NAMES[id] || id;
   const enClass = ENGLISH_DRUG_CLASS[drugClass] || drugClass;
   const cleanBrands = cleanEnglishBrandList(brandNamesTR);
   const twoBrands = cleanBrands.slice(0, 2).join(', ');
   const brands = twoBrands && twoBrands.length <= 26 ? ` (${twoBrands})` : '';
-  const cleanHalfLife = /[çğıöşüÇĞİÖŞÜ]/.test(halfLife) ? '' : halfLife.split(/[.;(]/)[0].trim();
-  const shortHalfLife = cleanHalfLife && cleanHalfLife.length <= 24 ? cleanHalfLife : '';
+  const shortHalfLife = extractDecimalSafeHalfLife(name, halfLife);
+  const metJoined = sanitizeEnglishMedSeoText(
+    (metabolismAll && metabolismAll.length > 0 ? metabolismAll : [metabolism0 || '']).join('; ')
+  );
+  const cypList = extractOrderedCypEnzymes(metJoined);
+  const cleanIndRaw = sanitizeEnglishMedSeoText(indication0 || '')
+    .split(/(?<!\d)\.(?!\d)|[;(]/)[0]
+    .trim();
   const cleanInd =
-    indication0 && !/[çğıöşüÇĞİÖŞÜ]/.test(indication0)
-      ? indication0.split(/[.;(]/)[0].trim().slice(0, 68)
-      : '';
-  const cleanMet =
-    metabolism0 && !/[çğıöşüÇĞİÖŞÜ]/.test(metabolism0) && !/interaction table/i.test(metabolism0)
-      ? metabolism0.split(/[.;(]/)[0].trim().slice(0, 52)
-      : '';
-
-  const candidates = [
-    shortHalfLife
-      ? `${name}${brands}: ${enClass} dosing, half-life (${shortHalfLife}), CYP450 interactions and monitoring.`
-      : '',
-    cleanInd && cleanMet
-      ? `${name}${brands}: ${enClass} for ${cleanInd}; dosing, ${cleanMet} clearance and safety monitoring.`
-      : '',
-    cleanInd
-      ? `${name}${brands}: ${enClass} clinical reference for ${cleanInd} — dosing, pharmacokinetics and safety monitoring.`
-      : '',
-    `${name}${brands}: ${enClass} dosing, pharmacokinetics, drug interactions and clinical monitoring.`,
-    `${name}: ${enClass} dosing, pharmacokinetics, interactions and clinical monitoring.`
-  ].filter(Boolean);
+    cleanIndRaw && !/[çğıöşüÇĞİÖŞÜ]/.test(cleanIndRaw) && cleanIndRaw.length <= 56 ? cleanIndRaw : '';
 
   const isNonCyp =
     /no hepatic metabolism|cyp450-independent|excreted.*unchanged|ugt|erythrocyte|buffer|co-factor|alcohol dehydrogenase/i.test(
       metabolism0 || ''
     ) || ['naloxone', 'thiamine', 'sodium_bicarbonate', 'acamprosate', 'gabapentin', 'pregabalin', 'varenicline', 'lithium'].includes(id);
 
+  const title = isNonCyp
+    ? `${name} (${enClass}) Dosing, Pharmacology & Monograph | TRPsikiyatri`
+    : `${name} (${enClass}) Dosing, CYP450 & Monograph | TRPsikiyatri`;
+
+  const CATEGORY_D_IDS = new Set([
+    'naloxone',
+    'flumazenil',
+    'thiamine',
+    'sodium_bicarbonate',
+    'acetylcysteine',
+    'lecanemab',
+    'donanemab',
+    'l_methylfolate',
+    'dantrolene',
+    'disulfiram',
+    'sodium_oxybate',
+    'cyproheptadine',
+    'bromocriptine'
+  ]);
+  const sourceClause = ENGLISH_MED_SOURCE_CLAUSES[id];
+  if (sourceClause) {
+    const leadSep = CATEGORY_D_IDS.has(id) ? ': ' : ': ';
+    const midSep = CATEGORY_D_IDS.has(id) ? ' — ' : ' dosing, ';
+    const withBrands = `${name}${brands}${leadSep}${enClass}${midSep}${sourceClause}.`;
+    if (withBrands.length <= 225) {
+      return { title, desc: formatCleanMetaDescription(withBrands, 225) };
+    }
+    const withoutBrands = `${name}${leadSep}${enClass}${midSep}${sourceClause}.`;
+    if (withoutBrands.length <= 225) {
+      return { title, desc: formatCleanMetaDescription(withoutBrands, 225) };
+    }
+    const compact = `${name}: ${sourceClause}.`;
+    return { title, desc: formatCleanMetaDescription(compact, 225) };
+  }
+
+  const cypSummary =
+    cypList.length >= 2
+      ? `${cypList.slice(0, 3).join('/')} metabolism`
+      : cypList.length === 1
+        ? `${cypList[0]} metabolism`
+        : 'hepatic metabolism';
+
+  const candidates = [
+    shortHalfLife && cypList.length > 0
+      ? `${name}${brands}: ${enClass} dosing, half-life (${shortHalfLife}), ${cypSummary} and safety monitoring.`
+      : '',
+    cypList.length > 0 && cleanInd
+      ? `${name}${brands}: ${enClass} for ${cleanInd}; dosing, ${cypSummary} and safety monitoring.`
+      : '',
+    shortHalfLife
+      ? `${name}${brands}: ${enClass} dosing, half-life (${shortHalfLife}), ${cypSummary} and clinical monitoring.`
+      : '',
+    `${name}${brands}: ${enClass} dosing, ${cypSummary}, adverse effects and clinical monitoring.`,
+    `${name}: ${enClass} dosing, ${cypSummary} and safety monitoring.`
+  ].filter(Boolean);
+
   const chosen = candidates.find((c) => c.length <= 225) || candidates[candidates.length - 1];
   return {
-    title: isNonCyp
-      ? `${name} (${enClass}) Dosing, Pharmacology & Monograph | TRPsikiyatri`
-      : `${name} (${enClass}) Dosing, CYP450 & Monograph | TRPsikiyatri`,
+    title,
     desc: formatCleanMetaDescription(chosen, 225)
   };
 }
