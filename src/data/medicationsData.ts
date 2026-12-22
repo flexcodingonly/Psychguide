@@ -218,7 +218,7 @@ export const MEDICATIONS_DATA: Medication[] = [
     indications: ['Şizofreni', 'Bipolar I Akut Manik veya Karma Dönem', 'Bipolar I İdame Tedavisi', 'Akut Ajitasyon (IM form)', 'Dirençli Depresyon / Bipolar Depresyon (FDA: Fluoksetin ile kombine)'],
     startingDose: '5 - 10 mg/gün oral (Mani başlangıcı genellikle 10-15 mg/gün; yaşlı/frajil olgularda 2.5-5 mg/gün)',
     targetDose: '10 - 20 mg/gün',
-    maxDose: 'Oral resmi tavan: 20 mg/gün (TR/EMA IM tavan: 20 mg/gün; FDA IM tavan: 30 mg/gün)',
+    maxDose: 'Oral resmi tavan: 20 mg/gün (AB EMA PO+IM toplam tavan: 20 mg/gün; ABD FDA kısa etkili IM etiket tavanı: 30 mg/gün; yerel TİTCK KÜB ayrıca doğrulanmalıdır)',
     halfLife: '21 - 54 saat (ortalama ~30 saat)',
     metabolismEnzymes: ['UGT1A4 (ana yol)', 'CYP1A2 (Sigara dumanı PAHs ile indüklenir!)', 'FMO3', 'CYP2D6 (minör)'],
     receptorProfile: [
@@ -236,10 +236,10 @@ export const MEDICATIONS_DATA: Medication[] = [
     pregnancyLactation: 'Gebelikte maternal metabolik (gestasyonel diyabet/kilo) ve 3. trimester neonatal ekstrapiramidal/çekilme belirtileri izlenmelidir; majör konjenital malformasyon verileri görece nötre yakındır. LactMed\'e göre süte düşük oranda geçer ancak nadiren bebekte sedasyon/ağırlık izlemi gerekir.',
     clinicalPearls: [
       'Sigara dumanındaki polisiklik aromatik hidrokarbonlar CYP1A2\'yi indükler; sigara içenlerde olanzapin klerensi artar, sigara bırakıldığında düzeyler belirgin yükselerek sedasyon/toksisite yapabilir.',
-      'IM olanzapin ile parenteral benzodiazepin eşzamanlı uygulanması önerilmez (FDA uyarısı; EMA/TR KÜB\'ünde aşırı sedasyon ve kardiyorespiratuar depresyon riski nedeniyle zorunluysa en az 1 saat, birçok acil servis protokolünde ise ≥2 saat ara ve yakın monitörizasyon öngörülür). Olanzapinin IV formu yoktur.'
+      'IM olanzapin ile parenteral benzodiazepin eşzamanlı uygulanması ABD FDA tarafından önerilmez; AB EMA EPAR (Zyprexa) zorunluysa en az 1 saat ara ve yakın vital/SpO2 monitörizasyonu öngörür (birçok hastane acil protokolü ≥2 saat ara uygular; TİTCK KÜB ulusal metni ayrıca doğrulanmalıdır). Olanzapinin IV formu yoktur.'
     ],
     formulationsTR: 'Oral tablet, ağızda dağılan tablet (Zydis), kısa etkili IM ve uzun etkili depo (Zypadhera) formları mevcuttur; TİTCK KÜB güçleri teyit edilmelidir.',
-    regulatoryNotes: 'TR/EMA KÜB\'ünde toplam günlük IM+oral maksimum doz genellikle 20 mg/gün iken FDA etiketinde kısa etkili IM için 30 mg/gün belirtilir. >20 mg/gün oral kullanım resmi tavan dışıdır.',
+    regulatoryNotes: 'AB EMA EPAR (Zyprexa) toplam günlük IM+oral maksimum dozu 20 mg/gün olarak sınırlar; ABD FDA etiketinde kısa etkili IM için 30 mg/gün belirtilir (TİTCK KÜB ulusal ürün bilgisi bağımsız doğrulanmalıdır). >20 mg/gün oral kullanım resmi tavan dışıdır.',
     offLabelNotes: ['Dirençli şizofrenide >20 mg/gün oral dozlar ve anoreksiya nervozada kilo kazanımı desteği endikasyon dışı (off-label) uygulamalardır.'],
     references: ['FDA DailyMed: Zyprexa / Zyprexa IntraMuscular / Zypadhera', 'EMA SmPC: Olanzapine', 'ADA/APA Consensus on Antipsychotic Monitoring', 'NIH LactMed: Olanzapine']
   },

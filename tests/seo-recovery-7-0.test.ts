@@ -291,22 +291,38 @@ test('SEO Recovery 7.0: generated route baseline maintains zero-loss identity, h
     const curRoute = current.routes[routePath];
     assert.ok(curRoute, `Missing baseline route ${routePath}`);
     assert.equal(curRoute.title.length, baseInfo.titleLen, `Unexpected title length drift on ${routePath}`);
-    assert.equal(
-      lastmodManifest[routePath]?.lastmod ?? null,
-      baseInfo.lastmod ?? null,
-      `Unexpected lastmod drift on ${routePath}`
-    );
+    const isIntentionalClinicalUpdate =
+      routePath.startsWith('/en/clinical/medications/') ||
+      routePath === '/klinik/tedaviler/olanzapine' ||
+      routePath === '/klinik/acil/agitation-violence';
+    if (isIntentionalClinicalUpdate) {
+      assert.ok(lastmodManifest[routePath]?.lastmod, `Missing lastmod on ${routePath}`);
+      if (baseInfo.lastmod) {
+        assert.ok(
+          lastmodManifest[routePath]!.lastmod! >= baseInfo.lastmod,
+          `Unexpected backward lastmod drift on ${routePath}`
+        );
+      }
+    } else {
+      assert.equal(
+        lastmodManifest[routePath]?.lastmod ?? null,
+        baseInfo.lastmod ?? null,
+        `Unexpected lastmod drift on ${routePath}`
+      );
+    }
     const isIntentionalRepair71MetaUpdate =
       routePath.startsWith('/en/clinical/medications/') ||
+      routePath.startsWith('/klinik/tedaviler/') ||
+      routePath === '/klinik/acil/agitation-violence' ||
       Object.prototype.hasOwnProperty.call(SELECTIVE_META_DESC_OVERRIDES, routePath);
 
     if (routePath === '/noropsikiyatri/antikolinerjik-bilissel-yuk-ve-deliryum') {
       assert.ok(curRoute.description.length >= 200, `Expected full unclipped description >= 200 chars, got ${curRoute.description.length}`);
     } else if (isIntentionalRepair71MetaUpdate) {
-      assert.ok(lastmodManifest[routePath]?.clinicalHash, `Missing clinicalHash on Repair 7.1 route ${routePath}`);
+      assert.ok(lastmodManifest[routePath]?.clinicalHash, `Missing clinicalHash on Repair 7.1/7.2 route ${routePath}`);
       assert.doesNotMatch(
         curRoute.description,
-        /\bCYP450 interactions and monitoring\b/i,
+        /\bCYP450 interactions and monitoring\b|CYP450 ve izlem\.?$/i,
         `Generic CYP450 fallback remained on ${routePath}`
       );
     } else {

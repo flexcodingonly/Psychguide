@@ -792,6 +792,166 @@ function buildRouteJsonLd(
 
 
 
+const TR_MED_SOURCE_CLAUSES: Record<string, string> = {
+  // Antidotlar, biyolojik ajanlar, tamponlar ve özgül non-CYP yolaklar
+  naloxone: 'UGT2B7 glukuronidasyon (30–90 dk yarı ömür); parenteral/intranazal dozaj ve uzun etkili opioidlerde tekrarlayan solunum depresyonu izlemi',
+  flumazenil: 'karaciğer esteraz hidrolizi (40–80 dk ultra-kısa yarı ömür, CYP-bağımsız); yeniden sedasyon ve nöbet eşiği riski izlemi',
+  thiamine: 'B1 vitamini (magnezyum gerektiren TPP kofaktörü); Wernicke ensefalopatisinde glukoz öncesi parenteral dozaj ve güvenlik izlemi',
+  sodium_bicarbonate: 'IV alkalinizan tampon ve Na+ gradient antidotu (QRS >=100 ms TCA kardiyotoksisitesi); kan pH, serum K+ ve EKG izlemi',
+  acetylcysteine: 'karaciğer deasetilasyonu (~5.6 saat yarı ömür; sistein/glutatyon öncülü); dozaj, anafilaktoid reaksiyon ve KCFT izlemi',
+  lecanemab: 'proteolitik katabolizma (~5–7 gün yarı ömür, CYP450 etkileşimi yok); anti-amiloid IgG1 infüzyon dozajı, APOE ve ARIA MRI izlemi',
+  donanemab: 'proteolitik katabolizma (~12 gün yarı ömür, CYP450 etkileşimi yok); anti-amiloid infüzyon dozajı, ARIA-E/H MRI ve güvenlik izlemi',
+  l_methylfolate: 'MTHFR/DHFR basamağını bypass eden aktif folat (~3–5 saat yarı ömür, CYP etkileşimi yok); ek MDD dozu ve B12 eksikliği dışlaması',
+  dantrolene: 'sarkoplazmik RYR1 kalsiyum kanal blokajı (~4–8 saat IV yarı ömür; hepatik metabolizma); NMS/malign hipertermi dozajı, KCFT ve solunum izlemi',
+  disulfiram: 'irreversibl ALDH inhibisyonu (60–120 saat yarı ömür; kesim sonrası 7–14 gün etki) ve CYP2E1/2C9 inhibisyonu; etanol reaksiyonu, KCFT ve varfarin izlemi',
+  sodium_oxybate: 'GHB dehidrogenaz metabolizması (~30–60 dk yarı ömür, CYP-dışı; valproat düzeyi artırır); bölünmüş gece dozu, solunum ve REMS izlemi',
+  cyproheptadine: '5-HT2/H1 antagonisti (hepatik glukuronidasyon ve oksidasyon, ~8–16 saat yarı ömür); serotonin sendromu dozajı ve antikolinerjik izlem',
+  bromocriptine: 'dopamin agonisti (primer CYP3A4 metabolizması, ~6–15 saat yarı ömür); NMS dozajı, hipotansiyon ve güçlü CYP3A4 inhibitörü önlemleri',
+
+  // Başlıca renal atılım / minimal hepatik metabolizma
+  lithium: 'değişmeden renal atılım (karaciğerde metabolize edilmez, 18–24 saat yarı ömür); 12. saat serum düzeyi, eGFR/TSH ve NSAİİ/tiyazid/ACEİ izlemi',
+  pregabalin: 'değişmeden renal atılım (karaciğer CYP450 metabolizması yok, 6 saat yarı ömür); CrCl doz ayarı, sedasyon ve solunum depresyonu izlemi',
+  gabapentin: 'değişmeden renal atılım (karaciğer CYP450 metabolizması yok, 5–7 saat yarı ömür); CrCl doz ayarı, sedasyon ve solunum depresyonu izlemi',
+  amisulpride: 'büyük oranda değişmeden renal atılım (minimal hepatik metabolizma, 12 saat yarı ömür); renal doz ayarı, QTc uzaması ve prolaktin izlemi',
+  sulpiride: 'ağırlıklı değişmeden renal atılım (minimal hepatik metabolizma, 6–8 saat yarı ömür); renal doz ayarı, prolaktin ve QTc güvenlik izlemi',
+  paliperidone: 'minimal hepatik metabolizma (%59 değişmeden renal atılım; minör CYP2D6/3A4, 23 saat yarı ömür); renal doz, metabolik ve prolaktin izlemi',
+  paliperidone_lai_1m: 'minimal hepatik metabolizma (%59 değişmeden renal atılım, 25–49 gün yarı ömür); deltoid yükleme, renal ayar ve metabolik/prolaktin izlemi',
+  paliperidone_lai_3m: 'minimal hepatik metabolizma ile renal atılım (84–139 gün yarı ömür); PP1M stabilizasyonu, enjeksiyon aralığı ve metabolik izlem',
+  acamprosate: 'karaciğerde metabolize olmaz (değişmeden renal atılım, 20–33 saat yarı ömür); CrCl doz ayarı ve alkol sürdürüm güvenlik izlemi',
+  varenicline: 'minimal hepatik metabolizma (%92 değişmeden renal atılım, CYP etkileşimi yok, 24 saat yarı ömür); CrCl doz ayarı ve nöropsikiyatrik izlem',
+  memantine: 'minimal hepatik metabolizma ve ağırlıklı renal klirens (60–80 saat yarı ömür); ağır böbrek yetmezliğinde doz tavanı ve tolerabilite izlemi',
+  solriamfetol: 'minimal hepatik metabolizma (%95 değişmeden renal atılım, ~7.1 saat yarı ömür, CYP etkileşimi yok); CrCl doz ayarı, tansiyon ve nabız izlemi',
+  amantadine: '>%90 değişmeden renal atılım (10–17 saat yarı ömür); CrCl doz ayarı, antikolinerjik/MSS etkileri ve ani kesim riski izlemi',
+  pramipexole: '>%90 renal tübüler sekresyon (minimal CYP metabolizması, 8–12 saat yarı ömür); CrCl doz ayarı, dürtü kontrolü ve ortostaz izlemi',
+  cytisine: 'değişmeden renal atılım (~4.8 saat yarı ömür, CYP450 ilaç etkileşimi yok); 25 günlük azaltma şeması, renal önlemler ve tolerabilite izlemi',
+  topiramate: 'ağırlıklı değişmeden renal atılım (~%70, 21 saat yarı ömür) ve >=200 mg/gün zayıf CYP3A4 indüksiyonu; metabolik asidoz ve gebelik önlemleri',
+  desvenlafaxine: 'UGT glukuronidasyonu ve ~%45 değişmeden renal atılım (CYP2D6-bağımsız, 11 saat yarı ömür); renal doz, tansiyon ve kesim izlemi',
+  milnacipran: '~%50–60 değişmeden renal atılım ve karbamoil glukuronidasyon (minimal CYP etkileşimi, 6–8 saat yarı ömür); renal doz ve tansiyon/nabız izlemi',
+
+  // UGT / esteraz / sitozolik / deiyodinasyon / beta-oksidasyon / non-CYP yolaklar
+  lamotrigine: 'UGT1A4 glukuronidasyonu (25–33 saat yarı ömür); yavaş titrasyon, valproat/karbamazepin UGT etkileşimleri ve SJS/TEN döküntü izlemi',
+  valproate: 'UGT glukuronidasyonu, beta-oksidasyon ve CYP2C9 (lamotrijin UGT klirensini inhibe eder); KCFT, amonyak, trombosit ve gebelik önleme kuralları',
+  lorazepam: 'doğrudan UGT glukuronidasyonu (CYP450-bağımsız "LOT" ajanı, 10–20 saat yarı ömür); sedasyon, bağımlılık ve azaltma izlemi',
+  oxazepam: 'doğrudan UGT glukuronidasyonu (CYP450-bağımsız "LOT" ajanı, 5–15 saat yarı ömür); karaciğer dostu profil, sedasyon ve yoksunluk izlemi',
+  temazepam: 'UGT2B7 doğrudan glukuronidasyonu (CYP450-bağımsız, 8–15 saat yarı ömür, aktif metabolit yok); ertesi gün sedasyon ve bağımlılık izlemi',
+  oxcarbazepine: 'hepatik sitozolik redüksiyon ve UGT glukuronidasyonu (8–10 saat yarı ömür; zayıf CYP3A4 indükleyicisi); hiponatremi ve HLA-B*1502 izlemi',
+  rivastigmine: 'hedef kolinesteraz esteraz hidrolizi (Plazma 1.5 saat; enzim inhibisyonu ~9–10 saat, CYP450 kullanmaz); oral/bant titrasyonu ve Gİ/bradikardi izlemi',
+  methylphenidate: 'CES1A1 karboksilesteraz hidrolizi (IR: 2-3.5 saat, OROS ~10–12 saat; minimal CYP450); kardiyovasküler vital ve büyüme izlemi',
+  dexmethylphenidate: 'CES1A1 de-esterifikasyonu (~2.2 - 3 saat IR yarı ömür, minimal CYP450 etkileşimi); XR kinetiği, kan basıncı, nabız ve büyüme izlemi',
+  lisdexamfetamine: 'CYP450-bağımsız eritrosit hidrolizi ile aktif d-amfetamin (CYP2D6/renal pH atılımı); tansiyon, nabız, iştah ve büyüme izlemi',
+  naltrexone: 'hepatik sitozolik dihidrodiol dehidrogenaz (CYP450 kullanmaz, 4 saat/13 saat 6-beta-naltreksol); opioid-arındırma doğrulaması ve KCFT izlemi',
+  brexanolone: 'ekstrahepatik keto-redüksiyon, glukuronidasyon ve sülfatasyon (~9 saat yarı ömür, CYP-bağımsız); 60 saatlik IV protokol ve sedasyon/hipoksi izlemi',
+  liothyronine: 'karaciğer deiyodinasyon ve glukuronidasyonu (~1 - 2.5 gün yarı ömür, CYP450 değil); T3 doz titrasyonu, aritmi ve TSH baskılanması izlemi',
+  levothyroxine: 'periferik T4→T3 deiyodinasyonu (~6–7 gün yarı ömür; karbamazepin/sertralin gereksinimi artırabilir); TSH ve kardiyak izlem',
+  tianeptine: 'beta-oksidasyon ve N-demetilasyon (2.5 - 3 saat yarı ömür, minimal CYP450 bağımlılığı); 3x1 dozaj, hepatotoksisite ve suistimal izlemi',
+  asenapine: 'UGT1A4 doğrudan glukuronidasyonu ve CYP1A2 (24 saat yarı ömür; fluvoksamin düzeyi artırır); sublingual emilim, EPS ve metabolik izlem',
+  olanzapine: 'UGT1A4 glukuronidasyonu ve CYP1A2 (21–54 saat yarı ömür; sigara/fluvoksamin etkiler); kilo, glukoz, lipid ve sedasyon izlemi',
+  olanzapine_lai: 'UGT1A4 glukuronidasyonu ve CYP1A2 (~30 gün yarı ömür; sigara düzeyi düşürür); enjeksiyon sonrası 3 saat PDSS ve metabolik izlem',
+  olanzapine_samidorphan: 'CYP1A2/UGT1A4 (olanzapin) ve CYP3A4 (samidorfan) klirensi; opioid-dışı başlangıç doğrulaması ve metabolik/sedasyon izlemi',
+  viloxazine: 'CYP2D6/UGT1A9/2B15 metabolizması (~7 saat yarı ömür) ve güçlü CYP1A2 inhibisyonu; kan basıncı, nabız ve intihar riski izlemi',
+  buprenorphine: 'CYP3A4 ve UGT1A1/1A3 metabolizması (24–42 saat sublingual yarı ömür); presipite yoksunluk, MSS depresanları ve KCFT izlemi',
+  trifluoperazine: 'hepatik glukuronidasyon ile CYP1A2/CYP2D6 (12–24 saat yarı ömür); dozaj, EPS/tardif diskinezi ve metabolik izlem',
+  fluphenazine: 'CYP2D6 ve UGT metabolizması (oral 15 saat, dekanoat 7–10 gün yarı ömür); güçlü CYP2D6 inhibitörleri ve EPS/diskinezi izlemi',
+  zaleplon: 'başlıca aldehit oksidaz ve minör CYP3A4 (~1 saat ultra-kısa yarı ömür); dozaj, kompleks uyku davranışları ve bağımlılık izlemi',
+  ziprasidone: 'aldehit oksidaz (~2/3) ve CYP3A4 (~1/3) metabolizması (7 saat yarı ömür); >=500 kcal öğünle emilim, QTc ve elektrolit izlemi',
+  clonidine: '~%50 karaciğer (minör CYP2D6) ve ~%50 değişmeden renal atılım (12–16 saat yarı ömür); tansiyon, bradikardi ve rebound hipertansiyon izlemi',
+  xanomeline_trospium: 'CYP2D6/FMO (ksanomelin ~5 saat) ve renal tübüler sekresyon (trospiyum ~6 saat); aç karnına dozaj, Gİ/antikolinerjik ve KCFT/renal izlem',
+
+  // Yüksek etkileşimli CYP ve MAO / oksidasyon nüanslı ajanlar
+  clozapine: 'CYP1A2 (ana yol; sigara/fluvoksamin düzeyi değiştirir), CYP3A4/CYP2D6; ANC, miyokardit, ileus ve plazma düzeyi izlemi',
+  carbamazepine: 'güçlü CYP3A4, CYP2C9, CYP1A2 ve UGT indükleyicisi (otoindüksiyon); HLA-B*1502, tam kan/sodyum ve ilaç etkileşimi izlemi',
+  fluvoxamine: 'CYP1A2/CYP2D6 metabolizması ve güçlü CYP1A2/CYP2C19 inhibisyonu (klozapin/ramelteon düzeyini artırır); dozaj ve etkileşim izlemi',
+  fluoxetine: 'CYP2D6/CYP2C9 metabolizması ve güçlü CYP2D6 inhibisyonu (norkluoksetin ~7–15 gün); yıkama süresi ve ilaç etkileşimi izlemi',
+  paroxetine: 'CYP2D6 metabolizması ve güçlü CYP2D6 inhibisyonu (21 saat yarı ömür); antikolinerjik yük, gebelik uyarısı ve kesim izlemi',
+  bupropion: 'CYP2B6 metabolizması (21 saat yarı ömür) ve güçlü CYP2D6 inhibisyonu; doza bağımlı nöbet eşiği ve etkileşim izlemi',
+  thioridazine: 'CYP2D6 metabolizması (21–24 saat yarı ömür; CYP2D6 inhibitörleri ve zayıf metabolize edicilerde QTc nedeniyle kontrendike); EKG izlemi',
+  methadone: 'CYP3A4, CYP2B6 ve CYP2C19 metabolizması (geniş 8–59 saat yarı ömür); QTc uzaması, solunum depresyonu ve etkileşim izlemi',
+  clorazepate: 'mide asidinde aktif nordazepama hidroliz (40–100+ saat yarı ömür) ve CYP3A4/CYP2C19; sedasyon ve bağımlılık izlemi',
+  nicotine_replacement: 'CYP2A6 metabolizması (~2 saat yarı ömür; saf NRT tütün dumanı PAH’ları gibi CYP1A2’yi indüklemez); kardiyovasküler ve doz izlemi',
+  dextromethorphan_bupropion: 'CYP2D6 (bupropion ile hedeflenen inhibisyon) ve CYP2B6 metabolizması (~22 saat yarı ömür); nöbet eşiği ve tansiyon izlemi',
+  dextromethorphan_quinidine: 'CYP2D6 (düşük doz kinidin blokajı) ve CYP3A4 metabolizması (~13 saat yarı ömür); QTc uzaması ve ilaç etkileşimi izlemi',
+  modafinil: 'CYP3A4 substrat/indükleyicisi (hormonal kontrasepsiyonu azaltır) ve CYP2C19 inhibitörü (12–15 saat yarı ömür); döküntü ve KB izlemi',
+  armodafinil: 'hepatik hidroliz ve CYP3A4 indüksiyonu (hormonal kontrasepsiyonu azaltır) + CYP2C19 inhibisyonu (~15 saat); döküntü ve KB izlemi',
+  pitolisant: 'CYP2D6 (ana yol) ve CYP3A4 + CYP3A4 indüksiyonu (10–20 saat yarı ömür); QTc, hormonal kontrasepsiyon ve doz ayarı izlemi',
+  riluzole: 'CYP1A2 (ana yol; fluvoksamin düzeyi artırır) ve UGT glukuronidasyonu (~12 saat yarı ömür); KCFT/transaminaz ve nötropeni izlemi',
+  esketamine: 'CYP2B6 ve CYP3A4 metabolizması (noresketamin 7–12 saat yarı ömür); klinik gözetim, kan basıncı, dissosiyasyon ve sedasyon izlemi',
+  racemic_ketamine: 'CYP2B6, CYP3A4 ve CYP2C9 metabolizması (2.5–3 saat yarı ömür; norketamin); hemodinamik, dissosiyasyon ve mesane izlemi',
+  clobazam: 'CYP3A4 ve CYP2C19 metabolizması (N-dezmetilklobazam 71–82 saat; CBD/fluvoksamin artırır); sedasyon ve azaltma izlemi',
+  medazepam: 'CYP3A4 ve CYP2C19 ile diazepam/nordazepama ön ilaç dönüşümü (36–200 saat aktif metabolit); birikim ve sedasyon izlemi',
+  flurazepam: 'CYP3A4/hepatik oksidasyon (Ana ilaç 2.3 saat; N-dezalkilflurazepam 47–100+ saat); ertesi gün sedasyon ve yaşlıda düşme/birikim izlemi',
+  chlordiazepoxide: 'CYP3A4/hepatik oksidasyon (36–200+ saat aktif metabolitler); siroz/yaşlı birikim, sedasyon ve yoksunluk izlemi',
+
+  // CYP alt tipi monografta ayrıştırılmamış hepatik/MAO yolakları
+  biperiden: 'hepatik hidroksilasyon (18–24 saat yarı ömür); antikolinerjik dozaj, deliryum/idrar retansiyonu ve dar açılı glokom önlemleri',
+  trihexyphenidyl: 'karaciğer hidroksilasyonu (6–10 saat yarı ömür); antikolinerjik dozaj, konfüzyon/idrar retansiyonu ve glokom önlemleri',
+  benztropine: 'karaciğer metabolizması (~12–24 saat yarı ömür); antikolinerjik sinerji, deliryum ve dar açılı glokom güvenlik izlemi',
+  prazosin: 'karaciğerde yoğun metabolizma (2–3 saat yarı ömür); düşük başlangıç, ilk doz ortostatik hipotansiyonu ve kan basıncı izlemi',
+  molindone: 'karaciğerde yoğun metabolizma (~1.5 - 2 saat yarı ömür; klinik etki daha uzun); dozaj, EPS/tardif diskinezi ve prolaktin izlemi',
+  tranylcypromine: 'hızlı hepatik metabolizma ve irreversibl MAO-A/B inhibisyonu (~2.5 saat yarı ömür; kesimde 14 gün etki); tiramin diyeti ve KB izlemi',
+  phenelzine: 'MAO ile asetilasyon/oksidasyon (~11.6 saat yarı ömür; farmakodinamik etki ~14 gün); tiramin diyeti, yıkama süresi ve KB izlemi',
+  hydroxyzine: 'alkol dehidrogenaz ile setirizine dönüşüm ve minör CYP3A4/2D6 (14–25 saat yarı ömür); QTc, sedasyon ve antikolinerjik izlem',
+  flupenthixol: 'kısmi CYP450 ve glukuronidasyon (oral 35 saat; depo ~17 gün yarı ömür); dozaj, EPS/tardif diskinezi ve metabolik izlem',
+  pericyazine: 'hepatik oksidasyon ve konjugasyon (CYP2D6/3A4, ~12 saat yarı ömür); dozaj, sedasyon, ortostaz ve EPS izlemi',
+  triazolam: 'CYP3A4 zorunlu ana yol (1.5 - 5.5 saat en kısa etkili oral BZD); güçlü CYP3A4 inhibitör kontrendikasyonu ve amnezi/rebound izlemi'
+};
+
+function extractDecimalSafeTrHalfLife(genericName: string, rawHalfLife: string): string {
+  const escaped = genericName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const withoutName = String(rawHalfLife || '')
+    .replace(new RegExp(`^${escaped}\\s*:\\s*`, 'i'), '')
+    .trim();
+  const primarySegment = withoutName
+    .split(/(?<!\d)\.(?!\d)|[;(]/)[0]
+    .split('·')[0]
+    .replace(/!+$/g, '')
+    .trim();
+  if (!primarySegment) return '';
+  return primarySegment.length <= 26 ? primarySegment : '';
+}
+
+function buildTrMedPharmacologyMeta(med: (typeof MEDICATIONS_DATA)[number]): string {
+  const twoBrands = med.brandNamesTR
+    .map((b) => b.replace(/\s*\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim())
+    .filter(Boolean)
+    .slice(0, 2)
+    .join(', ');
+  const brandsPart = twoBrands && twoBrands.length <= 26 ? ` (${twoBrands})` : '';
+  const halfLifePart = extractDecimalSafeTrHalfLife(med.genericName, med.halfLife);
+  const specificClause = TR_MED_SOURCE_CLAUSES[med.id];
+
+  if (specificClause) {
+    const candidates = [
+      `${med.genericName}${brandsPart}: ${med.drugClass}; ${specificClause}.`,
+      `${med.genericName}: ${med.drugClass}; ${specificClause}.`,
+      `${med.genericName}: endikasyonlar, dozaj, ${specificClause}.`
+    ];
+    return candidates.find((c) => c.length <= 220) || candidates[candidates.length - 1];
+  }
+
+  const metJoined = (med.metabolismEnzymes || []).join('; ');
+  const cypMatches = metJoined.match(/CYP(?:1A2|2A6|2B6|2C8|2C9|2C19|2D6|2E1|3A4|3A5)/gi) || [];
+  const cypList = Array.from(new Set(cypMatches.map((c) => c.toUpperCase())));
+  const hasInhib = /inhibit|inhibe/i.test(metJoined);
+  const hasInduc = /indük/i.test(metJoined);
+  const pkPhrase =
+    cypList.length >= 2
+      ? `${cypList.slice(0, 3).join('/')} metabolizması${hasInhib ? ' ve enzim inhibisyonu' : hasInduc ? ' ve enzim indüksiyonu' : ''}`
+      : cypList.length === 1
+        ? `${cypList[0]} metabolizması${hasInhib ? ' ve enzim inhibisyonu' : hasInduc ? ' ve enzim indüksiyonu' : ''}`
+        : 'hepatik farmakokinetik yolak';
+
+  const candidates = [
+    halfLifePart
+      ? `${med.genericName}${brandsPart}: endikasyonlar, başlangıç-hedef doz, yarı ömür (${halfLifePart}), ${pkPhrase} ve güvenlik izlemi.`
+      : '',
+    `${med.genericName}${brandsPart}: endikasyonlar, başlangıç-hedef doz, ${pkPhrase} ve klinik güvenlik izlemi.`,
+    `${med.genericName} (${med.drugClass}): endikasyonlar, dozaj, ${pkPhrase} ve güvenlik izlemi.`,
+    `${med.genericName}: endikasyonlar, dozaj, ${pkPhrase} ve klinik izlem monografı.`
+  ].filter(Boolean);
+
+  return candidates.find((c) => c.length <= 220) || candidates[candidates.length - 1];
+}
+
 /**
  * Get comprehensive, accurate bilingual SEO metadata & Schema.org JSON-LD for any route.
  */
@@ -1970,31 +2130,13 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     if (route.targetId) {
       const med = MEDICATIONS_DATA.find(m => m.id === route.targetId);
       if (med) {
-        const twoBrands = med.brandNamesTR
-          .map((b) => b.replace(/\s*\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim())
-          .filter(Boolean)
-          .slice(0, 2)
+        const clinicalPharmacology = (med.receptorProfile || [])
+          .slice(0, 3)
+          .map(r => `${r.target} (${r.affinity})`)
           .join(', ');
-        const brandsPart = twoBrands && twoBrands.length <= 26 ? ` (${twoBrands})` : '';
-        const escapedMedName = med.genericName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const shortHalfLife = med.halfLife
-          .split(/[.;(]/)[0]
-          .replace(new RegExp(`^${escapedMedName}\\s*:\\s*`, 'i'), '')
-          .trim();
-        const halfLifePart = shortHalfLife && shortHalfLife.length <= 24 ? shortHalfLife : '';
-        const medDescCandidates = [
-          halfLifePart
-            ? `${med.genericName}${brandsPart}: endikasyonlar, başlangıç-hedef doz, yarı ömür (${halfLifePart}), CYP450 ve izlem.`
-            : '',
-          `${med.genericName}${brandsPart}: endikasyonlar, başlangıç-hedef doz, CYP450 etkileşimleri ve klinik izlem monografı.`,
-          `${med.genericName} (${med.drugClass}): endikasyonlar, dozaj, CYP450 etkileşimleri ve güvenlik izlemi.`,
-          `${med.genericName}: psikofarmakoloji endikasyonları, dozaj, CYP450 etkileşimleri ve klinik izlem monografı.`
-        ].filter(Boolean);
-        const chosenMedDesc =
-          medDescCandidates.find((c) => c.length <= 220) || medDescCandidates[medDescCandidates.length - 1];
         return finalize(
           `${med.genericName} (${med.drugClass}) Dozaj, CYP450 & Monograf | TRPsikiyatri`,
-          chosenMedDesc,
+          buildTrMedPharmacologyMeta(med),
           'article',
           med.genericName,
           [
@@ -2002,10 +2144,10 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
               '@type': 'Drug',
               name: med.genericName,
               nonProprietaryName: med.genericName,
-              alternateName: med.brandNamesTR,
+              ...(med.brandNamesTR.length > 0 ? { alternateName: med.brandNamesTR } : {}),
               drugClass: { '@type': 'DrugClass', name: med.drugClass },
-              clinicalPharmacology: med.receptorProfile.slice(0, 3).map(r => `${r.target} (${r.affinity})`).join(', ') || undefined,
-              warning: med.blackBoxWarnings && med.blackBoxWarnings.length > 0 ? med.blackBoxWarnings[0] : undefined
+              ...(clinicalPharmacology ? { clinicalPharmacology } : {}),
+              ...(med.blackBoxWarnings?.[0] ? { warning: med.blackBoxWarnings[0] } : {})
             }
           ],
           Boolean(med.isDraft),

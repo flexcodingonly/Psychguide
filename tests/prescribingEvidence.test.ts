@@ -237,7 +237,7 @@ test('Shared Cockcroft-Gault CrCl & QTc calculators enforce clinical bounds and 
   assert.equal(crclInvalidAge.valid, false);
   assert.equal(crclInvalidAge.errorCode, 'invalid_age');
 
-  const qtcValid = calculateQtcMetrics(420, 75, 'male', 390);
+  const qtcValid = calculateQtcMetrics(420, 75, 'male', 390, {}, { baselineMethod: 'fridericia' });
   assert.equal(qtcValid.valid, true);
   assert.equal(qtcValid.fridericia, 452); // 420 / cbrt(0.8) = 452.4 -> 452
   assert.equal(qtcValid.bazett, 470);

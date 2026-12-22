@@ -39,18 +39,18 @@ test('01_clinical_safety [qtc]: 499/500/501 boundaries, delta 59/60/61 independe
   assert.equal(q501.fridericia, 501);
   assert.equal(q501.severity, 'danger');
 
-  // Independent delta QTc thresholds (59 / 60 / 61)
-  const d59 = calculateQtcMetrics(450, 60, 'male', 391);
+  // Independent delta QTc thresholds (59 / 60 / 61) with verified Fridericia baseline
+  const d59 = calculateQtcMetrics(450, 60, 'male', 391, {}, { baselineMethod: 'fridericia' });
   assert.equal(d59.deltaQtc, 59);
   assert.equal(d59.isDeltaDanger, false);
   assert.equal(d59.severity, 'borderline');
 
-  const d60 = calculateQtcMetrics(450, 60, 'male', 390);
+  const d60 = calculateQtcMetrics(450, 60, 'male', 390, {}, { baselineMethod: 'fridericia' });
   assert.equal(d60.deltaQtc, 60);
   assert.equal(d60.isDeltaDanger, true);
   assert.equal(d60.severity, 'borderline');
 
-  const d61 = calculateQtcMetrics(450, 60, 'male', 389);
+  const d61 = calculateQtcMetrics(450, 60, 'male', 389, {}, { baselineMethod: 'fridericia' });
   assert.equal(d61.deltaQtc, 61);
   assert.equal(d61.isDeltaDanger, true);
 

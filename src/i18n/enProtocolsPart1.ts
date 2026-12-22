@@ -48,7 +48,7 @@ export const EMERGENCY_TOPICS_DATA_EN: EmergencyTopic[] = [
       'Were organic causes (hypoxia, hypoglycemia, head trauma, sepsis, acute intoxication/withdrawal) screened?',
       'Are staff and patient safety ensured with an unobstructed exit path?',
       'Was structured verbal de-escalation attempted prior to medication?',
-      'Was the oral route prioritized when feasible; is a >=2-hour interval respected between parenteral Olanzapine and parenteral Benzodiazepines?'
+      'Was the oral route prioritized when feasible; was co-administration of parenteral Olanzapine and parenteral Benzodiazepines avoided (EMA EPAR >=1h minimum, many ED protocols >=2h)?'
     ],
     diagnosticCriteria: [
       'Project BETA safety, triage, and verbal de-escalation principles',
@@ -67,7 +67,7 @@ export const EMERGENCY_TOPICS_DATA_EN: EmergencyTopic[] = [
       {
         step: '3. Mandatory Parenteral (IM) Intervention (Hospital/ED Monitoring Only)',
         action: 'If oral therapy is refused and severe safety risk persists: Haloperidol 5 mg IM + Lorazepam 2 mg IM OR Olanzapine 10 mg IM monotherapy (2.5–5 mg IM in elderly/frail). Routine IV administration is not first-line; no IV formulation of olanzapine exists.',
-        cautionNote: 'CRITICAL SAFETY WARNING: Co-administering IM olanzapine and parenteral benzodiazepines is NOT recommended (FDA labeling); EMA/TR SmPC specifies at least a 1-hour interval with close cardiorespiratory monitoring if unavoidable, and many emergency protocols enforce >=2 hours to prevent severe hypotension and respiratory depression.'
+        cautionNote: 'CRITICAL SAFETY WARNING: Co-administering IM olanzapine and parenteral benzodiazepines is NOT recommended (US FDA labeling); EU EMA EPAR specifies at least a 1-hour interval with close cardiorespiratory monitoring if unavoidable, many emergency protocols enforce >=2 hours, and Turkish TITCK SmPC rules must be verified independently.'
       }
     ],
     pharmacotherapyDosing: [
@@ -82,8 +82,8 @@ export const EMERGENCY_TOPICS_DATA_EN: EmergencyTopic[] = [
         drug: 'Olanzapine',
         route: 'Oral (ODT) or Intramuscular (IM)',
         dose: '5–10 mg (2.5–5 mg IM in elderly/frail patients)',
-        frequency: 'EMA/TR SmPC combined daily max (PO+IM): 20 mg/day; US FDA IM label max: 30 mg/day',
-        pearl: 'IM-only parenteral route (no IV form). FDA advises against co-administering with parenteral BZDs; EMA/TR SmPC mandates >=1h separation (many ED protocols >=2h). High risk of severe respiratory depression in acute alcohol/opioid intoxication.'
+        frequency: 'EU EMA EPAR combined daily max (PO+IM): 20 mg/day; US FDA short-acting IM label max: 30 mg/day (verify Turkey TITCK SmPC ceiling & local IM availability independently)',
+        pearl: 'IM-only parenteral route (no IV form). US FDA advises against co-administering with parenteral BZDs; EU EMA EPAR mandates >=1h separation if unavoidable (many ED protocols enforce >=2h); verify Turkey TITCK SmPC independently. High risk of severe respiratory depression in acute alcohol/opioid intoxication.'
       },
       {
         drug: 'Aripiprazole',
@@ -900,16 +900,16 @@ export const CLINICAL_TABLES_SEVERITY_EN: Record<string, string> = {
 };
 
 export const ANTIPSYCHOTIC_EQUIVALENCE_DATA_EN: AntipsychoticEquivalence[] = [
-  { genericName: 'Chlorpromazine (Reference)', chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.cpz, olanzapineEq: 150, sedation: 'Çok Yüksek', epsRisk: 'Orta', metabolicRisk: 'Yüksek', prolactinElevation: 'Orta' },
-  { genericName: 'Haloperidol', chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.haloperidol, olanzapineEq: 2.5, sedation: 'Düşük', epsRisk: 'Çok Yüksek', metabolicRisk: 'Düşük', prolactinElevation: 'Yüksek' },
-  { genericName: 'Olanzapine', chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.olanzapine, olanzapineEq: 5, sedation: 'Yüksek', epsRisk: 'Düşük', metabolicRisk: 'Çok Yüksek', prolactinElevation: 'Düşük' },
-  { genericName: 'Risperidone', chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.risperidone, olanzapineEq: 2, sedation: 'Orta', epsRisk: 'Yüksek', metabolicRisk: 'Orta', prolactinElevation: 'Çok Yüksek' },
-  { genericName: 'Quetiapine', chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.quetiapine, olanzapineEq: 150, sedation: 'Çok Yüksek', epsRisk: 'Çok Düşük', metabolicRisk: 'Yüksek', prolactinElevation: 'Çok Düşük' },
-  { genericName: 'Aripiprazole', chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.aripiprazole, olanzapineEq: 7.5, sedation: 'Düşük', epsRisk: 'Düşük', metabolicRisk: 'Düşük', prolactinElevation: 'Düşürür (Agonist)' },
-  { genericName: 'Clozapine', chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.clozapine, olanzapineEq: 150, sedation: 'Çok Yüksek', epsRisk: 'Çok Düşük', metabolicRisk: 'Çok Yüksek', prolactinElevation: 'Çok Düşük' },
-  { genericName: 'Paliperidone', chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.paliperidone, olanzapineEq: 3, sedation: 'Düşük', epsRisk: 'Orta', metabolicRisk: 'Orta', prolactinElevation: 'Çok Yüksek' },
-  { genericName: 'Ziprasidone', chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.ziprasidone, olanzapineEq: 60, sedation: 'Orta', epsRisk: 'Orta', metabolicRisk: 'Düşük', prolactinElevation: 'Orta' },
-  { genericName: 'Amisulpride', chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.amisulpride, olanzapineEq: 200, sedation: 'Düşük', epsRisk: 'Orta', metabolicRisk: 'Düşük', prolactinElevation: 'Çok Yüksek' }
+  { genericName: 'Chlorpromazine (Reference)', chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.cpz, olanzapineEq: 150, sedation: 'Very High', epsRisk: 'Moderate', metabolicRisk: 'High', prolactinElevation: 'Moderate' },
+  { genericName: 'Haloperidol', chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.haloperidol, olanzapineEq: 2.5, sedation: 'Low', epsRisk: 'Very High', metabolicRisk: 'Low', prolactinElevation: 'High' },
+  { genericName: 'Olanzapine', chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.olanzapine, olanzapineEq: 5, sedation: 'High', epsRisk: 'Low', metabolicRisk: 'Very High', prolactinElevation: 'Low' },
+  { genericName: 'Risperidone', chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.risperidone, olanzapineEq: 2, sedation: 'Moderate', epsRisk: 'High', metabolicRisk: 'Moderate', prolactinElevation: 'Very High' },
+  { genericName: 'Quetiapine', chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.quetiapine, olanzapineEq: 150, sedation: 'Very High', epsRisk: 'Very Low', metabolicRisk: 'High', prolactinElevation: 'Very Low' },
+  { genericName: 'Aripiprazole', chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.aripiprazole, olanzapineEq: 7.5, sedation: 'Low', epsRisk: 'Low', metabolicRisk: 'Low', prolactinElevation: 'Lowers (Partial Agonist)' },
+  { genericName: 'Clozapine', chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.clozapine, olanzapineEq: 150, sedation: 'Very High', epsRisk: 'Very Low', metabolicRisk: 'Very High', prolactinElevation: 'Very Low' },
+  { genericName: 'Paliperidone', chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.paliperidone, olanzapineEq: 3, sedation: 'Low', epsRisk: 'Moderate', metabolicRisk: 'Moderate', prolactinElevation: 'Very High' },
+  { genericName: 'Ziprasidone', chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.ziprasidone, olanzapineEq: 60, sedation: 'Moderate', epsRisk: 'Moderate', metabolicRisk: 'Low', prolactinElevation: 'Moderate' },
+  { genericName: 'Amisulpride', chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.amisulpride, olanzapineEq: 200, sedation: 'Low', epsRisk: 'Moderate', metabolicRisk: 'Low', prolactinElevation: 'Very High' }
 ];
 
 export const EMERGENCY_DIFFERENTIAL_DATA_EN: EmergencyDifferentialRow[] = [
@@ -975,63 +975,63 @@ export const ANTIDEPRESSANT_SWITCH_DATA_EN: AntidepressantSwitchStrategy[] = [
   {
     fromClass: 'SSRI (excluding Fluoxetine; e.g., Sertraline, Escitalopram)',
     toClass: 'Another SSRI (excluding Fluoxetine)',
-    strategy: 'Doğrudan Geçiş (Direct Switch)',
+    strategy: 'Direct Switch',
     washoutDays: 0,
     instructions: 'Per NHS SPS principles, next-day direct switch or brief cross-taper is feasible at low–moderate doses; use gradual tapering after high doses or paroxetine.'
   },
   {
     fromClass: 'SSRI (excluding Fluoxetine) or SNRI',
     toClass: 'SNRI / SSRI (Venlafaxine, Duloxetine)',
-    strategy: 'Çapraz Azaltma (Cross-Taper)',
+    strategy: 'Cross-Taper',
     washoutDays: 0,
     instructions: 'Taper source drug according to half-life and individual withdrawal risk (slower over weeks for paroxetine/venlafaxine) while starting the new drug low and monitoring serotonergic load.'
   },
   {
     fromClass: 'Fluoxetine',
     toClass: 'Other SSRI / SNRI / TCA / Most Antidepressants',
-    strategy: 'Yıkama Süresi Gerekir (Washout)',
+    strategy: 'Washout Required',
     washoutDays: 4,
     instructions: 'NHS SPS Warning: Do NOT start the new drug the day fluoxetine stops! Stop fluoxetine, wait at least 4–7 days, then start the new agent at its lowest dose. Active norfluoxetine persists 5–6 weeks with strong CYP2D6 inhibition.'
   },
   {
     fromClass: 'Any SSRI / SNRI / Clomipramine (excluding Fluoxetine)',
     toClass: 'Irreversible MAOI (Tranylcypromine / Phenelzine)',
-    strategy: 'Yıkama Süresi Gerekir (Washout)',
+    strategy: 'Washout Required',
     washoutDays: 14,
     instructions: 'TO PREVENT FATAL SEROTONIN SYNDROME: Require at least 14 DAYS washout after standard SSRIs/SNRIs/clomipramine. After FLUOXETINE, wait AT LEAST 5–6 WEEKS (35–42 days)!'
   },
   {
     fromClass: 'SSRI / SNRI (excluding Fluoxetine)',
     toClass: 'RIMA (Moclobemide — Reversible MAO-A Inhibitor)',
-    strategy: 'Yıkama Süresi Gerekir (Washout)',
+    strategy: 'Washout Required',
     washoutDays: 7,
     instructions: 'Taper and stop the prior antidepressant, then wait ~5 half-lives (typically 4–7 days; >=5 weeks after fluoxetine!) before starting moclobemide.'
   },
   {
     fromClass: 'MAOI (Irreversible vs RIMA Moclobemide)',
     toClass: 'SSRI / SNRI / TCA',
-    strategy: 'Yıkama Süresi Gerekir (Washout)',
+    strategy: 'Washout Required',
     washoutDays: 14,
     instructions: 'Wait AT LEAST 14 DAYS after irreversible MAOIs for enzyme regeneration; after reversible Moclobemide, 24–48 hours washout is typically sufficient.'
   },
   {
     fromClass: 'SSRI (excluding Paroxetine/Fluoxetine) or SNRI',
     toClass: 'Vortioxetine',
-    strategy: 'Çapraz Azaltma (Cross-Taper)',
+    strategy: 'Cross-Taper',
     washoutDays: 0,
     instructions: 'Individualize direct switch vs cross-taper by agent and dose. Respect 4–7 day wait after fluoxetine and max 10 mg/day vortioxetine ceiling while strong CYP2D6 inhibitors clear.'
   },
   {
     fromClass: 'SSRI / SNRI / Clomipramine / MAOI',
     toClass: 'Linezolid or IV Methylene Blue (Reversible Non-Selective MAOI)',
-    strategy: 'Yıkama Süresi Gerekir (Washout)',
+    strategy: 'Washout Required',
     washoutDays: 14,
     instructions: 'ACUTE/ICU WARNING: Both linezolid and IV methylene blue possess reversible MAOI activity and risk fatal serotonin syndrome with serotonergic antidepressants. Require a 14-day washout (5 weeks after fluoxetine) for non-urgent use; if life-saving emergency use is required, stop the antidepressant immediately, monitor intensively for serotonin toxicity, and wait >=24 hours after the last linezolid/methylene blue dose before restarting.'
   },
   {
     fromClass: 'Long-Term Antidepressant (especially Paroxetine, Venlafaxine, Duloxetine)',
     toClass: 'Discontinuation — Hyperbolic Tapering (Maudsley 2024 / NICE NG222)',
-    strategy: 'Çapraz Azaltma (Cross-Taper)',
+    strategy: 'Cross-Taper',
     washoutDays: 0,
     instructions: 'Per The Maudsley Deprescribing Guidelines (Horowitz & Taylor, 2024) and NICE NG222, SERT/NET occupancy is hyperbolic: equal linear mg cuts trigger steep occupancy drops at low doses. Taper proportionally (10%–25% of current dose every 2–4 weeks) using liquid/micro-dosing at the tail end over weeks to months, distinguishing withdrawal from relapse.'
   }
@@ -1042,7 +1042,7 @@ export const BENZODIAZEPINE_DATA_EN: BenzodiazepineEquivalence[] = [
     name: 'Diazepam',
     equivalentDose: 10,
     halfLifeHours: '20–100+ hours (with active nordiazepam)',
-    onset: 'Hızlı',
+    onset: 'Rapid',
     activeMetabolite: true,
     clinicalUse: 'Alcohol withdrawal, status epilepticus, and reference agent for benzodiazepine tapering (risk of accumulation in cirrhosis and older adults).'
   },
@@ -1050,7 +1050,7 @@ export const BENZODIAZEPINE_DATA_EN: BenzodiazepineEquivalence[] = [
     name: 'Alprazolam',
     equivalentDose: 0.5,
     halfLifeHours: '11–15 hours',
-    onset: 'Çok Hızlı',
+    onset: 'Very Rapid',
     activeMetabolite: false,
     clinicalUse: 'Approximate Ashton ratio 0.5 mg ≈ 10 mg diazepam (literature range 10–20x). Short half-life leads to interdose rebound anxiety and high withdrawal risk.'
   },
@@ -1058,7 +1058,7 @@ export const BENZODIAZEPINE_DATA_EN: BenzodiazepineEquivalence[] = [
     name: 'Lorazepam',
     equivalentDose: 1,
     halfLifeHours: '10–20 hours',
-    onset: 'Orta',
+    onset: 'Intermediate',
     activeMetabolite: false,
     clinicalUse: 'Approximate Ashton ratio 1 mg ≈ 10 mg diazepam (literature range 5–10x). Cleared via direct glucuronidation ("LOT" group), relatively preferred in hepatic impairment and older adults.'
   },
@@ -1066,7 +1066,7 @@ export const BENZODIAZEPINE_DATA_EN: BenzodiazepineEquivalence[] = [
     name: 'Clonazepam',
     equivalentDose: 0.5,
     halfLifeHours: '30–40 hours',
-    onset: 'Orta',
+    onset: 'Intermediate',
     activeMetabolite: false,
     clinicalUse: 'Approximate Ashton ratio 0.5 mg ≈ 10 mg diazepam (literature range 10–20x). Long half-life; per ASAM 2025, taper very slowly (5–10% every 2–4 weeks) after long-term use.'
   }
@@ -1128,42 +1128,42 @@ export const QTC_RISK_DATA_EN: QtcRiskItem[] = [
   {
     drug: 'Citalopram / Escitalopram',
     drugClass: 'SSRI',
-    credibleMedsCategory: 'Bilinen TdP Riski (Known Risk)',
+    credibleMedsCategory: 'Known Risk of TdP',
     meanQcProlongation: 'Dose-dependent mild–moderate QTc prolongation (higher risk >40 mg citalopram or >20 mg escitalopram)',
     clinicalRecommendation: 'Citalopram adult max 40 mg/day (>60 yrs / CYP2C19 PM: 20 mg/day); escitalopram >65 yrs / hepatic impairment ceiling 10 mg/day. Obtain baseline ECG and K/Mg in at-risk patients.'
   },
   {
     drug: 'Haloperidol (especially IV)',
     drugClass: 'Typical Antipsychotic',
-    credibleMedsCategory: 'Bilinen TdP Riski (Known Risk)',
+    credibleMedsCategory: 'Known Risk of TdP',
     meanQcProlongation: 'Dose- and route-dependent (high-dose IV carries substantial TdP risk)',
     clinicalRecommendation: 'IV haloperidol is off-label with high arrhythmia risk requiring continuous ECG monitoring. Oral/IM routes carry lower risk but still warrant electrolyte/ECG vigilance.'
   },
   {
     drug: 'Thioridazine / Pimozide / Ziprasidone / Sertindole',
     drugClass: 'Typical / Atypical Antipsychotic',
-    credibleMedsCategory: 'Bilinen TdP Riski (Known Risk)',
+    credibleMedsCategory: 'Known Risk of TdP',
     meanQcProlongation: 'Prominent within-class QTc prolongation (+15–25+ ms reported)',
     clinicalRecommendation: 'Thioridazine was withdrawn for arrhythmia risk. Pimozide and Sertindole have strict ECG/CYP restrictions; Ziprasidone is contraindicated in known QT prolongation.'
   },
   {
     drug: 'Tricyclic Antidepressants (Amitriptyline, Clomipramine, Imipramine)',
     drugClass: 'TCA',
-    credibleMedsCategory: 'Koşullu TdP Riski (Conditional Risk)',
+    credibleMedsCategory: 'Conditional Risk of TdP',
     meanQcProlongation: 'Prolongs QTc and especially widens QRS in overdose',
     clinicalRecommendation: 'Fast Na+ channel blockade causes QRS widening plus agent-dependent (conditional/possible) TdP risk. Baseline ECG recommended for cardiac disease or age >40.'
   },
   {
     drug: 'Quetiapine / Olanzapine / Risperidone',
     drugClass: 'Atypical Antipsychotic',
-    credibleMedsCategory: 'Olası TdP Riski (Possible Risk)',
+    credibleMedsCategory: 'Possible Risk of TdP',
     meanQcProlongation: 'Usually mild–moderate QTc shift (~+5 to +10 ms)',
     clinicalRecommendation: 'Relatively low risk in therapeutic monotherapy, but risk rises in quetiapine overdose, hypokalemia, or co-administration with other QTc-prolonging drugs.'
   },
   {
     drug: 'Aripiprazole / Lurasidone',
     drugClass: 'Atypical Antipsychotic',
-    credibleMedsCategory: 'Koşullu TdP Riski (Conditional Risk)',
+    credibleMedsCategory: 'Conditional Risk of TdP',
     meanQcProlongation: 'Minimal QTc effect (0 to ~+4 ms)',
     clinicalRecommendation: 'Among the lowest-QTc-risk antipsychotics; still exercise caution with multiple QT-prolonging agents or electrolyte disturbances.'
   }
@@ -1392,7 +1392,7 @@ export const ORGANIC_WORKUP_DATA_EN: WorkupPanel[] = [
 
 export const SUICIDE_RISK_MATRIX_EN: SuicideRiskAssessmentMatrix[] = [
   {
-    riskLevel: 'Düşük Risk',
+    riskLevel: 'Low Risk',
     clinicalFeatures: [
       'Passive wish to die ("I wish I would not wake up")',
       'NO concrete plan or active intent',
@@ -1403,7 +1403,7 @@ export const SUICIDE_RISK_MATRIX_EN: SuicideRiskAssessmentMatrix[] = [
     disposition: 'Outpatient Clinic Follow-Up'
   },
   {
-    riskLevel: 'Orta Risk',
+    riskLevel: 'Moderate Risk',
     clinicalFeatures: [
       'Active suicidal ideation without an immediate concrete action plan or intent',
       'Marked hopelessness, anhedonia, or chronic physical pain',
@@ -1414,7 +1414,7 @@ export const SUICIDE_RISK_MATRIX_EN: SuicideRiskAssessmentMatrix[] = [
     disposition: 'Intensive Outpatient Monitoring or Voluntary Admission Evaluation'
   },
   {
-    riskLevel: 'Yüksek / Kritik Risk',
+    riskLevel: 'High / Critical Risk',
     clinicalFeatures: [
       'Active suicidal intent with a CONCRETE PLAN (chosen method, farewell note, preparatory acts)',
       'Immediate access to lethal means',

@@ -1240,6 +1240,19 @@ export function getLocalizedDisorder(d: Disorder, lang: AppLanguage): Disorder {
   const icd11CodeEn = d.icd11Code ? localizeDiagnosticCodeToEn(d.icd11Code) : undefined;
   const curated = CURATED_EN_DISORDERS[d.id];
 
+  const EN_DISORDER_REGULATORY_NOTES: Record<string, string> = {
+    pans_pandas_note:
+      'Immunomodulatory therapies (IVIG, plasmapheresis, prolonged prophylactic antibiotics) are NOT standard approved PANS/PANDAS indications; the AAP 2025 clinical report emphasizes rigorous scientific caution.',
+    gender_incongruence:
+      'Access to adolescent endocrine/medical care and institutional protocols (e.g., UK NHS post-Cass Review restrictions and national regulatory frameworks) varies by jurisdiction.',
+    hyperprolactinemia_iatrogenic:
+      'EMA PRAC (2019) requested adding warnings to SSRI/SNRI product information regarding sexual dysfunction that may persist after discontinuation (PSSD).'
+  };
+  const localizedRegulatoryNote = d.regulatoryStatusNote
+    ? EN_DISORDER_REGULATORY_NOTES[d.id] ||
+      'Regulatory approvals and clinical access criteria vary across jurisdictions; verify current local guidance.'
+    : undefined;
+
   if (curated) {
     return {
       ...d,
@@ -1257,6 +1270,7 @@ export function getLocalizedDisorder(d: Disorder, lang: AppLanguage): Disorder {
       clinicalPearls: curated.clinicalPearls,
       dsm5TrNotes: curated.dsm5TrNotes,
       icd11Notes: curated.icd11Notes,
+      ...(localizedRegulatoryNote ? { regulatoryStatusNote: localizedRegulatoryNote } : {}),
       references: [
         'American Psychiatric Association. DSM-5-TR (2022).',
         'World Health Organization. ICD-11 Clinical Descriptions and Diagnostic Requirements (2022).',
@@ -1271,6 +1285,7 @@ export function getLocalizedDisorder(d: Disorder, lang: AppLanguage): Disorder {
     category: catEn,
     dsmCode: dsmCodeEn,
     icd11Code: icd11CodeEn,
+    ...(localizedRegulatoryNote ? { regulatoryStatusNote: localizedRegulatoryNote } : {}),
     summary: `${nameEn} (${dsmCodeEn} / ICD-11 ${icd11CodeEn || d.icd11Code}) is classified under ${catEn}. Clinical diagnosis requires meeting core syndromal duration and impairment thresholds while ruling out primary medical, neurological, and substance-induced mimics.`,
     durationRequired: 'Per DSM-5-TR / ICD-11 diagnostic duration and functional impairment criteria',
     coreCriteria: [
@@ -1608,7 +1623,7 @@ export const CURATED_EN_MEDICATIONS: Record<string, CuratedEnMedicationOverride>
     ],
     startingDose: '5–10 mg/day oral (acute mania 10–15 mg/day; 2.5–5 mg/day in older/frail patients)',
     targetDose: '10–20 mg/day',
-    maxDose: '20 mg/day oral label ceiling (EMA/TR IM max 20 mg/day PO+IM; FDA short-acting IM max 30 mg/day)',
+    maxDose: '20 mg/day oral label ceiling (EU EMA EPAR combined PO+IM cap: 20 mg/day; US FDA short-acting IM label max: 30 mg/day; verify national TITCK SmPC separately)',
     halfLife: '21–54 hours (mean ~30 hours)',
     metabolismEnzymes: ['UGT1A4 (primary)', 'CYP1A2 (induced by tobacco smoke PAHs)', 'FMO3', 'CYP2D6 (minor)'],
     commonSideEffects: ['Marked weight gain', 'Hyperglycemia / type 2 diabetes and dyslipidemia', 'Sedation', 'Orthostatic hypotension', 'Anticholinergic effects'],
@@ -1620,9 +1635,9 @@ export const CURATED_EN_MEDICATIONS: Record<string, CuratedEnMedicationOverride>
     pregnancyLactation: 'Monitor maternal metabolic status and 3rd-trimester neonatal EPS/withdrawal; low breast-milk transfer with infant monitoring per LactMed.',
     clinicalPearls: [
       'Smoking induces CYP1A2 clearance; smoking cessation can sharply raise olanzapine plasma levels.',
-      'IM-only parenteral formulation (no IV olanzapine exists). Co-administering IM olanzapine with parenteral benzodiazepines is NOT recommended (FDA); EMA/TR SmPC requires >=1h separation with close monitoring if unavoidable (many ED protocols enforce >=2h).'
+      'IM-only parenteral formulation (no IV olanzapine exists). US FDA advises against co-administering IM olanzapine with parenteral benzodiazepines; EU EMA EPAR requires >=1h separation with continuous vital/SpO2 monitoring if unavoidable (many ED protocols enforce >=2h; national TITCK SmPC requires independent verification).'
     ],
-    regulatoryNotes: 'Oral ceiling 20 mg/day; IM combined PO+IM daily cap differs between EMA/TR (20 mg/day) and FDA IM label (30 mg/day).',
+    regulatoryNotes: 'Oral ceiling 20 mg/day; combined PO+IM daily cap differs between EU EMA EPAR (20 mg/day) and US FDA IM label (30 mg/day), while Turkish TITCK SmPC requires separate national verification.',
     references: ['FDA DailyMed: Zyprexa / Zyprexa IntraMuscular', 'EMA SmPC: Olanzapine', 'ADA/APA Antipsychotic Monitoring Consensus', 'NIH LactMed']
   },
   lamotrigine: {
@@ -1770,16 +1785,17 @@ export function getLocalizedMedication(med: Medication, lang: AppLanguage): Medi
           .replace(/Böbrekten değişmeden atılım/gi, 'unchanged renal excretion')
           .replace(/böbrekten atılır/gi, 'renally cleared')
           .replace(/karaciğer,?/gi, 'hepatic,')
-          .replace(/Substrat[ıi]?/gi, 'Substrate')
-          .replace(/substrat/gi, 'substrate')
-          .replace(/[İI]nhibitör[üu]?/gi, 'Inhibitor')
-          .replace(/[İI][nN][dD][üÜ][kK][lL][eE][yY][iİ][cC][iİ](?:[sS][iİ])?/g, 'Inducer')
+          .replace(/(^|[^A-Za-z0-9_çğıöşüÇĞİÖŞÜ])Substrat[ıi]?(?=$|[^A-Za-z0-9_çğıöşüÇĞİÖŞÜ])/g, '$1Substrate')
+          .replace(/(^|[^A-Za-z0-9_çğıöşüÇĞİÖŞÜ])substrat[ıi]?(?=$|[^A-Za-z0-9_çğıöşüÇĞİÖŞÜ])/g, '$1substrate')
+          .replace(/(^|[^A-Za-z0-9_çğıöşüÇĞİÖŞÜ])[İI]nhibitör[üu]?(?=$|[^A-Za-z0-9_çğıöşüÇĞİÖŞÜ])/gi, '$1Inhibitor')
+          .replace(/(^|[^A-Za-z0-9_çğıöşüÇĞİÖŞÜ])[İI][nN][dD][üÜ][kK][lL][eE][yY][iİ][cC][iİ](?:[sS][iİ])?(?=$|[^A-Za-z0-9_çğıöşüÇĞİÖŞÜ])/gi, '$1Inducer')
           .replace(/Renal atılım/gi, 'Renal excretion')
           .replace(/Glukuronidasyon/gi, 'Glucuronidation')
           .replace(/glukuronidasyon/gi, 'glucuronidation')
           .replace(/Güçlü|GÜÇLÜ/g, 'Strong')
           .replace(/güçlü/g, 'strong')
-          .replace(/Orta düzey|Orta|ORTA/g, 'Moderate')
+          .replace(/\bOrta düzey\b|\bOrta\b|\bORTA\b/g, 'Moderate')
+          .replace(/\borta düzey\b|\borta\b/g, 'moderate')
           .replace(/Zayıf|ZAYIF/g, 'Weak')
           .replace(/zayıf/g, 'weak')
           .replace(/Ana yol|ana yol/gi, 'primary pathway')
@@ -1815,14 +1831,181 @@ export function getLocalizedMedication(med: Medication, lang: AppLanguage): Medi
         }
         return cleaned;
       }),
-    receptorProfile: med.receptorProfile.map((r) => ({
-      target: r.target
-        .replace(/Taşıyıcısı/gi, 'Transporter')
+    receptorProfile: med.receptorProfile.map((r) => {
+      const enTarget = r.target
+        .replace(/Serotonin Taşıyıcı(?:sı)?/gi, 'Serotonin Transporter')
+        .replace(/Dopamin Taşıyıcı(?:sı)?/gi, 'Dopamine Transporter')
+        .replace(/Noradrenalin Taşıyıcı(?:sı)?/gi, 'Norepinephrine Transporter')
+        .replace(/Norepinefrin Taşıyıcı(?:sı)?/gi, 'Norepinephrine Transporter')
+        .replace(/Veziküler Monoamin Taşıyıcı-2/gi, 'Vesicular Monoamine Transporter-2')
+        .replace(/Taşıyıcı(?:sı)?/gi, 'Transporter')
+        .replace(/Primer & Allosterik Bölge/gi, 'Primary & Allosteric Site')
+        .replace(/Benzodiazepin Allosterik Bölgesi/gi, 'Benzodiazepine Allosteric Site')
+        .replace(/Benzodiazepin Bağlanma Bölgesi/gi, 'Benzodiazepine Binding Site')
+        .replace(/Benzodiazepin Omega-1\/2 Bölgesi/gi, 'Benzodiazepine Omega-1/2 Site')
+        .replace(/BZD bağlanma bölgesi/gi, 'BZD binding site')
+        .replace(/Nikotinik Asetilkolin Reseptörleri/gi, 'Nicotinic Acetylcholine Receptors')
+        .replace(/Nikotinik Reseptör/gi, 'Nicotinic Receptor')
+        .replace(/Presinaptik Alfa-2 Adrenoreseptör Antagonizması/gi, 'Presynaptic Alpha-2 Adrenoreceptor Antagonism')
+        .replace(/Alfa-(\d+[A-Za-z]?)/gi, 'Alpha-$1')
+        .replace(/Beta-(\d+)/gi, 'Beta-$1')
+        .replace(/Adrenerjik Reseptör/gi, 'Adrenergic Receptor')
+        .replace(/Adrenerjik/gi, 'Adrenergic')
+        .replace(/Asetilkolinesteraz/gi, 'Acetylcholinesterase')
+        .replace(/Bütirilkolinesteraz/gi, 'Butyrylcholinesterase')
+        .replace(/Asetaldehit Dehidrogenaz/gi, 'Aldehyde Dehydrogenase')
+        .replace(/Dopamin Beta-Hidroksilaz/gi, 'Dopamine Beta-Hydroxylase')
+        .replace(/Asetilkolin/gi, 'Acetylcholine')
+        .replace(/İnositol Monofosfataz/gi, 'Inositol Monophosphatase')
+        .replace(/Karbonik Anhidraz/gi, 'Carbonic Anhydrase')
+        .replace(/Ryanodin Reseptör/gi, 'Ryanodine Receptor')
+        .replace(/Sarkoplazmik Retikulum/gi, 'Sarcoplasmic Reticulum')
+        .replace(/İskelet Kası/gi, 'Skeletal Muscle')
+        .replace(/Hızlı Kardiyak Na\+ Kanalları/gi, 'Fast Cardiac Na+ Channels')
+        .replace(/Kardiyak Hızlı Sodyum/gi, 'Fast Cardiac Sodium')
+        .replace(/Kardiyak Na\+ Kanalları/gi, 'Cardiac Na+ Channels')
+        .replace(/Voltaj Kapılı Sodyum Kanalları/gi, 'Voltage-Gated Sodium Channels')
+        .replace(/Voltaj Kapılı Sodyum Kanalı/gi, 'Voltage-Gated Sodium Channel')
+        .replace(/Voltaj Kapılı Kalsiyum Kanalı/gi, 'Voltage-Gated Calcium Channel')
+        .replace(/Voltaj Kapılı/gi, 'Voltage-Gated')
+        .replace(/Voltaj Bağımlı/gi, 'Voltage-Dependent')
+        .replace(/T-tipi/gi, 'T-type')
+        .replace(/Kanalları/gi, 'Channels')
         .replace(/Kanalı/gi, 'Channel')
-        .replace(/Reseptörü/gi, 'Receptor'),
-      affinity: r.affinity,
-      clinicalEffect: `In vitro pharmacodynamic binding at ${r.target.split('(')[0].trim()} (${AFFINITY_EN_MAP[r.affinity] || r.affinity} affinity) — heuristic only; in vivo clinical effects depend on BBB penetration, free plasma concentration, and actual PET target occupancy.`
-    })),
+        .replace(/Kanal Blokörü/gi, 'Channel Blocker')
+        .replace(/Kanal Blokajı/gi, 'Channel Blockade')
+        .replace(/Alt Ünitesi/gi, 'Subunit')
+        .replace(/Subünit/gi, 'Subunit')
+        .replace(/Multireseptör/gi, 'Multi-Receptor')
+        .replace(/Otoreseptör/gi, 'Autoreceptor')
+        .replace(/Reseptörleri/gi, 'Receptors')
+        .replace(/Reseptörü/gi, 'Receptor')
+        .replace(/Reseptör/gi, 'Receptor')
+        .replace(/Antihistaminik/gi, 'Antihistamine')
+        .replace(/Glutamaterjik/gi, 'Glutamatergic')
+        .replace(/GABA-?erjik/gi, 'GABAergic')
+        .replace(/Glutamat/gi, 'Glutamate')
+        .replace(/Histamin/gi, 'Histamine')
+        .replace(/Amfetamin/gi, 'Amphetamine')
+        .replace(/Noradrenalin/gi, 'Norepinephrine')
+        .replace(/Dopamin(?!e)/gi, 'Dopamine')
+        .replace(/Oreksin/gi, 'Orexin')
+        .replace(/Melatonin/gi, 'Melatonin')
+        .replace(/Tiroid/gi, 'Thyroid')
+        .replace(/Nükleer/gi, 'Nuclear')
+        .replace(/Mü-Opioid|Mü \(μ\)/gi, 'Mu (μ) Opioid')
+        .replace(/Antikolinerjik/gi, 'Anticholinergic')
+        .replace(/Muskarinik/gi, 'Muscarinic')
+        .replace(/İmidazolin/gi, 'Imidazoline')
+        .replace(/Kainat/gi, 'Kainate')
+        .replace(/Voltaj/gi, 'Voltage')
+        .replace(/Transaminaz/gi, 'Transaminase')
+        .replace(/Modülasyon(?:u)?/gi, 'Modulation')
+        .replace(/Seçiciliği|Seçicilik/gi, 'Selectivity')
+        .replace(/yaklaşık 10 kat/gi, '~10-fold')
+        .replace(/Güçlü/gi, 'Potent')
+        .replace(/Antagonizması/gi, 'Antagonism')
+        .replace(/Antagonisti/gi, 'Antagonist')
+        .replace(/Parsiyel Agonizması/gi, 'Partial Agonism')
+        .replace(/Agonizması/gi, 'Agonism')
+        .replace(/Parsiyel Agonisti/gi, 'Partial Agonist')
+        .replace(/Parsiyel\/Tam Agonist/gi, 'Partial/Full Agonist')
+        .replace(/Ters Agonisti/gi, 'Inverse Agonist')
+        .replace(/Agonisti/gi, 'Agonist')
+        .replace(/İnhibisyonu/gi, 'Inhibition')
+        .replace(/İnhibitör(?:ü)?/gi, 'Inhibitor')
+        .replace(/Modülatörü/gi, 'Modulator')
+        .replace(/Pozitif Allosterik Modülatörü/gi, 'Positive Allosteric Modulator')
+        .replace(/Potansiyalizasyonu/gi, 'Potentiation')
+        .replace(/Blokajı/gi, 'Blockade')
+        .replace(/Etkileşimi/gi, 'Interaction')
+        .replace(/Salınım İnhibitörü|Salınım Inhibitor/gi, 'Release Inhibitor')
+        .replace(/Presinaptik Dopamin(?:e)? Salıcı/gi, 'Presynaptic Dopamine Releaser')
+        .replace(/Presinaptik Salınım/gi, 'Presynaptic Release')
+        .replace(/Salınım/gi, 'Release')
+        .replace(/Salıcı/gi, 'Releaser')
+        .replace(/Presinaptik/gi, 'Presynaptic')
+        .replace(/Postsinaptik/gi, 'Postsynaptic')
+        .replace(/Sinaptik ve Ekstrasinaptik/gi, 'Synaptic & Extrasynaptic')
+        .replace(/Ters Taşınım/gi, 'Reverse Transport')
+        .replace(/Geri Alım Pompası/gi, 'Reuptake Pump')
+        .replace(/Geri Alım/gi, 'Reuptake')
+        .replace(/zayıf blokaj/gi, 'weak blockade')
+        .replace(/Zayıf/gi, 'Weak')
+        .replace(/Düşük-Orta Afiniteli/gi, 'Low-Moderate Affinity')
+        .replace(/Yüksek Afiniteli/gi, 'High-Affinity')
+        .replace(/Yüksek Seçici/gi, 'Highly Selective')
+        .replace(/Selektif/gi, 'Selective')
+        .replace(/Seçici/gi, 'Selective')
+        .replace(/Non-selektif/gi, 'Non-selective')
+        .replace(/Non-kompetitif/gi, 'Non-competitive')
+        .replace(/Kompetitif/gi, 'Competitive')
+        .replace(/(^|[^A-Za-z])İrreversibl/gi, '$1Irreversible')
+        .replace(/(^|[^A-Za-z])Reversibl/gi, '$1Reversible')
+        .replace(/İkili/gi, 'Dual')
+        .replace(/(^|[^A-Za-z])Saf(?=$|[^A-Za-z])/gi, '$1Pure')
+        .replace(/(^|[^A-Za-zçğıöşüÇĞİÖŞÜ])Tam(?=$|[^A-Za-zçğıöşüÇĞİÖŞÜ])/gi, '$1Full')
+        .replace(/Santral/gi, 'Central')
+        .replace(/Periferik/gi, 'Peripheral')
+        .replace(/Yüksek Potens(?:li)?/gi, 'High-Potency')
+        .replace(/Düşük\/Orta Potens/gi, 'Low/Moderate-Potency')
+        .replace(/Fenotiyazin/gi, 'Phenothiazine')
+        .replace(/Tiyoksanten/gi, 'Thioxanthene')
+        .replace(/Difenilbütilpiperidin/gi, 'Diphenylbutylpiperidine')
+        .replace(/Siklopirrolon/gi, 'Cyclopyrrolone')
+        .replace(/Z-İlaç|Z-ilacı/gi, 'Z-Drug')
+        .replace(/Tetrasiklik/gi, 'Tetracyclic')
+        .replace(/Döteryumlanmış/gi, 'Deuterated')
+        .replace(/Lipofilik — KBB’yi geçer/gi, 'Lipophilic — crosses BBB')
+        .replace(/M1 affinitesi çok düşük/gi, 'very low M1 affinity')
+        .replace(/aripiprazole göre daha düşük intrinsik aktivite/gi, 'lower intrinsic activity than aripiprazole')
+        .replace(/Dengeli ~1:1 \/ hafif NET baskın/gi, 'Balanced ~1:1 / slight NET predominance')
+        .replace(/Ultra-Düşük Dozda 3–6 mg SEÇİCİ H1 BLOKAJI!?/gi, 'Selective H1 blockade at ultra-low 3–6 mg doses')
+        .replace(/Ultra-Kısa Etkili/gi, 'Ultra-Short-Acting')
+        .replace(/Aktif Metabolitler Üzerinden/gi, 'Via Active Metabolites')
+        .replace(/Nordazepam üzerinden/gi, 'via Nordiazepam')
+        .replace(/MHD üzerinden/gi, 'via MHD')
+        .replace(/d-Amfetamin üzerinden|d-Amphetamine üzerinden/gi, 'via d-Amphetamine')
+        .replace(/Norketiapin ile/gi, 'via Norquetiapine')
+        .replace(/üzerinden/gi, 'via')
+        .replace(/Dolaylı/gi, 'Indirect')
+        .replace(/fosforilasyonu/gi, 'phosphorylation')
+        .replace(/Aktif d-izomer/gi, 'Active d-isomer')
+        .replace(/Amphetamine gibi veziküler (?:salınım|Release) yapmaz|Amfetamin gibi veziküler (?:salınım|Release) yapmaz/gi, 'no vesicular release unlike amphetamine')
+        .replace(/Atipik Uyanıklık Ajanı/gi, 'Atypical Wakefulness Agent')
+        .replace(/uyanıklık ağ aktivasyonu/gi, 'wakefulness network activation')
+        .replace(/Tetrahidrobiopterin \(BH4\) Kofaktör Sentez Desteği/gi, 'Tetrahydrobiopterin (BH4) Cofactor Synthesis Support')
+        .replace(/Mitokondriyal Kofaktör/gi, 'Mitochondrial Cofactor')
+        .replace(/Tiamin Pirofosfat/gi, 'Thiamine Pyrophosphate')
+        .replace(/Sistin-Glutamat Antiporter \(xCT\) & Glutatyon Öncülü|Cystine-Glutamate Antiporter \(xCT\) & Glutathione Precursor/gi, 'Cystine-Glutamate Antiporter (xCT) & Glutathione Precursor')
+        .replace(/Sistin-Glutamate Antiporter \(xCT\) & Glutatyon Öncülü/gi, 'Cystine-Glutamate Antiporter (xCT) & Glutathione Precursor')
+        .replace(/Serum pH Yükseltme/gi, 'Serum pH Alkalinization')
+        .replace(/Çözünür Amiloid-Beta \(Aβ\) Protofibrilleri/gi, 'Soluble Amyloid-Beta (Aβ) Protofibrils')
+        .replace(/N3pG Modifiye İnfolübl Amiloid-Beta Plakları|N3pG Modifiye İnsolübl Amiloid-Beta Plakları/gi, 'N3pG-Modified Insoluble Amyloid-Beta Plaques')
+        .replace(/Plakları/gi, 'Plaques')
+        .replace(/Artışı/gi, 'Enhancement')
+        .replace(/Artırıcı/gi, 'Enhancer')
+        .replace(/Denge/gi, 'Balance')
+        .replace(/Sistem/gi, 'System')
+        .replace(/Çeşitli|Karışım/gi, 'Mixture')
+        .replace(/Rasemik Karışım/gi, 'Racemic Mixture')
+        .replace(/Daha Büyük Partikül Boyutlu Nanokristal Depo/gi, 'Larger-Particle Nanocrystal Depot')
+        .replace(/Nanokristal Süspansiyon/gi, 'Nanocrystal Suspension')
+        .replace(/PLGA Polimer Mikrosfer/gi, 'PLGA Polymer Microsphere')
+        .replace(/Hem AChE Hem BuChE|Hem (.*) Hem (.*)/gi, (_, a, b) => (a && b ? `Dual ${a} & ${b}` : _))
+        .replace(/alfa-(\d+)-?delta/gi, 'alpha-$1-delta')
+        .replace(/alfa-(\d+)/gi, 'alpha-$1')
+        .replace(/\bveya\b/gi, 'or')
+        .replace(/\bve\b/gi, 'and')
+        .replace(/\bile\b/gi, 'with')
+        .replace(/\s+/g, ' ')
+        .trim();
+      return {
+        target: enTarget,
+        affinity: r.affinity,
+        clinicalEffect: `In vitro pharmacodynamic binding at ${enTarget.split('(')[0].trim()} (${AFFINITY_EN_MAP[r.affinity] || r.affinity} affinity) — heuristic only; in vivo clinical effects depend on BBB penetration, free plasma concentration, and actual PET target occupancy.`
+      };
+    }),
     commonSideEffects: curated?.commonSideEffects || profile.sideEffects,
     blackBoxWarnings: curated?.blackBoxWarnings || profile.warnings,
     monitoringLabs: curated?.monitoringLabs || profile.labs,

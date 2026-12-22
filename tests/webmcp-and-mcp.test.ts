@@ -107,7 +107,7 @@ test('WebMCP search excludes unapproved drafts/scales and resolves canonical URL
 });
 
 test('Shared QTc engine computes exact Fridericia, Bazett, Framingham, Hodges, and severity limits', () => {
-  const res = calculateQtcMetrics(420, 75, 'male', 390);
+  const res = calculateQtcMetrics(420, 75, 'male', 390, {}, { baselineMethod: 'fridericia' });
   assert.equal(res.valid, true);
   assert.equal(res.fridericia, 452);
   assert.equal(res.bazett, 470);

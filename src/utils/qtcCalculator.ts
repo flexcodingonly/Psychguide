@@ -1,11 +1,26 @@
 export type QtcGender = 'male' | 'female';
 export type QtcSeverity = 'normal' | 'borderline' | 'prolonged' | 'danger' | 'invalid';
+export type QtcBaselineMethod = 'unknown' | 'fridericia' | 'bazett' | 'framingham' | 'hodges';
+export type QtcDeltaStatus =
+  | 'none'
+  | 'validated_fridericia'
+  | 'recalculated_from_raw_fridericia'
+  | 'unknown_method'
+  | 'uncomparable_method'
+  | 'invalid_baseline';
 
 export interface QtcCalculationBounds {
   minQtMs?: number;
   maxQtMs?: number;
   minHrBpm?: number;
   maxHrBpm?: number;
+}
+
+export interface QtcCalculationOptions {
+  baselineMethod?: QtcBaselineMethod;
+  baselineRawQtMs?: number | null;
+  baselineHrBpm?: number | null;
+  qrsWideOrPaced?: boolean;
 }
 
 export interface QtcCalculationResult {
@@ -22,8 +37,16 @@ export interface QtcCalculationResult {
   borderlineLimit: number;
   highRiskLimit: 500;
   severity: QtcSeverity;
+  baselineMethod: QtcBaselineMethod;
+  baselineComputedQtcF: number | null;
   deltaQtc: number | null;
+  deltaStatus: QtcDeltaStatus;
   isDeltaDanger: boolean;
+  cautionFlags: {
+    wideQrsOrPaced: boolean;
+    hrExtreme: boolean;
+    bazettDivergenceMs: number | null;
+  };
 }
 
 export function calculateQtcMetrics(
@@ -31,7 +54,8 @@ export function calculateQtcMetrics(
   heartRateBpm: number | null,
   gender: QtcGender = 'male',
   baselineQtcMs: number | null = null,
-  bounds: QtcCalculationBounds = {}
+  bounds: QtcCalculationBounds = {},
+  options: QtcCalculationOptions = {}
 ): QtcCalculationResult {
   const minQtMs = bounds.minQtMs ?? 150;
   const maxQtMs = bounds.maxQtMs ?? 900;
@@ -40,6 +64,8 @@ export function calculateQtcMetrics(
 
   const upperLimitNormal = gender === 'male' ? 430 : 450;
   const borderlineLimit = gender === 'male' ? 450 : 470;
+  const baselineMethod: QtcBaselineMethod = options.baselineMethod ?? 'unknown';
+  const wideQrsOrPaced = Boolean(options.qrsWideOrPaced);
 
   if (qtMs === null || !Number.isFinite(qtMs) || qtMs < minQtMs || qtMs > maxQtMs) {
     return {
@@ -56,8 +82,16 @@ export function calculateQtcMetrics(
       borderlineLimit,
       highRiskLimit: 500,
       severity: 'invalid',
+      baselineMethod,
+      baselineComputedQtcF: null,
       deltaQtc: null,
-      isDeltaDanger: false
+      deltaStatus: 'none',
+      isDeltaDanger: false,
+      cautionFlags: {
+        wideQrsOrPaced,
+        hrExtreme: false,
+        bazettDivergenceMs: null
+      }
     };
   }
 
@@ -76,8 +110,16 @@ export function calculateQtcMetrics(
       borderlineLimit,
       highRiskLimit: 500,
       severity: 'invalid',
+      baselineMethod,
+      baselineComputedQtcF: null,
       deltaQtc: null,
-      isDeltaDanger: false
+      deltaStatus: 'none',
+      isDeltaDanger: false,
+      cautionFlags: {
+        wideQrsOrPaced,
+        hrExtreme: false,
+        bazettDivergenceMs: null
+      }
     };
   }
 
@@ -92,10 +134,46 @@ export function calculateQtcMetrics(
   else if (fridericia > borderlineLimit) severity = 'prolonged';
   else if (fridericia > upperLimitNormal) severity = 'borderline';
 
-  const baselineValid =
-    baselineQtcMs !== null && Number.isFinite(baselineQtcMs) && baselineQtcMs >= 200 && baselineQtcMs <= 700;
-  const deltaQtc = baselineValid ? fridericia - (baselineQtcMs as number) : null;
+  let baselineComputedQtcF: number | null = null;
+  let deltaQtc: number | null = null;
+  let deltaStatus: QtcDeltaStatus = 'none';
+
+  const hasRawBaseline =
+    options.baselineRawQtMs !== undefined && options.baselineRawQtMs !== null &&
+    options.baselineHrBpm !== undefined && options.baselineHrBpm !== null;
+
+  if (hasRawBaseline) {
+    const bQt = options.baselineRawQtMs as number;
+    const bHr = options.baselineHrBpm as number;
+    if (
+      Number.isFinite(bQt) && bQt >= minQtMs && bQt <= maxQtMs &&
+      Number.isFinite(bHr) && bHr >= minHrBpm && bHr <= maxHrBpm
+    ) {
+      baselineComputedQtcF = Math.round(bQt / Math.cbrt(60 / bHr));
+      deltaQtc = fridericia - baselineComputedQtcF;
+      deltaStatus = 'recalculated_from_raw_fridericia';
+    } else {
+      deltaStatus = 'invalid_baseline';
+    }
+  } else if (baselineQtcMs !== null) {
+    const baselineValid =
+      Number.isFinite(baselineQtcMs) && baselineQtcMs >= 200 && baselineQtcMs <= 700;
+    if (!baselineValid) {
+      deltaStatus = 'invalid_baseline';
+    } else if (baselineMethod === 'fridericia') {
+      baselineComputedQtcF = Math.round(baselineQtcMs);
+      deltaQtc = fridericia - baselineQtcMs;
+      deltaStatus = 'validated_fridericia';
+    } else if (baselineMethod === 'unknown') {
+      deltaStatus = 'unknown_method';
+    } else {
+      deltaStatus = 'uncomparable_method';
+    }
+  }
+
   const isDeltaDanger = deltaQtc !== null && deltaQtc >= 60;
+  const hrExtreme = heartRateBpm < 50 || heartRateBpm > 100;
+  const bazettDivergenceMs = Math.abs(bazett - fridericia);
 
   return {
     valid: true,
@@ -111,7 +189,15 @@ export function calculateQtcMetrics(
     borderlineLimit,
     highRiskLimit: 500,
     severity,
+    baselineMethod,
+    baselineComputedQtcF,
     deltaQtc,
-    isDeltaDanger
+    deltaStatus,
+    isDeltaDanger,
+    cautionFlags: {
+      wideQrsOrPaced,
+      hrExtreme,
+      bazettDivergenceMs
+    }
   };
 }

@@ -171,7 +171,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
     evidenceCertainty: 'Yüksek (Akut Mani, Bipolar I/II Depresyon ve İdame İçin Birinci Basamak Kılavuz Kanıtları)',
     recommendationStrength: 'Güçlü Öneri (Lityum / Atipik Antipsikotik / Lamotrijin İdame)',
     regionalDifferences: 'Kadınlarda PPP tüm Avrupa ve Türkiye\'de (EMA/MHRA/TİTCK) zorunludur; Birleşik Krallık MHRA ek olarak <55 yaş kadın ve erkek başlangıçlarında iki uzman imzalı onay uygular. EMA, TİTCK ve MHRA erkeklerde gözlemsel potansiyel baba maruziyeti sinyali nedeniyle kesim sonrası ≥3 ay kontrasepsiyon + sperm bağışı yasağı öngörür; ABD FDA temel olarak gebelik teratojenitesi/migren kontrendikasyonunu vurgular.',
-    executiveSummary: 'Bipolar I ve Bipolar II ayrı klinik stratejiler gerektirir: Bipolar I bozuklukta antidepresan monoterapisi manik kayma ve hızlı döngülülük riski nedeniyle kontrendikedir; Bipolar II akut depresyonunda ise CANMAT/ISBD 2023 güncellemesine (https://pmc.ncbi.nlm.nih.gov/articles/PMC11058959/) göre tek birinci basamak ajan ketiapindir (ikinci basamakta lityum, lamotrijin, EKT, seçilmiş non-mikst sertralin/venlafaksin, ek bupropion ve lumateperon yer alır). Akut manide birinci basamak Lityum, Valproat veya Atipik Antipsikotiklerdir; idamede Lityum, Ketiapin veya Lamotrijin standart seçeneklerdir.',
+    executiveSummary: 'Bipolar I ve Bipolar II ayrı klinik stratejiler gerektirir: Bipolar I bozuklukta antidepresan monoterapisi manik kayma ve hızlı döngülülük riski nedeniyle önerilmez; Bipolar II akut depresyonunda ise CANMAT/ISBD 2023 güncellemesine (https://pmc.ncbi.nlm.nih.gov/articles/PMC11058959/) göre tek birinci basamak ajan ketiapindir (ikinci basamakta lityum, lamotrijin, EKT, seçilmiş non-mikst sertralin/venlafaksin, ek bupropion ve lumateperon yer alır). Akut manide birinci basamak Lityum, Valproat veya Atipik Antipsikotiklerdir; idamede Lityum, Ketiapin veya Lamotrijin standart seçeneklerdir.',
     diagnosticWorkup: [
       'Serum Lityum Düzeyi (Lityum başlanacaksa başlangıç Kreatinin, GFR, TSH, Kalsiyum, EKG ve Gebelik Testi)',
       'Valproat başlanacaksa: Karaciğer Enzimleri (AST, ALT), Tam Kan Sayımı (Trombosit sayımı) ve Gebelik Testi',
@@ -593,14 +593,14 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
           {
             name: 'Haloperidol 5 mg IM + Lorazepam 2 mg IM',
             classType: 'Kanıta Dayalı Parenteral Protokol',
-            dosageGuide: 'Ayrı enjektörlerde IM uygulanır (gerekirse 30-60 dk sonra tekrar; yerel KÜB ve kurumsal maksimum dozlar doğrulanmalıdır — kaynak protokolde 24 saatte maks 20 mg Haloperidol belirtilir, yaşlıda çok daha düşüktür)',
+            dosageGuide: 'Ayrı enjektörlerde başlangıç IM dozu uygulanır; olası tekrar aralığı ve 24 saatlik toplam kümülatif tavan doz hastanın yaşı, kırılganlığı, önceki antipsikotik yükü, QTc/vital bulgular ile geçerli yerel KÜB ve kurumsal acil protokolüne göre belirlenir (yaşlı/frajil hastalarda başlangıç ve tavan dozlar belirgin şekilde düşüktür)',
             clinicalNote: 'Dünyada yaygın incelenmiş acil kombinasyondur. Uygulama öncesi önceki/kümülatif antipsikotik dozları, bazal EKG/QTc, solunum durumu, ileri yaş/kırılganlık, deliryum ve akut alkol/sedatif intoksikasyonu mutlaka kontrol edilmelidir; akut distonide Biperiden 5 mg IM hazır bulundurulur.'
           },
           {
             name: 'Olanzapin 10 mg IM',
             classType: 'Atipik Antipsikotik İM',
             dosageGuide: '10 mg tek doz IM (Yaşlı veya zayıf hastalarda 2.5 - 5 mg)',
-            clinicalNote: '⚠️ Eşzamanlı IM olanzapin ve parenteral benzodiazepin uygulanması önerilmez (FDA uyarısı): aşırı sedasyon, ortostatik hipotansiyon ve kardiyorespiratuvar depresyon riski taşır. EMA/TR KÜB\'leri zorunluysa en az 1 saat ara (pek çok acil protokolü ≥2 saat) ve kesintisiz vital/SpO2 monitörizasyonu öngörür.'
+            clinicalNote: '⚠️ Eşzamanlı IM olanzapin ve parenteral benzodiazepin uygulanması önerilmez (ABD FDA uyarısı): aşırı sedasyon, ortostatik hipotansiyon ve kardiyorespiratuvar depresyon riski taşır. AB EMA EPAR zorunluysa en az 1 saat ara (pek çok acil protokolü ≥2 saat) ve kesintisiz vital/SpO2 monitörizasyonu öngörür; Türkiye TİTCK KÜB metni bağımsız doğrulanmalıdır.'
           }
         ],
         durationBeforeSwitch: '30 Dakika (Hayati bulgular ve bilinç düzeyi sürekli monitörize edilmelidir)',

@@ -16,7 +16,7 @@ import {
 import { copyToClipboard } from '../utils/clipboard';
 import { useLanguage } from '../i18n/LanguageContext';
 import { calculateLithiumDoseEstimate } from '../utils/lithiumCalculator';
-import { calculateQtcMetrics } from '../utils/qtcCalculator';
+import { calculateQtcMetrics, type QtcBaselineMethod } from '../utils/qtcCalculator';
 import { calculateCockcroftGaultCrCl } from '../utils/crclCalculator';
 
 interface ClinicalCalculatorsProps {
@@ -66,6 +66,11 @@ export const ClinicalCalculators: React.FC<ClinicalCalculatorsProps> = ({ reques
   const [rrLargeSquaresRaw, setRrLargeSquaresRaw] = useState<string>('4');
   const [rrSmallSquaresRaw, setRrSmallSquaresRaw] = useState<string>('20');
   const [baselineQtcRaw, setBaselineQtcRaw] = useState<string>('');
+  const [baselineMethod, setBaselineMethod] = useState<QtcBaselineMethod>('unknown');
+  const [baselineInputType, setBaselineInputType] = useState<'qtc' | 'raw'>('qtc');
+  const [baselineRawQtRaw, setBaselineRawQtRaw] = useState<string>('');
+  const [baselineHrRaw, setBaselineHrRaw] = useState<string>('');
+  const [qrsWideOrPaced, setQrsWideOrPaced] = useState<boolean>(false);
 
   const msPerSmallSquare = paperSpeed === 25 ? 40 : 20;
 
@@ -91,10 +96,39 @@ export const ClinicalCalculators: React.FC<ClinicalCalculatorsProps> = ({ reques
     effectiveHr = rrSmallNum && rrSmallNum > 0 ? Math.round((paperSpeed === 25 ? 1500 : 3000) / rrSmallNum) : null;
   }
 
-  const baselineQtcNum = parsePositiveOrNumber(baselineQtcRaw);
-  const baselineValid = baselineQtcNum === null || (baselineQtcNum >= 200 && baselineQtcNum <= 700);
+  const baselineQtcNum = baselineInputType === 'qtc' ? parsePositiveOrNumber(baselineQtcRaw) : null;
+  const baselineRawQtNum = baselineInputType === 'raw' ? parsePositiveOrNumber(baselineRawQtRaw) : null;
+  const baselineHrNum = baselineInputType === 'raw' ? parsePositiveOrNumber(baselineHrRaw) : null;
 
-  const qtcMetrics = calculateQtcMetrics(effectiveQt, effectiveHr, gender, baselineValid ? baselineQtcNum : null);
+  const baselineAttempted =
+    baselineInputType === 'qtc'
+      ? baselineQtcRaw.trim() !== ''
+      : baselineRawQtRaw.trim() !== '' || baselineHrRaw.trim() !== '';
+
+  const baselineValid =
+    !baselineAttempted ||
+    (baselineInputType === 'qtc'
+      ? baselineQtcNum !== null && baselineQtcNum >= 200 && baselineQtcNum <= 700
+      : baselineRawQtNum !== null &&
+        baselineRawQtNum >= 150 &&
+        baselineRawQtNum <= 900 &&
+        baselineHrNum !== null &&
+        baselineHrNum >= 20 &&
+        baselineHrNum <= 250);
+
+  const qtcMetrics = calculateQtcMetrics(
+    effectiveQt,
+    effectiveHr,
+    gender,
+    baselineInputType === 'qtc' ? baselineQtcNum : null,
+    {},
+    {
+      baselineMethod,
+      baselineRawQtMs: baselineInputType === 'raw' ? baselineRawQtNum : null,
+      baselineHrBpm: baselineInputType === 'raw' ? baselineHrNum : null,
+      qrsWideOrPaced
+    }
+  );
 
   const qtError =
     qtcMetrics.errorCode === 'invalid_qt'
@@ -117,6 +151,9 @@ export const ClinicalCalculators: React.FC<ClinicalCalculatorsProps> = ({ reques
   const qtcSeverity = qtcMetrics.severity;
   const deltaQtc = qtcMetrics.deltaQtc;
   const isDeltaDanger = qtcMetrics.isDeltaDanger;
+  const deltaStatus = qtcMetrics.deltaStatus;
+  const baselineComputedQtcF = qtcMetrics.baselineComputedQtcF;
+  const qtcCautionFlags = qtcMetrics.cautionFlags;
 
   // ==========================================
   // 2. COCKCROFT-GAULT CrCl STATE
@@ -412,12 +449,12 @@ export const ClinicalCalculators: React.FC<ClinicalCalculatorsProps> = ({ reques
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div className="lg:col-span-8 space-y-6">
               <div className="bg-white border border-[#D5DEE7] rounded-2xl p-5 sm:p-7 space-y-6">
-                {qtError || !baselineValid ? (
+                {qtError ? (
                   <div className="p-5 bg-[#fdf3f2] border border-[#ebcbc8] rounded-2xl flex items-start gap-3 text-xs text-[#8c2d29]">
                     <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" />
                     <div>
                       <p className="font-bold">{isEn ? 'Invalid or Missing ECG Data' : 'Geçersiz veya Eksik EKG Verisi'}</p>
-                      <p className="mt-0.5">{qtError || (isEn ? 'Baseline QTc must be between 200 and 700 ms.' : 'Bazal QTc 200–700 ms aralığında olmalıdır.')}</p>
+                      <p className="mt-0.5">{qtError}</p>
                     </div>
                   </div>
                 ) : (
@@ -436,7 +473,21 @@ export const ClinicalCalculators: React.FC<ClinicalCalculatorsProps> = ({ reques
                       </div>
                       {deltaQtc !== null && (
                         <div className={`text-xs font-mono font-bold pt-1 ${isDeltaDanger ? 'text-[#8c2d29]' : 'text-[#1B2A41]'}`}>
-                          {isEn ? 'Change from Baseline (ΔQTc):' : 'Bazalden Değişim (ΔQTc):'} {deltaQtc >= 0 ? `+${deltaQtc}` : deltaQtc} ms
+                          {isEn
+                            ? `Validated QTcF Change (ΔQTcF): ${deltaQtc >= 0 ? `+${deltaQtc}` : deltaQtc} ms`
+                            : `Doğrulanmış QTcF Değişimi (ΔQTcF): ${deltaQtc >= 0 ? `+${deltaQtc}` : deltaQtc} ms`}
+                          {deltaStatus === 'recalculated_from_raw_fridericia' && baselineComputedQtcF !== null
+                            ? isEn
+                              ? ` (from baseline QTcF ${baselineComputedQtcF} ms)`
+                              : ` (bazal QTcF ${baselineComputedQtcF} ms üzerinden)`
+                            : ''}
+                        </div>
+                      )}
+                      {(deltaStatus === 'unknown_method' || deltaStatus === 'uncomparable_method') && (
+                        <div className="text-xs font-medium text-[#7a4b12] pt-1">
+                          {isEn
+                            ? `ΔQTc suppressed (${baselineMethod === 'unknown' ? 'baseline correction formula unspecified' : `${baselineMethod} cannot be subtracted directly from QTcF`}). Enter baseline raw QT + HR or confirm QTcF.`
+                            : `ΔQTc hesaplanmadı (${baselineMethod === 'unknown' ? 'bazal QTc düzeltme yöntemi belirtilmedi' : `${baselineMethod} yöntemi doğrudan QTcF ile kıyaslanamaz`}). Bazal ham QT + KAH girin veya QTcF seçin.`}
                         </div>
                       )}
                     </div>
@@ -453,11 +504,11 @@ export const ClinicalCalculators: React.FC<ClinicalCalculatorsProps> = ({ reques
                           }`}
                         >
                           {qtcSeverity === 'danger' && isDeltaDanger ? (
-                            <><AlertTriangle className="w-3.5 h-3.5" /><span>{isEn ? 'QTc ≥500 ms and ΔQTc >=60 ms' : 'QTc ≥500 ms ve ΔQTc >=60 ms'}</span></>
+                            <><AlertTriangle className="w-3.5 h-3.5" /><span>{isEn ? 'QTc ≥500 ms and ΔQTcF >=60 ms' : 'QTc ≥500 ms ve ΔQTcF >=60 ms'}</span></>
                           ) : qtcSeverity === 'danger' ? (
                             <><AlertTriangle className="w-3.5 h-3.5" /><span>{isEn ? 'Absolute QTc ≥500 ms' : 'Mutlak QTc ≥500 ms'}</span></>
                           ) : isDeltaDanger ? (
-                            <><AlertTriangle className="w-3.5 h-3.5" /><span>{isEn ? 'Baseline Increase ΔQTc >=60 ms' : 'Bazalden Artış ΔQTc >=60 ms'}</span></>
+                            <><AlertTriangle className="w-3.5 h-3.5" /><span>{isEn ? 'Baseline Increase ΔQTcF >=60 ms' : 'Bazalden Artış ΔQTcF >=60 ms'}</span></>
                           ) : qtcSeverity === 'prolonged' ? (
                             <><AlertTriangle className="w-3.5 h-3.5" /><span>{isEn ? 'Prolonged Absolute QTc' : 'Uzamış Mutlak QTc Aralığı'}</span></>
                           ) : qtcSeverity === 'borderline' ? (
@@ -478,7 +529,8 @@ export const ClinicalCalculators: React.FC<ClinicalCalculatorsProps> = ({ reques
                                 `Bazett (QTcB): ${qtcBazett} ms\n` +
                                 `Framingham (QTcLc): ${qtcFramingham} ms\n` +
                                 `Hodges (QTcH): ${qtcHodges} ms\n` +
-                                (deltaQtc !== null ? `Change from Baseline (ΔQTc): ${deltaQtc >= 0 ? '+' : ''}${deltaQtc} ms\n` : '') +
+                                (qtcCautionFlags.wideQrsOrPaced ? `Caution: QRS >=120 ms / paced rhythm flagged — standard QTc overestimates repolarization; assess JTc / cardiology review.\n` : '') +
+                                (deltaQtc !== null ? `Validated QTcF Change (ΔQTcF): ${deltaQtc >= 0 ? '+' : ''}${deltaQtc} ms\n` : deltaStatus === 'unknown_method' || deltaStatus === 'uncomparable_method' ? `ΔQTc: Not computed (baseline correction method ${baselineMethod} not comparable with QTcF)\n` : '') +
                                 `Notice: Not an automated clinical diagnosis or prescription; clinician verification is required.`
                               : `=== EKG QTc HESAPLAMA RAPORU ===\n` +
                                 `Cinsiyet: ${gender === 'male' ? 'Erkek' : 'Kadın'}\n` +
@@ -487,7 +539,8 @@ export const ClinicalCalculators: React.FC<ClinicalCalculatorsProps> = ({ reques
                                 `Bazett (QTcB): ${qtcBazett} ms\n` +
                                 `Framingham (QTcLc): ${qtcFramingham} ms\n` +
                                 `Hodges (QTcH): ${qtcHodges} ms\n` +
-                                (deltaQtc !== null ? `Bazalden Değişim (ΔQTc): ${deltaQtc >= 0 ? '+' : ''}${deltaQtc} ms\n` : '') +
+                                (qtcCautionFlags.wideQrsOrPaced ? `Uyarı: QRS >=120 ms / pacemaker ritmi işaretlendi — standart QTc repolarizasyonu yüksek gösterebilir; JTc / kardiyoloji değerlendirmesi gerekir.\n` : '') +
+                                (deltaQtc !== null ? `Doğrulanmış QTcF Değişimi (ΔQTcF): ${deltaQtc >= 0 ? '+' : ''}${deltaQtc} ms\n` : deltaStatus === 'unknown_method' || deltaStatus === 'uncomparable_method' ? `ΔQTc: Hesaplanmadı (bazal yöntem "${baselineMethod}" QTcF ile doğrudan kıyaslanamaz)\n` : '') +
                                 `Uyarı: Otomatik klinik tanı/reçete değildir; hekim doğrulaması gereklidir.`;
                             handleCopy(text, 'qtc');
                           }}
@@ -557,15 +610,16 @@ export const ClinicalCalculators: React.FC<ClinicalCalculatorsProps> = ({ reques
                         </select>
                       </div>
                     ) : (
-                      <div>
-                        <label className="block text-xs font-medium text-[#0F1C2E] mb-1.5">{isEn ? 'Pre-drug Baseline QTc (Optional)' : 'İlaç Öncesi Bazal QTc (Opsiyonel)'}</label>
-                        <input
-                          type="number"
-                          placeholder={isEn ? 'e.g. 410' : 'örn: 410'}
-                          value={baselineQtcRaw}
-                          onChange={(e) => setBaselineQtcRaw(e.target.value)}
-                          className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] font-mono text-sm focus:outline-none focus:bg-white focus:border-[#1B2A41] rounded-xl tabular-nums"
-                        />
+                      <div className="flex items-end">
+                        <label className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl flex items-center gap-2.5 text-xs font-medium text-[#0F1C2E] cursor-pointer">
+                          <input
+                            type="checkbox"
+                            checked={qrsWideOrPaced}
+                            onChange={(e) => setQrsWideOrPaced(e.target.checked)}
+                            className="h-4 w-4 rounded border-[#AAB7C4]"
+                          />
+                          <span>{isEn ? 'QRS ≥120 ms / paced rhythm' : 'QRS ≥120 ms / pacemaker ritmi'}</span>
+                        </label>
                       </div>
                     )}
 
@@ -660,30 +714,151 @@ export const ClinicalCalculators: React.FC<ClinicalCalculatorsProps> = ({ reques
                   </div>
 
                   {qtInputMode === 'squares' && (
-                    <div className="flex flex-wrap items-center gap-3 bg-[#F7F8F6] p-3.5 border border-[#D5DEE7] rounded-xl text-xs">
-                      <span className="text-[#3B4E5C] font-medium">{isEn ? 'Pre-drug Baseline QTc (If available):' : 'İlaç Öncesi Bazal QTc (Varsa):'}</span>
+                    <label className="min-h-[40px] px-3.5 py-2 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl flex items-center gap-2.5 text-xs font-medium text-[#0F1C2E] cursor-pointer">
                       <input
-                        type="number"
-                        placeholder={isEn ? 'e.g. 410 ms' : 'örn: 410 ms'}
-                        value={baselineQtcRaw}
-                        onChange={(e) => setBaselineQtcRaw(e.target.value)}
-                        className="w-28 min-h-[38px] px-3 py-1.5 bg-white border border-[#D5DEE7] text-[#0F1C2E] font-mono text-xs rounded-lg tabular-nums"
+                        type="checkbox"
+                        checked={qrsWideOrPaced}
+                        onChange={(e) => setQrsWideOrPaced(e.target.checked)}
+                        className="h-4 w-4 rounded border-[#AAB7C4]"
                       />
-                      {deltaQtc !== null && (
-                        <span
-                          className={`font-mono font-medium text-xs px-2.5 py-1 rounded-lg border tabular-nums ${
-                            deltaQtc >= 60
-                              ? 'bg-[#fdf3f2] text-[#8c2d29] border-[#ebcbc7]'
-                              : deltaQtc >= 30
-                              ? 'bg-[#f8efe0] text-[#7a4b12] border-[#e7d3ae]'
-                              : 'bg-[#E9EEF3] text-[#1B2A41] border-[#D5DEE7]'
-                          }`}
-                        >
-                          ΔQTc: {deltaQtc >= 0 ? `+${deltaQtc}` : deltaQtc} ms {deltaQtc >= 60 ? (isEn ? '(Critical Increase >=60 ms)' : '(Kritik Artış >=60 ms)') : ''}
-                        </span>
+                      <span>{isEn ? 'QRS ≥120 ms / paced rhythm (bundle branch block or pacing)' : 'QRS ≥120 ms / pacemaker ritmi (dal bloğu veya pacing)'}</span>
+                    </label>
+                  )}
+
+                  {(qtcCautionFlags.wideQrsOrPaced || qtcCautionFlags.hrExtreme) && (
+                    <div className="p-3.5 bg-[#f8efe0] border border-[#e7d3ae] rounded-xl text-xs text-[#7a4b12] space-y-1">
+                      {qtcCautionFlags.wideQrsOrPaced && (
+                        <p>
+                          <strong>{isEn ? 'Wide QRS / Paced Caution:' : 'Geniş QRS / Pacemaker Uyarısı:'}</strong>{' '}
+                          {isEn
+                            ? 'Standard QTc formulas incorporate QRS prolongation and overestimate true repolarization duration; evaluate JTc interval and seek cardiology consultation before clinical attribution.'
+                            : 'Standart QTc formülleri QRS süresini içerdiğinden repolarizasyonu olduğundan yüksek gösterebilir; klinik karar öncesi JTc aralığı ve kardiyoloji değerlendirmesi dikkate alınmalıdır.'}
+                        </p>
+                      )}
+                      {qtcCautionFlags.hrExtreme && (
+                        <p>
+                          <strong>{isEn ? 'Heart-Rate Boundary Caution:' : 'Kalp Hızı Sınır Uyarısı:'}</strong>{' '}
+                          {isEn
+                            ? `At heart rates <50 or >100 bpm (Bazett–Fridericia divergence ${qtcCautionFlags.bazettDivergenceMs ?? 0} ms), Bazett over/undercorrects markedly; interpret QT measurement alongside raw ECG morphology.`
+                            : `<50 veya >100 atım/dk hızlarda (Bazett–Fridericia farkı ${qtcCautionFlags.bazettDivergenceMs ?? 0} ms) Bazett belirgin sapma gösterir; EKG traseleri uzman tarafından doğrulanmalıdır.`}
+                        </p>
                       )}
                     </div>
                   )}
+
+                  {/* Unified Baseline QTc Comparison Panel (shown in BOTH ms and ECG-grid modes) */}
+                  <div className="bg-[#F7F8F6] p-4 border border-[#D5DEE7] rounded-xl space-y-3 text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-[#0F1C2E] font-semibold">
+                        {isEn ? 'Pre-drug Baseline Comparison (Optional · Same-Method QTcF)' : 'İlaç Öncesi Bazal Karşılaştırma (Opsiyonel · Aynı Yöntem QTcF)'}
+                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => setBaselineInputType('qtc')}
+                          className={`min-h-[32px] px-2.5 py-1 rounded-lg font-medium border cursor-pointer ${
+                            baselineInputType === 'qtc'
+                              ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                              : 'bg-white text-[#4E616E] border-[#D5DEE7]'
+                          }`}
+                        >
+                          {isEn ? 'Prior QTc' : 'Bazal QTc'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setBaselineInputType('raw')}
+                          className={`min-h-[32px] px-2.5 py-1 rounded-lg font-medium border cursor-pointer ${
+                            baselineInputType === 'raw'
+                              ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                              : 'bg-white text-[#4E616E] border-[#D5DEE7]'
+                          }`}
+                        >
+                          {isEn ? 'Prior Raw QT + HR' : 'Bazal Ham QT + KAH'}
+                        </button>
+                        {baselineAttempted && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setBaselineQtcRaw('');
+                              setBaselineRawQtRaw('');
+                              setBaselineHrRaw('');
+                              setBaselineMethod('unknown');
+                            }}
+                            className="min-h-[32px] px-2.5 py-1 rounded-lg font-medium bg-white text-[#8c2d29] border border-[#ebcbc7] cursor-pointer"
+                          >
+                            {isEn ? 'Clear' : 'Temizle'}
+                          </button>
+                        )}
+                      </div>
+                    </div>
+
+                    {baselineInputType === 'qtc' ? (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input
+                          type="number"
+                          placeholder={isEn ? 'Baseline QTc (ms), e.g. 410' : 'Bazal QTc (ms), örn: 410'}
+                          value={baselineQtcRaw}
+                          onChange={(e) => setBaselineQtcRaw(e.target.value)}
+                          className="min-h-[40px] px-3 py-2 bg-white border border-[#D5DEE7] text-[#0F1C2E] font-mono text-xs rounded-lg tabular-nums"
+                        />
+                        <select
+                          aria-label={isEn ? 'Baseline QTc correction method' : 'Bazal QTc düzeltme yöntemi'}
+                          value={baselineMethod}
+                          onChange={(e) => setBaselineMethod(e.target.value as QtcBaselineMethod)}
+                          className="min-h-[40px] px-3 py-2 bg-white border border-[#D5DEE7] text-[#0F1C2E] text-xs font-medium rounded-lg"
+                        >
+                          <option value="unknown">{isEn ? 'Method Unknown (blocks numeric ΔQTc)' : 'Yöntem Bilinmiyor (sayısal ΔQTc üretmez)'}</option>
+                          <option value="fridericia">{isEn ? 'Fridericia (QTcF — valid comparison)' : 'Fridericia (QTcF — geçerli kıyas)'}</option>
+                          <option value="bazett">{isEn ? 'Bazett (QTcB — incompatible with QTcF)' : 'Bazett (QTcB — QTcF ile uyumsuz)'}</option>
+                          <option value="framingham">{isEn ? 'Framingham (QTcLc — incompatible)' : 'Framingham (QTcLc — uyumsuz)'}</option>
+                          <option value="hodges">{isEn ? 'Hodges (QTcH — incompatible)' : 'Hodges (QTcH — uyumsuz)'}</option>
+                        </select>
+                      </div>
+                    ) : (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input
+                          type="number"
+                          placeholder={isEn ? 'Baseline Raw QT (ms), e.g. 380' : 'Bazal Ham QT (ms), örn: 380'}
+                          value={baselineRawQtRaw}
+                          onChange={(e) => setBaselineRawQtRaw(e.target.value)}
+                          className="min-h-[40px] px-3 py-2 bg-white border border-[#D5DEE7] text-[#0F1C2E] font-mono text-xs rounded-lg tabular-nums"
+                        />
+                        <input
+                          type="number"
+                          placeholder={isEn ? 'Baseline Heart Rate (bpm), e.g. 70' : 'Bazal Kalp Hızı (atım/dk), örn: 70'}
+                          value={baselineHrRaw}
+                          onChange={(e) => setBaselineHrRaw(e.target.value)}
+                          className="min-h-[40px] px-3 py-2 bg-white border border-[#D5DEE7] text-[#0F1C2E] font-mono text-xs rounded-lg tabular-nums"
+                        />
+                      </div>
+                    )}
+
+                    {!baselineValid && baselineAttempted && (
+                      <p className="text-[#8c2d29] font-medium">
+                        {baselineInputType === 'qtc'
+                          ? isEn
+                            ? 'Baseline QTc must be between 200 and 700 ms (current absolute QTcF alerts remain shown above).'
+                            : 'Bazal QTc 200–700 ms arasında olmalıdır (mevcut mutlak QTcF uyarıları yukarıda gösterilmeye devam eder).'
+                          : isEn
+                          ? 'Provide both baseline raw QT (150–900 ms) and baseline heart rate (20–250 bpm) to compute baseline QTcF.'
+                          : 'Bazal QTcF hesaplamak için hem bazal ham QT (150–900 ms) hem bazal kalp hızı (20–250 atım/dk) girilmelidir.'}
+                      </p>
+                    )}
+
+                    {deltaQtc !== null && (
+                      <span
+                        className={`inline-block font-mono font-medium text-xs px-2.5 py-1 rounded-lg border tabular-nums ${
+                          deltaQtc >= 60
+                            ? 'bg-[#fdf3f2] text-[#8c2d29] border-[#ebcbc7]'
+                            : deltaQtc >= 30
+                            ? 'bg-[#f8efe0] text-[#7a4b12] border-[#e7d3ae]'
+                            : 'bg-[#E9EEF3] text-[#1B2A41] border-[#D5DEE7]'
+                        }`}
+                      >
+                        ΔQTcF: {deltaQtc >= 0 ? `+${deltaQtc}` : deltaQtc} ms {deltaQtc >= 60 ? (isEn ? '(Critical Increase >=60 ms)' : '(Kritik Artış >=60 ms)') : ''}
+                      </span>
+                    )}
+                  </div>
                 </div>
               </div>
 

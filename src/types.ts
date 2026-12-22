@@ -319,10 +319,10 @@ export interface AntipsychoticEquivalence {
   chlorpromazineEq: number;
   olanzapineEq?: number;
   typicalDailyDoseRange?: string;
-  sedation: 'Çok Yüksek' | 'Yüksek' | 'Orta' | 'Düşük' | 'Çok Düşük';
-  epsRisk: 'Çok Yüksek' | 'Yüksek' | 'Orta' | 'Düşük' | 'Çok Düşük';
-  metabolicRisk: 'Çok Yüksek' | 'Yüksek' | 'Orta' | 'Düşük' | 'Çok Düşük';
-  prolactinElevation: 'Çok Yüksek' | 'Yüksek' | 'Orta' | 'Düşük' | 'Çok Düşük' | 'Düşürür (Agonist)';
+  sedation: 'Çok Yüksek' | 'Yüksek' | 'Orta' | 'Düşük' | 'Çok Düşük' | 'Very High' | 'High' | 'Moderate' | 'Low' | 'Very Low';
+  epsRisk: 'Çok Yüksek' | 'Yüksek' | 'Orta' | 'Düşük' | 'Çok Düşük' | 'Very High' | 'High' | 'Moderate' | 'Low' | 'Very Low';
+  metabolicRisk: 'Çok Yüksek' | 'Yüksek' | 'Orta' | 'Düşük' | 'Çok Düşük' | 'Very High' | 'High' | 'Moderate' | 'Low' | 'Very Low';
+  prolactinElevation: 'Çok Yüksek' | 'Yüksek' | 'Orta' | 'Düşük' | 'Çok Düşük' | 'Düşürür (Agonist)' | 'Very High' | 'High' | 'Moderate' | 'Low' | 'Very Low' | 'Lowers (Partial Agonist)';
 }
 
 export interface EmergencyDifferentialRow {
@@ -336,7 +336,7 @@ export interface EmergencyDifferentialRow {
 export interface AntidepressantSwitchStrategy {
   fromClass: string;
   toClass: string;
-  strategy: 'Doğrudan Geçiş (Direct Switch)' | 'Çapraz Azaltma (Cross-Taper)' | 'Yıkama Süresi Gerekir (Washout)';
+  strategy: 'Doğrudan Geçiş (Direct Switch)' | 'Çapraz Azaltma (Cross-Taper)' | 'Yıkama Süresi Gerekir (Washout)' | 'Direct Switch' | 'Cross-Taper' | 'Washout Required';
   washoutDays: number;
   instructions: string;
 }
@@ -345,7 +345,7 @@ export interface BenzodiazepineEquivalence {
   name: string;
   equivalentDose: number;
   halfLifeHours: string;
-  onset: 'Çok Hızlı' | 'Hızlı' | 'Orta' | 'Yavaş';
+  onset: 'Çok Hızlı' | 'Hızlı' | 'Orta' | 'Yavaş' | 'Very Rapid' | 'Rapid' | 'Intermediate' | 'Slow';
   activeMetabolite: boolean;
   clinicalUse: string;
 }

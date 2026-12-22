@@ -34,7 +34,7 @@ export const EMERGENCY_TOPICS_DATA: EmergencyTopic[] = [
       'Organik nedenler (hipoksi, hipoglisemi, kafa travması, sepsis, akut intoksikasyon/yoksunluk) tarandı mı?',
       'Personel ve hasta güvenliği ile açık kaçış alanı sağlandı mı?',
       'Farmakoloji öncesi yapılandırılmış sözlü de-eskalasyon uygulandı mı?',
-      'Oral yol mümkünse öncelendi mi; parenteral Olanzapin ile parenteral Benzodiazepin arasında ≥2 saat aralık gözetildi mi?'
+      'Oral yol mümkünse öncelendi mi; parenteral Olanzapin ile parenteral Benzodiazepin eşzamanlılığından kaçınıldı mı (EMA en az ≥1 saat, acil servis protokollerinde genellikle ≥2 saat aralık)?'
     ],
     diagnosticCriteria: [
       'Project BETA (Best Practices in Evaluation and Treatment of Agitation) güvenlik, triyaj ve de-eskalasyon ilkeleri',
@@ -53,7 +53,7 @@ export const EMERGENCY_TOPICS_DATA: EmergencyTopic[] = [
       {
         step: '3. Zorunlu Parenteral (IM) Müdahale (Yalnızca Hastane/Acil Monitörizasyonuyla)',
         action: 'Oral reddediliyor ve ciddi güvenlik riski sürüyorsa: etiyolojiye göre Haloperidol 5 mg IM + Lorazepam 2 mg IM VEYA tek başına Olanzapin 10 mg IM (yaşlı/frajilde 2.5-5 mg IM). IV uygulama rutin ilk seçenek değildir; olanzapinin IV formu yoktur.',
-        cautionNote: 'KRİTİK GÜVENLİK UYARISI: IM Olanzapin ile parenteral Benzodiazepin eşzamanlı uygulanması önerilmez (FDA uyarısı; EMA/TR KÜB\'ünde aşırı sedasyon, ağır hipotansiyon ve kardiyorespiratuar depresyon riski nedeniyle zorunluysa en az 1 saat, birçok acil servis protokolünde ise ≥2 saat ara ve yakın vital/SpO2 monitörizasyonu şarttır).'
+        cautionNote: 'KRİTİK GÜVENLİK UYARISI: IM Olanzapin ile parenteral Benzodiazepin eşzamanlı uygulanması önerilmez (ABD FDA uyarısı; AB EMA EPAR aşırı sedasyon ve kardiyorespiratuar depresyon nedeniyle zorunluysa en az 1 saat, pek çok acil servis protokolünde ise ≥2 saat ara ve yakın vital/SpO2 monitörizasyonu şartı koyar; TR TİTCK KÜB metni bağımsız doğrulanmalıdır).'
       }
     ],
     pharmacotherapyDosing: [
@@ -68,8 +68,8 @@ export const EMERGENCY_TOPICS_DATA: EmergencyTopic[] = [
         drug: 'Olanzapin',
         route: 'Oral (ODT) veya İntramüsküler (IM)',
         dose: '5 - 10 mg (yaşlı/frajil hastada 2.5 - 5 mg IM)',
-        frequency: 'TR/EMA KÜB toplam günlük maks (oral+IM): 20 mg/gün; ABD FDA IM etiket maks: 30 mg/gün',
-        pearl: 'Yalnızca IM parenteral formu vardır (IV verilmez). FDA parenteral BZD ile eşzamanlı kullanımı önermez; EMA/TR KÜB en az 1 saat, birçok acil protokolü ≥2 saat ara öngörür. Akut alkol/opioid zehirlenmesinde ağır solunum depresyonu riski taşır.'
+        frequency: 'AB EMA EPAR kombine (oral+IM) tavan: 20 mg/gün; ABD FDA kısa etkili IM etiket maks: 30 mg/gün (TR TİTCK KÜB tavanı ve formülasyon erişimi bağımsız doğrulanmalıdır)',
+        pearl: 'Yalnızca IM parenteral formu vardır (IV verilmez). ABD FDA parenteral BZD ile eşzamanlı kullanımı önermez; AB EMA EPAR zorunluysa ≥1 saat ara (pek çok acil protokolü ≥2 saat) öngörür, TİTCK KÜB koşulları bağımsız kontrol edilmelidir. Akut alkol/opioid zehirlenmesinde ağır solunum depresyonu riski taşır.'
       },
       {
         drug: 'Aripiprazol',

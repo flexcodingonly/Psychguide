@@ -199,7 +199,7 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
     recommendationStrength: 'Strong Recommendation (Lithium / Atypical Antipsychotic / Lamotrigine Maintenance)',
     regionalDifferences: 'Female PPP is mandatory across Europe and Turkey (EMA/MHRA/TITCK); UK MHRA uniquely enforces two-specialist sign-off for <55-year-old females and males. EMA, TITCK, and MHRA mandate >=3-month male contraception + no sperm donation post-cessation based on observational paternal signals (causality unestablished); US FDA primarily emphasizes pregnancy/migraine contraindications and boxed teratogenicity warnings.',
     executiveSummary:
-      'Bipolar I and Bipolar II require distinct clinical strategies: antidepressant monotherapy is contraindicated in Bipolar I due to manic switch and rapid-cycling risk. For acute Bipolar II depression, the CANMAT/ISBD 2023 update (https://pmc.ncbi.nlm.nih.gov/articles/PMC11058959/) establishes quetiapine as the sole first-line monotherapy; second-line options include lithium, lamotrigine, ECT, selected non-mixed sertraline/venlafaxine, adjunctive bupropion, and lumateperone. First-line acute mania therapy includes lithium, valproate, or atypical antipsychotics; maintenance first-line options include lithium, quetiapine, and lamotrigine.',
+      'Bipolar I and Bipolar II require distinct clinical strategies: antidepressant monotherapy is not recommended in Bipolar I due to manic switch and rapid-cycling risk. For acute Bipolar II depression, the CANMAT/ISBD 2023 update (https://pmc.ncbi.nlm.nih.gov/articles/PMC11058959/) establishes quetiapine as the sole first-line monotherapy; second-line options include lithium, lamotrigine, ECT, selected non-mixed sertraline/venlafaxine, adjunctive bupropion, and lumateperone. First-line acute mania therapy includes lithium, valproate, or atypical antipsychotics; maintenance first-line options include lithium, quetiapine, and lamotrigine.',
     diagnosticWorkup: [
       'Baseline Lithium Workup: Serum creatinine, eGFR, TSH, calcium, ECG, and pregnancy test',
       'Baseline Valproate Workup: Hepatic transaminases (AST, ALT), CBC (platelet count), and pregnancy test',
@@ -569,7 +569,7 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
     lastUpdated: '2024 Consensus',
     evidenceCertainty: 'Moderate-to-High (Project BETA Consensus + Acute Agitation RCTs)',
     recommendationStrength: 'Strong Recommendation For (Verbal De-Escalation & Oral First; Strong Against Simultaneous IM Olanzapine + Parenteral BZD)',
-    regionalDifferences: 'US FDA warns against co-administering IM olanzapine and parenteral benzodiazepines; EMA and TITCK SmPCs require >=1 hour separation under monitoring if unavoidable (many emergency protocols enforce >=2 hours). No IV olanzapine formulation exists.',
+    regionalDifferences: 'US FDA advises against co-administering IM olanzapine and parenteral benzodiazepines; EU EMA EPAR requires >=1 hour separation under close monitoring if unavoidable (many ED protocols enforce >=2 hours), while Turkish TITCK SmPC rules must be verified independently. No IV olanzapine formulation exists.',
     executiveSummary:
       'Acute agitation is a medical and psychiatric emergency. The primary intervention is verbal de-escalation and environmental safety. When medication is required, collaborate to offer oral agents first; reserve parenteral (IM) protocols for refusal accompanied by imminent danger to self or others.',
     diagnosticWorkup: [
@@ -581,7 +581,7 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
     corePrinciples: [
       'The goal of agitation pharmacotherapy is calm, safe engagement—not deep sedation or coma.',
       'Oral administration always takes priority over IM injection when safely accepted, minimizing trauma.',
-      '⚠️ CRITICAL WARNING: Co-administration of IM olanzapine and parenteral benzodiazepines is NOT recommended (FDA warning); EMA/TR SmPC requires at least a 1-hour gap with close monitoring if unavoidable, and many emergency protocols enforce >=2 hours to prevent severe hypotension and cardiorespiratory depression. Note: no IV formulation of olanzapine exists.'
+      '⚠️ CRITICAL WARNING: Co-administration of IM olanzapine and parenteral benzodiazepines is NOT recommended (US FDA warning); EU EMA EPAR requires at least a 1-hour gap with close cardiorespiratory monitoring if unavoidable, many ED protocols enforce >=2 hours, and Turkish TITCK SmPC limits must be verified independently (no IV formulation of olanzapine exists).'
     ],
     algorithmSteps: [
       {
@@ -645,7 +645,7 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
           {
             name: 'Haloperidol 5 mg IM + Lorazepam 2 mg IM',
             classType: 'Evidence-Based Parenteral Protocol',
-            dosageGuide: 'Administer in separate syringes IM (repeat after 30–60 min if needed; verify local SmPC and hospital maximums — legacy reference notes max 20 mg haloperidol/24h, much lower in older adults)',
+            dosageGuide: 'Administer initial IM dose in separate syringes; repeat intervals and 24-hour cumulative maximums must follow the patient’s age, frailty, prior antipsychotic exposure, ECG/QTc, and active local SmPC / hospital emergency protocol (substantially lower initial and maximum doses in older/frail adults)',
             clinicalNote:
               'Widely studied emergency combination. Before dosing, verify prior/cumulative antipsychotic exposure, baseline ECG/QTc, respiratory status, frailty/older age, delirium, and acute alcohol/sedative intoxication; keep biperiden 5 mg IM (or diphenhydramine/benztropine) ready for acute dystonia.'
           },
@@ -653,7 +653,7 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
             name: 'Olanzapine 10 mg IM',
             classType: 'Atypical Antipsychotic IM',
             dosageGuide: '10 mg single IM dose (2.5–5 mg in older or frail patients)',
-            clinicalNote: '⚠️ Co-administration of IM olanzapine and parenteral benzodiazepines is NOT recommended (FDA labeling) due to severe sedation, orthostatic hypotension, and cardiorespiratory depression. EMA/TR SmPC specifies at least a 1-hour gap (many ED protocols enforce >=2h) with continuous vital/SpO2 monitoring if unavoidable.'
+            clinicalNote: '⚠️ Co-administration of IM olanzapine and parenteral benzodiazepines is NOT recommended (US FDA labeling) due to severe sedation, orthostatic hypotension, and cardiorespiratory depression. EU EMA EPAR mandates at least a 1-hour gap (many ED protocols enforce >=2h) with continuous vital/SpO2 monitoring if unavoidable; confirm Turkish TITCK SmPC limits independently.'
           }
         ],
         durationBeforeSwitch: '30 Minutes (continuous vital sign and level-of-consciousness monitoring required)',

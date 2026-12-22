@@ -156,7 +156,7 @@ export const ORGANIC_WORKUP_DATA: WorkupPanel[] = [
 ];
 
 export interface SuicideRiskAssessmentMatrix {
-  riskLevel: 'Düşük Risk' | 'Orta Risk' | 'Yüksek / Kritik Risk';
+  riskLevel: 'Düşük Risk' | 'Orta Risk' | 'Yüksek / Kritik Risk' | 'Low Risk' | 'Moderate Risk' | 'High / Critical Risk';
   clinicalFeatures: string[];
   recommendedAction: string;
   disposition: string;

@@ -214,5 +214,57 @@ export const SELECTIVE_META_DESC_OVERRIDES: Record<string, string> = {
   '/bireysel/belirtiler/kardiyak-madde-bagimliligi-ozur-modeli':
     'Modern psikiyatri bağımlılığı ahlaki bir kusur değil; genetik yatkınlık, erken travma, sosyal çevre ve ödül-stres devrelerinin nöroplastik olarak yeniden şekillendiği tedavi edilebilir kronik bir tıbbi durum görür.',
   '/noropsikiyatri/yapisal-mri-atrofi-ve-beyaz-madde-paternleri':
-    'Yapısal beyin MRI yalnızca kitleleri dışlamak için değil; demans sendromlarında bölgesel atrofi imzalarını (Alzheimer meziyal temporal, bvFTD frontotemporal) ve vasküler beyaz madde yükünü değerlendirmek için kritiktir.'
+    'Yapısal beyin MRI yalnızca kitleleri dışlamak için değil; demans sendromlarında bölgesel atrofi imzalarını (Alzheimer meziyal temporal, bvFTD frontotemporal) ve vasküler beyaz madde yükünü değerlendirmek için kritiktir.',
+
+  // --- SEO Meaning Recovery 7.2: 25 Truncated Symptom & Adverse-Effect Short Routes ---
+  '/bireysel/belirtiler/pure-o-saf-obsesyonel-okb-kavrami':
+    '"Pure-O" resmi DSM-5-TR tanısı değildir; el yıkama gibi dışsal ritüeller yerine zihinsel sayma, dua tekrarlama, niyet sorgulama ve gizli güvence aramanın baskın olduğu OKB görünümünü anlatır.',
+  '/bireysel/belirtiler/kafam-susmuyor-yarisan-dusunce-halk':
+    'Zihnin kontrolsüzce düşünceden düşünceye atlaması üç ayrı tabloda görülür: anksiyetede endişe döngüsü, DEHB’de dağınık fikir sıçraması, bipolar mani/hipomanide ise uykusuz basınçlı fikir uçuşması.',
+  '/bireysel/belirtiler/duygu-patlamasi-ve-ofke-nobeti':
+    'Küçük engellenmelere karşı orantısız öfke patlamaları tek bir tanıya özgü değildir; depresyon (özellikle erkeklerde ve gençlerde), DEHB, travma, borderline örüntü veya bipolar karma dönemlerin ortak alarmı olabilir.',
+  '/bireysel/belirtiler/kling-ekstrakampin-halusinasyon':
+    'Ekstrakampin halüsinasyon, duyusal menzil dışından gelen algı yaşantısıdır — örneğin göz kapalıyken tam ensesinin arkasında birini gördüğünü veya kilometrelerce öteden fısıltı duyduğunu deneyimlemektir.',
+  '/bireysel/belirtiler/kardiyak-narsistik-kirilganlik':
+    'Narsisistik patoloji yalnızca açık büyüklenmecilikle görülmez; kırılgan/örtük biçimde kişi dışarıdan çekingen ve hassas görünürken iç dünyada aşırı hak görme, kıskançlık ve öfkeli mağduriyet yaşar.',
+  '/en/everyone/symptoms/ocd-vs-ocpd-personality':
+    'In OCD, intrusive obsessions and compulsions feel alien and distressing (ego-dystonic); in OCPD, rigid perfectionism, orderliness, and control align with identity (ego-syntonic) without true obsessions.',
+  '/en/everyone/symptoms/benzodiazepine-dependence-and-safe-tapering':
+    'Chronic benzodiazepine exposure causes GABA-A receptor adaptation; abrupt cessation risks severe rebound anxiety, insomnia, autonomic instability, and seizures—requiring gradual clinician-guided tapering.',
+  '/bireysel/belirtiler/lewy-cisimcikli-demans-ozeti':
+    'Lewy cisimcikli demans (DLB), Alzheimer sonrası sık görülen demanslardandır: erken dikkat/uyanıklık dalgalanmaları, belirgin görsel halüsinasyonlar, REM uyku davranış bozukluğu ve spontan parkinsonizmle tanınır.',
+  '/en/everyone/symptoms/clozapine-anc-monitoring-constipation-rems-update':
+    'Clozapine is uniquely effective for treatment-resistant schizophrenia and suicidality; safe care mandates ANC/neutrophil tracking, constipation prevention against fatal ileus, early myocarditis checks, and smoking tracking.',
+  '/en/everyone/symptoms/chemical-imbalance-myth-vs-modern-neuroscience':
+    'Psychiatric conditions are NOT simple single-molecule deficits ("low serotonin" alone); neuroscience links genetics, stress, synaptic plasticity, neuroendocrine/immune signaling, and distributed brain networks.',
+  '/bireysel/belirtiler/serotonin-reseptor-cesitliligi':
+    'En az 14 farklı serotonin reseptörü karşıt etkiler taşır: aynı serotonin artışı 5-HT1A üzerinden kaygıyı azaltırken, 5-HT2A üzerinden cinsel yan etki ve uyku bölünmesine, 5-HT3 üzerinden bulantıya yol açabilir.',
+  '/en/everyone/symptoms/fear-conditioning-and-extinction-learning':
+    'Fear conditioning pairs neutral cues with threat via amygdala plasticity; exposure-based extinction does NOT erase old memory—vmPFC and hippocampus build a competing safety-inhibitory trace.',
+  '/en/everyone/symptoms/qeeg-brainwaves-biomarkers-clinical-limits':
+    'Standard EEG is indispensable for seizures, encephalopathy, and sleep disorders; commercial claims that qEEG or SPECT alone can diagnose depression, ADHD, or autism or pick psychotropics lack clinical validity.',
+  '/bireysel/belirtiler/golge-ve-bireylesme-jung':
+    'Jung psikolojisinde "Persona" toplumsal maskedir; "Gölge" bastırılan kıskançlık, öfke veya yaratıcı potansiyelleri taşır. Bireyleşme ise gölgeyle yüzleşerek parçalı yönleri olgun kişilikte bütünleştirmektir.',
+  '/en/everyone/symptoms/psychopharmacology-core-principles-overview':
+    'Core psychopharmacology bridges Pharmacokinetics (absorption, hepatic/renal clearance, half-life) and Pharmacodynamics (receptor affinity, partial agonism, and downstream plasticity explaining the 2–6 week onset lag).',
+  '/bireysel/belirtiler/kardiyak-anksiyete-vs-dehb-farki':
+    'Anksiyete ve DEHB’nin ikisi de dikkat dağınıklığı yapar ancak mekanizma farklıdır: anksiyetede odağı felaket senaryoları böler (kaygı geçince düzelir), DEHB’de ise çocukluktan beri dikkat düzenleme güçlüğü sürer.',
+  '/en/everyone/symptoms/overthinking-worry-vs-rumination-vs-obsessions':
+    '"Overthinking" spans three distinct clinical loops: future-oriented catastrophe Worry (anxiety), past-focused self-critical Rumination (depression), and intrusive ego-dystonic Obsessions plus mental rituals (OCD).',
+  '/bireysel/belirtiler/kardiyak-agorafobi-panik-iliskisi':
+    'Agorafobi yalnızca "açık meydan korkusu" değildir; panik, baş dönmesi veya acil durumda hemen kaçamayacağı ya da yardım bulamayacağı kaygısıyla toplu taşıma, AVM, sıra veya ev dışı ortamlardan kaçınmadır.',
+  '/bireysel/belirtiler/kardiyak-rehabilitasyon-iyilesme-modeli':
+    'Klinik iyileşme belirti azalmasını ölçerken Kişisel İyileşme (Recovery Model), kalıntı belirtiler sürse bile bireyin bağ, umut, kimlik, anlam ve güçlenme (CHIME) ilkeleriyle yaşamının direksiyonuna geçmesidir.',
+  '/bireysel/belirtiler/nrem-parasomni-uyurgezerlik-ve-gece-teroru':
+    'NREM parasomnileri derin yavaş dalga (N3) uykusundan tam uyanamama sonucu gecenin ilk üçte birinde çıkar; kişi gözü açık yürüyebilir veya çığlıkla oturabilir ancak otonom uyarıma karşın sabah olayı hatırlamaz.',
+  '/en/everyone/symptoms/medication-adherence-vs-compliance':
+    'Modern care shifts from passive compliance to collaborative adherence; nonadherence typically reflects unaddressed side effects, premature remission assumptions, cost, stigma, or forgetfulness rather than defiance.',
+  '/bireysel/belirtiler/yuksek-duygudurum-spektrumu-ve-uyku-ihtiyaci':
+    'Uykusuzlukta kişi uyumak ister, uyuyamaz ve ertesi gün bitkin düşer; bipolar hipomani/manideki "uyku ihtiyacında azalma" ise yalnızca 2–3 saat uyuyup olağanüstü enerjik, hızlı ve dinlenmiş hissetmektir.',
+  '/en/everyone/symptoms/me-cfs-post-exertional-malaise-vs-depression':
+    'ME/CFS is a multisystem medical condition distinct from depression: its hallmark is Post-Exertional Malaise (PEM)—delayed worsening of fatigue, brain fog, and orthostasis after minor exertion unlike exercise-responsive MDD.',
+  '/ilaclarin-psikiyatrik-yan-etkileri/levotiroksin-fazla-doz-anksiyete-uykusuzluk':
+    'Levotiroksin uygun replasman dozlarında güvenlidir; ancak aşırı dozla gelişen tirotoksikoz çarpıntı, tremor, irritabilite, anksiyete ve uykusuzluğu tetikleyebilir, TSH kontrolü ayırıcı tanıda esastır.',
+  '/en/psychiatric-side-effects-of-medications/levothyroxine-overreplacement-anxiety-insomnia':
+    'Levothyroxine is safe at physiological replacement doses; excess exposure causing thyrotoxicosis can provoke palpitations, tremor, irritability, anxiety, and insomnia—requiring TSH verification over blind anxiolytics.'
 };

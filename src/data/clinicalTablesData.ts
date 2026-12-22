@@ -2,10 +2,10 @@ export interface AntipsychoticEquivalence {
   genericName: string;
   chlorpromazineEq: number; // mg approximately equivalent to Chlorpromazine 100 mg (Gardner 2010 / consensus ranges)
   olanzapineEq: number;     // mg approximately equivalent to Olanzapine 5 mg (Leucht DDD / minimum effective / S3 consensus)
-  sedation: 'Çok Yüksek' | 'Yüksek' | 'Orta' | 'Düşük' | 'Çok Düşük';
-  epsRisk: 'Çok Yüksek' | 'Yüksek' | 'Orta' | 'Düşük' | 'Çok Düşük';
-  metabolicRisk: 'Çok Yüksek' | 'Yüksek' | 'Orta' | 'Düşük' | 'Çok Düşük';
-  prolactinElevation: 'Çok Yüksek' | 'Yüksek' | 'Orta' | 'Düşük' | 'Çok Düşük' | 'Düşürür (Agonist)';
+  sedation: 'Çok Yüksek' | 'Yüksek' | 'Orta' | 'Düşük' | 'Çok Düşük' | 'Very High' | 'High' | 'Moderate' | 'Low' | 'Very Low';
+  epsRisk: 'Çok Yüksek' | 'Yüksek' | 'Orta' | 'Düşük' | 'Çok Düşük' | 'Very High' | 'High' | 'Moderate' | 'Low' | 'Very Low';
+  metabolicRisk: 'Çok Yüksek' | 'Yüksek' | 'Orta' | 'Düşük' | 'Çok Düşük' | 'Very High' | 'High' | 'Moderate' | 'Low' | 'Very Low';
+  prolactinElevation: 'Çok Yüksek' | 'Yüksek' | 'Orta' | 'Düşük' | 'Çok Düşük' | 'Düşürür (Agonist)' | 'Very High' | 'High' | 'Moderate' | 'Low' | 'Very Low' | 'Lowers (Partial Agonist)';
 }
 
 export const ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID = {
@@ -184,7 +184,7 @@ export const EMERGENCY_DIFFERENTIAL_DATA: EmergencyDifferentialRow[] = [
 export interface AntidepressantSwitchStrategy {
   fromClass: string;
   toClass: string;
-  strategy: 'Doğrudan Geçiş (Direct Switch)' | 'Çapraz Azaltma (Cross-Taper)' | 'Yıkama Süresi Gerekir (Washout)';
+  strategy: 'Doğrudan Geçiş (Direct Switch)' | 'Çapraz Azaltma (Cross-Taper)' | 'Yıkama Süresi Gerekir (Washout)' | 'Direct Switch' | 'Cross-Taper' | 'Washout Required';
   washoutDays: number;
   instructions: string;
 }
@@ -259,7 +259,7 @@ export interface BenzodiazepineEquivalence {
   name: string;
   equivalentDose: number; // mg approximately equivalent to Diazepam 10 mg (Ashton Manual)
   halfLifeHours: string;
-  onset: 'Çok Hızlı' | 'Hızlı' | 'Orta' | 'Yavaş';
+  onset: 'Çok Hızlı' | 'Hızlı' | 'Orta' | 'Yavaş' | 'Very Rapid' | 'Rapid' | 'Intermediate' | 'Slow';
   activeMetabolite: boolean;
   clinicalUse: string;
 }
@@ -378,7 +378,7 @@ export const LITHIUM_LEVEL_PROTOCOL = {
 export interface QtcRiskItem {
   drug: string;
   drugClass: string;
-  credibleMedsCategory: 'Bilinen TdP Riski (Known Risk)' | 'Olası TdP Riski (Possible Risk)' | 'Koşullu TdP Riski (Conditional Risk)';
+  credibleMedsCategory: 'Bilinen TdP Riski (Known Risk)' | 'Olası TdP Riski (Possible Risk)' | 'Koşullu TdP Riski (Conditional Risk)' | 'Known Risk of TdP' | 'Possible Risk of TdP' | 'Conditional Risk of TdP';
   meanQcProlongation: string;
   clinicalRecommendation: string;
 }

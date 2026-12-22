@@ -3589,6 +3589,16 @@ for (const m of MEDICATIONS_DATA) {
         citations: locEn.references
       };
 
+  const metEnJoined = (locEn.metabolismEnzymes || []).join(' ');
+  const isRenalClearedEn =
+    ['lithium', 'pregabalin', 'gabapentin', 'amisulpride', 'sulpiride', 'acamprosate', 'varenicline', 'memantine', 'solriamfetol', 'amantadine', 'pramipexole', 'cytisine', 'paliperidone', 'paliperidone_lai_1m', 'paliperidone_lai_3m', 'topiramate'].includes(m.id);
+  const hasCypEn = /CYP(?:1A2|2A6|2B6|2C8|2C9|2C19|2D6|2E1|3A4|3A5)/i.test(metEnJoined) && !isRenalClearedEn && !['lorazepam', 'oxazepam', 'temazepam', 'lamotrigine', 'rivastigmine', 'methylphenidate', 'dexmethylphenidate', 'lisdexamfetamine', 'naloxone', 'flumazenil', 'thiamine', 'sodium_bicarbonate', 'acetylcysteine', 'lecanemab', 'donanemab', 'l_methylfolate', 'brexanolone', 'sodium_oxybate', 'liothyronine', 'tianeptine', 'naltrexone', 'disulfiram', 'tranylcypromine', 'phenelzine', 'molindone', 'biperiden', 'trihexyphenidyl', 'benztropine', 'prazosin', 'cyproheptadine'].includes(m.id);
+  const pkLeadEnClause = isRenalClearedEn
+    ? 'renal clearance and pharmacokinetic profile'
+    : hasCypEn
+      ? 'CYP450 and pharmacokinetic profile'
+      : 'non-CYP pharmacokinetic and interaction profile';
+
   routeSpecs.push({
     routeBase: { portal: 'professional', section: 'treatments', targetId: m.id },
     cluster: 'clinical_medication',
@@ -3604,7 +3614,7 @@ for (const m of MEDICATIONS_DATA) {
       : `${m.genericName} (${m.brandNamesTR.slice(0, 4).join(', ')}): ${m.drugClass}. Başlangıç dozu: ${m.startingDose}; hedef doz: ${m.targetDose}; yarı ömür: ${m.halfLife}.`,
     leadEn: isDraftMed
       ? `${enName}: medication monograph currently in editorial preparation.`
-      : `${enName} (${enClass}) clinical psychopharmacology monograph: starting dose ${locEn.startingDose}, target dose ${locEn.targetDose}, half-life ${locEn.halfLife}, CYP450 profile, adverse-effect management, and perinatal safety.`,
+      : `${enName} (${enClass}) clinical psychopharmacology monograph: starting dose ${locEn.startingDose}, target dose ${locEn.targetDose}, half-life ${locEn.halfLife}, ${pkLeadEnClause}, adverse-effect management, and perinatal safety.`,
     bulletsTr: isDraftMed
       ? []
       : [
