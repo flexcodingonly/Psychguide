@@ -1,0 +1,30 @@
+{
+  "audited": 990,
+  "uniqueProposedTargets": 227,
+  "presentProposedTargets": 176,
+  "priorOverrideProtected": 234,
+  "stillShorterThanHistory": 911,
+  "atLeast70Shorter": 359,
+  "statusCounts": {
+    "KEEP_SHORTER_MEANING_NOT_PROVEN_LOST": 626,
+    "NEEDS_MANUAL_CONTENT_SOURCE_REVIEW": 7,
+    "ALREADY_MATCHES_PROPOSAL": 110,
+    "KEEP_PREVIOUS_REASONED_DECISION": 2,
+    "PRIOR_OVERRIDE_PRESERVE": 124,
+    "PROPOSED_BUT_BODY_OR_FORMAT_REVIEW": 63,
+    "PROPOSED_REQUIRES_PRIMARY_SOURCE": 3,
+    "KEEP_HISTORICAL_LENGTH_RESTORED": 54,
+    "KEEP_PRIOR_7_1_REPAIR": 1
+  },
+  "readyCodePatches": 0,
+  "requiresEvidenceOrBody": 66,
+  "extractiveLeadSuggestionsNotApproved": 4,
+  "missingBibliographyRoutes": 90,
+  "weakBibliographyRoutes": 24,
+  "trendRoutesChecked": 51,
+  "applyMode": false,
+  "allowSourceDrafts": false,
+  "allowPrimarySource": false,
+  "explicitApprovedDrafts": 0,
+  "guardrails": "No route/title/canonical/keyword/body/citation changes. Existing override collision = preserve."
+}

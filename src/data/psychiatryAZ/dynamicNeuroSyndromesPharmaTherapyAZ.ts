@@ -1158,13 +1158,13 @@ export const DYNAMIC_NEURO_SYNDROMES_PHARMA_THERAPY_AZ: CommonSymptomTerm[] = [
     laySynonyms: ['elektroşok tedavisi güvenli mi', 'uyutularak yapılan EKT', 'ağır depresyonda EKT'],
     seoTitle: 'EKT (Elektrokonvülsif Tedavi) Nedir? Modern Uygulama & Güvenlik | PSİKİYATRİ',
     seoDescription: 'EKT nedir? Filmlerdeki yanlış algının aksine genel anestezi ve kas gevşetici altında ağrısız uygulanışı, endikasyonları ve hafıza yan etkileri.',
-    shortAnswer: 'Modern Elektrokonvülsif Tedavi (EKT); filmlerde gösterilen eski korkutucu görüntülerin tamamen aksine, TAM GENEL ANESTEZİ ve KAS GEVŞETİCİ altında (hasta hiçbir şey hissetmeden ve kasılmadan), beyinde saniyeler süren kontrollü bir nöronal aktivite tetikleyerek ağır depresyonu, malign katatoniyi, intihar krizini ve ilaçlara yanıt vermeyen maniyi/psikozu çok hızlı ve yüksek oranda düzelten hayat kurtarıcı bir tıbbi tedavidir.',
-    keySigns: ['Ağır depresyonda ve katatonide en hızlı ve en yüksek yanıt oranına sahip tedavidir', 'Gebelikte ağır depresyon/psikoz veya katatonide ilaçlara göre fetüs açısından çok güvenli bir seçenek olabilir!', 'En sık yan etki: Seans çevresi geçici baş ağrısı ve genellikle haftalar içinde büyük ölçüde düzelen kısa süreli bellek bulanıklığı'],
+    shortAnswer: 'Elektrokonvülsif Tedavi (EKT); genel anestezi ve kas gevşetici altında beyinde saniyeler süren kontrollü nöronal aktivite oluşturarak seçilmiş ağır depresyon, malign katatoni ve dirençli duygudurum/psikoz tablolarında uygulanan tıbbi bir tedavidir. Olası geçici konfüzyon, kısa süreli veya nadiren otobiyografik bellek etkileri ve anestezi riskleri yarar-zarar dengesi içinde bireysel değerlendirme ve bilgilendirilmiş onam gerektirir.',
+    keySigns: ['Ağır depresyonda ve katatonide hızlı klinik yanıt sağlayabilir', 'Gebelikte ağır depresyon/psikoz veya katatonide yarar-zarar dengesi kadın-doğum, anestezi ve psikiyatri ekibince değerlendirilir', 'Olası yan etkiler: Seans çevresi baş ağrısı, geçici konfüzyon, kısa süreli bellek etkileri ve bazı bireylerde otobiyografik bellek boşlukları'],
     dailyLifeExamples: ['Yemek yemeyi ve konuşmayı tamamen kesmiş ağır katatonik veya intihar riski yüksek depresyon hastasının 3–4 EKT seansı sonrası hayata dönmesi'],
-    clinicalFeatures: ['Sağlıklı yaşam için beyin hasarı YAPMAZ; tam tersine nörotrofik faktör (BDNF) ve hipokampal nörogenezi artırır'],
+    clinicalFeatures: ['Yapısal beyin hasarı oluşturmaz; nörogenez ve nörotrofik sinyal değişiklikleri araştırılmaktadır'],
     associatedConditions: {
       psychiatric: ['Malign/dirençli Katatoni, Acil Yüksek İntihar Riskli Ağır Depresyon, Tedaviye Dirençli Depresyon/Mani, Klozapine dahi yanıt vermeyen Şizofreni'],
-      medicalNeuroDrug: ['Kafa içi basınç artışı (KİBAS) kesin kontrendikasyon yakınındadır; anestezi ve kardiyoloji değerlendirmesi ön şarttır']
+      medicalNeuroDrug: ['Kafa içi basınç artışı (KİBAS) ve yüksek anestezi riskleri tedavi öncesi anestezi ve kardiyoloji değerlendirmesi gerektirir']
     },
     comparisonWithSimilar: 'rTMS anestezi gerektirmeyen daha hafif manyetik uyarımken; EKT acil, hayatı tehdit eden ve ağır dirençli durumlarda benzersiz güçtedir.',
     evaluationProcess: 'Anestezi konsültasyonu, kan tetkikleri, EKG ve hastadan/yakınından bilgilendirilmiş onam alınarak hastane ortamında uygulanır.',
@@ -1172,7 +1172,7 @@ export const DYNAMIC_NEURO_SYNDROMES_PHARMA_THERAPY_AZ: CommonSymptomTerm[] = [
     relatedSlugs: ['tms-nedir', 'katatoni-nedir', 'melankoli-nedir', 'tedavi-direnci'],
     targetDisorderKey: 'depression',
     targetLabel: 'Depresyon & İleri Tedaviler',
-    references: ['APA Task Force on ECT', 'NICE TA59 ECT Guidance', 'TPD EKT Kılavuzu']
+    references: ['American Psychiatric Association (APA) ECT Resource & Task Force', 'NICE Guideline NG222 (Depression in adults, §1.13 ECT)', 'NICE TA59 ECT Guidance', 'TPD EKT Kılavuzu']
   },
   {
     slug: 'tms-nedir',

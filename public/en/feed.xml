@@ -6,7 +6,31 @@
     <atom:link href="https://trpsikiyatri.com/en/feed.xml" rel="self" type="application/rss+xml" />
     <description>Physician-led DSM-5-TR/ICD-11 clinical monographs, psychotropic pharmacology updates, and evidence-based mental health guides.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 22 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>What is Electroconvulsive Therapy (ECT)? (Electroconvulsive Therapy (ECT))</title>
+      <link>https://trpsikiyatri.com/en/everyone/symptoms/electroconvulsive-therapy</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/electroconvulsive-therapy</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 GMT</pubDate>
+      <category>psychiatry az</category>
+      <description>Electroconvulsive therapy (ECT) uses general anesthesia and muscle relaxation for selected severe depression or catatonia.</description>
+    </item>
+    <item>
+      <title>What is Serotonin Syndrome / Toxicity? (Serotonin Syndrome / Toxicity)</title>
+      <link>https://trpsikiyatri.com/en/everyone/symptoms/serotonin-syndrome</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/serotonin-syndrome</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 GMT</pubDate>
+      <category>psychiatry az</category>
+      <description>Serotonin syndrome is potentially life-threatening toxicity associated with serotonergic drugs or interactions. Clonus, hyperreflexia, autonomic changes and altered mental status require urgent medical assessment.</description>
+    </item>
+    <item>
+      <title>Treatment-Resistant Depression &amp; Schizophrenia (Treatment-Resistant Depression / Schizophrenia)</title>
+      <link>https://trpsikiyatri.com/en/everyone/symptoms/treatment-resistant-depression</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/treatment-resistant-depression</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 GMT</pubDate>
+      <category>psychiatry az</category>
+      <description>Treatment resistance is diagnosis-specific: depression often follows two adequate antidepressant trials, while treatment-resistant schizophrenia requires two adequate antipsychotic trials.</description>
+    </item>
     <item>
       <title>Acamprosate (Addiction Treatment / Antidote)</title>
       <link>https://trpsikiyatri.com/en/clinical/medications/acamprosate</link>
@@ -61,7 +85,7 @@
       <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/medications/amitriptyline</guid>
       <pubDate>Tue, 22 Dec 2026 09:00:00 GMT</pubDate>
       <category>clinical medication</category>
-      <description>Amitriptyline (Laroxyl): Tricyclic Antidepressant (TCA) dosing, half-life (10 - 28 hours), CYP2C19/CYP2D6/CYP3A4 metabolism and safety monitoring.</description>
+      <description>Amitriptyline is metabolized to active nortriptyline; parent half-life ~10–28h, metabolite ~18–44h. Consider CYP2C19/2D6, anticholinergic and cardiac risks.</description>
     </item>
     <item>
       <title>Aripiprazole (Atypical Antipsychotic (2nd/3rd Gen))</title>
@@ -69,7 +93,7 @@
       <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/medications/aripiprazole</guid>
       <pubDate>Tue, 22 Dec 2026 09:00:00 GMT</pubDate>
       <category>clinical medication</category>
-      <description>Aripiprazole (Abilify, Aripa): Atypical Antipsychotic (2nd/3rd Gen) dosing, half-life (75 hours), CYP2D6/CYP3A4 metabolism and safety monitoring.</description>
+      <description>Aripiprazole has CYP2D6/3A4 metabolism and long elimination: parent ~75h, active dehydroaripiprazole ~94h. Review interactions and akathisia risk.</description>
     </item>
     <item>
       <title>Aripiprazole 1-Month LAI (Long-Acting Injectable Antipsychotic (LAI))</title>
@@ -189,7 +213,7 @@
       <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/medications/cariprazine</guid>
       <pubDate>Tue, 22 Dec 2026 09:00:00 GMT</pubDate>
       <category>clinical medication</category>
-      <description>Cariprazine (Reagila): Atypical Antipsychotic (2nd/3rd Gen) dosing, half-life (2-4 days), CYP3A4/CYP2D6 metabolism and safety monitoring.</description>
+      <description>Cariprazine has long-lived active metabolites including didesmethylcariprazine (weeks); clinical effects of dose changes may be delayed. Check CYP3A4 interactions.</description>
     </item>
     <item>
       <title>Chlordiazepoxide (Benzodiazepine)</title>
@@ -229,7 +253,7 @@
       <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/medications/clomipramine</guid>
       <pubDate>Tue, 22 Dec 2026 09:00:00 GMT</pubDate>
       <category>clinical medication</category>
-      <description>Clomipramine (Anafranil): Tricyclic Antidepressant (TCA) dosing, half-life (20-32 hours), CYP2C19/CYP3A4/CYP1A2 metabolism and safety monitoring.</description>
+      <description>Clomipramine has an active desmethyl metabolite: parent half-life ~20–32h, metabolite ~69h. Review CYP interactions, QTc and serotonergic toxicity.</description>
     </item>
     <item>
       <title>Clonazepam (Benzodiazepine)</title>
@@ -302,30 +326,6 @@
       <pubDate>Tue, 22 Dec 2026 09:00:00 GMT</pubDate>
       <category>clinical medication</category>
       <description>Desipramine (Norpramin): Tricyclic Antidepressant (TCA) dosing, half-life (12–27 hours), CYP2D6 metabolism and safety monitoring.</description>
-    </item>
-    <item>
-      <title>Desvenlafaxine (SNRI)</title>
-      <link>https://trpsikiyatri.com/en/clinical/medications/desvenlafaxine</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/medications/desvenlafaxine</guid>
-      <pubDate>Tue, 22 Dec 2026 09:00:00 GMT</pubDate>
-      <category>clinical medication</category>
-      <description>Desvenlafaxine (Pristiq, Desvenax): SNRI dosing, UGT glucuronidation and ~45% unchanged renal excretion (CYP2D6-independent, 11h half-life); renal adjustment, BP and taper monitoring.</description>
-    </item>
-    <item>
-      <title>Deutetrabenazine (Side-Effect / Movement Disorder Agent)</title>
-      <link>https://trpsikiyatri.com/en/clinical/medications/deutetrabenazine</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/medications/deutetrabenazine</guid>
-      <pubDate>Tue, 22 Dec 2026 09:00:00 GMT</pubDate>
-      <category>clinical medication</category>
-      <description>Deutetrabenazine (Austedo): Side-Effect / Movement Disorder Agent dosing, half-life (~9–10 hours), CYP2D6 metabolism and safety monitoring.</description>
-    </item>
-    <item>
-      <title>Dexmethylphenidate (ADHD Medication)</title>
-      <link>https://trpsikiyatri.com/en/clinical/medications/dexmethylphenidate</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/medications/dexmethylphenidate</guid>
-      <pubDate>Tue, 22 Dec 2026 09:00:00 GMT</pubDate>
-      <category>clinical medication</category>
-      <description>Dexmethylphenidate (Focalin, Focalin XR): ADHD Medication dosing, CES1A1 de-esterification (minimal CYP450 metabolism, ~2.2–3h IR half-life); XR kinetics, blood pressure, heart rate and growth monitoring.</description>
     </item>
   </channel>
 </rss>

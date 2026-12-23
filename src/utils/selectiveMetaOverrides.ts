@@ -266,5 +266,227 @@ export const SELECTIVE_META_DESC_OVERRIDES: Record<string, string> = {
   '/ilaclarin-psikiyatrik-yan-etkileri/levotiroksin-fazla-doz-anksiyete-uykusuzluk':
     'Levotiroksin uygun replasman dozlarında güvenlidir; ancak aşırı dozla gelişen tirotoksikoz çarpıntı, tremor, irritabilite, anksiyete ve uykusuzluğu tetikleyebilir, TSH kontrolü ayırıcı tanıda esastır.',
   '/en/psychiatric-side-effects-of-medications/levothyroxine-overreplacement-anxiety-insomnia':
-    'Levothyroxine is safe at physiological replacement doses; excess exposure causing thyrotoxicosis can provoke palpitations, tremor, irritability, anxiety, and insomnia—requiring TSH verification over blind anxiolytics.'
+    'Levothyroxine is safe at physiological replacement doses; excess exposure causing thyrotoxicosis can provoke palpitations, tremor, irritability, anxiety, and insomnia—requiring TSH verification over blind anxiolytics.',
+  // --- Full 990 semantic audit: limited, source-backed repair batch (SEO 7.6) ---
+  '/en/everyone/symptoms/mood-swings':
+    'Mood swings can involve rapid affective shifts or sustained mood episodes. Episode duration, triggers, energy and reduced sleep need help distinguish bipolar and other presentations.',
+  '/en/everyone/symptoms/intrusive-thoughts':
+    'Intrusive thoughts are unwanted images, impulses or ideas; they also occur in healthy people. In OCD, their interpretation can drive distress and compulsive rituals.',
+  '/en/everyone/symptoms/d-j-vu':
+    'Déjà vu is an unexpected sense of familiarity. Occasional episodes may be benign; recurrent spells with rising epigastric sensation or impaired awareness warrant assessment for focal seizures.',
+  '/en/everyone/symptoms/mutism':
+    'Mutism is absence or marked reduction of speech; assess catatonia, severe depression, neurologic causes and selective mutism. Sudden onset warrants evaluation for acute illness.',
+  '/en/everyone/symptoms/parasomnias':
+    'Parasomnias are unwanted behaviors during sleep, including NREM sleepwalking and REM dream enactment. Violent dream enactment merits sleep and neurologic evaluation.',
+  '/en/everyone/symptoms/impaired-concentration':
+    'Impaired concentration can reflect ADHD, anxiety, poor sleep, depression or medical causes. Developmental history and new-onset symptoms help guide differential assessment.',
+  '/en/everyone/symptoms/functional-neurological-disorder-fnd':
+    'Functional neurological disorder (FND) causes genuine, involuntary symptoms such as weakness, tremor or seizures. Diagnosis uses positive signs, not normal brain imaging alone.',
+  '/en/clinical/disorders/adhd':
+    'Adult ADHD is a neurodevelopmental condition involving persistent inattention and/or hyperactivity-impulsivity, onset during childhood, functional impairment and assessment for other causes.',
+  '/en/clinical/disorders/schizoaffective':
+    'Schizoaffective disorder combines schizophrenia-spectrum psychotic symptoms with major mood episodes; diagnosis depends on longitudinal timing of psychosis and mood symptoms.',
+  '/bireysel/hastalik/borderline':
+    'Borderline (sınırda) kişilik bozukluğu; duygu düzenleme, benlik algısı ve ilişkilerde süreğen güçlüklerle ilişkilidir. Psikoterapi temel tedavi yaklaşımıdır.',
+  '/merak/limerence':
+    'Limerence, belirli bir kişiye yönelik yoğun ve tekrarlayıcı romantik zihinsel uğraşı anlatır. Karşılık görme beklentisi belirgindir; bağımsız bir psikiyatrik tanı değildir.',
+  '/en/curiosity/limerence':
+    'Limerence is persistent, involuntary romantic preoccupation and heightened sensitivity to reciprocation. It is a research concept, not an independent psychiatric diagnosis.',
+  '/merak/parasocial-relationships':
+    'Parasosyal ilişki, ünlü veya dijital figürle hissedilen tek taraflı duygusal yakınlıktır. Tek başına hastalık değildir; işlev kaybı ve gerçek ilişkiler üzerindeki etkisi değerlendirilir.',
+  '/merak/ai-companion-attachment':
+    'Sohbet botlarıyla duygusal bağ, destek ve anlaşılma hissi sağlayabilir; ancak yapay zekânın insan gibi yanıt vermesi karşılıklı insan ilişkisi kurulduğu anlamına gelmez.',
+  '/merak/fearful-avoidant-attachment':
+    'Korkulu-kaçıngan bağlanma, yakınlık arayışıyla incinme korkusunun birlikte görüldüğü ilişkisel bir örüntüdür; tek başına travma veya kişilik bozukluğu tanısı koydurmaz.',
+  '/merak/anxious-avoidant-cycle':
+    'Kaygılı-kaçıngan döngüde bir kişinin güvence arayışı diğerinin uzaklaşmasını artırabilir. İlişkiyi yalnızca iki etiketle açıklamak doğru değildir; bağlam ve güvenlik de önemlidir.',
+  '/merak/hyperfixation':
+    'Hiperfiksasyon, bir konuya yoğun biçimde odaklanıp dikkatini değiştirmekte zorlanmayı anlatır. DEHB ve otizmle ilişkilendirilebilir ancak tek başına tanı ölçütü değildir.',
+  '/merak/pathological-demand-avoidance':
+    'Pathological Demand Avoidance (PDA), talepler karşısında yoğun kaçınmayı anlatan tartışmalı bir profildir; ayrı bir resmî nörogelişimsel tanı ya da kabul edilmiş alt tip değildir.',
+  '/merak/highly-sensitive-person':
+    'Yüksek duyarlılık (HSP), çevresel ve duygusal uyaranlara belirgin hassasiyeti tanımlayan bir araştırma kavramıdır; başlı başına psikiyatrik hastalık tanısı değildir.',
+  '/merak/trypophobia':
+    'Tripofobi, küçük delik kümelerine bakınca tiksinti, korku veya bedensel rahatsızlık duyulmasını anlatır; her tepki özgül fobi düzeyinde klinik bozukluk anlamına gelmez.',
+  '/merak/orthosomnia':
+    'Ortosomni, akıllı saatlerin uyku puanlarına aşırı odaklanmayla gelişebilen kaygı ve mükemmeliyetçiliği anlatan önerilmiş bir terimdir; resmî uyku bozukluğu tanısı değildir.',
+  '/merak/revenge-bedtime-procrastination':
+    'İntikam amaçlı uyku erteleme, gün içinde kendine vakit ayıramayan kişinin gece yatmayı bilerek geciktirmesidir; yalnızca özdisiplin eksikliğiyle açıklanamaz.',
+  '/en/curiosity/revenge-bedtime-procrastination':
+    'Revenge bedtime procrastination describes delaying sleep to reclaim personal time after a demanding day. It is a behavioral description, not a DSM diagnosis.',
+  '/merak/digital-hoarding':
+    'Dijital biriktirme, dosya ve görüntüleri silmekte zorlanmayla ilişkili davranış örüntüsüdür. Çok dosya bulundurmak tek başına bozukluk değildir; sıkıntı ve işlev kaybı önemlidir.',
+  '/merak/emotional-permanence':
+    'Emotional permanence, uzaktayken birinin sevgisini hissetmekte zorlanmayı anlatan popüler bir ifadedir; psikiyatride doğrulanmış bağımsız bir tanı veya ölçek değildir.',
+  '/en/curiosity/emotional-permanence':
+    'Emotional permanence is a popular phrase for difficulty feeling another person\'s care while apart. It has no established independent psychiatric diagnostic criteria.',
+  // --- Full 990 semantic audit: limited, source-backed repair batch (SEO 7.6) ---
+  '/en/everyone/symptoms/mixed-features-mood-episode':
+    'DSM-5-TR mixed-features specifiers require defined opposite-pole symptoms during mood episodes. Irritability or nonspecific agitation alone does not establish the specifier.',
+  '/bireysel/belirtiler/kardiyak-semptomlari-taklit-eden-panik':
+    'Panik atak çarpıntı ve göğüs sıkışmasıyla kalp krizini taklit edebilir. İlk kez gelişen, şiddetli, eforla artan veya yayılan göğüs ağrısında acil tıbbi değerlendirme gerekir.',
+  '/en/everyone/symptoms/panic-attack-vs-cardiac-symptoms':
+    'Panic attacks may mimic cardiac emergencies through chest pain, tachycardia and dyspnea. New, severe or exertional symptoms require appropriate medical assessment.',
+  '/bireysel/belirtiler/kardiyak-kalp-degiskenligi-hrv-stres':
+    'Tolerans penceresi, kişinin duygusal uyarılmayı yönetebildiği aralığı tanımlar; aşırı uyarılma panik/öfke, düşük uyarılma ise donma ve kopma belirtileriyle ilişkilendirilebilir.',
+  '/en/everyone/symptoms/functional-vs-reflex-hallucination':
+    'Functional hallucinations occur in the same sensory modality as an ongoing stimulus; reflex hallucinations arise in a different modality triggered by that stimulus.',
+  '/bireysel/belirtiler/eriskin-dehb-degerlendirme-sureci':
+    'Erişkin DEHB tanısı tek testle konmaz. Çocukluk başlangıcı, birden fazla ortamda işlev kaybı ve uyku, tiroid, anksiyete veya bipolar bozukluk gibi alternatif nedenler değerlendirilir.',
+  '/bireysel/belirtiler/uyku-apnesi-psikiyatrik-maske':
+    'Uyku apnesi gece solunum kesintileriyle uykuyu böler; gündüz yorgunluğu, dikkat güçlüğü ve depresif belirtiler nedeniyle DEHB veya duygudurum bozukluğuyla karışabilir.',
+  '/bireysel/belirtiler/alkol-yoksunlugu-ve-deliryum-tremens':
+    'Yoğun alkol kullanımının aniden bırakılması titreme, terleme ve çarpıntıyla başlayabilir; ağır yoksunluk nöbet, deliryum tremens ve yaşamı tehdit eden otonomik bozukluklara yol açabilir.',
+  '/bireysel/belirtiler/benzodiazepin-cekilme-ve-guvenlik':
+    'Benzodiazepinlerin düzenli kullanımında fiziksel bağımlılık gelişebilir; ani kesilme yoğun kaygı, uykusuzluk ve nöbet riski taşıyabilir. Azaltma hekim gözetiminde planlanır.',
+  '/bireysel/belirtiler/otoimmun-anti-nmdar-ensefalit-detay':
+    'Anti-NMDA reseptör ensefaliti hızlı başlayan psikoz, katatoni, nöbet, diskinezi veya otonomik bozuklukla görülebilir; acil nörolojik değerlendirme gereken tıbbi bir durumdur.',
+  '/en/everyone/symptoms/antidepressant-discontinuation-brain-zaps':
+    'Antidepressant discontinuation may cause dizziness, nausea and brief electric-shock sensations (“brain zaps”), particularly after abrupt stopping of short half-life agents.',
+  '/bireysel/belirtiler/lityum-tiroid-bobrek-guvenlik-izlemi':
+    'Lityumun terapötik aralığı dardır. Son dozdan yaklaşık 12 saat sonraki serum düzeyi ile böbrek fonksiyonu, TSH, kalsiyum ve ilaç etkileşimleri düzenli izlenmelidir.',
+  '/bireysel/belirtiler/prolaktin-yuksekligi-belirtileri':
+    'Risperidon, paliperidon ve bazı antipsikotikler prolaktini yükseltebilir; adet düzensizliği, galaktore, jinekomasti, cinsel işlev sorunları ve kemik sağlığı etkileri değerlendirilmelidir.',
+  '/bireysel/belirtiler/histamin-ve-oreksin-uyaniklik':
+    'Histamin H1 ve oreksin sistemleri uyanıklık düzenlenmesinde önemlidir. H1 antagonizması bazı psikiyatrik ilaçlarda sedasyon ve kilo artışıyla ilişkili olabilir.',
+  '/bireysel/belirtiler/hpa-ekseni-ve-kortizol-dinamigi':
+    'Hipotalamus-hipofiz-adrenal (HPA) ekseni, CRH-ACTH-kortizol üzerinden stres yanıtını düzenler. Kronik stres, uyku ve metabolik süreçlerle iki yönlü ilişkilidir.',
+  '/bireysel/belirtiler/kardiyak-beyin-bariyeri-bbb-ilaclar':
+    'Kan-beyin bariyeri, damar endoteli ve taşıyıcı sistemlerle beyin ortamını korur; ilaçların beyne geçişini lipofilisite ve aktif taşıyıcılar etkiler.',
+  '/en/everyone/symptoms/autonomic-vagus-nerve-evidence-vs-popular-claims':
+    'The vagus nerve supports autonomic regulation of heart rate and digestion. Breathing exercises may help some people, but viral “vagus reset” cures lack reliable clinical validation.',
+  '/bireysel/belirtiler/beyin-dalgalari-eeg-arastirma-sinirlari':
+    'EEG, epilepsi ve bazı nörolojik durumların değerlendirmesinde yararlıdır. Ancak qEEG “beyin haritası” tek başına depresyon, DEHB veya otizm tanısı ya da kesin ilaç seçimi sağlayamaz.',
+  '/en/everyone/symptoms/distress-tolerance-vs-self-compassion':
+    'DBT distress-tolerance skills help manage intense crises without harmful impulsive acts; self-compassion targets shame and harsh self-criticism.',
+  '/bireysel/belirtiler/kardiyak-surekli-huzursuzluk-ic-sikintisi':
+    'Sürekli iç huzursuzluğu anksiyete, tiroid bozukluğu veya ilaç ilişkili akatiziyle karışabilir. Hareket etme zorunluluğu ve ilaç başlangıcı ayırıcı değerlendirmede önemlidir.',
+  '/en/everyone/symptoms/social-anxiety-disorder-vs-shyness':
+    'Shyness is a common temperament trait. Social anxiety disorder causes persistent fear of negative evaluation, avoidance and meaningful impairment in social, academic or work functioning.',
+  '/en/everyone/symptoms/agoraphobia-symptoms-and-panic-link':
+    'Agoraphobia involves marked fear or avoidance of multiple situations where escape might be hard or help unavailable, including transport, crowds and being outside home alone.',
+  '/en/everyone/symptoms/placebo-and-nocebo-effects-psychiatry':
+    'Placebo responses reflect symptom changes influenced by treatment context and expectation; nocebo effects describe genuine adverse experiences associated with negative expectations.',
+  '/en/everyone/symptoms/metabolic-monitoring-second-generation-antipsychotics':
+    'Second-generation antipsychotics warrant monitoring of weight, blood pressure, glucose/HbA1c and lipids, especially with high metabolic-risk medications.',
+  '/bireysel/belirtiler/kardiyak-iklim-ve-eko-anksiyete':
+    'Eko-anksiyete iklim değişikliğine yönelik anlaşılır bir kaygı tepkisidir; tek başına psikiyatrik tanı değildir. İşlevselliği bozduğunda destek gerekebilir.',
+  '/en/everyone/symptoms/acute-eps-vs-tardive-dyskinesia-treatment':
+    'Acute dystonia and drug-induced parkinsonism differ from tardive dyskinesia in timing and treatment. Anticholinergics may worsen tardive symptoms; assess VMAT2 options when indicated.',
+  '/en/everyone/symptoms/nms-vs-serotonin-syndrome-differential':
+    'Serotonin syndrome often shows rapid onset with clonus and hyperreflexia; neuroleptic malignant syndrome usually evolves more slowly with marked rigidity. Both require urgent medical care.',
+  '/bireysel/belirtiler/kardiyak-uyarici-yoksunlugu-cokusu':
+    'DEHB uyarıcılarının etkisi azalırken kısa süreli yorgunluk veya irritabilite görülebilir. Ağır uyarıcı madde kullanımının kesilmesi ise günler süren çökkünlük ve aşermeyle seyredebilir.',
+  '/en/everyone/symptoms/stimulant-crash-and-withdrawal':
+    'Brief end-of-dose ADHD stimulant rebound differs from withdrawal after heavy cocaine or amphetamine use, which may cause prolonged dysphoria, hypersomnia, appetite change and craving.',
+  '/en/everyone/symptoms/opioid-withdrawal-and-precipitated-withdrawal':
+    'Opioid withdrawal can cause yawning, rhinorrhea, cramps and diarrhea. Dehydration and loss of tolerance increase harm; evidence-based opioid use disorder treatment reduces relapse risk.',
+  '/bireysel/belirtiler/kardiyak-tedaviye-direncli-depresyon-trd':
+    'Tedaviye dirençli depresyon, çoğunlukla yeterli doz ve sürede en az iki antidepresan denemesine yetersiz yanıtla tanımlanır; önce uyum, bipolarite ve tıbbi taklitçiler kontrol edilir.',
+  '/en/everyone/symptoms/treatment-resistant-schizophrenia-trs':
+    'Treatment-resistant schizophrenia is generally considered after two adequate antipsychotic trials with adherence verified; clozapine is the evidence-based next option when indicated.',
+  '/en/everyone/symptoms/delusional-misidentification-syndromes-dms':
+    'Delusional misidentification includes Capgras, Fregoli and related syndromes in which identity or familiarity is falsely interpreted. Evaluate neurologic and psychiatric causes.',
+  '/bireysel/belirtiler/kardiyak-icgoru-ve-yargilama-farki':
+    'İçgörü, kişinin belirtilerini ve yardım gereksinimini değerlendirmesidir; yargılama ise seçenekleri tartıp güvenli karar verebilme kapasitesidir. Klinik görüşmede ayrı ayrı incelenir.',
+  '/en/everyone/symptoms/suicide-risk-and-protective-factors-framework':
+    'Suicide risk assessment requires holistic clinical formulation, not a score alone. Explore changing stressors, access to lethal means, protective factors and a collaborative safety plan.',
+  '/en/everyone/symptoms/personal-recovery-vs-clinical-recovery-chime':
+    'Clinical recovery emphasizes symptom remission; personal recovery emphasizes meaning, autonomy and connectedness even when some symptoms remain (CHIME framework).',
+  '/bireysel/belirtiler/kardiyak-damgalama-self-stigma':
+    'Psikiyatrik damgalama yardım aramayı geciktirebilir. İçselleştirilmiş damgalama, toplumdaki olumsuz yargıların kişinin kendilik algısına dönüşmesidir.',
+  '/bireysel/belirtiler/kardiyak-alkol-depresyon-iliskisi':
+    'Alkol ilk saatlerde uyku veriyor gibi görünse de uykuyu parçalayabilir, kaygıyı ve depresif belirtileri kötüleştirebilir. Düzenli yoğun kullanımda yoksunluk riski ayrıca değerlendirilir.',
+  '/en/everyone/symptoms/perinatal-psychotropic-risk-benefit-balance':
+    'Perinatal psychiatric prescribing balances medication exposure against risks of untreated illness. Valproate has major reproductive safety restrictions and warrants specialist review.',
+  '/bireysel/belirtiler/antidepresan-cinsel-yan-etki-yonetimi':
+    'SSRI/SNRI tedavisinde cinsel istekte azalma, uyarılma veya orgazm güçlüğü görülebilir. İlaç kesmeden önce hekimle doz, alternatif tedavi ve eşlik eden nedenler değerlendirilmelidir.',
+  '/en/everyone/symptoms/therapeutic-alliance-in-psychiatry':
+    'Therapeutic alliance involves shared goals, agreed tasks and clinician–patient bond. It is associated with engagement and outcomes across several psychotherapy approaches.',
+  '/bireysel/belirtiler/kronik-yorgunluk-me-cfs-ve-depresyon-ayrimi':
+    'ME/CFS, depresyondan farklı multisistemik bir hastalıktır; ayırt edici özelliği fiziksel veya zihinsel efor sonrasında gecikmiş belirti kötüleşmesidir (PEM).',
+  '/en/everyone/symptoms/anticipatory-vs-consummatory-anhedonia':
+    'Anticipatory anhedonia concerns reduced motivation or expected reward (“wanting”), whereas consummatory anhedonia concerns enjoyment during rewarding activity (“liking”).',
+  '/bireysel/belirtiler/paramnezi-bellek-yanilsamasi':
+    'Paramnezi, anıların niceliksel kaybından farklı olarak bellek içeriğinin niteliksel çarpıtılmasıdır; konfabülasyon, déjà vu ve jamais vu gibi fenomenlerle ilişkilidir.',
+  '/en/clinical/disorders/schizophrenia':
+    'Schizophrenia involves persistent psychotic symptoms, negative symptoms and cognitive changes. Diagnosis requires longitudinal assessment, medical exclusions and functional evaluation.',
+  '/en/clinical/disorders/gad':
+    'Generalized anxiety disorder involves excessive, difficult-to-control worry across life domains with tension, fatigue or sleep disruption. Assess duration, impairment and medical mimics.',
+  '/en/clinical/disorders/pdd':
+    'Persistent depressive disorder features a chronic depressed mood with associated symptoms and impairment. Review episode course, bipolar history and medical or medication causes.',
+  '/en/clinical/disorders/alcohol_use':
+    'Alcohol use disorder involves impaired control, continued drinking despite harm and possible withdrawal. Assess severity, withdrawal risk, medical complications and treatment options.',
+  '/en/clinical/disorders/brief_psychotic':
+    'Brief psychotic disorder features acute psychotic symptoms with short duration and return to prior function. Exclude delirium, substances, mood disorders and neurological disease.',
+  '/en/clinical/disorders/schizophreniform':
+    'Schizophreniform disorder resembles schizophrenia but has a shorter episode duration. Diagnostic follow-up is needed to clarify longitudinal course and alternative causes.',
+  '/en/clinical/disorders/schizoid_pd':
+    'Schizoid personality disorder involves persistent social detachment and restricted emotional expression. Differentiate autism, depression, psychotic-spectrum conditions and preferences.',
+  '/en/clinical/disorders/avoidant_pd':
+    'Avoidant personality disorder involves social inhibition, feelings of inadequacy and hypersensitivity to criticism. Differentiate social anxiety disorder and developmental factors.',
+  '/en/clinical/disorders/illness_anxiety':
+    'Illness anxiety disorder involves persistent preoccupation with having serious illness despite absent or mild somatic symptoms. Differentiate somatic symptom disorder and medical disease.',
+  '/en/clinical/disorders/opioid_use':
+    'Opioid use disorder involves problematic opioid use with craving, impaired control and harm. Assess overdose risk, withdrawal, naloxone access and evidence-based medication treatment.',
+  '/en/clinical/disorders/cannabis_use':
+    'Cannabis use disorder involves impaired control and continued cannabis use despite harm. Assess cognition, anxiety, psychotic symptoms, withdrawal and functional consequences.',
+  '/en/clinical/disorders/parasomnias':
+    'Parasomnias include NREM arousal disorders and REM sleep behavior disorder. Dream enactment with injury risk merits sleep and neurological evaluation.',
+  '/en/clinical/disorders/postpartum_psychosis':
+    'Postpartum psychosis is a psychiatric emergency with abrupt psychosis, mania or severe confusion after childbirth. Urgent specialist assessment and safety planning are essential.',
+  '/en/clinical/disorders/anti_nmdar_encephalitis':
+    'Anti-NMDA receptor encephalitis may present with new-onset psychosis, seizures, dyskinesias, autonomic changes or altered consciousness; urgent neurological workup is essential.',
+  '/en/clinical/disorders/pans_pandas_note':
+    'PANS/PANDAS describes proposed acute-onset pediatric neuropsychiatric syndromes. Diagnostic boundaries and treatment evidence remain debated; evaluate other causes.',
+  '/en/clinical/disorders/paraphilic_disorders_overview':
+    'Paraphilic disorder diagnosis requires clinically significant distress/impairment or harm/nonconsent criteria where applicable; atypical interests alone are not psychiatric illness.',
+  '/klinik/tedaviler/sertraline':
+    'Sertralin: SSRI; yaklaşık 26 saat yarı ömür, N-desmetilsertralin metaboliti daha uzun sürer. CYP2C19/2B6/2D6 etkileşimleri ve kesilme belirtileri izlenmelidir.',
+  '/klinik/tedaviler/venlafaxine':
+    'Venlafaksin: SNRI; ana ilacın yarı ömrü yaklaşık 5 saat, aktif O-desmetilvenlafaksinin 11 saattir. CYP2D6 etkileşimi, kan basıncı ve kesilme belirtileri izlenmelidir.',
+  '/en/clinical/medications/venlafaxine':
+    'Venlafaxine SNRI: parent half-life ~5h, active O-desmethylvenlafaxine ~11h. Consider CYP2D6 interactions, blood pressure and discontinuation symptoms.',
+  '/klinik/tedaviler/bupropion':
+    'Bupropion: CYP2B6 üzerinden aktif hidroksibupropion metabolitine dönüşür; ana ilaç ~21, metabolitleri daha uzun yarı ömürlüdür. CYP2D6 inhibisyonu ve nöbet riski önemlidir.',
+  '/klinik/tedaviler/quetiapine':
+    'Ketiapin: CYP3A4 ile metabolize olur; ana ilaç ~6–7, aktif norketiapin ~12 saat yarı ömürlüdür. Sedasyon, ortostatik hipotansiyon ve metabolik risk izlenir.',
+  '/en/clinical/medications/quetiapine':
+    'Quetiapine undergoes CYP3A4 metabolism; parent half-life ~6–7h and norquetiapine ~12h. Monitor sedation, orthostasis and metabolic adverse effects.',
+  '/klinik/tedaviler/risperidone':
+    'Risperidon: CYP2D6 ile aktif paliperidona dönüşür; ana ilaç hızlı metabolize edicilerde ~3, aktif metabolit ~21–24 saat yarı ömürlüdür. Prolaktin/EPS izlemi önemlidir.',
+  '/en/clinical/medications/risperidone':
+    'Risperidone is converted by CYP2D6 to active paliperidone: parent ~3h in extensive metabolizers, metabolite ~21–24h. Monitor prolactin and extrapyramidal effects.',
+  '/klinik/tedaviler/aripiprazole':
+    'Aripiprazol: CYP2D6/3A4 ile metabolize olur; ana ilaç ~75 saat, aktif dehidroaripiprazol ~94 saat yarı ömürlüdür. Uzun eliminasyon ve akatizi izlemi önemlidir.',
+  '/en/clinical/medications/aripiprazole':
+    'Aripiprazole has CYP2D6/3A4 metabolism and long elimination: parent ~75h, active dehydroaripiprazole ~94h. Review interactions and akathisia risk.',
+  '/klinik/tedaviler/diazepam':
+    'Diazepam: CYP2C19/3A4 metabolizması; ana ilaç 20–50 saat, aktif nordazepam 36–200 saat yarı ömürlü olabilir. Yaşlılarda birikim, sedasyon ve yoksunluk riski izlenir.',
+  '/en/clinical/medications/diazepam':
+    'Diazepam undergoes CYP2C19/3A4 metabolism; parent half-life 20–50h and active nordazepam may persist 36–200h. Monitor accumulation, sedation and withdrawal.',
+  '/klinik/tedaviler/amitriptyline':
+    'Amitriptilin: CYP2C19/2D6 ile aktif nortriptiline metabolize olur; ana ilaç 10–28, metabolit yaklaşık 18–44 saat yarı ömürlüdür. Antikolinerjik ve kardiyak risk izlenir.',
+  '/en/clinical/medications/amitriptyline':
+    'Amitriptyline is metabolized to active nortriptyline; parent half-life ~10–28h, metabolite ~18–44h. Consider CYP2C19/2D6, anticholinergic and cardiac risks.',
+  '/klinik/tedaviler/clomipramine':
+    'Klomipramin: trisiklik antidepresan; ana ilaç ~20–32 saat, aktif desmetilklomipramin ~69 saat yarı ömürlüdür. CYP etkileşimi, QTc ve serotonerjik toksisite izlenir.',
+  '/en/clinical/medications/clomipramine':
+    'Clomipramine has an active desmethyl metabolite: parent half-life ~20–32h, metabolite ~69h. Review CYP interactions, QTc and serotonergic toxicity.',
+  '/klinik/tedaviler/imipramine':
+    'İmipramin: CYP2C19/2D6 metabolizması; ana ilaç ~8–20 saat, aktif desipramin ~12–30 saat yarı ömürlüdür. Antikolinerjik etki, QTc ve doz aşımı riski izlenir.',
+  '/en/clinical/medications/imipramine':
+    'Imipramine forms active desipramine; parent half-life ~8–20h, metabolite ~12–30h. Consider CYP interactions, anticholinergic effects and cardiac risk.',
+  '/klinik/tedaviler/cariprazine':
+    'Kariprazin: CYP3A4 başta olmak üzere metabolize olur; ana ilaç ~2–4 gün, aktif didesmetilkariprazin haftalarca sürebilir. Doz değişikliğinin etkisi gecikebilir.',
+  '/en/clinical/medications/cariprazine':
+    'Cariprazine has long-lived active metabolites including didesmethylcariprazine (weeks); clinical effects of dose changes may be delayed. Check CYP3A4 interactions.',
+  '/klinik/tedaviler/doxepin':
+    'Doksepin: düşük doz insomni ve antidepresan dozları farklıdır; ana ilaç ~15, aktif desmetildoksepin ~31 saat yarı ömürlüdür. CYP2C19/2D6 ve sedasyon izlenir.',
+  '/en/clinical/medications/doxepin':
+    'Doxepin is used at different doses for insomnia and depression; parent half-life ~15h, active desmethyldoxepin ~31h. Review CYP2C19/2D6 and sedation risk.',
+  '/klinik/tedaviler/pimavanserin':
+    'Pimavanserin: CYP3A4/3A5 ile metabolize olur; ana ilaç ~57 saat, aktif AC-279 metaboliti daha uzun sürebilir. QTc ve düzenleyici ülke endikasyonları doğrulanmalıdır.',
+  '/en/clinical/medications/pimavanserin':
+    'Pimavanserin has CYP3A4/3A5 metabolism with parent half-life ~57h and a longer-lived active metabolite. Review QT prolongation and country-specific approvals.',
 };

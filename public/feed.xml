@@ -6,7 +6,23 @@
     <atom:link href="https://trpsikiyatri.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Hekim liderliğinde DSM-5-TR/ICD-11 tanı rehberleri, psikotrop ilaç monografları ve kanıta dayalı ruh sağlığı güncellemeleri.</description>
     <language>tr-tr</language>
-    <lastBuildDate>Tue, 22 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Yetişkin DEHB Nedir, Belirtileri ve Tanı Süreci</title>
+      <link>https://trpsikiyatri.com/bireysel/hastalik/dehb</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/bireysel/hastalik/dehb</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 GMT</pubDate>
+      <category>patient condition</category>
+      <description>Dikkat dağınıklığı, yürütücü işlev güçlüğü, erteleme ve dürtüsellik. Yetişkin DEHB belirtileri ve bilimsel tedavi seçenekleri.</description>
+    </item>
+    <item>
+      <title>EKT (Elektrokonvülsif tedavi) (Elektrokonvülsif Tedavi (EKT))</title>
+      <link>https://trpsikiyatri.com/bireysel/belirtiler/ekt-nedir</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/bireysel/belirtiler/ekt-nedir</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 GMT</pubDate>
+      <category>psychiatry az</category>
+      <description>EKT nedir? Filmlerdeki yanlış algının aksine genel anestezi ve kas gevşetici altında ağrısız uygulanışı, endikasyonları ve hafıza yan etkileri.</description>
+    </item>
     <item>
       <title>Olanzapin (Atipik Antipsikotik (2./3. Kuşak))</title>
       <link>https://trpsikiyatri.com/klinik/tedaviler/olanzapine</link>
@@ -310,22 +326,6 @@
       <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
       <category>clinical disorder</category>
       <description>LSD, psilosibin, meskalin, DMT veya MDMA/entaktojen türevleri gibi halüsinojenik maddelerin tekrarlayıcı zararlı kullanımı ve akut algısal/otonomik bozuklukları (fensiklidin ayrı kodlanır).</description>
-    </item>
-    <item>
-      <title>HIV Enfeksiyonuna Bağlı Nörobilişsel Bozukluk (HAND) (294.1x / 331.83 (B20 / F02.8x) / 6D85.4)</title>
-      <link>https://trpsikiyatri.com/klinik/tanilar/hiv_ncd</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tanilar/hiv_ncd</guid>
-      <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
-      <category>clinical disorder</category>
-      <description>HIV-1 enfeksiyonunun santral sinir sistemine doğrudan ve inflamatuar etkisine bağlı gelişen subkortikal ağırlıklı psikomotor yavaşlama, dikkat/bellek geri çağırma güçlüğü, apati ve motor koordinsyon kaybı.</description>
-    </item>
-    <item>
-      <title>Biriktirme (İstifleme) Bozukluğu (300.3 (F42.3) / 6B24)</title>
-      <link>https://trpsikiyatri.com/klinik/tanilar/hoarding</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tanilar/hoarding</guid>
-      <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
-      <category>clinical disorder</category>
-      <description>Gerçek değerinden bağımsız olarak eşyalardan vazgeçme veya onları elden çıkarma konusunda kalıcı güçlük; yaşam alanlarının işlevini yitirecek biçimde eşyayla dolması.</description>
     </item>
   </channel>
 </rss>

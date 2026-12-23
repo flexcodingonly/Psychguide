@@ -1,0 +1,88 @@
+{
+  "version": "7.6",
+  "baselineSha": "bf6269859bfc3b7ef0aa596a1207c9c6aed90352",
+  "historicalRows": 990,
+  "existingProtectedOverrides": 125,
+  "preparedUniqueMetadataTargets": 227,
+  "newUniqueMetadataDrafts": 148,
+  "trendClustersTRandUS": 51,
+  "trendClustersUK": 15,
+  "files": {
+    "README_7_6.md": {
+      "bytes": 5193,
+      "sha256": "d085f5bbe9d2d8fd328156ceffc398b642b80a2469c9cc8be3df20a759b031fd"
+    },
+    "AI_STUDIO_SINGLE_PASS_7_6.txt": {
+      "bytes": 4167,
+      "sha256": "5aecd93dd7a705eedfff53896a5fca151bf3fe1a18ee29c7bf63ce327b14efc8"
+    },
+    "SCIENCE_AND_SEO_GUARDRAILS.md": {
+      "bytes": 3115,
+      "sha256": "daa6891c6f33b8f5e18cd205fff2021626b832316cd0a4a0f5a9bb9e22fb4dac"
+    },
+    "triage_and_prepare_990.py": {
+      "bytes": 14393,
+      "sha256": "43f307f216f44a006eabe64de612544fe5fe5178ff5473d0904d01489ce2605d"
+    },
+    "APPROVALS_EXAMPLE.json": {
+      "bytes": 358,
+      "sha256": "eab78ec2d25a39d2de9405052471d873f6449c33b6d8cdaba1fa216d4d349c15"
+    },
+    "targeted_meta_replacements.json": {
+      "bytes": 32012,
+      "sha256": "e4d2be7370f6bd34c5eb89e89048647d500380b0502fbdd1a2625c54206827ba"
+    },
+    "79_META_FINAL_PROPOSALS.csv": {
+      "bytes": 25264,
+      "sha256": "fe0fda4a807fd3c877a3710f7b0ca54af3de7dd6edd9ab9eafaa2cc4d74441c6"
+    },
+    "clinical_disorder_meta_additions.json": {
+      "bytes": 26558,
+      "sha256": "19b518b92abb49c05fa2e49168b1726de4262a83aa282d5fd050cbd81d5d5370"
+    },
+    "expanded_az_meta_additions.json": {
+      "bytes": 25916,
+      "sha256": "b472f6b40e2f01bb3b92b928f36a9aa2c4a7bded035c8fc6c00c1a00e16bac62"
+    },
+    "medication_meta_additions.json": {
+      "bytes": 11079,
+      "sha256": "220795df5c03b834d1e20cc8de7ed8991e8a6aff1b2d38fac8bb58966c9bd2ee"
+    },
+    "fix_three_clinical_source_sentences.mjs": {
+      "bytes": 3179,
+      "sha256": "6d62f2682870073181f88c07c42290756dd2e843357dcc06b6f0c2354eb719a6"
+    },
+    "TREND_CONTENT_GAPS_WRITTEN.md": {
+      "bytes": 7117,
+      "sha256": "3b3aea4d3ddabc37e21f7eaabc2ee23de0309c3cfb067892274d6e7dd4d17e04"
+    },
+    "SEARCH_TRENDS_51_CLUSTERS.csv": {
+      "bytes": 15774,
+      "sha256": "9bc1e2f7a0837773917ba88e70dfaf53859aa558ee5877a0586b586a7ee0aff4"
+    },
+    "UK_SEARCH_TRENDS_2026_12.csv": {
+      "bytes": 2861,
+      "sha256": "3da71fb03f2d99fb294df2dc80e3650186f64910a48c037d4813d3a032d5640f"
+    },
+    "SEARCH_INTENT_GAP_PLAN.json": {
+      "bytes": 54533,
+      "sha256": "865df1b4d0cf32d161c1fc320ae2cf33e0b0f00bfc42722baf40ede5517e5394"
+    },
+    "SCIENTIFIC_REVIEW_QUEUE.md": {
+      "bytes": 1706,
+      "sha256": "3fdfb536df214b94047e2da303159c9a58b449cf45c1767c2181d2042306f7b0"
+    },
+    "EVIDENCE_AND_SOURCES.md": {
+      "bytes": 3277,
+      "sha256": "9e047e1f036f4f475a7497032b790ece529ce3dcd9e171fdab3846b4ba6fc6c3"
+    },
+    "HISTORIC_7_3_CONTEXT.md": {
+      "bytes": 10591,
+      "sha256": "b7dee890db739c86a5da14f4b14f046bb7d1d770cada7472d6986a2bf0dbae85"
+    },
+    "FULL_990_INDIVIDUAL_AUDIT_LINK.md": {
+      "bytes": 440,
+      "sha256": "4b495ec3273f100e36a04c27b28bb0017c75a2a87d0ec3cabc88edb75d963f79"
+    }
+  }
+}

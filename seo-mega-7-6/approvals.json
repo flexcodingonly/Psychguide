@@ -1,0 +1,508 @@
+{
+  "approvals": [
+    {
+      "path": "/en/everyone/symptoms/mixed-features-mood-episode",
+      "source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-semptomlari-taklit-eden-panik",
+      "source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/en/everyone/symptoms/panic-attack-vs-cardiac-symptoms",
+      "source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-kalp-degiskenligi-hrv-stres",
+      "source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/en/everyone/symptoms/functional-vs-reflex-hallucination",
+      "source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/bireysel/belirtiler/eriskin-dehb-degerlendirme-sureci",
+      "source_url": "https://www.nice.org.uk/guidance/ng87/chapter/recommendations",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/bireysel/belirtiler/uyku-apnesi-psikiyatrik-maske",
+      "source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/bireysel/belirtiler/alkol-yoksunlugu-ve-deliryum-tremens",
+      "source_url": "https://www.nice.org.uk/guidance/cg100/chapter/recommendations",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/bireysel/belirtiler/benzodiazepin-cekilme-ve-guvenlik",
+      "source_url": "https://www.asam.org/quality-care/clinical-guidelines",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/bireysel/belirtiler/otoimmun-anti-nmdar-ensefalit-detay",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/26906964/",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/en/everyone/symptoms/antidepressant-discontinuation-brain-zaps",
+      "source_url": "https://www.nice.org.uk/guidance/ng222/chapter/recommendations",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/bireysel/belirtiler/lityum-tiroid-bobrek-guvenlik-izlemi",
+      "source_url": "https://www.extrip-workgroup.org/lithium",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/bireysel/belirtiler/prolaktin-yuksekligi-belirtileri",
+      "source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/bireysel/belirtiler/histamin-ve-oreksin-uyaniklik",
+      "source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/bireysel/belirtiler/hpa-ekseni-ve-kortizol-dinamigi",
+      "source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-beyin-bariyeri-bbb-ilaclar",
+      "source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/en/everyone/symptoms/autonomic-vagus-nerve-evidence-vs-popular-claims",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/bireysel/belirtiler/beyin-dalgalari-eeg-arastirma-sinirlari",
+      "source_url": "https://www.nice.org.uk/guidance/ng87/chapter/recommendations",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/en/everyone/symptoms/distress-tolerance-vs-self-compassion",
+      "source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-surekli-huzursuzluk-ic-sikintisi",
+      "source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/en/everyone/symptoms/social-anxiety-disorder-vs-shyness",
+      "source_url": "https://www.nice.org.uk/guidance/cg159/chapter/recommendations",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/en/everyone/symptoms/agoraphobia-symptoms-and-panic-link",
+      "source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/en/everyone/symptoms/placebo-and-nocebo-effects-psychiatry",
+      "source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/en/everyone/symptoms/metabolic-monitoring-second-generation-antipsychotics",
+      "source_url": "https://www.nice.org.uk/guidance/cg178/chapter/recommendations",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-iklim-ve-eko-anksiyete",
+      "source_url": "https://www.rcpsych.ac.uk/mental-health/parents-and-young-people/young-people/eco-distress",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/en/everyone/symptoms/acute-eps-vs-tardive-dyskinesia-treatment",
+      "source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/en/everyone/symptoms/nms-vs-serotonin-syndrome-differential",
+      "source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-uyarici-yoksunlugu-cokusu",
+      "source_url": "https://www.asam.org/quality-care/clinical-guidelines",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/en/everyone/symptoms/stimulant-crash-and-withdrawal",
+      "source_url": "https://www.asam.org/quality-care/clinical-guidelines",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/en/everyone/symptoms/opioid-withdrawal-and-precipitated-withdrawal",
+      "source_url": "https://www.asam.org/quality-care/clinical-guidelines",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-tedaviye-direncli-depresyon-trd",
+      "source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/en/everyone/symptoms/treatment-resistant-schizophrenia-trs",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/27919182/",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/en/everyone/symptoms/delusional-misidentification-syndromes-dms",
+      "source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-icgoru-ve-yargilama-farki",
+      "source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/en/everyone/symptoms/suicide-risk-and-protective-factors-framework",
+      "source_url": "https://www.nice.org.uk/guidance/ng225/chapter/recommendations",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/en/everyone/symptoms/personal-recovery-vs-clinical-recovery-chime",
+      "source_url": "https://www.who.int/",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-damgalama-self-stigma",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/36223754/",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-alkol-depresyon-iliskisi",
+      "source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/en/everyone/symptoms/perinatal-psychotropic-risk-benefit-balance",
+      "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK501922/",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/bireysel/belirtiler/antidepresan-cinsel-yan-etki-yonetimi",
+      "source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/en/everyone/symptoms/therapeutic-alliance-in-psychiatry",
+      "source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/bireysel/belirtiler/kronik-yorgunluk-me-cfs-ve-depresyon-ayrimi",
+      "source_url": "https://www.nice.org.uk/guidance/ng206/chapter/recommendations",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/en/everyone/symptoms/anticipatory-vs-consummatory-anhedonia",
+      "source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/bireysel/belirtiler/paramnezi-bellek-yanilsamasi",
+      "source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "reviewed": true,
+      "basis": "PROPOSED_SOURCE_GROUNDED_REVIEW"
+    },
+    {
+      "path": "/en/clinical/disorders/schizophrenia",
+      "source_url": "https://www.nice.org.uk/guidance/cg178/chapter/recommendations",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/en/clinical/disorders/gad",
+      "source_url": "https://www.nice.org.uk/guidance/cg113/chapter/recommendations",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/en/clinical/disorders/pdd",
+      "source_url": "https://www.nice.org.uk/guidance/ng222/chapter/recommendations",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/en/clinical/disorders/alcohol_use",
+      "source_url": "https://www.nice.org.uk/guidance/cg115/chapter/recommendations",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/en/clinical/disorders/brief_psychotic",
+      "source_url": "https://icd.who.int/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/en/clinical/disorders/schizophreniform",
+      "source_url": "https://icd.who.int/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/en/clinical/disorders/schizoid_pd",
+      "source_url": "https://icd.who.int/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/en/clinical/disorders/avoidant_pd",
+      "source_url": "https://icd.who.int/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/en/clinical/disorders/illness_anxiety",
+      "source_url": "https://icd.who.int/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/en/clinical/disorders/opioid_use",
+      "source_url": "https://icd.who.int/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/en/clinical/disorders/cannabis_use",
+      "source_url": "https://icd.who.int/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/en/clinical/disorders/parasomnias",
+      "source_url": "https://icd.who.int/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/en/clinical/disorders/postpartum_psychosis",
+      "source_url": "https://www.nice.org.uk/guidance/cg192/chapter/recommendations",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/en/clinical/disorders/anti_nmdar_encephalitis",
+      "source_url": "https://icd.who.int/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/en/clinical/disorders/pans_pandas_note",
+      "source_url": "https://icd.who.int/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/en/clinical/disorders/paraphilic_disorders_overview",
+      "source_url": "https://icd.who.int/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/klinik/tedaviler/sertraline",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/klinik/tedaviler/venlafaxine",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/en/clinical/medications/venlafaxine",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/klinik/tedaviler/bupropion",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/klinik/tedaviler/quetiapine",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/en/clinical/medications/quetiapine",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/klinik/tedaviler/risperidone",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/en/clinical/medications/risperidone",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/klinik/tedaviler/aripiprazole",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/en/clinical/medications/aripiprazole",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/klinik/tedaviler/diazepam",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/en/clinical/medications/diazepam",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/klinik/tedaviler/amitriptyline",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/en/clinical/medications/amitriptyline",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/klinik/tedaviler/clomipramine",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/en/clinical/medications/clomipramine",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/klinik/tedaviler/imipramine",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/en/clinical/medications/imipramine",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/klinik/tedaviler/cariprazine",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/en/clinical/medications/cariprazine",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/klinik/tedaviler/doxepin",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/en/clinical/medications/doxepin",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/klinik/tedaviler/pimavanserin",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    },
+    {
+      "path": "/en/clinical/medications/pimavanserin",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/",
+      "reviewed": true,
+      "basis": "PROPOSED_REQUIRES_PRIMARY_SOURCE"
+    }
+  ]
+}

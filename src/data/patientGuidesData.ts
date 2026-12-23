@@ -411,10 +411,15 @@ export const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
       ]
     },
     whenToDoctor: 'Çocukluğunuzdan bu yana dikkat dağınıklığı ve erteleme iş ya da evlilik hayatınızı belirgin biçimde aksatıyorsa hekime başvurmalısınız.',
+    differentialDiagnosis: 'Uyku bozuklukları, anksiyete, depresyon, bipolar bozukluk ve madde kullanımına bağlı dikkat güçlükleri ayırıcı tanıda mutlaka incelenir; sosyal medyada dolaşan belirti kümeleri ayrı bir DSM tanısı olarak değerlendirilmemelidir.',
     faqs: [
       {
         q: 'DEHB ilaçları bağımlılık yapar mı?',
         a: 'Uyarıcı (stimülan) ilaçlar kontrollü reçeteli statüdedir ve hekim dışı yüksek doz/uygunsuz kullanımda kötüye kullanım ve bağımlılık potansiyeli taşır. Bununla birlikte hekim gözetiminde ve terapötik oral dozlarda düzenli kullanıldığında kötüye kullanım riski düşüktür; uzun vadeli çalışmalarda tedavi edilen DEHB\'de madde kullanım riskinin artmadığı gösterilmiştir.'
+      },
+      {
+        q: 'DEHB testi tek başına tanı koyar mı?',
+        a: 'Hayır. Tarama ölçekleri veya bilgisayarlı dikkat testleri yalnızca yardımcı araçlardır; erişkin DEHB tanısı çocukluk döneminden başlayan belirtiler, birden fazla yaşam alanındaki işlev kaybı ve uzunlamasına klinik görüşme ile konur.'
       }
     ],
     contentStatus: 'complete',
@@ -1129,6 +1134,10 @@ export const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
       {
         q: 'Annelik hüznü (baby blues) ile doğum sonrası depresyon farkı nedir?',
         a: 'Annelik hüznü ilk 1–2 hafta içinde hafif dalgalanmalar şeklinde görülüp kendiliğinden geriler; postpartum depresyon ise daha şiddetli, iki haftadan uzun süren ve tedavi gerektiren bir klinik tablodur.'
+      },
+      {
+        q: 'Doğum sonrası depresyon ne zaman başlar?',
+        a: 'Belirtiler gebelik döneminde (peripartum) veya doğumdan sonraki ilk haftalar ve aylar içinde başlayabilir; iki haftayı aşan veya işlevselliği bozan belirtiler hekim değerlendirmesini gerektirir.'
       }
     ],
     isDraft: true,

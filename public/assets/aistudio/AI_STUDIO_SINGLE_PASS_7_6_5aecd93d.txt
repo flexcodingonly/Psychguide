@@ -1,0 +1,25 @@
+TRPSIKIYATRI SEO 7.6 — APPLY SOURCE-VERIFIED REPAIR, NOT JUST REPORT
+
+IMPORTANT: This package already contains all 990 historical URLs, the latest 2026-12-22 baseline SHA (bf6269859bfc3b7ef0aa596a1207c9c6aed90352), 227 unique draft/surgically prepared meta replacements, and 51 trend clusters. DO NOT RESEARCH OR REWRITE EVERYTHING. No more generic audit reports. Execute changes in code only where the corpus/primary sources support them. Minimize model calls and expensive builds.
+
+STEP 1: Compare HEAD to baseline; if files changed, prevent overwrites and reconcile changed routes. No reset/force push. Follow README_7_6.md and SCIENCE_AND_SEO_GUARDRAILS.md. Preserve old metadata and source text in reports.
+
+STEP 2: Run from repo root, with this package at seo-mega-7-6/:
+  python3 seo-mega-7-6/triage_and_prepare_990.py --root .
+Read reports/SEO_7_6_FULL_990/SUMMARY.json, 990_FINAL_DECISIONS.csv, PATCHES_CURRENTLY_ELIGIBLE.csv, REVIEW_BODY_BIBLIOGRAPHY.csv, EXTRACTIVE_LEAD_DRAFTS_NEED_REVIEW.csv and BIBLIOGRAPHY_ISSUES_ALL_990.csv. Every historical item must have a decision and any necessary proposed text. This step is cheap and uses no API calls.
+
+STEP 3: Apply 79 previously curated source-backed replacements only when not already fixed or conflicting. Use:
+  python3 seo-mega-7-6/triage_and_prepare_990.py --root . --apply
+Run without repeating earlier 7.4 and 7.5 apply scripts. Do not modify existing 125 selective override keys.
+
+STEP 3B: Repair the three already-identified clinical source sentences with exact-match guards. Run node seo-mega-7-6/fix_three_clinical_source_sentences.mjs --root . (dry-run), and only when all three report READY or ALREADY_FIXED, run with --apply. Never overwrite changed source snippets.
+
+STEP 4: Evaluate the NEW 148 unique proposals in clinical_disorder_meta_additions.json, expanded_az_meta_additions.json, medication_meta_additions.json. This package supplies the actual rewritten text. A clinical/medication proposal MUST be checked against live page body, current official DSM/ICD or TİTCK KÜB/DailyMed/SmPC and citation. If text lacks source support, fix the source/body and cite correctly before enabling it. Do not label a draft as verified. Group review by diagnosis/drug class and use primary sources efficiently. Only verified changes should be applied, once. For each actually checked URL, create an approvals.json entry {"path":"...","source_url":"https://real-primary-source...","reviewed":true}; pass `--approval-file approvals.json` together with --include-source-verified-drafts and/or --include-primary-source-approved only after this review. The flags alone do NOT approve new drafts. Do not mass-approve all 148 merely by supplying a generic citation.
+
+STEP 4b: Run `node seo-mega-7-6/fix_three_clinical_source_sentences.mjs --root .` (dry-run). If exact source matches and official evidence is confirmed, run same command with --apply once. Skip modified source strings and record why.
+
+STEP 5: Inspect TREND_CONTENT_GAPS_WRITTEN.md. Review UK_SEARCH_TRENDS_2026_12.csv alongside the 51 TR/US clusters. Seven prewritten upgrades target existing shallow/high-intent pages. Insert only if missing from the page already. Use SEARCH_TRENDS_51_CLUSTERS.csv and TREND_ACTIONS.csv; DO NOT create new keyword-only pages or alter routes/canonicals. Add correct page-specific official citations, not a generic unsourced bibliography.
+
+STEP 6: After content/SEO application, regenerate SEO/static pages and run EXACTLY ONE validation cycle with existing project commands: npm run build; npm run seo:validate; npm test; npm run lint (and deploy sync only if needed). Check no lost title, TR+EN URLs, keyword mappings, structured data, canonical, i18n, page body or existing selective fixes. Fix actual failures and rerun only failing tests.
+
+FINAL REQUIRED OUTPUT: code diff + updated 990 decision file + count (newly fixed / already correct / needs source or editorial review) + URL-specific citations for material clinical changes + build/test logs. Do NOT stop at analysis or manufacture source links or imply Google indexing is instantaneous. NO MASS DELETE, NO CONTENT SHORTENING, NO SEO RESET.

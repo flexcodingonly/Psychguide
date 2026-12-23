@@ -1,0 +1,10 @@
+{
+  "approvals": [
+    {
+      "path": "/en/everyone/symptoms/functional-neurological-disorder-fnd",
+      "source_url": "https://www.ninds.nih.gov/health-information/disorders/functional-neurologic-disorder",
+      "reviewed": false,
+      "note": "Change reviewed to true ONLY after checking both current page text and cited medical evidence."
+    }
+  ]
+}

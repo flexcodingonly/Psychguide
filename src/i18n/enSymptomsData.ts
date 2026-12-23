@@ -587,7 +587,7 @@ const CURATED_EN_SYMPTOM_DETAILS: Record<string, EnSymptomOverride> = {
   'tedavi-direnci': {
     label: 'Treatment-Resistant Depression & Schizophrenia',
     shortAnswer:
-      'Treatment resistance refers to inadequate symptom response despite at least two medications of different mechanisms given at adequate dose and duration (typically 6–8 weeks), after excluding pseudo-resistance such as unrecognized bipolarity, hypothyroidism, sleep apnea, or non-adherence.',
+      'Treatment resistance is diagnosis-specific: depression often follows two adequate antidepressant trials, while treatment-resistant schizophrenia requires two adequate antipsychotic trials. Reassess diagnosis, adherence, dosing and other causes of apparent nonresponse.',
     laySynonyms: ['TRD treatment-resistant depression', 'treatment-resistant schizophrenia', 'pseudo-resistance workup']
   },
   'tolerans-vs-bagimlilik': {

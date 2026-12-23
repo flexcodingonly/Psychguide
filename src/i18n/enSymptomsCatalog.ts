@@ -748,7 +748,7 @@ export const EN_SYMPTOM_SPECIFIC_ENTRIES: Record<string, EnSpecificEntry> = {
   'serotonin-sendromu': {
     label: 'What is Serotonin Syndrome / Toxicity?',
     shortAnswer:
-      'Serotonin syndrome is a potentially life-threatening medical emergency caused by excessive serotonergic activity (e.g., SSRI/SNRI combined with MAOIs, linezolid, tramadol, triptans, St. John’s wort, or MDMA), presenting with neuromuscular clonus, autonomic instability, and altered mental status.'
+      'Serotonin syndrome is potentially life-threatening toxicity associated with serotonergic drugs or interactions. Clonus, hyperreflexia, autonomic changes and altered mental status require urgent medical assessment.'
   },
   'noroleptik-malign-sendrom': {
     label: 'What is Neuroleptic Malignant Syndrome (NMS)?',
@@ -788,7 +788,7 @@ export const EN_SYMPTOM_SPECIFIC_ENTRIES: Record<string, EnSpecificEntry> = {
   'ekt-nedir': {
     label: 'What is Electroconvulsive Therapy (ECT)?',
     shortAnswer:
-      'Modern Electroconvulsive Therapy (ECT) is performed under full general anesthesia and muscle relaxation—painless and safe—inducing brief controlled cortical activity that rapidly treats severe suicidal depression, malignant catatonia, and refractory mania or psychosis.'
+      'Electroconvulsive therapy (ECT) uses general anesthesia and muscle relaxation for selected severe depression or catatonia. Benefits and risks—including confusion, memory effects and anesthesia risks—require individual assessment and informed consent.'
   },
   'tms-nedir': {
     label: 'What is Transcranial Magnetic Stimulation (rTMS)?',

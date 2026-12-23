@@ -1,0 +1,137 @@
+{
+  "/klinik/tedaviler/sertraline": {
+    "description": "Sertralin: SSRI; yaklaşık 26 saat yarı ömür, N-desmetilsertralin metaboliti daha uzun sürer. CYP2C19/2B6/2D6 etkileşimleri ve kesilme belirtileri izlenmelidir.",
+    "basis": "PK values found in historical metadata and current medication source; primary label verification required",
+    "verification": "DRAFT_NEEDS_KUB_FDA_CONFIRMATION"
+  },
+  "/en/clinical/medications/sertraline": {
+    "description": "Sertraline is an SSRI with ~26h parent half-life and longer-lived desmethylsertraline metabolite. Review CYP interactions, adverse effects and discontinuation risk.",
+    "basis": "PK values found in historical metadata and current medication source; primary label verification required",
+    "verification": "DRAFT_NEEDS_KUB_FDA_CONFIRMATION"
+  },
+  "/klinik/tedaviler/venlafaxine": {
+    "description": "Venlafaksin: SNRI; ana ilacın yarı ömrü yaklaşık 5 saat, aktif O-desmetilvenlafaksinin 11 saattir. CYP2D6 etkileşimi, kan basıncı ve kesilme belirtileri izlenmelidir.",
+    "basis": "PK values found in historical metadata and current medication source; primary label verification required",
+    "verification": "DRAFT_NEEDS_KUB_FDA_CONFIRMATION"
+  },
+  "/en/clinical/medications/venlafaxine": {
+    "description": "Venlafaxine SNRI: parent half-life ~5h, active O-desmethylvenlafaxine ~11h. Consider CYP2D6 interactions, blood pressure and discontinuation symptoms.",
+    "basis": "PK values found in historical metadata and current medication source; primary label verification required",
+    "verification": "DRAFT_NEEDS_KUB_FDA_CONFIRMATION"
+  },
+  "/klinik/tedaviler/bupropion": {
+    "description": "Bupropion: CYP2B6 üzerinden aktif hidroksibupropion metabolitine dönüşür; ana ilaç ~21, metabolitleri daha uzun yarı ömürlüdür. CYP2D6 inhibisyonu ve nöbet riski önemlidir.",
+    "basis": "PK values found in historical metadata and current medication source; primary label verification required",
+    "verification": "DRAFT_NEEDS_KUB_FDA_CONFIRMATION"
+  },
+  "/klinik/tedaviler/quetiapine": {
+    "description": "Ketiapin: CYP3A4 ile metabolize olur; ana ilaç ~6–7, aktif norketiapin ~12 saat yarı ömürlüdür. Sedasyon, ortostatik hipotansiyon ve metabolik risk izlenir.",
+    "basis": "PK values found in historical metadata and current medication source; primary label verification required",
+    "verification": "DRAFT_NEEDS_KUB_FDA_CONFIRMATION"
+  },
+  "/en/clinical/medications/quetiapine": {
+    "description": "Quetiapine undergoes CYP3A4 metabolism; parent half-life ~6–7h and norquetiapine ~12h. Monitor sedation, orthostasis and metabolic adverse effects.",
+    "basis": "PK values found in historical metadata and current medication source; primary label verification required",
+    "verification": "DRAFT_NEEDS_KUB_FDA_CONFIRMATION"
+  },
+  "/klinik/tedaviler/risperidone": {
+    "description": "Risperidon: CYP2D6 ile aktif paliperidona dönüşür; ana ilaç hızlı metabolize edicilerde ~3, aktif metabolit ~21–24 saat yarı ömürlüdür. Prolaktin/EPS izlemi önemlidir.",
+    "basis": "PK values found in historical metadata and current medication source; primary label verification required",
+    "verification": "DRAFT_NEEDS_KUB_FDA_CONFIRMATION"
+  },
+  "/en/clinical/medications/risperidone": {
+    "description": "Risperidone is converted by CYP2D6 to active paliperidone: parent ~3h in extensive metabolizers, metabolite ~21–24h. Monitor prolactin and extrapyramidal effects.",
+    "basis": "PK values found in historical metadata and current medication source; primary label verification required",
+    "verification": "DRAFT_NEEDS_KUB_FDA_CONFIRMATION"
+  },
+  "/klinik/tedaviler/aripiprazole": {
+    "description": "Aripiprazol: CYP2D6/3A4 ile metabolize olur; ana ilaç ~75 saat, aktif dehidroaripiprazol ~94 saat yarı ömürlüdür. Uzun eliminasyon ve akatizi izlemi önemlidir.",
+    "basis": "PK values found in historical metadata and current medication source; primary label verification required",
+    "verification": "DRAFT_NEEDS_KUB_FDA_CONFIRMATION"
+  },
+  "/en/clinical/medications/aripiprazole": {
+    "description": "Aripiprazole has CYP2D6/3A4 metabolism and long elimination: parent ~75h, active dehydroaripiprazole ~94h. Review interactions and akathisia risk.",
+    "basis": "PK values found in historical metadata and current medication source; primary label verification required",
+    "verification": "DRAFT_NEEDS_KUB_FDA_CONFIRMATION"
+  },
+  "/klinik/tedaviler/diazepam": {
+    "description": "Diazepam: CYP2C19/3A4 metabolizması; ana ilaç 20–50 saat, aktif nordazepam 36–200 saat yarı ömürlü olabilir. Yaşlılarda birikim, sedasyon ve yoksunluk riski izlenir.",
+    "basis": "PK values found in historical metadata and current medication source; primary label verification required",
+    "verification": "DRAFT_NEEDS_KUB_FDA_CONFIRMATION"
+  },
+  "/en/clinical/medications/diazepam": {
+    "description": "Diazepam undergoes CYP2C19/3A4 metabolism; parent half-life 20–50h and active nordazepam may persist 36–200h. Monitor accumulation, sedation and withdrawal.",
+    "basis": "PK values found in historical metadata and current medication source; primary label verification required",
+    "verification": "DRAFT_NEEDS_KUB_FDA_CONFIRMATION"
+  },
+  "/klinik/tedaviler/amitriptyline": {
+    "description": "Amitriptilin: CYP2C19/2D6 ile aktif nortriptiline metabolize olur; ana ilaç 10–28, metabolit yaklaşık 18–44 saat yarı ömürlüdür. Antikolinerjik ve kardiyak risk izlenir.",
+    "basis": "PK values found in historical metadata and current medication source; primary label verification required",
+    "verification": "DRAFT_NEEDS_KUB_FDA_CONFIRMATION"
+  },
+  "/en/clinical/medications/amitriptyline": {
+    "description": "Amitriptyline is metabolized to active nortriptyline; parent half-life ~10–28h, metabolite ~18–44h. Consider CYP2C19/2D6, anticholinergic and cardiac risks.",
+    "basis": "PK values found in historical metadata and current medication source; primary label verification required",
+    "verification": "DRAFT_NEEDS_KUB_FDA_CONFIRMATION"
+  },
+  "/klinik/tedaviler/clomipramine": {
+    "description": "Klomipramin: trisiklik antidepresan; ana ilaç ~20–32 saat, aktif desmetilklomipramin ~69 saat yarı ömürlüdür. CYP etkileşimi, QTc ve serotonerjik toksisite izlenir.",
+    "basis": "PK values found in historical metadata and current medication source; primary label verification required",
+    "verification": "DRAFT_NEEDS_KUB_FDA_CONFIRMATION"
+  },
+  "/en/clinical/medications/clomipramine": {
+    "description": "Clomipramine has an active desmethyl metabolite: parent half-life ~20–32h, metabolite ~69h. Review CYP interactions, QTc and serotonergic toxicity.",
+    "basis": "PK values found in historical metadata and current medication source; primary label verification required",
+    "verification": "DRAFT_NEEDS_KUB_FDA_CONFIRMATION"
+  },
+  "/klinik/tedaviler/imipramine": {
+    "description": "İmipramin: CYP2C19/2D6 metabolizması; ana ilaç ~8–20 saat, aktif desipramin ~12–30 saat yarı ömürlüdür. Antikolinerjik etki, QTc ve doz aşımı riski izlenir.",
+    "basis": "PK values found in historical metadata and current medication source; primary label verification required",
+    "verification": "DRAFT_NEEDS_KUB_FDA_CONFIRMATION"
+  },
+  "/en/clinical/medications/imipramine": {
+    "description": "Imipramine forms active desipramine; parent half-life ~8–20h, metabolite ~12–30h. Consider CYP interactions, anticholinergic effects and cardiac risk.",
+    "basis": "PK values found in historical metadata and current medication source; primary label verification required",
+    "verification": "DRAFT_NEEDS_KUB_FDA_CONFIRMATION"
+  },
+  "/klinik/tedaviler/cariprazine": {
+    "description": "Kariprazin: CYP3A4 başta olmak üzere metabolize olur; ana ilaç ~2–4 gün, aktif didesmetilkariprazin haftalarca sürebilir. Doz değişikliğinin etkisi gecikebilir.",
+    "basis": "PK values found in historical metadata and current medication source; primary label verification required",
+    "verification": "DRAFT_NEEDS_KUB_FDA_CONFIRMATION"
+  },
+  "/en/clinical/medications/cariprazine": {
+    "description": "Cariprazine has long-lived active metabolites including didesmethylcariprazine (weeks); clinical effects of dose changes may be delayed. Check CYP3A4 interactions.",
+    "basis": "PK values found in historical metadata and current medication source; primary label verification required",
+    "verification": "DRAFT_NEEDS_KUB_FDA_CONFIRMATION"
+  },
+  "/klinik/tedaviler/doxepin": {
+    "description": "Doksepin: düşük doz insomni ve antidepresan dozları farklıdır; ana ilaç ~15, aktif desmetildoksepin ~31 saat yarı ömürlüdür. CYP2C19/2D6 ve sedasyon izlenir.",
+    "basis": "PK values found in historical metadata and current medication source; primary label verification required",
+    "verification": "DRAFT_NEEDS_KUB_FDA_CONFIRMATION"
+  },
+  "/en/clinical/medications/doxepin": {
+    "description": "Doxepin is used at different doses for insomnia and depression; parent half-life ~15h, active desmethyldoxepin ~31h. Review CYP2C19/2D6 and sedation risk.",
+    "basis": "PK values found in historical metadata and current medication source; primary label verification required",
+    "verification": "DRAFT_NEEDS_KUB_FDA_CONFIRMATION"
+  },
+  "/klinik/tedaviler/pimavanserin": {
+    "description": "Pimavanserin: CYP3A4/3A5 ile metabolize olur; ana ilaç ~57 saat, aktif AC-279 metaboliti daha uzun sürebilir. QTc ve düzenleyici ülke endikasyonları doğrulanmalıdır.",
+    "basis": "PK values found in historical metadata and current medication source; primary label verification required",
+    "verification": "DRAFT_NEEDS_KUB_FDA_CONFIRMATION"
+  },
+  "/en/clinical/medications/pimavanserin": {
+    "description": "Pimavanserin has CYP3A4/3A5 metabolism with parent half-life ~57h and a longer-lived active metabolite. Review QT prolongation and country-specific approvals.",
+    "basis": "PK values found in historical metadata and current medication source; primary label verification required",
+    "verification": "DRAFT_NEEDS_KUB_FDA_CONFIRMATION"
+  },
+  "/klinik/tedaviler/ramelteon": {
+    "description": "Ramelteon: MT1/MT2 agonisti; ana ilaç ~1–2,6 saat, aktif M-II metaboliti ~2–5 saat yarı ömürlüdür. CYP1A2 etkileşimleri ve ülkeye göre ruhsat durumu önemlidir.",
+    "basis": "PK values found in historical metadata and current medication source; primary label verification required",
+    "verification": "DRAFT_NEEDS_KUB_FDA_CONFIRMATION"
+  },
+  "/en/clinical/medications/tianeptine": {
+    "description": "Tianeptine is metabolized largely without CYP450 dependence; parent half-life ~2.5–3h and a longer-lived metabolite. Monitor misuse potential and local approval status.",
+    "basis": "PK values found in historical metadata and current medication source; primary label verification required",
+    "verification": "DRAFT_NEEDS_KUB_FDA_CONFIRMATION"
+  }
+}

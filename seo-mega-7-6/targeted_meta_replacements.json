@@ -1,0 +1,481 @@
+{
+  "version": "7.5 MEGA / 79 exact-source-grounded replacements",
+  "baseCommit": "bf6269859bfc3b7ef0aa596a1207c9c6aed90352",
+  "policy": "Only demonstrated semantic defects; never bulk-restore length, replace whole content, alter canonical or routes, or invent citations.",
+  "repairs": [
+    {
+      "path": "/en/everyone/symptoms/electroconvulsive-therapy",
+      "reason": "Source states painless and safe without risks; meta also ends mid-sentence.",
+      "source": "https://www.psychiatry.org/patients-families/ect",
+      "description": "Electroconvulsive therapy (ECT) is used for selected severe depression and catatonia under anesthesia. Benefits, memory effects, medical risks and informed consent require individual assessment."
+    },
+    {
+      "path": "/en/everyone/symptoms/serotonin-syndrome",
+      "reason": "Meta ends at 'presenting.' and omits clinical danger signs.",
+      "source": "https://www.msdmanuals.com/professional/injuries-poisoning/heat-illness/serotonin-syndrome",
+      "description": "Serotonin syndrome is potentially life-threatening toxicity linked to serotonergic drugs or interactions. Clonus, hyperreflexia, autonomic changes and altered mental status warrant urgent evaluation."
+    },
+    {
+      "path": "/en/everyone/symptoms/functional-neurological-disorder-fnd",
+      "reason": "Description omits positive rule-in examination signs; avoid diagnosis by normal imaging alone.",
+      "source": "https://www.ninds.nih.gov/health-information/disorders/functional-neurologic-disorder",
+      "description": "Functional neurological disorder (FND) causes genuine, involuntary symptoms such as weakness, tremor or seizures. Diagnosis uses positive signs, not normal brain imaging alone."
+    },
+    {
+      "path": "/en/everyone/symptoms/burnout",
+      "reason": "Meta ends at 'frequently.' and omits occupational vs medical classification.",
+      "source": "https://www.who.int/standards/classifications/frequently-asked-questions/burn-out-an-occupational-phenomenon",
+      "description": "WHO ICD-11 defines burnout as an occupational phenomenon, not a medical diagnosis. Chronic work stress can bring exhaustion, cynicism and reduced professional efficacy."
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-hypomania",
+      "reason": "Meta ends at 'severe.'; original sentence loses depressive episodes context.",
+      "source": "source-page-lead",
+      "description": "Hypomania involves at least four days of elevated or irritable mood and increased energy without psychosis or marked impairment. Bipolar II also involves major depressive episodes."
+    },
+    {
+      "path": "/en/everyone/symptoms/obsessive-compulsive-symptoms",
+      "reason": "Meta ends at 'temporarily.'; purpose of compulsions is omitted.",
+      "source": "source-page-lead",
+      "description": "OCD symptoms include intrusive, unwanted obsessions and repetitive behaviors or mental rituals (compulsions), often performed to temporarily relieve distress or prevent feared outcomes."
+    },
+    {
+      "path": "/en/everyone/symptoms/blunted-affect",
+      "reason": "Meta ends at 'excessive.' and loses medication-related differential.",
+      "source": "source-page-lead",
+      "description": "Blunted affect is reduced outward emotional expression, including facial movement and voice. It may occur in schizophrenia, depression or as an effect of some medications."
+    },
+    {
+      "path": "/en/everyone/symptoms/alexithymia",
+      "reason": "Meta ends at 'rather than.' and loses non-DSM qualifier.",
+      "source": "source-page-lead",
+      "description": "Alexithymia describes difficulty identifying and describing feelings. It is a psychological trait or dimension rather than an independent DSM psychiatric diagnosis."
+    },
+    {
+      "path": "/en/everyone/symptoms/grandiose-delusion",
+      "reason": "Meta ends at 'classically.' and loses differential context.",
+      "source": "source-page-lead",
+      "description": "Grandiose delusions are fixed, false beliefs of extraordinary power, identity or ability despite contrary evidence. They can occur during mania and psychotic disorders."
+    },
+    {
+      "path": "/en/everyone/symptoms/panic-attack",
+      "reason": "'without real physical danger' risks implying serious medical causes can be ruled out based on symptoms alone.",
+      "source": "source-page-lead",
+      "description": "Panic attacks cause sudden intense fear, palpitations and breathlessness, usually peaking within minutes. New or severe chest pain, fainting or atypical symptoms need medical assessment."
+    },
+    {
+      "path": "/en/everyone/symptoms/major-depression",
+      "reason": "Meta loses the clinically important duration threshold.",
+      "source": "source-page-lead",
+      "description": "Major depression can involve low mood or loss of interest most days for at least two weeks, with changes in sleep, energy, thinking and function. A clinical assessment is needed."
+    },
+    {
+      "path": "/en/everyone/symptoms/apathy",
+      "reason": "Meta ends at 'typical.' and loses distinction from depression.",
+      "source": "source-page-lead",
+      "description": "Apathy is reduced initiative, motivation and emotional engagement. Unlike depression, it need not involve prominent sadness or guilt; it also occurs in neurological disorders."
+    },
+    {
+      "path": "/en/everyone/symptoms/avolition",
+      "reason": "Meta ends at 'mere.' and loses counter-stigma qualifier.",
+      "source": "source-page-lead",
+      "description": "Avolition is difficulty initiating or sustaining purposeful activities despite potential desire to act. It can occur in psychotic and mood disorders and is not mere laziness."
+    },
+    {
+      "path": "/en/everyone/symptoms/hypnagogic-hypnopompic-hallucinations",
+      "reason": "Meta ends at 'indicate.' and omits important benign-vs-psychosis qualifier.",
+      "source": "source-page-lead",
+      "description": "Hypnagogic and hypnopompic hallucinations are dreamlike perceptions around falling asleep or waking. They can occur without psychosis and do not alone indicate schizophrenia."
+    },
+    {
+      "path": "/en/everyone/symptoms/mentalization",
+      "reason": "Meta ends at 'strengthened.' and omits treatment context.",
+      "source": "source-page-lead",
+      "description": "Mentalization is the capacity to consider one’s own and others’ thoughts and feelings as possible explanations for behavior. It is a central focus of mentalization-based therapy."
+    },
+    {
+      "path": "/en/everyone/symptoms/agoraphobia",
+      "reason": "Meta ends at 'being.' and leaves the examples incomplete.",
+      "source": "source-page-lead",
+      "description": "Agoraphobia involves fear of situations where escape or help may be difficult, such as public transport, crowds or being outside alone; avoidance can markedly restrict daily life."
+    },
+    {
+      "path": "/en/everyone/symptoms/illusion",
+      "reason": "Meta ends at 'no.' and drops hallucination differentiation.",
+      "source": "source-page-lead",
+      "description": "An illusion is the misinterpretation of a real external stimulus, such as mistaking a shadow for a person; hallucinations occur without the corresponding external stimulus."
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-anhedonia",
+      "reason": "Meta ends at 'symptoms.' and loses psychosis qualifier.",
+      "source": "source-page-lead",
+      "description": "Anhedonia is a reduced capacity for pleasure or interest. It is common in major depression and can also occur among negative symptoms of schizophrenia and other conditions."
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-delirium",
+      "reason": "Meta ends at 'shifts.' and omits medication toxicity as a trigger.",
+      "source": "source-page-lead",
+      "description": "Delirium is an acute, fluctuating disturbance in attention and awareness, often due to infection, medication toxicity or metabolic illness. It warrants urgent medical evaluation."
+    },
+    {
+      "path": "/en/everyone/symptoms/eating-disorder-symptoms",
+      "reason": "Meta stops before binge-eating disorder is distinguished.",
+      "source": "source-page-lead",
+      "description": "Eating disorders can involve restriction, binge eating or compensatory behaviors. Anorexia, bulimia and binge-eating disorder differ in presentation and medical risks."
+    },
+    {
+      "path": "/en/everyone/symptoms/addiction",
+      "reason": "Meta ends at 'clear.' and loses harm criterion.",
+      "source": "source-page-lead",
+      "description": "Addiction involves impaired control and continued substance use or behavior despite harm. Craving and functional impairment help distinguish it from physical dependence alone."
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-akathisia",
+      "reason": "Meta ends at 'misdiagnosed.' and hides distinction from agitation.",
+      "source": "source-page-lead",
+      "description": "Akathisia is distressing inner restlessness with a need to move, often associated with antipsychotics and sometimes antidepressants. It can be mistaken for worsening agitation."
+    },
+    {
+      "path": "/en/everyone/symptoms/acute-dystonia",
+      "reason": "Meta omits laryngeal spasm red-flag from source lead.",
+      "source": "source-page-lead",
+      "description": "Acute dystonia causes sudden, painful muscle contractions after drugs such as antipsychotics or metoclopramide. Rare laryngeal involvement is a medical emergency."
+    },
+    {
+      "path": "/en/everyone/symptoms/tardive-dyskinesia",
+      "reason": "Meta ends before movements affecting limbs are described.",
+      "source": "source-page-lead",
+      "description": "Tardive dyskinesia involves involuntary, often persistent movements of the mouth, tongue, face or limbs after exposure to dopamine receptor-blocking drugs such as antipsychotics."
+    },
+    {
+      "path": "/en/everyone/symptoms/waxy-flexibility",
+      "reason": "Meta ends at 'new.' and omits maintained posture.",
+      "source": "source-page-lead",
+      "description": "Waxy flexibility is a catatonic motor sign: when an examiner moves a limb, it offers mild resistance and may remain in the new position. Interpret with other examination findings."
+    },
+    {
+      "path": "/en/everyone/symptoms/psychomotor-agitation",
+      "reason": "Meta omits akathisia as a drug-related differential.",
+      "source": "source-page-lead",
+      "description": "Psychomotor agitation involves excessive movement or restlessness in conditions such as mania, depression or delirium. Medication-induced akathisia is an important differential."
+    },
+    {
+      "path": "/en/everyone/symptoms/confabulation",
+      "reason": "Meta loses frontal injury differential.",
+      "source": "source-page-lead",
+      "description": "Confabulation is the unintentional filling of memory gaps with inaccurate recollections, seen in amnestic conditions such as Korsakoff syndrome and some brain disorders."
+    },
+    {
+      "path": "/en/everyone/symptoms/brain-fog",
+      "reason": "Meta ends at 'post-infectious.' and omits full differential.",
+      "source": "source-page-lead",
+      "description": "Brain fog is a nonspecific term for slowed or cloudy thinking. Sleep problems, mood disorders, medications, endocrine or nutrient disorders and post-infectious illness may contribute."
+    },
+    {
+      "path": "/en/everyone/symptoms/working-memory-deficit",
+      "reason": "Meta ends at 'neurocognitive.' and omits differential.",
+      "source": "source-page-lead",
+      "description": "Working memory briefly holds and manipulates information. Difficulties can accompany ADHD, sleep loss, mood disorders, anxiety and neurocognitive conditions; symptoms are not diagnostic alone."
+    },
+    {
+      "path": "/en/everyone/symptoms/anterograde-retrograde-amnesia",
+      "reason": "Meta truncates medical differential at 'Wernicke-Korsakoff.'",
+      "source": "source-page-lead",
+      "description": "Anterograde amnesia affects forming new memories, while retrograde amnesia affects recall of earlier events. Causes include neurological injury, neurodegeneration and other conditions."
+    },
+    {
+      "path": "/en/everyone/symptoms/treatment-resistant-depression",
+      "reason": "Source implies two different mechanisms are universally required; not a standard universal criterion.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6231547/",
+      "description": "Treatment resistance differs by diagnosis: depression often follows two adequate antidepressant trials, while schizophrenia requires two adequate antipsychotic trials. Exclude pseudo-resistance."
+    },
+    {
+      "path": "/en/everyone/symptoms/mood-stabilizer",
+      "reason": "Meta ends at 'pregnancy.' and loses monitoring qualification.",
+      "source": "source-page-lead",
+      "description": "Mood stabilizers such as lithium, valproate, lamotrigine and carbamazepine have differing bipolar indications and require drug-specific safety, interaction and reproductive-risk monitoring."
+    },
+    {
+      "path": "/en/everyone/symptoms/antidepressant-discontinuation-syndrome",
+      "reason": "Meta omits key withdrawal symptoms and care context.",
+      "source": "source-page-lead",
+      "description": "Antidepressant discontinuation symptoms may follow rapid reduction or stopping, especially with shorter half-life agents. Dizziness, nausea, insomnia and electric-shock sensations can occur."
+    },
+    {
+      "path": "/en/everyone/symptoms/response-remission-recovery",
+      "reason": "Meta ends at 'target.' and leaves recovery goal incomplete.",
+      "source": "source-page-lead",
+      "description": "Treatment response usually denotes substantial symptom improvement; remission is minimal symptoms, while recovery also concerns sustained functioning. These outcomes are not interchangeable."
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-hallucination",
+      "reason": "Meta lists sleep states but truncates neurological differential.",
+      "source": "source-page-lead",
+      "description": "Hallucinations are perceptions without corresponding external stimuli. They can occur in psychotic, medical and neurological conditions or around sleep transitions; context matters."
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-catatonia",
+      "reason": "Meta omits treatment urgency and acute danger context.",
+      "source": "source-page-lead",
+      "description": "Catatonia involves psychomotor signs such as mutism, stupor, posturing or agitation. Medical evaluation is important; benzodiazepines and ECT are established treatment options."
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-derealization",
+      "reason": "Source lead includes preserved insight and panic/sleep association; retain central distinguishing feature.",
+      "source": "source-page-lead",
+      "description": "Derealization makes familiar surroundings feel unreal or dreamlike despite preserved reality testing. It may accompany panic, trauma, sleep deprivation or other conditions."
+    },
+    {
+      "path": "/en/everyone/symptoms/attachment-styles",
+      "reason": "Omitted source qualifier that attachment patterns are not psychiatric diagnoses.",
+      "source": "source-page-lead",
+      "description": "Attachment styles describe patterns of relating, closeness and help-seeking; they are not psychiatric diagnoses. Adult relationships are shaped by many interacting factors."
+    },
+    {
+      "path": "/en/everyone/symptoms/anosognosia",
+      "reason": "Meta conflates neurologic anosognosia with other forms of reduced insight; retain careful context.",
+      "source": "source-page-lead",
+      "description": "Anosognosia is impaired awareness of a neurological deficit, described in stroke and some neurodegenerative conditions. Reduced insight in psychosis requires separate clinical assessment."
+    },
+    {
+      "path": "/en/everyone/symptoms/apathy-vs-depression-differentiation",
+      "reason": "Meta ends at 'critical.' and loses neurological context.",
+      "source": "source-page-lead",
+      "description": "Apathy involves low drive or initiative and may occur without sadness; depression more often includes low mood or loss of pleasure. Both can coexist, including in neurological disease."
+    },
+    {
+      "path": "/en/everyone/symptoms/selective-serotonin-reuptake-inhibitor",
+      "reason": "Meta omits discontinuation distinction; term 'non-addictive' should not imply no withdrawal.",
+      "source": "source-page-lead",
+      "description": "SSRIs are used for depression, anxiety and some other psychiatric disorders. They are not typically associated with addiction, but abrupt discontinuation may cause withdrawal symptoms."
+    },
+    {
+      "path": "/en/everyone/symptoms/hypersomnia",
+      "reason": "Meta ends at 'atypical.' and loses mood disorder differential.",
+      "source": "source-page-lead",
+      "description": "Hypersomnia involves excessive sleepiness or prolonged sleep and can reflect sleep disorders, medication effects, medical illness or depression. Evaluation depends on the clinical context."
+    },
+    {
+      "path": "/en/everyone/symptoms/decreased-need-for-sleep",
+      "reason": "Meta omits importance of distinguishing decreased need for sleep from insomnia.",
+      "source": "source-page-lead",
+      "description": "Decreased need for sleep means sleeping far less without feeling tired, unlike insomnia with fatigue and a wish to sleep. It can be a sign of mania or hypomania."
+    },
+    {
+      "path": "/en/everyone/symptoms/autoimmune-encephalitis",
+      "reason": "Meta ends at 'can.' and loses urgent medical differential.",
+      "source": "source-page-lead",
+      "description": "Autoimmune encephalitis may present with rapid changes in behavior, cognition or psychosis, sometimes with seizures or autonomic instability. Prompt specialist assessment is important."
+    },
+    {
+      "path": "/en/everyone/symptoms/secondary",
+      "reason": "Meta ends at 'mania.'; omits psychosis as a possible medical presentation.",
+      "source": "source-page-lead",
+      "description": "Medical conditions, medications and substances can mimic depression, mania, anxiety or psychosis. History, examination and targeted medical evaluation help identify secondary causes."
+    },
+    {
+      "path": "/en/everyone/symptoms/prosopagnosia",
+      "reason": "Meta ends at 'occipitotemporal.' and loses context.",
+      "source": "source-page-lead",
+      "description": "Prosopagnosia is difficulty recognizing familiar faces despite preserved vision. It may be developmental or acquired after brain injury and warrants appropriate clinical assessment."
+    },
+    {
+      "path": "/en/everyone/symptoms/double-bookkeeping",
+      "reason": "Meta ends at 'apparent.' and loses phenomenon distinction.",
+      "source": "source-page-lead",
+      "description": "Double bookkeeping describes simultaneously maintaining delusional beliefs and ordinary practical behavior without an apparent contradiction; it is a descriptive psychopathology concept."
+    },
+    {
+      "path": "/en/everyone/symptoms/cotards-syndrome",
+      "reason": "Meta omits differential at phrase end.",
+      "source": "source-page-lead",
+      "description": "Cotard syndrome involves severe nihilistic delusions, such as believing one is dead or has no organs. It may accompany psychotic depression or other severe psychiatric illness."
+    },
+    {
+      "path": "/en/everyone/symptoms/capgras-delusion",
+      "reason": "Meta omits neurological context at phrase end.",
+      "source": "source-page-lead",
+      "description": "Capgras delusion is a belief that a familiar person has been replaced by an identical impostor. It can occur in psychotic and some neurological disorders."
+    },
+    {
+      "path": "/merak/limerence",
+      "reason": "Original source distinguishes an intense relationship phenomenon from formal psychiatric diagnosis; omitted in short meta.",
+      "source": "source-page-lead",
+      "description": "Limerence, belirli bir kişiye yönelik yoğun ve tekrarlayıcı romantik zihinsel uğraşı anlatır. Karşılık görme beklentisi belirgindir; bağımsız bir psikiyatrik tanı değildir."
+    },
+    {
+      "path": "/merak/orthosomnia",
+      "reason": "Proposed term rather than a formal sleep disorder; omission may mislead.",
+      "source": "source-page-lead",
+      "description": "Ortosomni, akıllı saatlerin uyku puanlarına aşırı odaklanmayla gelişebilen kaygı ve mükemmeliyetçiliği anlatan önerilmiş bir terimdir; resmî uyku bozukluğu tanısı değildir."
+    },
+    {
+      "path": "/merak/hyperfixation",
+      "reason": "Original source warns that hyperfixation is not independently diagnostic of ADHD/autism.",
+      "source": "source-page-lead",
+      "description": "Hiperfiksasyon, bir konuya yoğun biçimde odaklanıp dikkatini değiştirmekte zorlanmayı anlatır. DEHB ve otizmle ilişkilendirilebilir ancak tek başına tanı ölçütü değildir."
+    },
+    {
+      "path": "/merak/ai-companion-attachment",
+      "reason": "Clinical caveat about chatbot attachment not being mutual human attachment omitted.",
+      "source": "source-page-lead",
+      "description": "Sohbet botlarıyla duygusal bağ, destek ve anlaşılma hissi sağlayabilir; ancak yapay zekânın insan gibi yanıt vermesi karşılıklı insan ilişkisi kurulduğu anlamına gelmez."
+    },
+    {
+      "path": "/merak/pathological-demand-avoidance",
+      "reason": "Original source distinguishes controversial descriptive profile from established diagnostic subtype.",
+      "source": "source-page-lead",
+      "description": "Pathological Demand Avoidance (PDA), talepler karşısında yoğun kaçınmayı anlatan tartışmalı bir profildir; ayrı bir resmî nörogelişimsel tanı ya da kabul edilmiş alt tip değildir."
+    },
+    {
+      "path": "/merak/emotional-permanence",
+      "reason": "Popular psychological label without standardized validated diagnostic status.",
+      "source": "source-page-lead",
+      "description": "Emotional permanence, uzaktayken birinin sevgisini hissetmekte zorlanmayı anlatan popüler bir ifadedir; psikiyatride doğrulanmış bağımsız bir tanı veya ölçek değildir."
+    },
+    {
+      "path": "/merak/highly-sensitive-person",
+      "reason": "Source explicitly says HSP is not a medical diagnosis.",
+      "source": "source-page-lead",
+      "description": "Yüksek duyarlılık (HSP), çevresel ve duygusal uyaranlara belirgin hassasiyeti tanımlayan bir araştırma kavramıdır; başlı başına psikiyatrik hastalık tanısı değildir."
+    },
+    {
+      "path": "/merak/digital-hoarding",
+      "reason": "Source caveat: many stored files alone do not mean illness.",
+      "source": "source-page-lead",
+      "description": "Dijital biriktirme, dosya ve görüntüleri silmekte zorlanmayla ilişkili davranış örüntüsüdür. Çok dosya bulundurmak tek başına bozukluk değildir; sıkıntı ve işlev kaybı önemlidir."
+    },
+    {
+      "path": "/merak/fearful-avoidant-attachment",
+      "reason": "Source says attachment labels alone do not prove trauma or borderline diagnosis.",
+      "source": "source-page-lead",
+      "description": "Korkulu-kaçıngan bağlanma, yakınlık arayışıyla incinme korkusunun birlikte görüldüğü ilişkisel bir örüntüdür; tek başına travma veya kişilik bozukluğu tanısı koydurmaz."
+    },
+    {
+      "path": "/merak/trypophobia",
+      "reason": "Source distinguishes disgust response from diagnosis.",
+      "source": "source-page-lead",
+      "description": "Tripofobi, küçük delik kümelerine bakınca tiksinti, korku veya bedensel rahatsızlık duyulmasını anlatır; her tepki özgül fobi düzeyinde klinik bozukluk anlamına gelmez."
+    },
+    {
+      "path": "/merak/parasocial-relationships",
+      "reason": "Source expressly notes that parasocial relations alone are not an illness.",
+      "source": "source-page-lead",
+      "description": "Parasosyal ilişki, ünlü veya dijital figürle hissedilen tek taraflı duygusal yakınlıktır. Tek başına hastalık değildir; işlev kaybı ve gerçek ilişkiler üzerindeki etkisi değerlendirilir."
+    },
+    {
+      "path": "/merak/anxious-avoidant-cycle",
+      "reason": "Original page cautions against using attachment labels as total explanation.",
+      "source": "source-page-lead",
+      "description": "Kaygılı-kaçıngan döngüde bir kişinin güvence arayışı diğerinin uzaklaşmasını artırabilir. İlişkiyi yalnızca iki etiketle açıklamak doğru değildir; bağlam ve güvenlik de önemlidir."
+    },
+    {
+      "path": "/merak/revenge-bedtime-procrastination",
+      "reason": "Original source distinguishes behavior pattern from simple lack of discipline.",
+      "source": "source-page-lead",
+      "description": "İntikam amaçlı uyku erteleme, gün içinde kendine vakit ayıramayan kişinin gece yatmayı bilerek geciktirmesidir; yalnızca özdisiplin eksikliğiyle açıklanamaz."
+    },
+    {
+      "path": "/en/curiosity/limerence",
+      "reason": "Historical meta preserves non-diagnostic qualifier that newer version weakened.",
+      "source": "source-page-lead",
+      "description": "Limerence is persistent, involuntary romantic preoccupation and heightened sensitivity to reciprocation. It is a research concept, not an independent psychiatric diagnosis."
+    },
+    {
+      "path": "/en/curiosity/emotional-permanence",
+      "reason": "Popular label without independently validated psychiatric diagnosis.",
+      "source": "source-page-lead",
+      "description": "Emotional permanence is a popular phrase for difficulty feeling another person's care while apart. It has no established independent psychiatric diagnostic criteria."
+    },
+    {
+      "path": "/en/curiosity/revenge-bedtime-procrastination",
+      "reason": "Original source stresses behavior is not a DSM diagnosis.",
+      "source": "source-page-lead",
+      "description": "Revenge bedtime procrastination describes delaying sleep to reclaim personal time after a demanding day. It is a behavioral description, not a DSM diagnosis."
+    },
+    {
+      "path": "/en/clinical/disorders/adhd",
+      "reason": "Generic taxonomy-only description omitted clinical definition and differential context.",
+      "source": "source-page-lead; DSM-5-TR criteria",
+      "description": "Adult ADHD is a neurodevelopmental condition involving persistent inattention and/or hyperactivity-impulsivity, onset during childhood, functional impairment and assessment for other causes."
+    },
+    {
+      "path": "/en/clinical/disorders/agoraphobia",
+      "reason": "Description gave classification only, not defining fears or avoidance.",
+      "source": "source-page-clinical-guide",
+      "description": "Agoraphobia involves marked fear or avoidance of situations where escape or help may be difficult if panic-like symptoms occur; assess functional impairment and differential diagnoses."
+    },
+    {
+      "path": "/en/clinical/disorders/schizoaffective",
+      "reason": "Description offered only category and codes, not key longitudinal distinction.",
+      "source": "source-page-clinical-guide",
+      "description": "Schizoaffective disorder combines schizophrenia-spectrum psychotic symptoms with major mood episodes; diagnosis depends on longitudinal timing of psychosis and mood symptoms."
+    },
+    {
+      "path": "/en/clinical/disorders/panic",
+      "reason": "Taxonomy-only clinical description conflated panic disorder and agoraphobia.",
+      "source": "source-page-clinical-guide",
+      "description": "Panic disorder features recurrent unexpected attacks and persistent concern or behavior change; agoraphobia is fear or avoidance of situations where escape or help may be difficult."
+    },
+    {
+      "path": "/en/everyone/symptoms/mutism",
+      "reason": "63-character description omitted important catatonia and neurologic differentials.",
+      "source": "source-page-lead",
+      "description": "Mutism is absence or marked reduction of speech; assess catatonia, severe depression, neurologic causes and selective mutism. Sudden onset warrants evaluation for acute illness."
+    },
+    {
+      "path": "/en/everyone/symptoms/d-j-vu",
+      "reason": "Description omitted the important epilepsy warning present in page lead.",
+      "source": "source-page-lead",
+      "description": "Déjà vu is an unexpected sense of familiarity. Occasional episodes may be benign; recurrent spells with rising epigastric sensation or impaired awareness warrant assessment for focal seizures."
+    },
+    {
+      "path": "/en/everyone/symptoms/impaired-concentration",
+      "reason": "Short description omitted onset-based ADHD versus medical/sleep differential.",
+      "source": "source-page-lead",
+      "description": "Impaired concentration can reflect ADHD, anxiety, poor sleep, depression or medical causes. Developmental history and new-onset symptoms help guide differential assessment."
+    },
+    {
+      "path": "/en/everyone/symptoms/parasomnias",
+      "reason": "Original meta omitted a red flag for REM sleep behavior disorder.",
+      "source": "source-page-lead",
+      "description": "Parasomnias are unwanted behaviors during sleep, including NREM sleepwalking and REM dream enactment. Violent dream enactment merits sleep and neurologic evaluation."
+    },
+    {
+      "path": "/en/everyone/symptoms/mood-swings",
+      "reason": "Short description omitted episode duration and differential significance.",
+      "source": "source-page-lead",
+      "description": "Mood swings can involve rapid affective shifts or sustained mood episodes. Episode duration, triggers, energy and reduced sleep need help distinguish bipolar and other presentations."
+    },
+    {
+      "path": "/en/everyone/symptoms/intrusive-thoughts",
+      "reason": "Meta omitted common-versus-OCD distinction.",
+      "source": "source-page-lead",
+      "description": "Intrusive thoughts are unwanted images, impulses or ideas; they also occur in healthy people. In OCD, their interpretation can drive distress and compulsive rituals."
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-psychosis",
+      "reason": "Clinical meta omitted need to exclude acute medical/substance causes.",
+      "source": "source-page-lead",
+      "description": "Psychosis involves hallucinations, delusions or disorganized thinking. Prompt assessment distinguishes primary psychiatric illness from delirium, substance effects and medical causes."
+    },
+    {
+      "path": "/bireysel/hastalik/otizm",
+      "reason": "Current brief meta omitted variable support needs and sensory features of autism.",
+      "source": "https://www.who.int/news-room/fact-sheets/detail/autism-spectrum-disorders",
+      "description": "Otizm; sosyal iletişimde farklılıklar, sınırlı/tekrarlayıcı ilgi-davranış örüntüleri ve duyusal özelliklerle ilişkili nörogelişimsel bir durumdur. Destek gereksinimleri bireyseldir."
+    },
+    {
+      "path": "/bireysel/hastalik/borderline",
+      "reason": "Generic meta omitted definition and could read like a keyword list.",
+      "source": "source-page-lead",
+      "description": "Borderline (sınırda) kişilik bozukluğu; duygu düzenleme, benlik algısı ve ilişkilerde süreğen güçlüklerle ilişkilidir. Psikoterapi temel tedavi yaklaşımıdır."
+    },
+    {
+      "path": "/bireysel/hastalik/demans",
+      "reason": "Meta omitted that demans impacts independence and involves multiple etiologies.",
+      "source": "source-page-lead",
+      "description": "Demans (majör nörobilişsel bozukluk), bilişsel işlevlerde gerilemenin günlük bağımsızlığı etkilediği klinik bir sendromdur; neden, işlevsellik ve ayırıcı tanı birlikte değerlendirilir."
+    }
+  ]
+}

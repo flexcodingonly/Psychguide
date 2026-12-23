@@ -1,0 +1,307 @@
+{
+  "/en/clinical/disorders/schizophrenia": {
+    "description": "Schizophrenia involves persistent psychotic symptoms, negative symptoms and cognitive changes. Diagnosis requires longitudinal assessment, medical exclusions and functional evaluation.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/gad": {
+    "description": "Generalized anxiety disorder involves excessive, difficult-to-control worry across life domains with tension, fatigue or sleep disruption. Assess duration, impairment and medical mimics.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/panic": {
+    "description": "Panic disorder features recurrent unexpected panic attacks and persistent concern or behavioral change. Agoraphobia involves fear of situations where escape or help may be difficult.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/adhd": {
+    "description": "Adult ADHD involves persistent inattention and/or impulsivity with childhood onset and impairment in multiple settings. Evaluate sleep, mood, anxiety and substance-related mimics.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/schizoaffective": {
+    "description": "Schizoaffective disorder requires a longitudinal pattern of psychosis and mood episodes, including psychosis outside a major mood episode. Differentiate bipolar disorder with psychosis.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/pdd": {
+    "description": "Persistent depressive disorder features a chronic depressed mood with associated symptoms and impairment. Review episode course, bipolar history and medical or medication causes.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/social_anxiety": {
+    "description": "Social anxiety disorder causes marked fear of scrutiny or negative evaluation in social situations with avoidance or distress. Differentiate ordinary shyness and other anxiety conditions.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/agoraphobia": {
+    "description": "Agoraphobia is persistent fear of situations where escape may be difficult or help unavailable, such as public transport, crowds or leaving home alone; assess avoidance and impairment.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/antisocial": {
+    "description": "Antisocial personality disorder involves a pervasive pattern of disregard for others’ rights and rule violations since adolescence. Assess conduct-disorder history and differential diagnoses.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/anorexia": {
+    "description": "Anorexia nervosa involves restrictive intake, significantly low weight and fear of weight gain or behaviors preventing it. Medical instability, cardiac risk and refeeding safety need assessment.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/bulimia": {
+    "description": "Bulimia nervosa features recurrent binge eating with compensatory behaviors such as vomiting or laxative misuse. Monitor electrolyte, dental and cardiovascular complications.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/somatic": {
+    "description": "Somatic symptom disorder involves distressing bodily symptoms with disproportionate thoughts, anxiety or behaviors around them. Symptoms are genuine; medical evaluation remains important.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/alcohol_use": {
+    "description": "Alcohol use disorder involves impaired control, continued drinking despite harm and possible withdrawal. Assess severity, withdrawal risk, medical complications and treatment options.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/insomnia": {
+    "description": "Insomnia disorder involves difficulty initiating or maintaining sleep despite adequate opportunity, with daytime impairment. Evaluate sleep apnea, mood, medications and CBT-I.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/brief_psychotic": {
+    "description": "Brief psychotic disorder features acute psychotic symptoms with short duration and return to prior function. Exclude delirium, substances, mood disorders and neurological disease.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/schizophreniform": {
+    "description": "Schizophreniform disorder resembles schizophrenia but has a shorter episode duration. Diagnostic follow-up is needed to clarify longitudinal course and alternative causes.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/substance_psychosis": {
+    "description": "Substance/medication-induced psychosis involves hallucinations or delusions temporally linked to intoxication, withdrawal or medication exposure. Evaluate persistence and other causes.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/specific_phobia": {
+    "description": "Specific phobia involves marked, persistent fear and avoidance of a particular object or situation, out of proportion to danger. Exposure-based CBT is an evidence-based treatment.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/separation_anxiety": {
+    "description": "Separation anxiety disorder involves excessive fear or distress about separation from attachment figures beyond developmental expectations, with avoidance or functional impairment.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/selective_mutism": {
+    "description": "Selective mutism involves persistent failure to speak in specific social situations despite speaking in other settings. Evaluate anxiety, language and communication factors.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/trichotillomania": {
+    "description": "Trichotillomania involves recurrent hair pulling with hair loss and attempts to stop or reduce pulling. Assess impairment, medical causes and habit-reversal behavioral treatment.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/excoriation": {
+    "description": "Excoriation disorder involves repetitive skin picking causing lesions, with attempts to stop and distress or impairment. Evaluate dermatologic causes and behavioral therapy.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/hoarding": {
+    "description": "Hoarding disorder features persistent difficulty discarding possessions, resulting in clutter and impairment. Assess safety, insight and co-occurring OCD, depression or ADHD.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/bdd": {
+    "description": "Body dysmorphic disorder involves preoccupation with perceived appearance flaws and repetitive checking or camouflaging, causing distress. Evaluate insight and suicide risk.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/complex_ptsd": {
+    "description": "ICD-11 complex PTSD adds affect regulation, negative self-concept and relational disturbances to core PTSD symptoms. It is not a separate DSM-5-TR diagnosis.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/adjustment_disorder": {
+    "description": "Adjustment disorder involves clinically significant emotional or behavioral symptoms in response to an identifiable stressor. Distinguish normal stress reactions and other disorders.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/prolonged_grief": {
+    "description": "Prolonged grief disorder involves persistent longing or preoccupation with a deceased person plus impairment beyond cultural norms. DSM-5-TR and ICD-11 duration rules differ.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/did": {
+    "description": "Dissociative identity disorder involves disruption of identity with distinct self-states and recurrent gaps in recall. Assess differential diagnoses and avoid suggestive assessment.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/dissociative_amnesia": {
+    "description": "Dissociative amnesia involves inability to recall important autobiographical information not explained by ordinary forgetting. Exclude neurological, substance and sleep-related causes.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/dpdr": {
+    "description": "Depersonalization/derealization disorder involves persistent or recurrent detachment from self or surroundings while reality testing remains intact. Assess trauma, panic and neurologic mimics.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/paranoid_pd": {
+    "description": "Paranoid personality disorder involves a longstanding pattern of mistrust and suspicious interpretation of others’ intentions. Differentiate delusions, trauma-related hypervigilance and context.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/schizoid_pd": {
+    "description": "Schizoid personality disorder involves persistent social detachment and restricted emotional expression. Differentiate autism, depression, psychotic-spectrum conditions and preferences.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/schizotypal_pd": {
+    "description": "Schizotypal personality disorder involves social difficulties, unusual perceptions or beliefs and cognitive-perceptual eccentricities. Differentiate autism and psychotic disorders.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/histrionic_pd": {
+    "description": "Histrionic personality disorder involves pervasive attention-seeking and heightened emotional expression. Diagnosis requires enduring patterns, impairment and cultural context.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/avoidant_pd": {
+    "description": "Avoidant personality disorder involves social inhibition, feelings of inadequacy and hypersensitivity to criticism. Differentiate social anxiety disorder and developmental factors.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/dependent_pd": {
+    "description": "Dependent personality disorder involves pervasive excessive need for reassurance and care with difficulty making decisions or separating. Assess autonomy, coercion and culture.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/ocpd": {
+    "description": "Obsessive-compulsive personality disorder involves rigid perfectionism, control and preoccupation with rules or order. Differentiate OCD and impairment from adaptive conscientiousness.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/binge_eating": {
+    "description": "Binge-eating disorder involves recurrent episodes of eating unusually large amounts with loss of control and distress, without regular compensatory behaviors seen in bulimia.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/arfid": {
+    "description": "ARFID involves restricted food intake causing nutritional deficiency, growth/weight problems or psychosocial impairment without body-image motives typical of anorexia nervosa.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/pica": {
+    "description": "Pica involves persistent eating of nonfood substances beyond developmental expectations. Evaluate iron deficiency, poisoning risk, cultural practices and developmental context.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/rumination_disorder": {
+    "description": "Rumination disorder involves repeated regurgitation of food not explained by gastrointestinal disease, with rechewing, reswallowing or spitting out.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/illness_anxiety": {
+    "description": "Illness anxiety disorder involves persistent preoccupation with having serious illness despite absent or mild somatic symptoms. Differentiate somatic symptom disorder and medical disease.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/factitious": {
+    "description": "Factitious disorder involves falsification or induction of illness or injury with identified deception and no obvious external reward. Avoid premature labeling and assess safeguarding.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/opioid_use": {
+    "description": "Opioid use disorder involves problematic opioid use with craving, impaired control and harm. Assess overdose risk, withdrawal, naloxone access and evidence-based medication treatment.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/cannabis_use": {
+    "description": "Cannabis use disorder involves impaired control and continued cannabis use despite harm. Assess cognition, anxiety, psychotic symptoms, withdrawal and functional consequences.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/sedative_use": {
+    "description": "Sedative/hypnotic/anxiolytic use disorder involves problematic use despite harm. Abrupt benzodiazepine withdrawal can cause seizures; assess dependence and supervised taper needs.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/gambling_disorder": {
+    "description": "Gambling disorder features persistent gambling despite adverse consequences, chasing losses and impaired control. Assess financial, mood and suicide-related risks.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/alzheimer_ncd": {
+    "description": "Alzheimer-related neurocognitive disorder involves progressive memory and other cognitive decline affecting independence. Evaluate delirium, depression and reversible contributors.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/vascular_ncd": {
+    "description": "Vascular neurocognitive disorder involves cognitive decline linked to cerebrovascular disease, often with executive dysfunction or a stepwise course. Assess vascular risk and imaging.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/lewy_body_ncd": {
+    "description": "Dementia with Lewy bodies features fluctuating cognition, visual hallucinations, parkinsonism or REM sleep behavior disorder; marked antipsychotic sensitivity is a safety concern.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/frontotemporal_ncd": {
+    "description": "Frontotemporal neurocognitive disorder can cause early personality, behavior or language changes, sometimes with relatively preserved memory. Differentiate psychiatric disorders.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/mild_ncd": {
+    "description": "Mild neurocognitive disorder involves measurable cognitive decline with largely preserved independence. Assess depression, sleep, medications and progression to major impairment.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/autism_spectrum": {
+    "description": "Autism spectrum disorder involves persistent differences in social communication plus restricted/repetitive behaviors or sensory patterns with developmental onset. Assess support needs.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/childhood_adhd": {
+    "description": "Childhood ADHD involves persistent inattention and/or hyperactivity-impulsivity across settings, beginning in development. Assess functional impact, learning and sleep conditions.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/hypersomnolence": {
+    "description": "Hypersomnolence disorder involves excessive sleepiness despite a main sleep period. Rule out insufficient sleep, sleep apnea, circadian disorders and medication effects.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/narcolepsy": {
+    "description": "Narcolepsy causes excessive daytime sleepiness with recurrent sleep episodes; cataplexy may indicate type 1. Evaluate sleep testing and differential sleep disorders.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/parasomnias": {
+    "description": "Parasomnias include NREM arousal disorders and REM sleep behavior disorder. Dream enactment with injury risk merits sleep and neurological evaluation.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/postpartum_psychosis": {
+    "description": "Postpartum psychosis is a psychiatric emergency with abrupt psychosis, mania or severe confusion after childbirth. Urgent specialist assessment and safety planning are essential.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/anti_nmdar_encephalitis": {
+    "description": "Anti-NMDA receptor encephalitis may present with new-onset psychosis, seizures, dyskinesias, autonomic changes or altered consciousness; urgent neurological workup is essential.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/pans_pandas_note": {
+    "description": "PANS/PANDAS describes proposed acute-onset pediatric neuropsychiatric syndromes. Diagnostic boundaries and treatment evidence remain debated; evaluate other causes.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  },
+  "/en/clinical/disorders/paraphilic_disorders_overview": {
+    "description": "Paraphilic disorder diagnosis requires clinically significant distress/impairment or harm/nonconsent criteria where applicable; atypical interests alone are not psychiatric illness.",
+    "basis": "clinician-oriented condition-specific synthesis; verify against DSM-5-TR / WHO ICD-11 and current clinical page",
+    "verification": "DRAFT_REQUIRES_PRIMARY_SOURCE_CHECK"
+  }
+}

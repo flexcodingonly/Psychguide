@@ -69,7 +69,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART4: ExpandedAZEntry[] = [
     searchEn: ['functional neurological disorder FND PNES Hoover sign'],
     disorderKey: 'somatization',
     relatedSlugs: ['fonksiyonel-norolojik-bozukluk-fnd', 'dissosiyasyon-nedir'],
-    refs: ['DSM-5-TR (APA)', 'Stone & Carson FND Consensus', 'Espay FND Guidelines']
+    refs: ['DSM-5-TR (APA)', 'NINDS Functional Neurological Disorder Information', 'Stone & Carson FND Consensus', 'Espay FND Guidelines']
   }),
   buildCompactAZEntry({
     slug: 'palinopsi-ve-gorsel-algilama-izleri',

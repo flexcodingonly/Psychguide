@@ -287,6 +287,17 @@ test('SEO Recovery 7.0: generated route baseline maintains zero-loss identity, h
   assert.equal(current.counts.indexableTotal, baseline.counts.indexableTotal);
   assert.equal(current.counts.noIndexTotal, 0);
 
+  const intentionalSeo76ClinicalRoutes = new Set([
+    '/bireysel/hastalik/dehb',
+    '/bireysel/hastalik/dogum-sonrasi',
+    '/bireysel/belirtiler/ekt-nedir',
+    '/bireysel/belirtiler/fonksiyonel-norolojik-bozukluk-fnd',
+    '/en/everyone/symptoms/treatment-resistant-depression',
+    '/en/everyone/symptoms/serotonin-syndrome',
+    '/en/everyone/symptoms/electroconvulsive-therapy',
+    '/en/everyone/symptoms/functional-neurological-disorder-fnd',
+  ]);
+
   for (const [routePath, baseInfo] of Object.entries(baseline.perRouteBaseline)) {
     const curRoute = current.routes[routePath];
     assert.ok(curRoute, `Missing baseline route ${routePath}`);
@@ -294,7 +305,8 @@ test('SEO Recovery 7.0: generated route baseline maintains zero-loss identity, h
     const isIntentionalClinicalUpdate =
       routePath.startsWith('/en/clinical/medications/') ||
       routePath === '/klinik/tedaviler/olanzapine' ||
-      routePath === '/klinik/acil/agitation-violence';
+      routePath === '/klinik/acil/agitation-violence' ||
+      intentionalSeo76ClinicalRoutes.has(routePath);
     if (isIntentionalClinicalUpdate) {
       assert.ok(lastmodManifest[routePath]?.lastmod, `Missing lastmod on ${routePath}`);
       if (baseInfo.lastmod) {
@@ -314,6 +326,7 @@ test('SEO Recovery 7.0: generated route baseline maintains zero-loss identity, h
       routePath.startsWith('/en/clinical/medications/') ||
       routePath.startsWith('/klinik/tedaviler/') ||
       routePath === '/klinik/acil/agitation-violence' ||
+      intentionalSeo76ClinicalRoutes.has(routePath) ||
       Object.prototype.hasOwnProperty.call(SELECTIVE_META_DESC_OVERRIDES, routePath);
 
     if (routePath === '/noropsikiyatri/antikolinerjik-bilissel-yuk-ve-deliryum') {

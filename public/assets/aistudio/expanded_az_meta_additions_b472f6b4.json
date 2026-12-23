@@ -1,0 +1,322 @@
+{
+  "/bireysel/belirtiler/kardiyak-sosyal-kaygi-vs-utangaclik": {
+    "description": "Utangaçlık olağan bir mizaç özelliğidir; sosyal anksiyete bozukluğunda eleştirilme korkusu belirgin kaçınma ve okul, iş veya sosyal yaşamda işlev kaybı yaratabilir.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/en/everyone/symptoms/autonomic-vagus-nerve-evidence-vs-popular-claims": {
+    "description": "The vagus nerve supports autonomic regulation of heart rate and digestion. Breathing exercises may help some people, but viral “vagus reset” cures lack reliable clinical validation.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/kardiyak-okb-vs-okkb-kisilik": {
+    "description": "OKB’de istemsiz obsesyonlar ve kompulsiyonlar sıkıntı yaratır; OKKB’de ise katı düzen, mükemmeliyetçilik ve kontrol ihtiyacı süreğen kişilik örüntüsüdür. İçgörü değişken olabilir.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/kronik-yorgunluk-me-cfs-ve-depresyon-ayrimi": {
+    "description": "ME/CFS, depresyondan farklı multisistemik bir hastalıktır; ayırt edici özelliği fiziksel veya zihinsel efor sonrasında gecikmiş belirti kötüleşmesidir (PEM).",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/beyin-dalgalari-eeg-arastirma-sinirlari": {
+    "description": "EEG, epilepsi ve bazı nörolojik durumların değerlendirmesinde yararlıdır. Ancak qEEG “beyin haritası” tek başına depresyon, DEHB veya otizm tanısı ya da kesin ilaç seçimi sağlayamaz.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/kardiyak-uyarici-yoksunlugu-cokusu": {
+    "description": "DEHB uyarıcılarının etkisi azalırken kısa süreli yorgunluk veya irritabilite görülebilir. Ağır uyarıcı madde kullanımının kesilmesi ise günler süren çökkünlük ve aşermeyle seyredebilir.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/kardiyak-alkol-depresyon-iliskisi": {
+    "description": "Alkol ilk saatlerde uyku veriyor gibi görünse de uykuyu parçalayabilir, kaygıyı ve depresif belirtileri kötüleştirebilir. Düzenli yoğun kullanımda yoksunluk riski ayrıca değerlendirilir.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/eriskin-dehb-degerlendirme-sureci": {
+    "description": "Erişkin DEHB tanısı tek testle konmaz. Çocukluk başlangıcı, birden fazla ortamda işlev kaybı ve uyku, tiroid, anksiyete veya bipolar bozukluk gibi alternatif nedenler değerlendirilir.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/suprokiyazmatik-nukleus-scn-circadian": {
+    "description": "Suprakiazmatik çekirdek (SCN), retinadan gelen ışık sinyalleriyle uyku-uyanıklık, melatonin ve günlük vücut ritimlerini düzenleyen hipotalamik biyolojik saattir.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/en/everyone/symptoms/acute-eps-vs-tardive-dyskinesia-treatment": {
+    "description": "Acute dystonia and drug-induced parkinsonism differ from tardive dyskinesia in timing and treatment. Anticholinergics may worsen tardive symptoms; assess VMAT2 options when indicated.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/en/everyone/symptoms/opioid-withdrawal-and-precipitated-withdrawal": {
+    "description": "Opioid withdrawal can cause yawning, rhinorrhea, cramps and diarrhea. Dehydration and loss of tolerance increase harm; evidence-based opioid use disorder treatment reduces relapse risk.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/kardiyak-icgoru-ve-yargilama-farki": {
+    "description": "İçgörü, kişinin belirtilerini ve yardım gereksinimini değerlendirmesidir; yargılama ise seçenekleri tartıp güvenli karar verebilme kapasitesidir. Klinik görüşmede ayrı ayrı incelenir.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/kardiyak-serotonerjik-yuk-etkilesim": {
+    "description": "Antidepresan geçişlerinde ilacın yarı ömrü ve etkileşimleri belirleyicidir. Özellikle MAOI ve fluoksetin arasında uygun yıkama süresi planlanmalıdır; serotonin toksisitesi riski vardır.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/perimenopoz-duygudurum-degisimi": {
+    "description": "Perimenopozda hormon dalgalanmaları ve uyku bölünmesi kaygı, duygu durum ve bilişsel yakınmaları etkileyebilir. Yeni belirtilerde tıbbi ve psikiyatrik ayırıcı tanı önemlidir.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/alkol-yoksunlugu-ve-deliryum-tremens": {
+    "description": "Yoğun alkol kullanımının aniden bırakılması titreme, terleme ve çarpıntıyla başlayabilir; ağır yoksunluk nöbet, deliryum tremens ve yaşamı tehdit eden otonomik bozukluklara yol açabilir.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/prolaktin-yuksekligi-belirtileri": {
+    "description": "Risperidon, paliperidon ve bazı antipsikotikler prolaktini yükseltebilir; adet düzensizliği, galaktore, jinekomasti, cinsel işlev sorunları ve kemik sağlığı etkileri değerlendirilmelidir.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/lityum-tiroid-bobrek-guvenlik-izlemi": {
+    "description": "Lityumun terapötik aralığı dardır. Son dozdan yaklaşık 12 saat sonraki serum düzeyi ile böbrek fonksiyonu, TSH, kalsiyum ve ilaç etkileşimleri düzenli izlenmelidir.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/en/everyone/symptoms/social-anxiety-disorder-vs-shyness": {
+    "description": "Shyness is a common temperament trait. Social anxiety disorder causes persistent fear of negative evaluation, avoidance and meaningful impairment in social, academic or work functioning.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/kardiyak-tedaviye-direncli-depresyon-trd": {
+    "description": "Tedaviye dirençli depresyon, çoğunlukla yeterli doz ve sürede en az iki antidepresan denemesine yetersiz yanıtla tanımlanır; önce uyum, bipolarite ve tıbbi taklitçiler kontrol edilir.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/antidepresan-cinsel-yan-etki-yonetimi": {
+    "description": "SSRI/SNRI tedavisinde cinsel istekte azalma, uyarılma veya orgazm güçlüğü görülebilir. İlaç kesmeden önce hekimle doz, alternatif tedavi ve eşlik eden nedenler değerlendirilmelidir.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/otoimmun-anti-nmdar-ensefalit-detay": {
+    "description": "Anti-NMDA reseptör ensefaliti hızlı başlayan psikoz, katatoni, nöbet, diskinezi veya otonomik bozuklukla görülebilir; acil nörolojik değerlendirme gereken tıbbi bir durumdur.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/en/everyone/symptoms/nms-vs-serotonin-syndrome-differential": {
+    "description": "Serotonin syndrome often shows rapid onset with clonus and hyperreflexia; neuroleptic malignant syndrome usually evolves more slowly with marked rigidity. Both require urgent medical care.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/en/everyone/symptoms/suicide-risk-and-protective-factors-framework": {
+    "description": "Suicide risk assessment requires holistic clinical formulation, not a score alone. Explore changing stressors, access to lethal means, protective factors and a collaborative safety plan.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/uyku-apnesi-psikiyatrik-maske": {
+    "description": "Uyku apnesi gece solunum kesintileriyle uykuyu böler; gündüz yorgunluğu, dikkat güçlüğü ve depresif belirtiler nedeniyle DEHB veya duygudurum bozukluğuyla karışabilir.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/kardiyak-semptomlari-taklit-eden-panik": {
+    "description": "Panik atak çarpıntı ve göğüs sıkışmasıyla kalp krizini taklit edebilir. İlk kez gelişen, şiddetli, eforla artan veya yayılan göğüs ağrısında acil tıbbi değerlendirme gerekir.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/kardiyak-surekli-huzursuzluk-ic-sikintisi": {
+    "description": "Sürekli iç huzursuzluğu anksiyete, tiroid bozukluğu veya ilaç ilişkili akatiziyle karışabilir. Hareket etme zorunluluğu ve ilaç başlangıcı ayırıcı değerlendirmede önemlidir.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/kardiyak-damgalama-self-stigma": {
+    "description": "Psikiyatrik damgalama yardım aramayı geciktirebilir. İçselleştirilmiş damgalama, toplumdaki olumsuz yargıların kişinin kendilik algısına dönüşmesidir.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/en/everyone/symptoms/overview-of-evidence-based-psychotherapies": {
+    "description": "Evidence-based psychotherapy options include CBT, IPT, DBT and selected psychodynamic approaches. Choice depends on diagnosis, treatment goals, therapist competence and patient preference.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/en/everyone/symptoms/mixed-features-mood-episode": {
+    "description": "DSM-5-TR mixed-features specifiers require defined opposite-pole symptoms during mood episodes. Irritability or nonspecific agitation alone does not establish the specifier.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/kardiyak-kalp-degiskenligi-hrv-stres": {
+    "description": "Tolerans penceresi, kişinin duygusal uyarılmayı yönetebildiği aralığı tanımlar; aşırı uyarılma panik/öfke, düşük uyarılma ise donma ve kopma belirtileriyle ilişkilendirilebilir.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/kardiyak-ve-sosyal-maskeleme-otizm": {
+    "description": "Otistik maskeleme, sosyal beklentilere uyabilmek için davranışları bilinçli veya otomatik uyarlamayı anlatır; uzun süreli çaba yorgunluk ve tükenmişlikle ilişkili olabilir.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/en/everyone/symptoms/stimulant-crash-and-withdrawal": {
+    "description": "Brief end-of-dose ADHD stimulant rebound differs from withdrawal after heavy cocaine or amphetamine use, which may cause prolonged dysphoria, hypersomnia, appetite change and craving.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/hpa-ekseni-ve-kortizol-dinamigi": {
+    "description": "Hipotalamus-hipofiz-adrenal (HPA) ekseni, CRH-ACTH-kortizol üzerinden stres yanıtını düzenler. Kronik stres, uyku ve metabolik süreçlerle iki yönlü ilişkilidir.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/kardiyak-beyin-bariyeri-bbb-ilaclar": {
+    "description": "Kan-beyin bariyeri, damar endoteli ve taşıyıcı sistemlerle beyin ortamını korur; ilaçların beyne geçişini lipofilisite ve aktif taşıyıcılar etkiler.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/histamin-ve-oreksin-uyaniklik": {
+    "description": "Histamin H1 ve oreksin sistemleri uyanıklık düzenlenmesinde önemlidir. H1 antagonizması bazı psikiyatrik ilaçlarda sedasyon ve kilo artışıyla ilişkili olabilir.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/metabolic-sendrom-atipik-antipsikotik": {
+    "description": "Olanzapin ve klozapin başta olmak üzere bazı antipsikotikler kilo, glukoz ve lipidleri etkileyebilir. Tedavi öncesi ve izlemde metabolik risk değerlendirmesi gerekir.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/en/everyone/symptoms/therapeutic-alliance-in-psychiatry": {
+    "description": "Therapeutic alliance involves shared goals, agreed tasks and clinician–patient bond. It is associated with engagement and outcomes across several psychotherapy approaches.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/paramnezi-bellek-yanilsamasi": {
+    "description": "Paramnezi, anıların niceliksel kaybından farklı olarak bellek içeriğinin niteliksel çarpıtılmasıdır; konfabülasyon, déjà vu ve jamais vu gibi fenomenlerle ilişkilidir.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/en/everyone/symptoms/panic-attack-vs-cardiac-symptoms": {
+    "description": "Panic attacks may mimic cardiac emergencies through chest pain, tachycardia and dyspnea. New, severe or exertional symptoms require appropriate medical assessment.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/benzodiazepin-cekilme-ve-guvenlik": {
+    "description": "Benzodiazepinlerin düzenli kullanımında fiziksel bağımlılık gelişebilir; ani kesilme yoğun kaygı, uykusuzluk ve nöbet riski taşıyabilir. Azaltma hekim gözetiminde planlanır.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/dorsal-striatum-aliskanlik-bagimlilik": {
+    "description": "Ödül odaklı davranışlar tekrarla otomatik alışkanlık örüntülerine dönüşebilir; dorsal striatumun alışkanlık öğrenmesindeki rolü bağımlılık araştırmalarında incelenir.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/en/everyone/symptoms/anticipatory-vs-consummatory-anhedonia": {
+    "description": "Anticipatory anhedonia concerns reduced motivation or expected reward (“wanting”), whereas consummatory anhedonia concerns enjoyment during rewarding activity (“liking”).",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/kardiyak-charles-bonnet-sendromu": {
+    "description": "Charles Bonnet sendromu, görme kaybıyla ilişkili karmaşık görsel halüsinasyonlarla ortaya çıkabilir. Görme, biliş ve nörolojik nedenler değerlendirilmelidir.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/en/everyone/symptoms/placebo-and-nocebo-effects-psychiatry": {
+    "description": "Placebo responses reflect symptom changes influenced by treatment context and expectation; nocebo effects describe genuine adverse experiences associated with negative expectations.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/okb-kontrol-etme-ve-suphe-dongusu": {
+    "description": "OKB’de tekrarlayan kontrol ritüelleri kısa süre rahatlatır ancak kuşkuyu ve bellek güveni kaybını sürdürebilir; maruz bırakma ve tepki önleme temel tedavilerdendir.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/kardiyak-iklim-ve-eko-anksiyete": {
+    "description": "Eko-anksiyete iklim değişikliğine yönelik anlaşılır bir kaygı tepkisidir; tek başına psikiyatrik tanı değildir. İşlevselliği bozduğunda destek gerekebilir.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/en/everyone/symptoms/thyroid-and-b12-deficiency-psychiatric-mimics": {
+    "description": "Thyroid disorders and vitamin B12 deficiency can resemble psychiatric illness through mood, attention or cognitive symptoms. Consider medical tests when clinically indicated.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/en/everyone/symptoms/delusional-misidentification-syndromes-dms": {
+    "description": "Delusional misidentification includes Capgras, Fregoli and related syndromes in which identity or familiarity is falsely interpreted. Evaluate neurologic and psychiatric causes.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/en/everyone/symptoms/treatment-resistant-schizophrenia-trs": {
+    "description": "Treatment-resistant schizophrenia is generally considered after two adequate antipsychotic trials with adherence verified; clozapine is the evidence-based next option when indicated.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/glutamat-gaba-eksitasyon-inhibisyon": {
+    "description": "Glutamat merkezi sinir sisteminde başlıca uyarıcı, GABA ise başlıca inhibitör nörotransmitterdir. Sinaptik denge öğrenme, uyarılma ve nöbet yatkınlığını etkiler.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/en/everyone/symptoms/agoraphobia-symptoms-and-panic-link": {
+    "description": "Agoraphobia involves marked fear or avoidance of multiple situations where escape might be hard or help unavailable, including transport, crowds and being outside home alone.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/en/everyone/symptoms/exposure-and-response-prevention-hierarchy": {
+    "description": "Exposure and response prevention (ERP) gradually approaches feared cues while reducing compulsions and safety behaviors, helping patients tolerate uncertainty.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/en/everyone/symptoms/antidepressant-discontinuation-brain-zaps": {
+    "description": "Antidepressant discontinuation may cause dizziness, nausea and brief electric-shock sensations (“brain zaps”), particularly after abrupt stopping of short half-life agents.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/kognitif-esneklik-ve-katilik": {
+    "description": "Bilişsel esneklik, değişen koşullara göre düşünce ve davranışı güncelleme becerisidir. Azalması perseverasyon, katılık ve uyum güçlüğüyle ilişkili olabilir.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/dunya-ruya-gibi-geliyor-dpdr-halk": {
+    "description": "Depersonalizasyon kişinin kendine, derealizasyon ise çevresine yabancılaşma yaşamasıdır. Gerçeklik değerlendirmesi çoğunlukla korunur; psikozdan ayrımı önemlidir.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/kardiyak-dikkat-tarama-phq9-gad7-sinir": {
+    "description": "PHQ-9 ve GAD-7 gibi ölçekler belirti taraması ve izlemede yararlıdır ancak tek başlarına tanı koydurmaz. Klinik görüşme ve ayırıcı değerlendirme gereklidir.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/en/everyone/symptoms/distress-tolerance-vs-self-compassion": {
+    "description": "DBT distress-tolerance skills help manage intense crises without harmful impulsive acts; self-compassion targets shame and harsh self-criticism.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/kacinma-ogrenmesi-ve-guvenlik-davranislari": {
+    "description": "Kaygıda güvenlik davranışları kısa süre rahatlatabilir; ancak kaçınmanın sürmesi tehdit beklentisini pekiştirebilir. Tedavide kişiye uygun maruz bırakma kullanılır.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/en/everyone/symptoms/functional-vs-reflex-hallucination": {
+    "description": "Functional hallucinations occur in the same sensory modality as an ongoing stimulus; reflex hallucinations arise in a different modality triggered by that stimulus.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/en/everyone/symptoms/perinatal-psychotropic-risk-benefit-balance": {
+    "description": "Perinatal psychiatric prescribing balances medication exposure against risks of untreated illness. Valproate has major reproductive safety restrictions and warrants specialist review.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/en/everyone/symptoms/metabolic-monitoring-second-generation-antipsychotics": {
+    "description": "Second-generation antipsychotics warrant monitoring of weight, blood pressure, glucose/HbA1c and lipids, especially with high metabolic-risk medications.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/emirlere-uyum-otomatik-itaat-katatoni": {
+    "description": "Katatoni bulguları arasında otomatik itaat ve mitgehen yer alabilir. Motor muayenede pasif yönlendirmeye verilen yanıt tanısal değerlendirmeye katkı sağlar.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/bireysel/belirtiler/noroplastisite-ve-bdnf": {
+    "description": "Nöroplastisite, beynin deneyim ve öğrenmeyle sinaptik bağlantılarını değiştirme kapasitesidir; BDNF sinaptik uyum ve hücresel sağkalım süreçlerine katkıda bulunur.",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  },
+  "/en/everyone/symptoms/personal-recovery-vs-clinical-recovery-chime": {
+    "description": "Clinical recovery emphasizes symptom remission; personal recovery emphasizes meaning, autonomy and connectedness even when some symptoms remain (CHIME framework).",
+    "basis": "targeted interpretation of existing route lead; review clinical nuance",
+    "verification": "DRAFT_SOURCE_GROUNDED"
+  }
+}

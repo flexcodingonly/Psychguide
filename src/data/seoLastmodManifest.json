@@ -221,9 +221,9 @@
     "lastmod": "2026-12-19"
   },
   "/bireysel/hastalik/dehb": {
-    "hash": "c27200795245b09d15686c7d5a4fe5cfe1303c06891625bdf97058f82d1ec9fa",
-    "clinicalHash": "92e32d579ec834dde8409e0a9d476c4eed55331741cd103ffa3b9de36ca41053",
-    "lastmod": "2026-12-19"
+    "hash": "317cbd8ab893e72a7962b6ba3b97d95163d5201850173c4b3f577e02ab4752e6",
+    "clinicalHash": "ecb9d47b5c3c7f0370b18b211bf1bb9a15c2750ccf4bde9ac69c5772c15f173a",
+    "lastmod": "2026-12-23"
   },
   "/bireysel/hastalik/tssb": {
     "hash": "f6e3cf5a9aa87ea9de6bf5ba98df41a4850f2e7bb9c65c5a11f07cafcc262758",
@@ -1139,9 +1139,9 @@
     "lastmod": "2026-12-14"
   },
   "/bireysel/belirtiler/ekt-nedir": {
-    "hash": "16224ab2c23b2e60b12a5d68af3f7c43811dce39e4d58660da5901669dfb2df3",
-    "clinicalHash": "187ca36aed5d03715b8c45c9a19d9a69a5988f7a50ffab644100c732946b97c0",
-    "lastmod": "2026-12-14"
+    "hash": "657855f741b93e2207ed860345a5ad05d8ad304a19698af6343476fb18772f09",
+    "clinicalHash": "14a4ac354ff6a52e712a3ba3fa97a5da4e74cbe3ed53336a4f81ccc51822bbe7",
+    "lastmod": "2026-12-23"
   },
   "/bireysel/belirtiler/tms-nedir": {
     "hash": "289e5e9bf0cb895f24fbeebf6a513d9a1a2a4fe425731cf43c68a117f0ea486b",
@@ -1194,7 +1194,7 @@
     "lastmod": "2026-12-20"
   },
   "/bireysel/belirtiler/kardiyak-semptomlari-taklit-eden-panik": {
-    "hash": "8dd0246294862935544702d9184f75fdfb6aa8ae3e753912651b0082fb844640",
+    "hash": "bbcfb066c7a4ddc71a9a27633b93419a8b566c2cb10d09acb0ff26ea2a79372d",
     "clinicalHash": "505b337c057109c9780c010efb5454c53691c5c6d3f11eab862a4d76bb8ccd2a",
     "lastmod": "2026-12-20"
   },
@@ -1319,7 +1319,7 @@
     "lastmod": "2026-12-20"
   },
   "/bireysel/belirtiler/kardiyak-kalp-degiskenligi-hrv-stres": {
-    "hash": "1424fdbb3794bf967ca28b36a4a4b1e16f3f271ff6adb3869e3c8f0ebd21ac85",
+    "hash": "6c9331464ee031e0c4cb8e98b297008610951051e5119525a0c211ffc347b9ed",
     "clinicalHash": "eecbf9ecb73b17c52191107ee92b53e9c0d0800937c92c9d4007855e0fd3dc9a",
     "lastmod": "2026-12-20"
   },
@@ -1514,7 +1514,7 @@
     "lastmod": "2026-12-20"
   },
   "/bireysel/belirtiler/eriskin-dehb-degerlendirme-sureci": {
-    "hash": "8d759cf0fe3870a1c75549333be1bb6054987ff56a6ae8aa64d2b34721de82f3",
+    "hash": "f8fdcaf65dea344e8aa5a22c8c8c477c0c35a1a90636998f91ac570fee41a31c",
     "clinicalHash": "eb30495f1f08fdda6757dc4bd04b452d0a224150da258c0fa6180ded5956dc3b",
     "lastmod": "2026-12-20"
   },
@@ -1529,7 +1529,7 @@
     "lastmod": "2026-12-20"
   },
   "/bireysel/belirtiler/uyku-apnesi-psikiyatrik-maske": {
-    "hash": "51672a4b22aefd8e03437afa66e363ef9e479268d5c6d8601a71a21e7449b9e8",
+    "hash": "327781eccccc258cca8b8930181e1e328675eb8126201c30d26ff509c9bec4c1",
     "clinicalHash": "f36fb867d2c1e81360a5190461a5b92466077ee16cf58313e78693445aeae499",
     "lastmod": "2026-12-20"
   },
@@ -1559,12 +1559,12 @@
     "lastmod": "2026-12-20"
   },
   "/bireysel/belirtiler/alkol-yoksunlugu-ve-deliryum-tremens": {
-    "hash": "08c25241871032cef4ec566e15d86a38aba1a898ec039f41a5593333bea46a41",
+    "hash": "25fb2daf56b17a8a8bbff1e29c4385636c0d5b98a55bc5a31385dd3bfbd21d46",
     "clinicalHash": "5d529f5f350a203563c29fe309246146f9fcbe8708cc65de7dedba76842758ed",
     "lastmod": "2026-12-20"
   },
   "/bireysel/belirtiler/benzodiazepin-cekilme-ve-guvenlik": {
-    "hash": "ff179f75989d11ba030033bed8f1edf2ff147161eb6948d5ddf96185d12998e8",
+    "hash": "fdcdfa2c5b8296f99eb42e11024731905c22620081d4b63e300346b8ecbc33a8",
     "clinicalHash": "be5776da44bb66d6352834af59ae1d01b68a32b80509e2007d8cf467fd7fdbc3",
     "lastmod": "2026-12-20"
   },
@@ -1594,9 +1594,9 @@
     "lastmod": "2026-12-20"
   },
   "/bireysel/belirtiler/fonksiyonel-norolojik-bozukluk-fnd": {
-    "hash": "8aae2a2f0b15827c67a0f49cfb59eb999b25a4c33e11269b1405b6fe8f37413e",
-    "clinicalHash": "d968d9676ce1b36867706dea77530c1c6b16f6e10304eb1bf51600b18a6647ce",
-    "lastmod": "2026-12-20"
+    "hash": "122bfe2b8eba8d37c934d8478855a7441028589e0efa5d0aef105a2dc0fd80a5",
+    "clinicalHash": "21745204d98bf758e49f5211563a34ee28abf7c7d42eab2eea3c9e933563f4dd",
+    "lastmod": "2026-12-23"
   },
   "/bireysel/belirtiler/palinopsi-ve-gorsel-algilama-izleri": {
     "hash": "9b0389f6666d655c499571a8a623d348011d6e6b7c7a4cb490be131a898d33f1",
@@ -1629,7 +1629,7 @@
     "lastmod": "2026-12-20"
   },
   "/bireysel/belirtiler/otoimmun-anti-nmdar-ensefalit-detay": {
-    "hash": "65164a5c0dd0baa7e7ee1bdd42af395569ce569f33cd963673f8d26f03f81df6",
+    "hash": "53c543e0a322fc3e614d5ce5416ff04eddf21b3de7d7d3e0ec6a801213012acb",
     "clinicalHash": "12df93b0028d518f59e08ad21718409d8950d5d650c008aa5f55659dd524ad1d",
     "lastmod": "2026-12-20"
   },
@@ -1669,7 +1669,7 @@
     "lastmod": "2026-12-20"
   },
   "/bireysel/belirtiler/lityum-tiroid-bobrek-guvenlik-izlemi": {
-    "hash": "cd13eca52dfaf24cebfb80f7b2b23c77f1cf8b6ebc473bf54e59181f25781aed",
+    "hash": "ee03d10b39c2ae7b48e2604657be2255dd6cf08a0df2edacb3728c3b59a753a8",
     "clinicalHash": "098fb2605e6e53262c2e7444ef01e14e80f5ffe00f0ab2791cf70171f974a274",
     "lastmod": "2026-12-20"
   },
@@ -1684,7 +1684,7 @@
     "lastmod": "2026-12-20"
   },
   "/bireysel/belirtiler/prolaktin-yuksekligi-belirtileri": {
-    "hash": "242d0a0d97f50ec0fb4e3c1bf1a5087e8ad506541a7dd9955d8b1316ca2a2418",
+    "hash": "2dacb7df59d489d874842b53f435203468262111b8af5966359912928ab1a02b",
     "clinicalHash": "11ec4e638f9d031c1bb1f48a75c3df36f41600f18a9ac9f288717e84ed3f4c02",
     "lastmod": "2026-12-20"
   },
@@ -1739,7 +1739,7 @@
     "lastmod": "2026-12-20"
   },
   "/bireysel/belirtiler/histamin-ve-oreksin-uyaniklik": {
-    "hash": "af02f62e74afd96a75f57e3ba7dea11d0727f1b269d493e77eab6451ebf1096f",
+    "hash": "ba15492d1ed85bba3ccf83186072eff789aab3c4fd51ccb9619e104b75341e21",
     "clinicalHash": "1b78a183f21e7e0f28e40a989a28e7a6ff68c1cdcfe27184f609354772b634b1",
     "lastmod": "2026-12-20"
   },
@@ -1754,7 +1754,7 @@
     "lastmod": "2026-12-20"
   },
   "/bireysel/belirtiler/hpa-ekseni-ve-kortizol-dinamigi": {
-    "hash": "66162d1d2c9dfd6209b068b33ae7be4e1492d951eae76c3e933bad476e599c61",
+    "hash": "c572d95b4b15a36294bd989634b7f0b0d9aa55b4ab1a27694e65914455bca91e",
     "clinicalHash": "180fddf8c02f5a8ec2c3cec281d2985d63b54fb0acdadc4f1b9441e7a5e010c1",
     "lastmod": "2026-12-20"
   },
@@ -1794,7 +1794,7 @@
     "lastmod": "2026-12-20"
   },
   "/bireysel/belirtiler/kardiyak-beyin-bariyeri-bbb-ilaclar": {
-    "hash": "4ba8b2817632ec95f1ca88c23556d1527ac3a30027a45007de5f31212b83fa02",
+    "hash": "ed87982f0fc279037da26e03804645e6c340643b04aedf7118d22c66854ab1dd",
     "clinicalHash": "ae2f520dd2db44dd8a6a03f260e36b70d8e7bceee3f760f4191d58aaab4fef92",
     "lastmod": "2026-12-20"
   },
@@ -1814,7 +1814,7 @@
     "lastmod": "2026-12-20"
   },
   "/bireysel/belirtiler/beyin-dalgalari-eeg-arastirma-sinirlari": {
-    "hash": "7d770b6f18ca31c810e72257214cf977cc72fffb933f23b408d90a9011c61d2a",
+    "hash": "93e6c2e7c091233bfdd3050d650ab42eafe6ac891eb90ca8c1faea38fc172f43",
     "clinicalHash": "04087f1b6bde8036453133680362acc3a14f994cc7d2b0b82d89f158fc2abd07",
     "lastmod": "2026-12-20"
   },
@@ -2009,7 +2009,7 @@
     "lastmod": "2026-12-20"
   },
   "/bireysel/belirtiler/kardiyak-surekli-huzursuzluk-ic-sikintisi": {
-    "hash": "22be5d8698756106ea2695e88b22681d141faf53c998e13c7c5d55c12fb1c1e5",
+    "hash": "f5c71150a60cbe1af5baa915c505e4ca6c17cfbf5e1f44552355c1b1df9d18e1",
     "clinicalHash": "cc19f4acc618e63a10048005fe65f14aee1a6bd8a605d18e5d94a6984a3c5313",
     "lastmod": "2026-12-20"
   },
@@ -2114,7 +2114,7 @@
     "lastmod": "2026-12-20"
   },
   "/bireysel/belirtiler/kardiyak-iklim-ve-eko-anksiyete": {
-    "hash": "953910df24fa11df0b9bb9875946428199fd57324d82bcd55e52e3735b3f9550",
+    "hash": "5057cbbf6083b7f71734cbd96ead81b9089798fdffbdc57d5258e3506834978b",
     "clinicalHash": "0ba73b2f13846dad3d9ad372e818636ad50bd063fcb8da68343911116ade046a",
     "lastmod": "2026-12-20"
   },
@@ -2139,7 +2139,7 @@
     "lastmod": "2026-12-20"
   },
   "/bireysel/belirtiler/kardiyak-uyarici-yoksunlugu-cokusu": {
-    "hash": "41129df8ad92e09cbb70094803fefb2fc0009f4c22feb8271e51d5036fb2819f",
+    "hash": "cbd340ed08bdebb480cc53970efba6845c2119d7cf7300ae32fec74ea240239b",
     "clinicalHash": "a6733079015d241447fae2edb9a00ac3eb80b3d520530ce5d13bc2fac6de7c0c",
     "lastmod": "2026-12-20"
   },
@@ -2154,7 +2154,7 @@
     "lastmod": "2026-12-20"
   },
   "/bireysel/belirtiler/kardiyak-tedaviye-direncli-depresyon-trd": {
-    "hash": "2111e6f2b8ce562b7340bbea4698d30ff5e6d9736594ea54e9e3bbb153108084",
+    "hash": "208778190ff478594fcaf005ff3ccd3cbebabb25a2ab1f5ff3646bc6d352ca6d",
     "clinicalHash": "0ec22ad172e6c9c50d35c1667a5fa23a767d06d1eaecebe838a2c90d0ecce1b6",
     "lastmod": "2026-12-20"
   },
@@ -2184,7 +2184,7 @@
     "lastmod": "2026-12-20"
   },
   "/bireysel/belirtiler/kardiyak-icgoru-ve-yargilama-farki": {
-    "hash": "bd6d546660378d45f953cf0322117e517ad519df0e0a56cfd573dfbd6575c380",
+    "hash": "d057d923f9a03d05c8a8114ce1838af8100cce0913593f531d52a2a3169a937b",
     "clinicalHash": "849c99d32d552c3acc61958812547d441a698c01caffd7217ca0de2bb1fed906",
     "lastmod": "2026-12-20"
   },
@@ -2214,7 +2214,7 @@
     "lastmod": "2026-12-20"
   },
   "/bireysel/belirtiler/kardiyak-damgalama-self-stigma": {
-    "hash": "c34009bf51d67d1100c77674c0f9429c7a52e8de78d41bdd3dc953773440fa07",
+    "hash": "054b6b1046bbfdfbd45a5805349b5dfef98235af21ae4625c8fddc68335bbc89",
     "clinicalHash": "fa5e9e209ce61e3c888ae47ad5fe02148fbf4273592141cf6f11225320dd916f",
     "lastmod": "2026-12-20"
   },
@@ -2239,7 +2239,7 @@
     "lastmod": "2026-12-20"
   },
   "/bireysel/belirtiler/kardiyak-alkol-depresyon-iliskisi": {
-    "hash": "a33db48b097c9bf1163e1501d27010e54825be6f08c4616d00c7c6cd39d059e0",
+    "hash": "35528cfc21b38cdac13954f8a26a714e743dc8295906445bb6dfaedb294d2f85",
     "clinicalHash": "1ecc053d53d59c46660dad2be0b081c862f59ddbedeefab2f9c614dd999c9deb",
     "lastmod": "2026-12-20"
   },
@@ -2309,7 +2309,7 @@
     "lastmod": "2026-12-20"
   },
   "/bireysel/belirtiler/antidepresan-cinsel-yan-etki-yonetimi": {
-    "hash": "a7060a70dd0061e730deef1b91fdcf01a16cce310328b4feb93a177076a479f8",
+    "hash": "5059d241a72ca2dd752c23633dc77bec1d28be44460503bd2dade05322df95ce",
     "clinicalHash": "9e07dd7bfb111c7abbf674935a684339ee5856658e2cadc9ec9a86245c4e8003",
     "lastmod": "2026-12-20"
   },
@@ -2389,7 +2389,7 @@
     "lastmod": "2026-12-20"
   },
   "/bireysel/belirtiler/kronik-yorgunluk-me-cfs-ve-depresyon-ayrimi": {
-    "hash": "90845415b7fb2b64b01e1d203c86089415c11c5f95b390fc5d952390ad91540c",
+    "hash": "dd3160871309d99c6e7dfe5603e86434403253cd62cd938557df213a9042db89",
     "clinicalHash": "59d094a9ab1d118df91a6dba4bdb4b59149ca218724eb522af9d4d1358ecbc8a",
     "lastmod": "2026-12-20"
   },
@@ -2424,7 +2424,7 @@
     "lastmod": "2026-12-20"
   },
   "/bireysel/belirtiler/paramnezi-bellek-yanilsamasi": {
-    "hash": "8353a37cdaf1215ef024ef2187df1fb7def2eef1e91d33c67f17792e254aad30",
+    "hash": "847a9c22df742f980136baa17aad91078a43e6f98dff0c0213b383c506c56e6e",
     "clinicalHash": "dd766ce6840d63cd24c0ad44f2d4e7ce99c872e104430ecb9e45aed51a7f7860",
     "lastmod": "2026-12-20"
   },
@@ -3309,7 +3309,7 @@
     "lastmod": "2026-12-20"
   },
   "/klinik/tedaviler/sertraline": {
-    "hash": "123caea9abcf8b0a5346fd6cafccb87f2df4391904d4629c754d37e7ef5abb8f",
+    "hash": "86a218c3478e46adb4b787fb2fc35907bdf9897fc995feb242925578d5ed2712",
     "clinicalHash": "cf850009e51148fb2649e65b0231eeb5300132c7f7e88858095e6246043ea7c3",
     "lastmod": "2026-12-20"
   },
@@ -3324,7 +3324,7 @@
     "lastmod": "2026-12-20"
   },
   "/klinik/tedaviler/venlafaxine": {
-    "hash": "1a2804d89377696d9c9d49ffad706527850f3f34d5db2fd1b79669b9ee132816",
+    "hash": "22412bd57171b70c8cefcd1822545695517e8395909780a20d9be0302a98e483",
     "clinicalHash": "cebc64e5cc075573c7dd58180debc7040c06b9c851843e4c301107ce8d871bb2",
     "lastmod": "2026-12-20"
   },
@@ -3334,7 +3334,7 @@
     "lastmod": "2026-12-20"
   },
   "/klinik/tedaviler/bupropion": {
-    "hash": "f83ca2ddae20ccd72f0c1957e1949d2e2fbad3eeaef64afed09636ebd47b76a6",
+    "hash": "4ae43b1d899de93ae1c57b64c1b1c804e1a40b0dadc01d72eded8f92ce2559fc",
     "clinicalHash": "8927d61ee119be8e3e381cd0acbf450920b7cd9a72ae82c3249a53c15a0aaed0",
     "lastmod": "2026-12-20"
   },
@@ -3349,17 +3349,17 @@
     "lastmod": "2026-12-22"
   },
   "/klinik/tedaviler/quetiapine": {
-    "hash": "216035b7f0db508380aa93da77e8f173c913bfc721102a287662c2ceb17fe715",
+    "hash": "76c96568fe3ce7c70c2a31e1877ad16783b342823067d0b041d93ab3e757925a",
     "clinicalHash": "3ffeb8093ee57c32d8a4971cdf7d2531d609cb521d8810ba7fa6ffca570a2f5b",
     "lastmod": "2026-12-20"
   },
   "/klinik/tedaviler/risperidone": {
-    "hash": "e7cec93f6a8fa4bb575bdef4492d71377415b36985e4b11c386129846af39cdb",
+    "hash": "83ed210858b855e4c9eba7deb5caae52503b1c2c8a0a3388897041e8fccb1fab",
     "clinicalHash": "71c023c4d3e58218ee7e3eb6bb70feb37a0ffb858211ce708d731b66edce5915",
     "lastmod": "2026-12-20"
   },
   "/klinik/tedaviler/aripiprazole": {
-    "hash": "015bcdc369fbdf8b9a470103a2af701c01019e5202d347e025eebd95d4640e38",
+    "hash": "7261b1f2fa78f3b9d386fa7d0bb5f5a4e74210f5656266d31c7f9c85739a0d48",
     "clinicalHash": "c75518f9a713cc38d8f82463748a3cfaaf46d700b061c8f9a1dde772df2e98a0",
     "lastmod": "2026-12-20"
   },
@@ -3389,7 +3389,7 @@
     "lastmod": "2026-12-20"
   },
   "/klinik/tedaviler/diazepam": {
-    "hash": "8ebd6ea6ebbca101650a71cdf104d39a15598f06aac208381ec6d863df44c97d",
+    "hash": "393352882aeab798d39a82882ed49301fc008b7822aedc665c4da2ab4eec929a",
     "clinicalHash": "75b69f95039f00c31a5d367671ce3f6ed0449a6ad959b44a85275b74f6b8a0e1",
     "lastmod": "2026-12-20"
   },
@@ -3454,17 +3454,17 @@
     "lastmod": "2026-12-20"
   },
   "/klinik/tedaviler/amitriptyline": {
-    "hash": "895808dfd5f87a0cb170b2a22270a6ee784a3aeb343857ec9a19070f7b80876f",
+    "hash": "8605f8e3daec9d3033219ca5342957c9644e1219608fe66630c328e491357243",
     "clinicalHash": "577123a7e2b958df8a9548afcfaa51a0dd97c81ba72e8ff4350c68c0eee14acf",
     "lastmod": "2026-12-20"
   },
   "/klinik/tedaviler/clomipramine": {
-    "hash": "374693d38b9445c7880e7fff175f205b32bee817f94131bef9a8f95ffff0b3a3",
+    "hash": "d1e05c7e6029c97c26a0e52099a4e572cbf3b0ddfd5600bb2c0554ea91298728",
     "clinicalHash": "0c51cd1d0bbc6a9067c5086a88bf3c0dec29c53dea71df933849c6dd7607edb0",
     "lastmod": "2026-12-20"
   },
   "/klinik/tedaviler/imipramine": {
-    "hash": "32fc50ee249b2b3300c05d7f41f4ba677fb5a9cd7e64a90cb7be3ac16a9ec098",
+    "hash": "9154952252821758ab6cf6664e2b9d2469af7fddf29bf51d8aef26870a24e5c1",
     "clinicalHash": "004ed29d7707258e1cc94419f1d06ef6f52709799a9985bcfa088863adafdbf5",
     "lastmod": "2026-12-20"
   },
@@ -3504,7 +3504,7 @@
     "lastmod": "2026-12-20"
   },
   "/klinik/tedaviler/cariprazine": {
-    "hash": "d0c9a5d0946892112334dbde898cef577425a51a757700086f2346a5ab76b0ac",
+    "hash": "f7719276569a0656b7b41c01cd27c299969f6e5ceb58a9554efb209b2ba7f764",
     "clinicalHash": "c9ac84d1ce8668a1f7b09aa4898d647b0d31275cbd95b823db3dc340a3ac7e8b",
     "lastmod": "2026-12-20"
   },
@@ -3759,7 +3759,7 @@
     "lastmod": "2026-12-20"
   },
   "/klinik/tedaviler/doxepin": {
-    "hash": "86cf402bdbc1eaf06bb526753732f4cea7b98afb801dd54f7d2d3f0626b954ae",
+    "hash": "3d19af277484249d07001d5bedc4e64b73ada54b76ab90349c76a37790b7798a",
     "clinicalHash": "df96adb331ff995651a95acb12bb0c06d4e4dc46c8188437eb58615d3960a489",
     "lastmod": "2026-12-20"
   },
@@ -3834,7 +3834,7 @@
     "lastmod": "2026-12-20"
   },
   "/klinik/tedaviler/pimavanserin": {
-    "hash": "80d8882055f0903e54dfa25b613e5fcdd3caa7d3c22c3564b760d663759b9553",
+    "hash": "ddd671362eeef02cdc76762cdf7ab32bd2c0975b5b44572aca6f7015c9cd3fb4",
     "clinicalHash": "b2f03b2fab8c670319ec671993fca88edd236e6a506344252a4bd1058b937047",
     "lastmod": "2026-12-20"
   },
@@ -4379,7 +4379,7 @@
     "lastmod": "2026-12-20"
   },
   "/bireysel/hastalik/borderline": {
-    "hash": "c4334f624302582823bb28692cd9532f8f1e78ccf733425c021d739fe621709d",
+    "hash": "9a0f0dae501e1565d8f81ed246b36b387f552f5b350049cfb4c5f591b0f5a23b",
     "clinicalHash": "5eac7d2681c7cffcc7ced922497bfa0674bac11cd7525f0c02bbb764495639a2",
     "lastmod": "2026-12-20"
   },
@@ -4394,9 +4394,9 @@
     "lastmod": "2026-12-16"
   },
   "/bireysel/hastalik/dogum-sonrasi": {
-    "hash": "c91ae1bce4c94116a5c2483f14991f3662735d09e1797c65233b00429541964e",
-    "clinicalHash": "6d0995b9c13029a4ed816ba368306ef87cce1c407e63a3ae438e6552105be09b",
-    "lastmod": "2026-12-16"
+    "hash": "4fb018b1a7ac6e6df2ad4d4f692915e85ce60d8d52771fb59e23ca69e97aab5e",
+    "clinicalHash": "d615f91187b8dfce52cd363bd0fb28ce7c4147e176305ff51484570d64ae12ed",
+    "lastmod": "2026-12-23"
   },
   "/bireysel/hastalik/pmdb": {
     "hash": "eac8426c4969a759bd182be687af7abe505486b5d3423454356115977ac8d329",
@@ -6014,17 +6014,17 @@
     "lastmod": "2026-12-20"
   },
   "/merak/limerence": {
-    "hash": "fe3eb10549b9a7e2335575be706f8315d30c6f71bdc2e080d7c89dcf34b48a7d",
+    "hash": "1ac8200c2c94203599bff34ea43259d510abd83285fcb28a48ecc4e98ec5c474",
     "clinicalHash": "bf2ee3fb58519537b7896c813b788967ad61b3c049ee500383ff6332c3fbf2a9",
     "lastmod": "2026-12-20"
   },
   "/merak/parasocial-relationships": {
-    "hash": "a9458668c32ce248033862cd7cc6cfe67e45afa626a5e16bbea8b1585a55b8ec",
+    "hash": "0d59f641ad9a40911b51ff9e9ac85e30b33c4ddd8515ebdca60226c675bd36ca",
     "clinicalHash": "ccc2466cbaf5d749b214b1924811f995f8f332d7aa5657ab5708cdb0e1c2a210",
     "lastmod": "2026-12-20"
   },
   "/merak/ai-companion-attachment": {
-    "hash": "7fde53e37f4bb0f3dc30ff4c2f4345abb367af779f85ba3ca35e3afe119d6d98",
+    "hash": "bc5d3f6d0d3f2390bd42773812f50dc3b998d5b24bc7bc530e69281559cd0db1",
     "clinicalHash": "167894fc4613c52c9e88630b96e993d3e9bebf4ca38d0ea55e8d8e227f032fb5",
     "lastmod": "2026-12-20"
   },
@@ -6034,12 +6034,12 @@
     "lastmod": "2026-12-20"
   },
   "/merak/fearful-avoidant-attachment": {
-    "hash": "f53408cbcd956efc148a21c7a5f0c54b4505989d888667af3c870c97a0fa49c2",
+    "hash": "351ad7efc7908e894c1f4660bfba43a201bbfccd6d7e4694959cc7eca33a4ddc",
     "clinicalHash": "2e4eebd01bc53c3757fc5361743983391e6821e6a88bddc51246b27fab7d64ed",
     "lastmod": "2026-12-20"
   },
   "/merak/anxious-avoidant-cycle": {
-    "hash": "0a364190c552cc83319644a40467a48648703e26bc44fc178e82c34d47351ded",
+    "hash": "4fe0d468ae0fe0338ba5e132d27b0e9d924518e9848371371904191f6454cabf",
     "clinicalHash": "778c2a9789136d01963b17da834bdf08194cc599955c8b40f21f8dd6f80705b8",
     "lastmod": "2026-12-20"
   },
@@ -6054,22 +6054,22 @@
     "lastmod": "2026-12-20"
   },
   "/merak/hyperfixation": {
-    "hash": "8e49b0dcb9630bd72c4a2a664dc6ad0d015b42aff9c4948e8fb572a123b40eac",
+    "hash": "96295556e5f79cfcc44e76482343baee005a498f9b31ff172f27353f24c41798",
     "clinicalHash": "8ac8567c77babecc5b1cc20004fca4bb49b2f96530addbd726dea8b28f84cc0e",
     "lastmod": "2026-12-20"
   },
   "/merak/pathological-demand-avoidance": {
-    "hash": "c3a0e32830e4350d5a064c779560921bc8577c4f0560a8e31727efbd3c0fd08b",
+    "hash": "8d70a9a030e8d4631148d58c730a3e8f1deee5f6e3042805847fed6633f01fa1",
     "clinicalHash": "281fbbc4e9e04d6e47424bdf537728a18c07b3a85663a0b6c8e8955074ece521",
     "lastmod": "2026-12-20"
   },
   "/merak/highly-sensitive-person": {
-    "hash": "1bbaeb3eca773f99adb9c4a67bad909a05e29bead420ae70132e545ec30883b4",
+    "hash": "c9272c1e4856e8a8aa2db6942d1bf28f4501d2938b2d36438889ffbd26a9f837",
     "clinicalHash": "35f6d25912036a7ff6f89363e0cb1d5edcd6c53e282ec007df6d52a87a9a056a",
     "lastmod": "2026-12-20"
   },
   "/merak/trypophobia": {
-    "hash": "76277ed580f492086439af3fa4c20b20ce72e8adde8981bba4f7fc6710a327a3",
+    "hash": "272d56ab31f3a531136e1a5babbf92318f198b80221804cd9e50e44632151f6f",
     "clinicalHash": "b82d2d07b3e45fd33c51354d2911becdac712517fd98e1886aefa8af9f063f81",
     "lastmod": "2026-12-20"
   },
@@ -6084,12 +6084,12 @@
     "lastmod": "2026-12-20"
   },
   "/merak/orthosomnia": {
-    "hash": "df235bb4ee688c63df63ed0c3020d8ea6fe730d02406fd59611cb706e35e1d00",
+    "hash": "513eb358136e625862f50b0cb8286ae1797240be26e5c2fa7ffb6d3588a6cc06",
     "clinicalHash": "f44781aa518165cfa6282f5eb0838cf100566d23397e404991530a696c4d0404",
     "lastmod": "2026-12-20"
   },
   "/merak/revenge-bedtime-procrastination": {
-    "hash": "8a8cfef84dbeb92989de834491dcaa026219999ffa458ae912484ece87c4dcaf",
+    "hash": "674545d7afbd04025c2690a6ec8f4bdffe2bdf3036d78180f4f1f3dc9178eb4d",
     "clinicalHash": "46157cb6481fe852bf32a146481bfa98cb89c1ab06e03ecc024c43fb3ff4d7c7",
     "lastmod": "2026-12-20"
   },
@@ -6109,12 +6109,12 @@
     "lastmod": "2026-12-20"
   },
   "/merak/digital-hoarding": {
-    "hash": "f3b99f3e8a2a347640d71e5813a3411dbb3c9faeabeabc81657bc9bd740c56ee",
+    "hash": "8305412749fab00d39afbd8d539a7755e1b9ca6f776b156b5dc47ea7dca412a5",
     "clinicalHash": "9a6f829f36a59f63d34dd8f8b47d4fbecd169a0391b215a409ecbcb836f4e7c6",
     "lastmod": "2026-12-20"
   },
   "/merak/emotional-permanence": {
-    "hash": "004df258dcf3462dd997e8969f8c81ba8b5e29d624c75c60b5a3fd356c2c216e",
+    "hash": "4ade2cec3fe06eb41ab12946799320d31456abd386410ee45a9b4545cf1bdd7c",
     "clinicalHash": "1e71dc1e736e81eebf5bdde6840d9622d962a639070072a92e337b2729737d61",
     "lastmod": "2026-12-20"
   },
@@ -7184,7 +7184,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/everyone/symptoms/mood-swings": {
-    "hash": "362c6337f19a4b369a4acb2251f104c28a17db198a78cc2b52f717f013ad4c2e",
+    "hash": "1b10e78eb062cca7b040bdf757da7dac44d5ff173b5541753ef6fd7ac20b12f5",
     "clinicalHash": "c99b309656f1da326c37816831d462179b12efe03c36820aa1c604d7e6a2ece3",
     "lastmod": "2026-12-20"
   },
@@ -7304,7 +7304,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/everyone/symptoms/intrusive-thoughts": {
-    "hash": "422c24d614c651a79441faf3df08fb2092084cc5c7e389fec5909926ef1989b5",
+    "hash": "b2d02eda7a9450f9b1a29c6c4f8b5960d04cabf526f868590ca3cf5c7c1cba7f",
     "clinicalHash": "eb41f699652e755705be064108e62fd56809f46feea2a3b98394b2ba9dc702a9",
     "lastmod": "2026-12-20"
   },
@@ -7449,7 +7449,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/everyone/symptoms/d-j-vu": {
-    "hash": "647461a3d91b71ea6494238761da0c32b5f5bb3b44814c0e6d3619de8d4e7c24",
+    "hash": "77c6e6c6e3da55e0adac589e42b236b98d2299b09da7e1e44a0155eedefd2576",
     "clinicalHash": "e29b250fa276afb71edeb11045937097fa01be04cb2c7f988fdad13f7089bd98",
     "lastmod": "2026-12-20"
   },
@@ -7514,7 +7514,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/everyone/symptoms/mutism": {
-    "hash": "c29166201a86c8be7a4cf7145ae85095bba53e9f3097bf1a98000d91d52eef6b",
+    "hash": "619b8ce55b69990e3def301592fb6be2d6ceda2df7f381a9efb610541c1f98a0",
     "clinicalHash": "7c8fdda7695905ee7bdcbb1f4f3afaecb4014784a63622339136580a25072849",
     "lastmod": "2026-12-20"
   },
@@ -7629,7 +7629,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/everyone/symptoms/parasomnias": {
-    "hash": "9e413883b2c1d6db212fb846f23bb3aaad7264478caffe257d1c66b6d10cfc53",
+    "hash": "d015afbbaf6a8c221411ed590a7951f4b5b5b8f087097402be11d7a2d7ab9c6f",
     "clinicalHash": "c95dcb725951818cfb94075b5db26224378effd38b96953a7e77702001491397",
     "lastmod": "2026-12-20"
   },
@@ -7679,7 +7679,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/everyone/symptoms/impaired-concentration": {
-    "hash": "2eb5391f70c1fd79f8ea8c865ec311baf1d21a44a46040d54d10c0a5068df8ed",
+    "hash": "80ece3719f799fd808a5e37745e5ebf9b89d1ceb041db35a4bb8d3894cd9aa51",
     "clinicalHash": "01764ee154ba51c6dc14a7ad19f793664acb5d4b85d7d9f641d9fddc6e487ef8",
     "lastmod": "2026-12-20"
   },
@@ -7884,9 +7884,9 @@
     "lastmod": "2026-12-20"
   },
   "/en/everyone/symptoms/treatment-resistant-depression": {
-    "hash": "7c43f607f289c3632dd9ab9b3e4282c3d0e1989da4ef8b7d32877fbc700b2f80",
-    "clinicalHash": "2efcf3a38e8840b95a1186b498173f9c5583555af2a5a80576668150bd5896f6",
-    "lastmod": "2026-12-20"
+    "hash": "34b1191dc25ccc5402641621840cd1da2611224347b74fdccf9715f8686f079e",
+    "clinicalHash": "66cd997c9013fc2dd74d944d660f2d5f69055c1805a98ac91b364306a827a5e3",
+    "lastmod": "2026-12-23"
   },
   "/en/everyone/symptoms/tolerance-physical-dependence-vs-addiction": {
     "hash": "c23ddb15c6f733badffb9231ba77ca77dae5ec3ec4a12370e1c0ad201e9cb15b",
@@ -7899,9 +7899,9 @@
     "lastmod": "2026-12-20"
   },
   "/en/everyone/symptoms/serotonin-syndrome": {
-    "hash": "ec4756e6e8afeb5a9d2b3aacae3c574261079a20e9a3c977a01332aa7245ca6e",
-    "clinicalHash": "330e21a49aae5a746f5f5156fd2a3a13b0b990ed53028a207f2458b9106903fa",
-    "lastmod": "2026-12-20"
+    "hash": "8785844e27351531973e5b6214111cea6b245a1383a312a5a4e219eb6dde8dda",
+    "clinicalHash": "679a2c6604a2ba618bdfed8b5d56b2ee1f60253c0d9c92217ce3497da1330b97",
+    "lastmod": "2026-12-23"
   },
   "/en/everyone/symptoms/neuroleptic-malignant-syndrome": {
     "hash": "7b5878ed0f7bfa13c67815a4823947fb0a38fb6ffeef4a731b4658fb943e7379",
@@ -7939,9 +7939,9 @@
     "lastmod": "2026-12-20"
   },
   "/en/everyone/symptoms/electroconvulsive-therapy": {
-    "hash": "f36baf02d3e5ab92d2621d59f080ddba4753b243adfce0e0a3f582eaa80514a8",
-    "clinicalHash": "2440681e30f227c07a158ade69b04634586c8d26108b0e118144e74dd8136357",
-    "lastmod": "2026-12-20"
+    "hash": "22869c341a95e42fb0f63a92a69a0c6f28d2c312f3b4e4a699f35eb6e74efad1",
+    "clinicalHash": "5842310205a8be1ffd1913f8ed411e417b9ffde44bf7ff20f31ca01313c1617c",
+    "lastmod": "2026-12-23"
   },
   "/en/everyone/symptoms/transcranial-magnetic-stimulation": {
     "hash": "d845f56f179945d46e3a84921d3ec29308ebd7e247d767fc240195d5d9835c6c",
@@ -7954,7 +7954,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/everyone/symptoms/mixed-features-mood-episode": {
-    "hash": "1850eb22d307c730752ba15c41f51d2ffa334081a9dc4f69cd821ac64bae0cd2",
+    "hash": "d346114a3274e3b51e19a84b8da4f620a9e3d9ea85f73d7b64c78a84bbb5d216",
     "clinicalHash": "ce8742607b02563e97c8135a2cf5d291866fcb57f4025d45f8ded7601186077e",
     "lastmod": "2026-12-20"
   },
@@ -7994,7 +7994,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/everyone/symptoms/panic-attack-vs-cardiac-symptoms": {
-    "hash": "480788cdd9367fcd2fbca2225342e74115a3f35054ce32074fa0564f83d48780",
+    "hash": "fbdadab330551a489662795bc76bbd42bedc61218494bb4f8c81749e0f1c3ec5",
     "clinicalHash": "8facc796519d5519a09e0c2f6e08b547e4ad97762394e1340868918dabd4a46d",
     "lastmod": "2026-12-20"
   },
@@ -8159,7 +8159,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/everyone/symptoms/functional-vs-reflex-hallucination": {
-    "hash": "ec482311f0ddf46d29bc6c794735cabd5985a12644e15f5239f11c1ec00ab24d",
+    "hash": "da351a5b91b29fd6a131c8307733e0077840c7d6d4c23cc6245b9369cdaa2085",
     "clinicalHash": "782c6b952d45a1b030e83952930c68d93169f440c99013590956129935dcb92f",
     "lastmod": "2026-12-20"
   },
@@ -8394,9 +8394,9 @@
     "lastmod": "2026-12-20"
   },
   "/en/everyone/symptoms/functional-neurological-disorder-fnd": {
-    "hash": "4a19ce4cdc493220c1b66c3989b2e40d02cc247d061e4e682c9cedd1bbf18b47",
-    "clinicalHash": "b150155da00c9223b3e4c42108c95ffeae554926b6ab8fa658d4067733480536",
-    "lastmod": "2026-12-20"
+    "hash": "601fd68f5650727e6d9d4db630c02636f5fc5e8214b9f0bc392374a531ff0eaf",
+    "clinicalHash": "bdb7f551670a5cd4a9b2f0d3853555581d03cd71f882c4546e03b564e3068e4e",
+    "lastmod": "2026-12-23"
   },
   "/en/everyone/symptoms/palinopsia-visual-afterimages-psychiatry": {
     "hash": "e68b9d7319206fd72bd026be2328d25f16031f921181c5a2a9f09a0193e5022d",
@@ -8464,7 +8464,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/everyone/symptoms/antidepressant-discontinuation-brain-zaps": {
-    "hash": "c2238dd68ec903ea4df5a7f860a19917dbd93215992158fee6d73798a052be83",
+    "hash": "348f6099cf2b45d989a1e376e017ca46f4d5ab818f36f85ef679890b8744afba",
     "clinicalHash": "75b8d6a126195f8a4a2e394485b100a27abab988e216fbec1d9d28bbc8a78794",
     "lastmod": "2026-12-20"
   },
@@ -8599,7 +8599,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/everyone/symptoms/autonomic-vagus-nerve-evidence-vs-popular-claims": {
-    "hash": "c5e13a525f9678b64a9656b56440019cde56923c37628af73ce12da0ea30f8bf",
+    "hash": "de5c8aa844ca00c413639404f627937a265625ec57bbd916ab2dcd0dab1d42da",
     "clinicalHash": "9d26bfaf313e7068c103647423ebdf27db79071f6399554bf649e25fb7518992",
     "lastmod": "2026-12-20"
   },
@@ -8699,7 +8699,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/everyone/symptoms/distress-tolerance-vs-self-compassion": {
-    "hash": "fe919e844cb5f9d607956ad3d76e6dac2dc735c05ac0f8a22b90e69cfb71d96a",
+    "hash": "d944072ed29fdda1fc7d9f9191cb98491f8cff4b6ec96a6fe2e8b8c1b35ffa25",
     "clinicalHash": "4f69f6e81fb599524075f1aed0af3890ca8edc4b3266132c7691de1d247fae70",
     "lastmod": "2026-12-20"
   },
@@ -8819,12 +8819,12 @@
     "lastmod": "2026-12-20"
   },
   "/en/everyone/symptoms/social-anxiety-disorder-vs-shyness": {
-    "hash": "21375aec864afa69634aa03e616f7d1e40159af42908d3dd640b6b35945b49a2",
+    "hash": "ab76ff7009ac06881a1c4e1b303c74a0146248923239ca6fd78bd8cdc66f16f2",
     "clinicalHash": "dd2238d8f11f70a8524473e0567a20c45ea30b5b1d257318701513265412a544",
     "lastmod": "2026-12-20"
   },
   "/en/everyone/symptoms/agoraphobia-symptoms-and-panic-link": {
-    "hash": "b4b8b6a97de490998808d9dac1edb8c3c9941305e86a72db2d5cc04b09a461d9",
+    "hash": "1b41299bcd9ed79fef101c86c7289970af5137c0b2058365e8b0884c583b6405",
     "clinicalHash": "292cb54d65eed91a4ccf8a711d49e64f972301e5f273b1f87f976c02f53b2272",
     "lastmod": "2026-12-20"
   },
@@ -8874,7 +8874,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/everyone/symptoms/placebo-and-nocebo-effects-psychiatry": {
-    "hash": "a379e9fa292f5a3d578f5338f2de67ea327daaa930866267924ee005bccf89dc",
+    "hash": "fba3359168a523b2957b180d98b4397040176eae645ef3d4ba334d6531c38b95",
     "clinicalHash": "b10e88a6e6004ebf771f3bd7ead19667c33ab50f6f18783360620e7072f194a5",
     "lastmod": "2026-12-20"
   },
@@ -8884,7 +8884,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/everyone/symptoms/metabolic-monitoring-second-generation-antipsychotics": {
-    "hash": "7449506ef1c5aaaf9a78e1e7f9eb8f9cca3c96217acd6ec24fe26b5bada3ae1d",
+    "hash": "6beb063324f0b7a34d21960466365921fc85ad280a7202340c58fce95093f19d",
     "clinicalHash": "6abfe3b88149c3b0533ecec83f0a9d5a47744b3f4f63c8f20e87ca22ce504bb4",
     "lastmod": "2026-12-20"
   },
@@ -8924,12 +8924,12 @@
     "lastmod": "2026-12-20"
   },
   "/en/everyone/symptoms/acute-eps-vs-tardive-dyskinesia-treatment": {
-    "hash": "94698c67860788128eae13ee3d3287c307731bf1468e10f1e52631402196e84f",
+    "hash": "128eb7c6f74c81044e0528d8514b195cf2369c9997525a477efaa9f17fe27dd1",
     "clinicalHash": "61dc79e984450f07bbfb31cb188d462e47bb192935928892dbf75192ee1781ab",
     "lastmod": "2026-12-20"
   },
   "/en/everyone/symptoms/nms-vs-serotonin-syndrome-differential": {
-    "hash": "f25d9512e4e13354102675e9390d4c8cfaf10b515a950d69f01774755b39461e",
+    "hash": "d63d48bffe469c0339faf9ddeebc6fc5df2fef91f65f46351d42aafa1e8441d3",
     "clinicalHash": "d6bd00da7a21ce54368a3e2735c5c1c95e64f44c131562e48bffcc5970adb9b5",
     "lastmod": "2026-12-20"
   },
@@ -8939,12 +8939,12 @@
     "lastmod": "2026-12-20"
   },
   "/en/everyone/symptoms/stimulant-crash-and-withdrawal": {
-    "hash": "9b48f82dd3feb07b5afd5831e9eda827e09819d1dda091ef4420d5c2b52efb37",
+    "hash": "264254cf548e7089054c698a7977d88bb2df5a10ff524c3ec4212f108b76d42a",
     "clinicalHash": "68bcc1a247fdf21a7e756c5d99d917f91f97e8a1a57482bc448db2d1fd3428b3",
     "lastmod": "2026-12-20"
   },
   "/en/everyone/symptoms/opioid-withdrawal-and-precipitated-withdrawal": {
-    "hash": "cc21df230296a10e922d8ea74e1e1edbbdbf3a72181773597769c6e8beff4c25",
+    "hash": "c4b78656f81f29a524a45660e2ee349d546f0290a1c3e8f52c6a2d77031701a9",
     "clinicalHash": "363d69c0c48fc78ee6d80c933b5faf9f11f8b0cc459cd0f37d3123ff8a12e1d2",
     "lastmod": "2026-12-20"
   },
@@ -8959,7 +8959,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/everyone/symptoms/treatment-resistant-schizophrenia-trs": {
-    "hash": "0c69ccd3aad6e9d197a68485688c271b653f5a5c2336e5190d2e584dee7ed32a",
+    "hash": "dd6ccbc60ffab92f6e1d02713f0f7d7b071d2f2947a45a629f0c159e3249dc3a",
     "clinicalHash": "9ccfe8208c411b657871a51e741d7f9f5429835baba135bb47ac260500947513",
     "lastmod": "2026-12-20"
   },
@@ -8974,7 +8974,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/everyone/symptoms/delusional-misidentification-syndromes-dms": {
-    "hash": "1afed7218894e92f05d064cd85e5f02bff7574face3b3a9a6bc735e86126a3ac",
+    "hash": "c4122f04e38f905868b0149f758ad43721064dc5c7706c0d793d8a2dacbc6467",
     "clinicalHash": "ab99d4388147381e0b312b67a60443583af7a1932c8c3d86c50955f2bc112ee8",
     "lastmod": "2026-12-20"
   },
@@ -8994,7 +8994,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/everyone/symptoms/suicide-risk-and-protective-factors-framework": {
-    "hash": "d909371ac52988b93f9d10d839528f7428460f2ffbe3c272e1bc5515ca571ff4",
+    "hash": "ca59d25778f157d92ac28b55eff06b02796806d5e2aadbbf8faf5393342c5b46",
     "clinicalHash": "b7ea96373cdb0d5bb04e3866d4c2f8c0f7ff1f130919e0af4c2ba6fee806e07d",
     "lastmod": "2026-12-20"
   },
@@ -9009,7 +9009,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/everyone/symptoms/personal-recovery-vs-clinical-recovery-chime": {
-    "hash": "96d7b9a463950ac3b97b71bb2340892f31183b36eb47471914fb2689b9eef024",
+    "hash": "dfa759099800002e4fe3c0bad848b6c630201b9366cb697371f0b2b130928c65",
     "clinicalHash": "96310a4643d54b27b071b35614a40025922fd018ab977ace405274eec425c0ba",
     "lastmod": "2026-12-20"
   },
@@ -9074,7 +9074,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/everyone/symptoms/perinatal-psychotropic-risk-benefit-balance": {
-    "hash": "effed59dd75e7e7274fada0134518fd2c7b5bbbabf4aa3b5f4ddc995bf40ba2a",
+    "hash": "fb6694ac70ee2611362ad778b9d35cf7b9fb664168abe78b354cb9cccd3ea8b0",
     "clinicalHash": "abf9a66c4fb1453b4a09c3582b79a3bf930e932b9edf562ddba0166da54b0bb1",
     "lastmod": "2026-12-20"
   },
@@ -9144,7 +9144,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/everyone/symptoms/therapeutic-alliance-in-psychiatry": {
-    "hash": "8d898886ca85391544a316fae6c750a9ed824a164fbb2626047e84e37663875a",
+    "hash": "2cd1d278dedf14b5ceb6a217ef904c0c0727dbb3e99988f980ade45f26e7244d",
     "clinicalHash": "6e79e940565d2a2ddde286e54af664cb524caa22907aae19471a5420885d266b",
     "lastmod": "2026-12-20"
   },
@@ -9204,7 +9204,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/everyone/symptoms/anticipatory-vs-consummatory-anhedonia": {
-    "hash": "8c4b61e0e337f4f61a405b6dd423af7d8b648fe7e5428b05221327f02bbd99e7",
+    "hash": "1511a31ab88bf2822efaa699e5588152733af6a5b99c98438f2502b24b780335",
     "clinicalHash": "31e743414b54ebbf4f4b9dbb93b423daa0504bb9a865e130aa6d87c5d07f3ae0",
     "lastmod": "2026-12-20"
   },
@@ -9519,12 +9519,12 @@
     "lastmod": "2026-12-20"
   },
   "/en/clinical/disorders/schizophrenia": {
-    "hash": "f4b123181b32629b96968d3a2ef62eba271c2839d1e5e29c80d332e481134c06",
+    "hash": "c1fef4c74c1f820d83f88572eee2a0f163e3c8db5c77f52bed3cdb3653a9a5c9",
     "clinicalHash": "7b447ea926bb8d23c94f869d351c72e191447d947591c27f05d2671afa689c2e",
     "lastmod": "2026-12-20"
   },
   "/en/clinical/disorders/gad": {
-    "hash": "23289b4fd9f74065ba6bff87e282313e350363f836ddd4cafdd9ed7bbbcc9170",
+    "hash": "4e763087fbf3f1bff43f17c2881e533ff35f17f71c64b4e8cc0ce1afa5627b8d",
     "clinicalHash": "868626b2075e10f040a7cfd10512652ebf0aa9e391008d565d33a25345bf0549",
     "lastmod": "2026-12-20"
   },
@@ -9544,7 +9544,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/clinical/disorders/adhd": {
-    "hash": "97c3c0987bd7955452abf998c533bcfe3466431ff6111783d4447ff306fa7445",
+    "hash": "aafb120787065207217f1be0b5e8c4c6b6c6225d756fd5270e5ee606db9e1073",
     "clinicalHash": "e45c951b6ac910a555f277f45c43bf58b86d018b045c571aa5c49502d9abda51",
     "lastmod": "2026-12-20"
   },
@@ -9564,7 +9564,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/clinical/disorders/schizoaffective": {
-    "hash": "4dc5424388e3ad2492966f92333f6b85fcc3d71bd0a4d248fd8c4d480f73c821",
+    "hash": "6a22b400a074e5db7b347fda1af8d52f18ef560a50ad74a59ad4819e3bbe41d9",
     "clinicalHash": "71205866e6314931141d338651843730ee6a9985992a7306efe48191abd644a1",
     "lastmod": "2026-12-20"
   },
@@ -9574,7 +9574,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/clinical/disorders/pdd": {
-    "hash": "bafad5a7bc8fe75549cb5e5f39ccc95a59cfc35b216b6f1226f41a08d52fb533",
+    "hash": "a7d061e496950031da7cec650fefc1e3b0ff07075ab3a75b880f01fee7fa535c",
     "clinicalHash": "65600edea29566026e12001318e764ad43df6d3ff0a231ff684795bfd30ce62f",
     "lastmod": "2026-12-20"
   },
@@ -9609,7 +9609,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/clinical/disorders/alcohol_use": {
-    "hash": "b43dcf92f07976885ba3866a362a08c1ce2c2a25cb6801503fc68a7db734fe7d",
+    "hash": "0e2c3afc85583f3d014b64ea513064e5bc4678b6ecab01f409edae65eb866e4e",
     "clinicalHash": "97b01ea767263d332f5c3e6e16177e6e5619a7fe62d4ea99b92f80dfae5e150c",
     "lastmod": "2026-12-20"
   },
@@ -9629,12 +9629,12 @@
     "lastmod": "2026-12-20"
   },
   "/en/clinical/disorders/brief_psychotic": {
-    "hash": "d8b3a538ec2c7744c1e5dc6bbaaa7b3ce2bd5d6dc219c7dc1f09b61b1a9f8cc3",
+    "hash": "8c3934b6e14129fb09165f4a7c2cc5eda44ec1a1f26195d3def408ccd2538a40",
     "clinicalHash": "1a4e2b194decdcbd14b4909e329d33608c77489bc770fa323e37ff10723bafb2",
     "lastmod": "2026-12-20"
   },
   "/en/clinical/disorders/schizophreniform": {
-    "hash": "263b2c1b9c8bb1825adb6c9670b75d10675ccbf2790c7d56fa3c38e571343496",
+    "hash": "69fe87a597d72a7fdfa2a780aeab8a2d03b26604be09a39804c3b15bef405091",
     "clinicalHash": "c7a0f2239b21022e95b037e40c7721c5911c41383111439f1282c42ee0903eab",
     "lastmod": "2026-12-20"
   },
@@ -9724,7 +9724,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/clinical/disorders/schizoid_pd": {
-    "hash": "90a58822ee11077608162a4588b46ab300e236c81b89424d202407381b91ee6c",
+    "hash": "ebd0d1d31bed9943dfb99c408b425635d248ed1829a678af6debce3a32068ad8",
     "clinicalHash": "e98ef480a12fdf211fd14b00cdbffa8ee9f6f581e5cc6afa61968e9962904d03",
     "lastmod": "2026-12-20"
   },
@@ -9739,7 +9739,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/clinical/disorders/avoidant_pd": {
-    "hash": "e92d7b097e0d436952dea13dc74ea469e9de3f33e62975a0581a53e54d02d8a3",
+    "hash": "3fdf06f34e83b9684736bd0d2c9b63a194e76a2e1f351773dfc9ddbb3bc59184",
     "clinicalHash": "11ad304e96fe82031b85776b3d97eb540caee3bf7a7bf3cb64a07f0e6f14991b",
     "lastmod": "2026-12-20"
   },
@@ -9774,7 +9774,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/clinical/disorders/illness_anxiety": {
-    "hash": "061dcb1f531842bbca19a6199daa6828903ef0d01c94060f497c5e7215b14de4",
+    "hash": "9ae2cac929851d11710d5497d4a675282d0466e86adc6268e100d3b18a01b9c4",
     "clinicalHash": "a7dfad1d17a8170fd3163de40440a5a66c875dbf9027b9951485c0ce871b4860",
     "lastmod": "2026-12-20"
   },
@@ -9789,12 +9789,12 @@
     "lastmod": "2026-12-20"
   },
   "/en/clinical/disorders/opioid_use": {
-    "hash": "4c416364effe9cce91d7aaaae2f00f8799b205ac887f1ceb3b316e31de5a4a83",
+    "hash": "83939aa4c801aa869f7d2d70a6f4c79cd8a14ce34056a404532dd391c270ecd7",
     "clinicalHash": "aace1b1b7385b42ebac2e67b7d9e3ff2c377e8a1f30b23330d1a9d993507a5e3",
     "lastmod": "2026-12-20"
   },
   "/en/clinical/disorders/cannabis_use": {
-    "hash": "ae4f4f1ca56bfa14ddb359bf0d9c52b1f963fc2f5acf8734f1392b7f2547746f",
+    "hash": "8ecc1150ae53fadf58db202adf4a432283d0511c6a6ddb0cca2277c56b94afe3",
     "clinicalHash": "2a029208c02cd52707f827ed9c9d2ef6e5efc2a043f68c36837892e1aa392439",
     "lastmod": "2026-12-20"
   },
@@ -9864,7 +9864,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/clinical/disorders/parasomnias": {
-    "hash": "fb5c6d0bb4d5a14a6b8e529787be31cc4a16952b21e49cd4a06cd0d4adb3bf1d",
+    "hash": "933c120d7d38ecfcb296b7dede75866e6e689cc0be6720c6e12d07e0eba6cb3e",
     "clinicalHash": "e952d9707eb1ffdc1cd4c5534008f770a0f38d7c410f16e96877355edcdda2c1",
     "lastmod": "2026-12-20"
   },
@@ -9874,7 +9874,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/clinical/disorders/postpartum_psychosis": {
-    "hash": "80d37331e4ff967070784f06bd05fcbdd3077b510be0ed87e10d34aeeb6cf191",
+    "hash": "09ced361d27adc2044d380b2d3309cda84fba202aaaddb3d95bc20ca4b0477d2",
     "clinicalHash": "6a08f432e2c849d76c7fd0bdd69c389663a13afdded3174693aaaf09e0ca1d78",
     "lastmod": "2026-12-20"
   },
@@ -10069,7 +10069,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/clinical/disorders/anti_nmdar_encephalitis": {
-    "hash": "f4d6f702eb9e17667d06f416bb17faa612329f0d74dd1863fb94c7326700a39b",
+    "hash": "1864fa3cb4d3c47d1f6de6ed877d9812fc0d9c653beccc870f1456803197b35a",
     "clinicalHash": "5f31b4d84b420a6c171279a619f16dfa183c1021b6336344a8d3aa9e02ac7809",
     "lastmod": "2026-12-20"
   },
@@ -10079,7 +10079,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/clinical/disorders/pans_pandas_note": {
-    "hash": "62060071631509792edbd285d486c6f84077c1292e61d1861efbc94c0f168e21",
+    "hash": "b522a709b32e1dcbec6373d2dfb2eb523d7ad29acb70645d282816e9e004da20",
     "clinicalHash": "934634b27a4751da2a190b0ed932cfe60df4cdf9dfec51b8b159519811d6d98b",
     "lastmod": "2026-12-20"
   },
@@ -10089,7 +10089,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/clinical/disorders/paraphilic_disorders_overview": {
-    "hash": "e0a9bd66f76899c167c2446d08e5bca1ead24ceaeccd543d37614baf7e296b16",
+    "hash": "20ad56555c4ae8ae2540031a30fd9efe90b4d02b8a0be64eb787c878f0d4ed24",
     "clinicalHash": "b8e83dcee725626a24858c16c84a6c977ba17ef30135c43e13d723e7bebebbe9",
     "lastmod": "2026-12-20"
   },
@@ -10124,7 +10124,7 @@
     "lastmod": "2026-12-22"
   },
   "/en/clinical/medications/venlafaxine": {
-    "hash": "e2ad46db0a4fe31704e39728c4297c99cb86191075c9b335c81058e3c6703843",
+    "hash": "d2be25ba7313695e3cd0397ab7ee1c525c5a747305ac03f757e9e68847d8ed48",
     "clinicalHash": "91601e98d3b22ac7eb1d4c95ac0ea076799188572d104589361180f6ca3c9729",
     "lastmod": "2026-12-22"
   },
@@ -10149,17 +10149,17 @@
     "lastmod": "2026-12-22"
   },
   "/en/clinical/medications/quetiapine": {
-    "hash": "bec7fd53bf83311500f09ed21a40960c6e54a3ab430bee1b778dfb55e26085a6",
+    "hash": "94bf5a48efa1372c354fa992a17fde17805decd7237266780820d6642cad00c7",
     "clinicalHash": "6826c01d260ce305affa6a19821df75f18bdac43bb3c73a0933035f8b6456439",
     "lastmod": "2026-12-22"
   },
   "/en/clinical/medications/risperidone": {
-    "hash": "559358b24347713588cbebc9b3b7f131582b4377cf1c75f69ae5cfcad8c251d9",
+    "hash": "e98512fbcd13605372f5ed57299a450511404a58ac68a96ad249a591a78a262b",
     "clinicalHash": "88898d42d53e761c1898a45e532cab27d9e3c74c7158c533a982f6cba2dbd545",
     "lastmod": "2026-12-22"
   },
   "/en/clinical/medications/aripiprazole": {
-    "hash": "d3236731876bfe74728b1e5dea1d95884d921438a92e19d7afefcc4170b36ee9",
+    "hash": "4d25a2ed676b5644aa1034ee210d06ed82ca1c3c4503fcd9512591d51bf1026a",
     "clinicalHash": "9e122e9a30c4241faf7879989ebe26a5d2189949a36780dbae261329ca317c81",
     "lastmod": "2026-12-22"
   },
@@ -10189,7 +10189,7 @@
     "lastmod": "2026-12-22"
   },
   "/en/clinical/medications/diazepam": {
-    "hash": "497966f124655b1d1fcaf85f398df8329cf3b4bd742f6f3d08124491add80a62",
+    "hash": "ab250c3b2c9959df5aa2331f108a39c4efe229c8b5734a095d329c0eae8cac2c",
     "clinicalHash": "cee7964a5518fa99e5edf37007f4ce7e21969921312c48dfff5983ee1ff66b0f",
     "lastmod": "2026-12-22"
   },
@@ -10254,17 +10254,17 @@
     "lastmod": "2026-12-22"
   },
   "/en/clinical/medications/amitriptyline": {
-    "hash": "00111f9187822d4490204b1c365195c932d2b00c48b5054afd35a9090f71e352",
+    "hash": "3f099412b3bdb75aaee258fb436c07a954a9c066dd1e716a57abdfeea83cf0b8",
     "clinicalHash": "9a56b42cf099263e5fb8b35451721bfed485c0d9bc8ed55408be1b73ab19743e",
     "lastmod": "2026-12-22"
   },
   "/en/clinical/medications/clomipramine": {
-    "hash": "46ff8a02ffcfd0100387e3b74d1ca26130ed1a319300a6883bd05db5a03d0276",
+    "hash": "7f6b913cac0595f4b5860a9d6c1bee6cf98915d3d25d6511d46902a11689be47",
     "clinicalHash": "bebe607b38105507050349fa28c66917dc0f2a437e7b062975e1800673ee2cf4",
     "lastmod": "2026-12-22"
   },
   "/en/clinical/medications/imipramine": {
-    "hash": "ab6e57c5b01c6b209b848f124870951a380dafdcf937daa17581d996bbe426c8",
+    "hash": "0f463d051cc30319f7ea64cef1ff9a9d296075fef598cfdd5855d30805ba575d",
     "clinicalHash": "c00594e5dda6a89784a6a69403742182bf1674658736885890fa3c1612615e5b",
     "lastmod": "2026-12-22"
   },
@@ -10304,7 +10304,7 @@
     "lastmod": "2026-12-22"
   },
   "/en/clinical/medications/cariprazine": {
-    "hash": "c6a88813de9a9f0c04784de7d4437649584eaf8d54b6d0032dbf94550a1be520",
+    "hash": "b22d54bc02dfe70b7ad8aed9286f3e19d13abc74e9c7a9fac64c915e71043ac0",
     "clinicalHash": "c4eef348064dd99ff44750d390fc9f98371159bba8dc70dadd17630429128cce",
     "lastmod": "2026-12-22"
   },
@@ -10559,7 +10559,7 @@
     "lastmod": "2026-12-22"
   },
   "/en/clinical/medications/doxepin": {
-    "hash": "1c11a59c81aa4049ab65562eb4196d11c7dd9379a238e80930fa7dc873998cd8",
+    "hash": "0401629e08f1f44728d5fa588ce69fa198d08ad1ed81e49a4ca54c149439a869",
     "clinicalHash": "5a7b26580d87ede92f1fd62fb41dd2e06e367a029d1f81233a39a8585ef90217",
     "lastmod": "2026-12-22"
   },
@@ -10634,7 +10634,7 @@
     "lastmod": "2026-12-22"
   },
   "/en/clinical/medications/pimavanserin": {
-    "hash": "21d0083a6bdfaa4f5ce6ba2d883b0a24e4b9b8677e609f3b36e42d5f58be5ba5",
+    "hash": "e15a3c6e14ba98ef5539e17276adafd4ae8f6ded6e93449127dfcc89121d2e01",
     "clinicalHash": "e163c6ef01ab599d9e98b4c39417c7049740105589da3693e38afb31b3470eb5",
     "lastmod": "2026-12-22"
   },
@@ -12814,7 +12814,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/curiosity/limerence": {
-    "hash": "ab64d2c2006a18f87d6946193f29702581e53d23b03ac1ceace6a5e770fe406f",
+    "hash": "6f71d2e51a4d5877f4791f9ce5256ae824b02e16504977f126c34b6517718f06",
     "clinicalHash": "f685cd940514736c073b930ca4885845813ae1e0000ff3611d00530596fc1dea",
     "lastmod": "2026-12-20"
   },
@@ -12889,7 +12889,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/curiosity/revenge-bedtime-procrastination": {
-    "hash": "308d68150c32cf5211fe40bf95fabc89897974a6abc914f71df506cac54aff65",
+    "hash": "65c8d1db0c2940b7211fc2a4cfab56ad7a2089ca03380d42a792ef5e0ee67787",
     "clinicalHash": "71d0c8d6ad8c38d566a71b5909ff87f10f5545a51fb4168e279816cf68e94264",
     "lastmod": "2026-12-20"
   },
@@ -12914,7 +12914,7 @@
     "lastmod": "2026-12-20"
   },
   "/en/curiosity/emotional-permanence": {
-    "hash": "bbcc89047a217901bfbc29a20a053eb01e9cc2bab68a1337d55d7fab7478eda9",
+    "hash": "08743e06a80e9c01fcd3f2035675ccafb27fe19a21c333b1ec6bf3b2b7fa9ff0",
     "clinicalHash": "ec5c0698847e0b10c7ceaec2d79209db64e83eaf7f8dc62eb210468d8bc610d0",
     "lastmod": "2026-12-20"
   },
