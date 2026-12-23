@@ -18,6 +18,10 @@ import { PrescribingAssistantView } from '../src/components/PrescribingAssistant
 import { createApp } from '../server';
 import { auditMetaDescriptionQuality } from '../src/utils/seoDescHelper';
 import { SELECTIVE_META_DESC_OVERRIDES } from '../src/utils/selectiveMetaOverrides';
+import { SEO81_CLINICAL_EVIDENCE } from '../src/i18n/seo81ClinicalEvidence';
+import { SEO81_PHENOMENA_EVIDENCE } from '../src/data/seo81PhenomenaEvidence';
+import { SEO90_AZ_CORRECTIONS } from '../src/data/psychiatryAZ/seo90AZCorrectiveEvidence';
+import { EXPANDED_AZ_ENTRIES } from '../src/data/psychiatryAZ/expandedAZCatalog';
 
 const ROOT = process.cwd();
 
@@ -298,6 +302,31 @@ test('SEO Recovery 7.0: generated route baseline maintains zero-loss identity, h
     '/en/everyone/symptoms/functional-neurological-disorder-fnd',
   ]);
 
+  const intentionalSeo90ClinicalRoutes = new Set<string>([
+    ...Object.keys(SEO81_CLINICAL_EVIDENCE).map((id) => `/en/clinical/disorders/${id}`),
+    ...Object.keys(SEO81_PHENOMENA_EVIDENCE).flatMap((id) => [`/phenomena/${id}`, `/en/phenomena/${id}`]),
+    ...EXPANDED_AZ_ENTRIES.filter(
+      (entry) =>
+        Object.prototype.hasOwnProperty.call(SEO90_AZ_CORRECTIONS, entry.slug) ||
+        (entry.enSlug && Object.prototype.hasOwnProperty.call(SEO90_AZ_CORRECTIONS, entry.enSlug))
+    ).flatMap((entry) => [
+      `/bireysel/belirtiler/${entry.slug}`,
+      ...(entry.enSlug ? [`/en/everyone/symptoms/${entry.enSlug}`] : []),
+    ]),
+    '/bireysel/hastalik/otizm',
+    '/en/everyone/condition/autism',
+    '/bireysel/hastalik/borderline',
+    '/en/everyone/condition/borderline',
+    '/bireysel/hastalik/bagimlilik',
+    '/en/everyone/condition/addiction',
+    '/bireysel/hastalik/demans',
+    '/en/everyone/condition/dementia',
+    '/bireysel/hastalik/dogum-sonrasi',
+    '/en/everyone/condition/postpartum',
+    '/cinsellik-ve-psikoloji/cinsel-istek-ve-libido',
+    '/en/sexuality-and-psychology/sexual-desire-and-libido',
+  ]);
+
   for (const [routePath, baseInfo] of Object.entries(baseline.perRouteBaseline)) {
     const curRoute = current.routes[routePath];
     assert.ok(curRoute, `Missing baseline route ${routePath}`);
@@ -306,7 +335,8 @@ test('SEO Recovery 7.0: generated route baseline maintains zero-loss identity, h
       routePath.startsWith('/en/clinical/medications/') ||
       routePath === '/klinik/tedaviler/olanzapine' ||
       routePath === '/klinik/acil/agitation-violence' ||
-      intentionalSeo76ClinicalRoutes.has(routePath);
+      intentionalSeo76ClinicalRoutes.has(routePath) ||
+      intentionalSeo90ClinicalRoutes.has(routePath);
     if (isIntentionalClinicalUpdate) {
       assert.ok(lastmodManifest[routePath]?.lastmod, `Missing lastmod on ${routePath}`);
       if (baseInfo.lastmod) {
@@ -327,7 +357,13 @@ test('SEO Recovery 7.0: generated route baseline maintains zero-loss identity, h
       routePath.startsWith('/klinik/tedaviler/') ||
       routePath === '/klinik/acil/agitation-violence' ||
       intentionalSeo76ClinicalRoutes.has(routePath) ||
+      intentionalSeo90ClinicalRoutes.has(routePath) ||
       Object.prototype.hasOwnProperty.call(SELECTIVE_META_DESC_OVERRIDES, routePath);
+
+    const intentionalCrossLinkRefreshedTrDisorders = new Set([
+      '/klinik/tanilar/cannabis_use',
+      '/klinik/tanilar/opioid_use',
+    ]);
 
     if (routePath === '/noropsikiyatri/antikolinerjik-bilissel-yuk-ve-deliryum') {
       assert.ok(curRoute.description.length >= 200, `Expected full unclipped description >= 200 chars, got ${curRoute.description.length}`);
@@ -338,6 +374,9 @@ test('SEO Recovery 7.0: generated route baseline maintains zero-loss identity, h
         /\bCYP450 interactions and monitoring\b|CYP450 ve izlem\.?$/i,
         `Generic CYP450 fallback remained on ${routePath}`
       );
+    } else if (intentionalCrossLinkRefreshedTrDisorders.has(routePath)) {
+      assert.ok(lastmodManifest[routePath]?.clinicalHash, `Missing clinicalHash on cross-link refreshed route ${routePath}`);
+      assert.equal(curRoute.description.length, baseInfo.descLen, `Unexpected description length drift on ${routePath}`);
     } else {
       assert.equal(lastmodManifest[routePath]?.hash, baseInfo.hash, `Unexpected hash drift on ${routePath}`);
       assert.equal(curRoute.description.length, baseInfo.descLen, `Unexpected description length drift on ${routePath}`);

@@ -1,0 +1,1182 @@
+{
+  "report_name": "TRPsych Labs — SEO Meaning Recovery and Demand-Led Topic Expansion",
+  "prepared_at": "2026-12-23",
+  "source_repository": "flexcodingonly/Psychguide",
+  "audited_main_sha": "f5c887e0379573cdea5840d0870532f6a6ebe5d8",
+  "important_version_note": "AI Studio modifications in progress were not yet committed to main at inspection; rebase/re-audit against new head before changing anything.",
+  "coverage": {
+    "route_inventory_total": 2722,
+    "route_inventory_tr": 1361,
+    "route_inventory_en": 1361,
+    "historical_keyword_tuples": 51357,
+    "mapped_unique_queries": 48141,
+    "recorded_content_gaps": 396,
+    "gaps_expanded_az_pending_review": 282,
+    "gaps_condition_guide_pending": 79,
+    "gaps_disabled_licensed_scales": 35,
+    "meta_shorter_than_historical": 990,
+    "meta_shortened_by_70_or_more": 456,
+    "keyword_527_exceptions_verified": 527,
+    "meta_heuristic_possibly_truncated": 165,
+    "high_confidence_cut_at_whitespace": 60,
+    "curiosity_pending_review_bullets_tr": 58,
+    "curiosity_pending_review_bullets_en": 58,
+    "priority_seed_keywords_audited": 51,
+    "priority_seeds_exact_in_active_entity_fields": 30,
+    "priority_seeds_not_exact_in_active_entity_fields": 21,
+    "intent_collision_high_overlap_secondary_terms": 163
+  },
+  "keyword_method": "Keyword monthly searches are OpenSEO estimates (Turkey/tr or United States/en) queried 23 Dec 2026; omitted value means no volume returned. Keyword variants under related_queries_to_validate are editorial suggestions and are NOT measured. GSC impressions are first-party Search Console for trpsikiyatri.com 2026-12-01 through 2026-12-20. They are NOT Google-wide search volume.",
+  "protection_rules": [
+    "No mass SEO rewrite, no new duplicate URL for the same search intent",
+    "Do not change canonical, redirects, hreflang, robots, or sitemap strategy",
+    "Preserve current AI Studio changes, historical keyword/archive baselines, scientific content",
+    "Fix misleading or truncated clinical claims before keyword expansion",
+    "Never inject keyword lists into meta keywords tags or repeat exact phrases unnaturally",
+    "Medical editorial review before publishing clinically significant changes",
+    "No invented demand or FAQ schema for non-visible content"
+  ],
+  "priority_plan": [
+    "P0: fix semantic sentence truncations, 17 half-life decimals, high-value existing-page intent mismatch",
+    "P0: enrich shallow already-indexable autism, borderline, dementia patient guides with verified content",
+    "P1: strengthen existing high-impression/zero-click English pages with clear title/lead/snippet relevance",
+    "P1: expand query variants as natural H2/H3 and concise FAQ answers with internal link context",
+    "P2: validate and prioritize measured lower-volume clinical lexicon terms and evaluate GSC again after changes"
+  ],
+  "clusters": [
+    {
+      "market": "TR",
+      "priority": "P0",
+      "seed_keyword": "panik atak belirtileri",
+      "estimated_monthly_searches": 60500,
+      "existing_path": "/bireysel/hastalik/panik-atak",
+      "content_state": "existing substantial",
+      "related_queries_to_validate": [
+        "panik atak belirtileri nelerdir",
+        "panik atak kaç dakika sürer",
+        "panik atakta çarpıntı ve nefes darlığı",
+        "panik atak mı kalp krizi mi",
+        "gece panik atağı"
+      ],
+      "search_intent": "Symptoms, time course, emergency differential; evidence-based red flags",
+      "safety_or_mapping_note": "Do not imply chest pain is always panic.",
+      "site_gsc_impressions_dec_1_20": null,
+      "site_gsc_average_position_dec_1_20": null,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": true,
+      "note_on_absence": "At least one active entity keyword field contains the exact phrase; verify destination ownership before adding."
+    },
+    {
+      "market": "TR",
+      "priority": "P0",
+      "seed_keyword": "otizm belirtileri",
+      "estimated_monthly_searches": 33100,
+      "existing_path": "/bireysel/hastalik/otizm",
+      "content_state": "existing indexable but shallow",
+      "related_queries_to_validate": [
+        "yetişkinlerde otizm belirtileri",
+        "otizm belirtileri kadınlarda",
+        "otizm nasıl anlaşılır",
+        "otizm değerlendirme süreci",
+        "otistik maskeleme nedir"
+      ],
+      "search_intent": "Age-specific diagnostic signs, differential, assessments",
+      "safety_or_mapping_note": "Current source has only a brief lead and 2 bullets; source-content depth first.",
+      "site_gsc_impressions_dec_1_20": null,
+      "site_gsc_average_position_dec_1_20": null,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": true,
+      "note_on_absence": "At least one active entity keyword field contains the exact phrase; verify destination ownership before adding."
+    },
+    {
+      "market": "TR",
+      "priority": "P0",
+      "seed_keyword": "bipolar bozukluk",
+      "estimated_monthly_searches": 27100,
+      "existing_path": "/bireysel/hastalik/bipolar",
+      "content_state": "existing substantial",
+      "related_queries_to_validate": [
+        "bipolar bozukluk belirtileri",
+        "bipolar 1 bipolar 2 farkı",
+        "hipomani belirtileri",
+        "bipolar depresyon belirtileri",
+        "uyku ihtiyacında azalma"
+      ],
+      "search_intent": "Clinical course, episode differential and safety",
+      "safety_or_mapping_note": "Separate bipolar I/II clinical pages keep specialist intent.",
+      "site_gsc_impressions_dec_1_20": null,
+      "site_gsc_average_position_dec_1_20": null,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": true,
+      "note_on_absence": "At least one active entity keyword field contains the exact phrase; verify destination ownership before adding."
+    },
+    {
+      "market": "TR",
+      "priority": "P0",
+      "seed_keyword": "dehb",
+      "estimated_monthly_searches": 18100,
+      "existing_path": "/bireysel/hastalik/dehb",
+      "content_state": "existing substantial",
+      "related_queries_to_validate": [
+        "yetişkin dehb belirtileri",
+        "dehb testi tanı koyar mı",
+        "dehb ve anksiyete farkı",
+        "dehb görev başlatamama",
+        "erişkin dehb tanısı nasıl konur"
+      ],
+      "search_intent": "Adult ADHD assessment, differential, uncertainty",
+      "safety_or_mapping_note": "Avoid implying one online test establishes diagnosis.",
+      "site_gsc_impressions_dec_1_20": null,
+      "site_gsc_average_position_dec_1_20": null,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": false,
+      "note_on_absence": "Exact phrase not found in active entity keyword fields, but page content or longer phrases may still cover the query; not proof of true loss."
+    },
+    {
+      "market": "TR",
+      "priority": "P0",
+      "seed_keyword": "anksiyete",
+      "estimated_monthly_searches": 14800,
+      "existing_path": "/bireysel/hastalik/anksiyete",
+      "content_state": "existing substantial",
+      "related_queries_to_validate": [
+        "anksiyete belirtileri",
+        "anksiyete ile panik atak farkı",
+        "sürekli kaygı neden olur",
+        "anksiyete fiziksel belirtileri",
+        "anksiyete tedavisi"
+      ],
+      "search_intent": "Differential, symptoms, evidence-based care",
+      "safety_or_mapping_note": "Keep symptom vs disorder distinctions.",
+      "site_gsc_impressions_dec_1_20": null,
+      "site_gsc_average_position_dec_1_20": null,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": false,
+      "note_on_absence": "Exact phrase not found in active entity keyword fields, but page content or longer phrases may still cover the query; not proof of true loss."
+    },
+    {
+      "market": "TR",
+      "priority": "P0",
+      "seed_keyword": "antidepresan",
+      "estimated_monthly_searches": 14800,
+      "existing_path": "/bireysel/ilaclar-sss",
+      "content_state": "existing FAQ",
+      "related_queries_to_validate": [
+        "antidepresan ne zaman etki eder",
+        "antidepresan yan etkileri",
+        "antidepresan bağımlılık yapar mı",
+        "antidepresan bırakma belirtileri",
+        "antidepresan kilo aldırır mı"
+      ],
+      "search_intent": "Medication basics, side effects, withdrawal vs addiction",
+      "safety_or_mapping_note": "No self-medication or dosing instructions.",
+      "site_gsc_impressions_dec_1_20": null,
+      "site_gsc_average_position_dec_1_20": null,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": false,
+      "note_on_absence": "Exact phrase not found in active entity keyword fields, but page content or longer phrases may still cover the query; not proof of true loss."
+    },
+    {
+      "market": "TR",
+      "priority": "P0",
+      "seed_keyword": "borderline",
+      "estimated_monthly_searches": 14800,
+      "existing_path": "/bireysel/hastalik/borderline",
+      "content_state": "existing indexable but shallow",
+      "related_queries_to_validate": [
+        "borderline nedir",
+        "borderline belirtileri",
+        "duygusal dalgalanma borderline mı",
+        "borderline ile bipolar farkı",
+        "diyalektik davranış terapisi"
+      ],
+      "search_intent": "Patient-facing BPD education and differential",
+      "safety_or_mapping_note": "Current page short: strengthen existing URL before creating new.",
+      "site_gsc_impressions_dec_1_20": null,
+      "site_gsc_average_position_dec_1_20": null,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": false,
+      "note_on_absence": "Exact phrase not found in active entity keyword fields, but page content or longer phrases may still cover the query; not proof of true loss."
+    },
+    {
+      "market": "TR",
+      "priority": "P0",
+      "seed_keyword": "depresyon belirtileri",
+      "estimated_monthly_searches": 14800,
+      "existing_path": "/bireysel/hastalik/depresyon",
+      "content_state": "existing substantial",
+      "related_queries_to_validate": [
+        "depresyonun belirtileri nelerdir",
+        "depresyon nasıl anlaşılır",
+        "anhedoni nedir",
+        "depresyon ne kadar sürer",
+        "depresyon ve tükenmişlik farkı"
+      ],
+      "search_intent": "Symptoms, duration, differential, evidence-based care",
+      "safety_or_mapping_note": "Avoid single-symptom diagnostic claims.",
+      "site_gsc_impressions_dec_1_20": null,
+      "site_gsc_average_position_dec_1_20": null,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": true,
+      "note_on_absence": "At least one active entity keyword field contains the exact phrase; verify destination ownership before adding."
+    },
+    {
+      "market": "TR",
+      "priority": "P0",
+      "seed_keyword": "demans belirtileri",
+      "estimated_monthly_searches": 9900,
+      "existing_path": "/bireysel/hastalik/demans",
+      "content_state": "existing indexable draft_condition_guide",
+      "related_queries_to_validate": [
+        "demans erken belirtileri",
+        "alzheimer ve demans farkı",
+        "unutkanlık demans belirtisi mi",
+        "normal yaşlanma ile demans farkı",
+        "demansta davranış değişiklikleri"
+      ],
+      "search_intent": "Early symptoms, red flags, differential",
+      "safety_or_mapping_note": "Expand shallow guide; support with existing MCI and DLB pages.",
+      "site_gsc_impressions_dec_1_20": null,
+      "site_gsc_average_position_dec_1_20": null,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": true,
+      "note_on_absence": "At least one active entity keyword field contains the exact phrase; verify destination ownership before adding."
+    },
+    {
+      "market": "TR",
+      "priority": "P1",
+      "seed_keyword": "lityum",
+      "estimated_monthly_searches": 8100,
+      "existing_path": "/klinik/tedaviler/lithium",
+      "content_state": "existing clinical medication",
+      "related_queries_to_validate": [
+        "lityum ne işe yarar",
+        "lityum kan düzeyi",
+        "lityum böbrek izlemi",
+        "lityum yan etkileri",
+        "lityum ve ilaç etkileşimleri"
+      ],
+      "search_intent": "Monitoring and accurate renal clearance",
+      "safety_or_mapping_note": "Medical-detail safety and metadata repair already in progress.",
+      "site_gsc_impressions_dec_1_20": null,
+      "site_gsc_average_position_dec_1_20": null,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": true,
+      "note_on_absence": "At least one active entity keyword field contains the exact phrase; verify destination ownership before adding."
+    },
+    {
+      "market": "TR",
+      "priority": "P1",
+      "seed_keyword": "psikoz",
+      "estimated_monthly_searches": 8100,
+      "existing_path": "/bireysel/belirtiler/psikoz-nedir",
+      "content_state": "existing A-Z",
+      "related_queries_to_validate": [
+        "psikoz nedir",
+        "psikoz belirtileri",
+        "psikoz ve şizofreni farkı",
+        "ani gelişen psikoz nedenleri",
+        "halüsinasyon ve sanrı farkı"
+      ],
+      "search_intent": "Definition, medical rule-outs, urgent symptoms",
+      "safety_or_mapping_note": "Ensure medical causes of psychosis are included.",
+      "site_gsc_impressions_dec_1_20": null,
+      "site_gsc_average_position_dec_1_20": null,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": true,
+      "note_on_absence": "At least one active entity keyword field contains the exact phrase; verify destination ownership before adding."
+    },
+    {
+      "market": "TR",
+      "priority": "P1",
+      "seed_keyword": "panik atak",
+      "estimated_monthly_searches": 8100,
+      "existing_path": "/bireysel/hastalik/panik-atak",
+      "content_state": "existing substantial",
+      "related_queries_to_validate": [
+        "panik atağında ne yapılır",
+        "panik atak nedir",
+        "panik bozukluk ve panik atak farkı",
+        "panik atak neden olur"
+      ],
+      "search_intent": "Patient intent; distinguish attack from disorder",
+      "safety_or_mapping_note": "Same URL as panic symptoms, no duplicate target page.",
+      "site_gsc_impressions_dec_1_20": null,
+      "site_gsc_average_position_dec_1_20": null,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": true,
+      "note_on_absence": "At least one active entity keyword field contains the exact phrase; verify destination ownership before adding."
+    },
+    {
+      "market": "TR",
+      "priority": "P1",
+      "seed_keyword": "bipolar belirtileri",
+      "estimated_monthly_searches": 5400,
+      "existing_path": "/bireysel/hastalik/bipolar",
+      "content_state": "existing substantial",
+      "related_queries_to_validate": [
+        "manik belirtiler",
+        "hipomani belirtileri",
+        "bipolar depresyon",
+        "karma özellikler bipolar"
+      ],
+      "search_intent": "Episode course and specifiers",
+      "safety_or_mapping_note": "Keep same owner URL as bipolar bozukluk.",
+      "site_gsc_impressions_dec_1_20": null,
+      "site_gsc_average_position_dec_1_20": null,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": true,
+      "note_on_absence": "At least one active entity keyword field contains the exact phrase; verify destination ownership before adding."
+    },
+    {
+      "market": "TR",
+      "priority": "P1",
+      "seed_keyword": "derealizasyon",
+      "estimated_monthly_searches": 5400,
+      "existing_path": "/bireysel/belirtiler/derealizasyon-nedir",
+      "content_state": "existing A-Z",
+      "related_queries_to_validate": [
+        "derealizasyon nedir",
+        "çevre gerçek değilmiş gibi hissetmek",
+        "dünya rüya gibi geliyor",
+        "derealizasyon nedenleri",
+        "derealizasyon ile psikoz farkı"
+      ],
+      "search_intent": "Sensory experience and preserved reality testing",
+      "safety_or_mapping_note": "Avoid false reassurance; include neurological differential.",
+      "site_gsc_impressions_dec_1_20": null,
+      "site_gsc_average_position_dec_1_20": null,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": true,
+      "note_on_absence": "At least one active entity keyword field contains the exact phrase; verify destination ownership before adding."
+    },
+    {
+      "market": "TR",
+      "priority": "P1",
+      "seed_keyword": "tükenmişlik sendromu",
+      "estimated_monthly_searches": 4400,
+      "existing_path": "/bireysel/hastalik/tukenmislik",
+      "content_state": "existing substantial",
+      "related_queries_to_validate": [
+        "burnout nedir",
+        "tükenmişlik belirtileri",
+        "tükenmişlik mi depresyon mu",
+        "iş stresi ve tükenmişlik"
+      ],
+      "search_intent": "Occupational phenomenon vs depression",
+      "safety_or_mapping_note": "ICD-11 occupational phenomenon not mental disorder.",
+      "site_gsc_impressions_dec_1_20": null,
+      "site_gsc_average_position_dec_1_20": null,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": false,
+      "note_on_absence": "Exact phrase not found in active entity keyword fields, but page content or longer phrases may still cover the query; not proof of true loss."
+    },
+    {
+      "market": "TR",
+      "priority": "P1",
+      "seed_keyword": "antidepresan yan etkileri",
+      "estimated_monthly_searches": 2900,
+      "existing_path": "/bireysel/ilaclar-sss",
+      "content_state": "existing FAQ",
+      "related_queries_to_validate": [
+        "ssri yan etkileri",
+        "antidepresan cinsel yan etkiler",
+        "antidepresan mide bulantısı",
+        "antidepresan terleme",
+        "antidepresan kesilme sendromu"
+      ],
+      "search_intent": "Plain-language adverse-effect overview",
+      "safety_or_mapping_note": "Anchor to FAQ and specific adverse-effect guides.",
+      "site_gsc_impressions_dec_1_20": null,
+      "site_gsc_average_position_dec_1_20": null,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": false,
+      "note_on_absence": "Exact phrase not found in active entity keyword fields, but page content or longer phrases may still cover the query; not proof of true loss."
+    },
+    {
+      "market": "TR",
+      "priority": "P1",
+      "seed_keyword": "depersonalizasyon",
+      "estimated_monthly_searches": 2900,
+      "existing_path": "/bireysel/belirtiler/depersonalizasyon-nedir",
+      "content_state": "existing A-Z",
+      "related_queries_to_validate": [
+        "depersonalizasyon nedir",
+        "kendimi dışarıdan izliyorum",
+        "kendime yabancılaşma",
+        "depersonalizasyon neden olur",
+        "depersonalizasyon ile derealizasyon farkı"
+      ],
+      "search_intent": "Experience, differential, grounding information",
+      "safety_or_mapping_note": "Differentiate psychosis and medical causes.",
+      "site_gsc_impressions_dec_1_20": null,
+      "site_gsc_average_position_dec_1_20": null,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": true,
+      "note_on_absence": "At least one active entity keyword field contains the exact phrase; verify destination ownership before adding."
+    },
+    {
+      "market": "TR",
+      "priority": "P1",
+      "seed_keyword": "dikkat eksikliği",
+      "estimated_monthly_searches": 2900,
+      "existing_path": "/bireysel/hastalik/dehb",
+      "content_state": "existing substantial",
+      "related_queries_to_validate": [
+        "yetişkin dikkat eksikliği",
+        "dikkat dağınıklığı neden olur",
+        "anksiyete mi dehb mi",
+        "unutkanlık dikkat eksikliği mi"
+      ],
+      "search_intent": "Adult ADHD vs nonspecific distractibility",
+      "safety_or_mapping_note": "Link dedicated differential page.",
+      "site_gsc_impressions_dec_1_20": null,
+      "site_gsc_average_position_dec_1_20": null,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": true,
+      "note_on_absence": "At least one active entity keyword field contains the exact phrase; verify destination ownership before adding."
+    },
+    {
+      "market": "TR",
+      "priority": "P1",
+      "seed_keyword": "travma sonrası stres bozukluğu",
+      "estimated_monthly_searches": 2900,
+      "existing_path": "/bireysel/hastalik/tssb",
+      "content_state": "existing substantial",
+      "related_queries_to_validate": [
+        "tssb belirtileri",
+        "travma sonrası stres nedir",
+        "flashback nedir",
+        "travma terapisi emdr",
+        "kompleks tssb farkı"
+      ],
+      "search_intent": "Trauma symptom clusters and treatments",
+      "safety_or_mapping_note": "Clarify ICD-11 cPTSD vs DSM terms.",
+      "site_gsc_impressions_dec_1_20": null,
+      "site_gsc_average_position_dec_1_20": null,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": true,
+      "note_on_absence": "At least one active entity keyword field contains the exact phrase; verify destination ownership before adding."
+    },
+    {
+      "market": "TR",
+      "priority": "P1",
+      "seed_keyword": "uyku felci",
+      "estimated_monthly_searches": 2900,
+      "existing_path": "/bireysel/belirtiler/uyku-paralizisi",
+      "content_state": "existing A-Z",
+      "related_queries_to_validate": [
+        "karabasan nedir",
+        "uyku felci neden olur",
+        "uyku felci ve halüsinasyon",
+        "uyku felci ne kadar sürer"
+      ],
+      "search_intent": "Sleep paralysis explanation and red flags",
+      "safety_or_mapping_note": "Avoid unsupported paranormal framing.",
+      "site_gsc_impressions_dec_1_20": null,
+      "site_gsc_average_position_dec_1_20": null,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": false,
+      "note_on_absence": "Exact phrase not found in active entity keyword fields, but page content or longer phrases may still cover the query; not proof of true loss."
+    },
+    {
+      "market": "TR",
+      "priority": "P1",
+      "seed_keyword": "takıntı hastalığı",
+      "estimated_monthly_searches": 2400,
+      "existing_path": "/bireysel/hastalik/okb",
+      "content_state": "existing substantial",
+      "related_queries_to_validate": [
+        "okb nedir",
+        "obsesyon ve kompulsiyon farkı",
+        "zihinsel kompulsiyon",
+        "okb nasıl tedavi edilir",
+        "okb ile okkb farkı"
+      ],
+      "search_intent": "Obsessions, compulsions, ERP",
+      "safety_or_mapping_note": "Do not equate intrusive harm thoughts with intent.",
+      "site_gsc_impressions_dec_1_20": null,
+      "site_gsc_average_position_dec_1_20": null,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": false,
+      "note_on_absence": "Exact phrase not found in active entity keyword fields, but page content or longer phrases may still cover the query; not proof of true loss."
+    },
+    {
+      "market": "TR",
+      "priority": "P1",
+      "seed_keyword": "dissosiyasyon",
+      "estimated_monthly_searches": 1900,
+      "existing_path": "/bireysel/belirtiler/dissosiyasyon-nedir",
+      "content_state": "existing A-Z",
+      "related_queries_to_validate": [
+        "dissosiyasyon nedir",
+        "dissosiyatif belirtiler",
+        "kendine yabancılaşma",
+        "dissosiyasyon travma ilişkisi",
+        "dissosiyasyon ve psikoz farkı"
+      ],
+      "search_intent": "Differential, self-experience, trauma",
+      "safety_or_mapping_note": "Evidence-based, no broad overdiagnosis.",
+      "site_gsc_impressions_dec_1_20": null,
+      "site_gsc_average_position_dec_1_20": null,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": true,
+      "note_on_absence": "At least one active entity keyword field contains the exact phrase; verify destination ownership before adding."
+    },
+    {
+      "market": "TR",
+      "priority": "P1",
+      "seed_keyword": "serotonin sendromu",
+      "estimated_monthly_searches": 1900,
+      "existing_path": "/bireysel/belirtiler/serotonin-sendromu",
+      "content_state": "existing A-Z",
+      "related_queries_to_validate": [
+        "serotonin sendromu belirtileri",
+        "serotonin sendromu klonus",
+        "serotonin sendromu hangi ilaçlar",
+        "serotonin sendromu acil mi"
+      ],
+      "search_intent": "Medical emergency red flags",
+      "safety_or_mapping_note": "Harm-sensitive safety, preserve urgent-care advice.",
+      "site_gsc_impressions_dec_1_20": null,
+      "site_gsc_average_position_dec_1_20": null,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": false,
+      "note_on_absence": "Exact phrase not found in active entity keyword fields, but page content or longer phrases may still cover the query; not proof of true loss."
+    },
+    {
+      "market": "TR",
+      "priority": "P1",
+      "seed_keyword": "klozapin",
+      "estimated_monthly_searches": 1600,
+      "existing_path": "/klinik/tedaviler/clozapine",
+      "content_state": "existing medication",
+      "related_queries_to_validate": [
+        "klozapin kan sayımı",
+        "klozapin kabızlık",
+        "klozapin miyokardit",
+        "klozapin plazma düzeyi"
+      ],
+      "search_intent": "Clinician monitoring and safety",
+      "safety_or_mapping_note": "Keep references and current regulatory specifics.",
+      "site_gsc_impressions_dec_1_20": null,
+      "site_gsc_average_position_dec_1_20": null,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": true,
+      "note_on_absence": "At least one active entity keyword field contains the exact phrase; verify destination ownership before adding."
+    },
+    {
+      "market": "TR",
+      "priority": "P1",
+      "seed_keyword": "uykusuzluk",
+      "estimated_monthly_searches": 1600,
+      "existing_path": "/bireysel/hastalik/uykusuzluk",
+      "content_state": "existing substantial",
+      "related_queries_to_validate": [
+        "uykusuzluk nedenleri",
+        "kronik uykusuzluk tedavisi",
+        "bdt-i nedir",
+        "uykusuzluk ve bipolar farkı",
+        "uyku hijyeni yeterli mi"
+      ],
+      "search_intent": "Chronic insomnia, CBT-I",
+      "safety_or_mapping_note": "Do not imply sleep hygiene alone cures chronic insomnia.",
+      "site_gsc_impressions_dec_1_20": null,
+      "site_gsc_average_position_dec_1_20": null,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": false,
+      "note_on_absence": "Exact phrase not found in active entity keyword fields, but page content or longer phrases may still cover the query; not proof of true loss."
+    },
+    {
+      "market": "TR",
+      "priority": "P2",
+      "seed_keyword": "sosyal fobi",
+      "estimated_monthly_searches": 880,
+      "existing_path": "/bireysel/hastalik/sosyal-kaygi",
+      "content_state": "existing substantial",
+      "related_queries_to_validate": [
+        "sosyal anksiyete belirtileri",
+        "sosyal fobi ve çekingenlik farkı",
+        "sosyal kaygı tedavisi"
+      ],
+      "search_intent": "Social anxiety and CBT",
+      "safety_or_mapping_note": "Keep social phobia and specific phobia separate.",
+      "site_gsc_impressions_dec_1_20": null,
+      "site_gsc_average_position_dec_1_20": null,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": true,
+      "note_on_absence": "At least one active entity keyword field contains the exact phrase; verify destination ownership before adding."
+    },
+    {
+      "market": "TR",
+      "priority": "P2",
+      "seed_keyword": "cinsel isteksizlik",
+      "estimated_monthly_searches": 720,
+      "existing_path": "/cinsellik-ve-psikoloji/cinsel-istek-ve-libido",
+      "content_state": "existing sexual_health_topic_pending",
+      "related_queries_to_validate": [
+        "cinsel isteksizlik nedenleri",
+        "libido düşüklüğü",
+        "ilaçlara bağlı cinsel isteksizlik",
+        "kadınlarda cinsel istek",
+        "erkeklerde cinsel isteksizlik"
+      ],
+      "search_intent": "Biopsychosocial sexual desire evaluation",
+      "safety_or_mapping_note": "Source editorial review pending, avoid confident medical advice.",
+      "site_gsc_impressions_dec_1_20": null,
+      "site_gsc_average_position_dec_1_20": null,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": true,
+      "note_on_absence": "At least one active entity keyword field contains the exact phrase; verify destination ownership before adding."
+    },
+    {
+      "market": "TR",
+      "priority": "P2",
+      "seed_keyword": "yetişkin dehb",
+      "estimated_monthly_searches": 480,
+      "existing_path": "/bireysel/hastalik/dehb",
+      "content_state": "existing substantial",
+      "related_queries_to_validate": [
+        "erişkin dehb",
+        "30 yaşından sonra dehb tanısı",
+        "dehb belirtileri kadınlarda",
+        "yetişkin dehb değerlendirmesi"
+      ],
+      "search_intent": "Specific adult presentation",
+      "safety_or_mapping_note": "Same owner as DEHB.",
+      "site_gsc_impressions_dec_1_20": null,
+      "site_gsc_average_position_dec_1_20": null,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": true,
+      "note_on_absence": "At least one active entity keyword field contains the exact phrase; verify destination ownership before adding."
+    },
+    {
+      "market": "TR",
+      "priority": "P2",
+      "seed_keyword": "doğum sonrası depresyon",
+      "estimated_monthly_searches": 210,
+      "existing_path": "/bireysel/hastalik/dogum-sonrasi",
+      "content_state": "existing indexable draft_condition_guide",
+      "related_queries_to_validate": [
+        "postpartum depresyon",
+        "lohusalık depresyonu",
+        "annelik hüznü ile depresyon farkı",
+        "doğum sonrası psikoz acil"
+      ],
+      "search_intent": "Perinatal mood conditions and safety",
+      "safety_or_mapping_note": "Prioritize editorial completeness; postpartum psychosis emergency.",
+      "site_gsc_impressions_dec_1_20": null,
+      "site_gsc_average_position_dec_1_20": null,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": true,
+      "note_on_absence": "At least one active entity keyword field contains the exact phrase; verify destination ownership before adding."
+    },
+    {
+      "market": "TR",
+      "priority": "P2",
+      "seed_keyword": "aloji nedir",
+      "estimated_monthly_searches": 210,
+      "existing_path": "/bireysel/belirtiler/aloji-nedir",
+      "content_state": "existing A-Z",
+      "related_queries_to_validate": [
+        "aloji ne demek",
+        "konuşma fakirliği",
+        "aloji negatif semptom"
+      ],
+      "search_intent": "Definition and differential",
+      "safety_or_mapping_note": "GSC query already receiving impressions.",
+      "site_gsc_impressions_dec_1_20": 38,
+      "site_gsc_average_position_dec_1_20": 9.9,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": false,
+      "note_on_absence": "Exact phrase not found in active entity keyword fields, but page content or longer phrases may still cover the query; not proof of true loss."
+    },
+    {
+      "market": "TR",
+      "priority": "P2",
+      "seed_keyword": "logore nedir",
+      "estimated_monthly_searches": 210,
+      "existing_path": "/bireysel/belirtiler/logore-nedir",
+      "content_state": "existing A-Z",
+      "related_queries_to_validate": [
+        "logore ne demek",
+        "logore nedir tıp",
+        "konuşma basıncı",
+        "logore mani"
+      ],
+      "search_intent": "Definition and clinical examples",
+      "safety_or_mapping_note": "GSC 65 impressions/3 clicks across 1-20 December.",
+      "site_gsc_impressions_dec_1_20": 65,
+      "site_gsc_average_position_dec_1_20": 9.0,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": false,
+      "note_on_absence": "Exact phrase not found in active entity keyword fields, but page content or longer phrases may still cover the query; not proof of true loss."
+    },
+    {
+      "market": "US",
+      "priority": "P0",
+      "seed_keyword": "electroconvulsive therapy",
+      "estimated_monthly_searches": 110000,
+      "existing_path": "/en/everyone/symptoms/electroconvulsive-therapy",
+      "content_state": "existing A-Z with truncated meta",
+      "related_queries_to_validate": [
+        "what is electroconvulsive therapy",
+        "ECT treatment",
+        "ECT indications",
+        "ECT safety and memory effects",
+        "ECT vs TMS"
+      ],
+      "search_intent": "What ECT is, indications, safety, memory risks, referral",
+      "safety_or_mapping_note": "GSC impressions high but zero clicks; fix truncated meta and generic bullets.",
+      "site_gsc_impressions_dec_1_20": 2426,
+      "site_gsc_average_position_dec_1_20": 6.7,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": false,
+      "note_on_absence": "Exact phrase not found in active entity keyword fields, but page content or longer phrases may still cover the query; not proof of true loss."
+    },
+    {
+      "market": "US",
+      "priority": "P0",
+      "seed_keyword": "panic attack",
+      "estimated_monthly_searches": 90500,
+      "existing_path": "/en/everyone/condition/panic",
+      "content_state": "existing patient condition",
+      "related_queries_to_validate": [
+        "panic attack symptoms",
+        "how long does a panic attack last",
+        "panic attack versus heart attack",
+        "nocturnal panic attack",
+        "panic attack treatment"
+      ],
+      "search_intent": "Panic vs medical emergency; patient information",
+      "safety_or_mapping_note": "GSC 1,014 query impressions and 0 clicks overall.",
+      "site_gsc_impressions_dec_1_20": 1014,
+      "site_gsc_average_position_dec_1_20": 6.1,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": true,
+      "note_on_absence": "At least one active entity keyword field contains the exact phrase; verify destination ownership before adding."
+    },
+    {
+      "market": "US",
+      "priority": "P0",
+      "seed_keyword": "functional neurological disorder",
+      "estimated_monthly_searches": 74000,
+      "existing_path": "/en/everyone/symptoms/functional-neurological-disorder-fnd",
+      "content_state": "existing expanded A-Z",
+      "related_queries_to_validate": [
+        "FND symptoms",
+        "conversion disorder vs FND",
+        "positive signs of FND",
+        "functional seizures vs epilepsy",
+        "FND treatment"
+      ],
+      "search_intent": "FND diagnosis, positive signs and non-stigmatizing explanation",
+      "safety_or_mapping_note": "GSC 1,682 impressions for functional disorder; shared canonical topic.",
+      "site_gsc_impressions_dec_1_20": 1682,
+      "site_gsc_average_position_dec_1_20": 5.8,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": true,
+      "note_on_absence": "At least one active entity keyword field contains the exact phrase; verify destination ownership before adding."
+    },
+    {
+      "market": "US",
+      "priority": "P0",
+      "seed_keyword": "conversion disorder",
+      "estimated_monthly_searches": 40500,
+      "existing_path": "/en/everyone/symptoms/functional-neurological-disorder-fnd",
+      "content_state": "existing expanded A-Z",
+      "related_queries_to_validate": [
+        "conversion disorder meaning",
+        "conversion disorder examples",
+        "functional neurological symptoms",
+        "conversion disorder vs malingering"
+      ],
+      "search_intent": "Same FND page, historical terminology and differential",
+      "safety_or_mapping_note": "Avoid separate duplicate page for identical intent.",
+      "site_gsc_impressions_dec_1_20": 1494,
+      "site_gsc_average_position_dec_1_20": 5.3,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": true,
+      "note_on_absence": "At least one active entity keyword field contains the exact phrase; verify destination ownership before adding."
+    },
+    {
+      "market": "US",
+      "priority": "P0",
+      "seed_keyword": "psychosis",
+      "estimated_monthly_searches": 301000,
+      "existing_path": "/en/everyone/symptoms/what-is-psychosis",
+      "content_state": "existing A-Z",
+      "related_queries_to_validate": [
+        "early psychosis symptoms",
+        "what is psychosis",
+        "psychosis vs schizophrenia",
+        "psychosis causes",
+        "medical causes of psychosis"
+      ],
+      "search_intent": "Diagnostic distinction and medical differentials",
+      "safety_or_mapping_note": "High national volume, GSC shows low current site rank.",
+      "site_gsc_impressions_dec_1_20": 23,
+      "site_gsc_average_position_dec_1_20": 17.4,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": true,
+      "note_on_absence": "At least one active entity keyword field contains the exact phrase; verify destination ownership before adding."
+    },
+    {
+      "market": "US",
+      "priority": "P0",
+      "seed_keyword": "serotonin syndrome",
+      "estimated_monthly_searches": null,
+      "existing_path": "/en/everyone/symptoms/serotonin-syndrome",
+      "content_state": "existing A-Z with truncated meta",
+      "related_queries_to_validate": [
+        "serotonin syndrome symptoms",
+        "serotonin syndrome clonus",
+        "serotonin toxicity causes",
+        "serotonin syndrome vs NMS"
+      ],
+      "search_intent": "Emergency recognition and differentiation",
+      "safety_or_mapping_note": "Volume unavailable from provider; GSC 1,293 impressions and zero clicks.",
+      "site_gsc_impressions_dec_1_20": 1293,
+      "site_gsc_average_position_dec_1_20": 6.5,
+      "measured_volume": false,
+      "exact_seed_present_in_active_entity_keyword_fields": false,
+      "note_on_absence": "Exact phrase not found in active entity keyword fields, but page content or longer phrases may still cover the query; not proof of true loss."
+    },
+    {
+      "market": "US",
+      "priority": "P0",
+      "seed_keyword": "salience network",
+      "estimated_monthly_searches": 1600,
+      "existing_path": "/en/everyone/symptoms/salience-network-insula-dacc",
+      "content_state": "existing expanded A-Z",
+      "related_queries_to_validate": [
+        "salience network neuroscience",
+        "insula dACC salience network",
+        "triple network model",
+        "salience network DMN"
+      ],
+      "search_intent": "Functional networks and evidence limits",
+      "safety_or_mapping_note": "GSC 1,151 impressions but zero clicks.",
+      "site_gsc_impressions_dec_1_20": 1151,
+      "site_gsc_average_position_dec_1_20": 4.9,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": false,
+      "note_on_absence": "Exact phrase not found in active entity keyword fields, but page content or longer phrases may still cover the query; not proof of true loss."
+    },
+    {
+      "market": "US",
+      "priority": "P1",
+      "seed_keyword": "delusional parasitosis",
+      "estimated_monthly_searches": 5400,
+      "existing_path": "/en/everyone/symptoms/delusional-parasitosis",
+      "content_state": "existing A-Z",
+      "related_queries_to_validate": [
+        "delusional infestation",
+        "Ekbom syndrome",
+        "delusional parasitosis symptoms",
+        "delusional infestation medical differential"
+      ],
+      "search_intent": "Niche clinical syndrome and differential",
+      "safety_or_mapping_note": "GSC 810 impressions, zero clicks.",
+      "site_gsc_impressions_dec_1_20": 810,
+      "site_gsc_average_position_dec_1_20": 6.1,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": false,
+      "note_on_absence": "Exact phrase not found in active entity keyword fields, but page content or longer phrases may still cover the query; not proof of true loss."
+    },
+    {
+      "market": "US",
+      "priority": "P1",
+      "seed_keyword": "waxy flexibility",
+      "estimated_monthly_searches": 2400,
+      "existing_path": "/en/everyone/symptoms/waxy-flexibility",
+      "content_state": "existing A-Z with truncated meta",
+      "related_queries_to_validate": [
+        "waxy flexibility catatonia",
+        "waxy flexibility vs catalepsy",
+        "what is waxy flexibility",
+        "catatonia exam"
+      ],
+      "search_intent": "Clarify examination sign and differential",
+      "safety_or_mapping_note": "GSC 693 impressions zero clicks; last word truncated.",
+      "site_gsc_impressions_dec_1_20": 693,
+      "site_gsc_average_position_dec_1_20": 8.4,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": true,
+      "note_on_absence": "At least one active entity keyword field contains the exact phrase; verify destination ownership before adding."
+    },
+    {
+      "market": "US",
+      "priority": "P1",
+      "seed_keyword": "delusional disorder",
+      "estimated_monthly_searches": 14800,
+      "existing_path": "/en/everyone/symptoms/delusional-disorder-non-bizarre",
+      "content_state": "existing A-Z",
+      "related_queries_to_validate": [
+        "delusional disorder symptoms",
+        "delusional disorder types",
+        "delusional disorder vs schizophrenia",
+        "delusions definition"
+      ],
+      "search_intent": "Patient-friendly description and diagnostic distinction",
+      "safety_or_mapping_note": "GSC 668 impressions zero clicks.",
+      "site_gsc_impressions_dec_1_20": 668,
+      "site_gsc_average_position_dec_1_20": 7.0,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": true,
+      "note_on_absence": "At least one active entity keyword field contains the exact phrase; verify destination ownership before adding."
+    },
+    {
+      "market": "US",
+      "priority": "P1",
+      "seed_keyword": "dissociative disorder",
+      "estimated_monthly_searches": 33100,
+      "existing_path": "/en/everyone/symptoms/dissociative-identity-disorder-did-facts",
+      "content_state": "existing A-Z, query intent mismatch risk",
+      "related_queries_to_validate": [
+        "dissociative disorders types",
+        "dissociation symptoms",
+        "dissociative disorder vs dissociative identity disorder",
+        "dissociative amnesia"
+      ],
+      "search_intent": "General vs specific dissociation distinction",
+      "safety_or_mapping_note": "IMPORTANT: current GSC page for broad query is DID-specific; avoid equating all dissociative disorders with DID; decide correct owner.",
+      "site_gsc_impressions_dec_1_20": 555,
+      "site_gsc_average_position_dec_1_20": 5.8,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": false,
+      "note_on_absence": "Exact phrase not found in active entity keyword fields, but page content or longer phrases may still cover the query; not proof of true loss."
+    },
+    {
+      "market": "US",
+      "priority": "P1",
+      "seed_keyword": "repetition compulsion",
+      "estimated_monthly_searches": 2900,
+      "existing_path": "/en/everyone/symptoms/repetition-compulsion-freud",
+      "content_state": "existing A-Z",
+      "related_queries_to_validate": [
+        "repetition compulsion meaning",
+        "repeating relationship patterns",
+        "Freud repetition compulsion",
+        "trauma reenactment evidence"
+      ],
+      "search_intent": "Psychodynamic concept, limitations, contemporary context",
+      "safety_or_mapping_note": "GSC 465 impressions and zero clicks.",
+      "site_gsc_impressions_dec_1_20": 465,
+      "site_gsc_average_position_dec_1_20": 7.2,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": true,
+      "note_on_absence": "At least one active entity keyword field contains the exact phrase; verify destination ownership before adding."
+    },
+    {
+      "market": "US",
+      "priority": "P1",
+      "seed_keyword": "anterograde amnesia",
+      "estimated_monthly_searches": 22200,
+      "existing_path": "/en/everyone/symptoms/anterograde-retrograde-amnesia",
+      "content_state": "existing A-Z",
+      "related_queries_to_validate": [
+        "anterograde vs retrograde amnesia",
+        "anterograde amnesia examples",
+        "new memory formation impairment"
+      ],
+      "search_intent": "Memory differential and clinical examples",
+      "safety_or_mapping_note": "GSC 95 impressions, position 5.8.",
+      "site_gsc_impressions_dec_1_20": 95,
+      "site_gsc_average_position_dec_1_20": 5.8,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": false,
+      "note_on_absence": "Exact phrase not found in active entity keyword fields, but page content or longer phrases may still cover the query; not proof of true loss."
+    },
+    {
+      "market": "US",
+      "priority": "P1",
+      "seed_keyword": "excoriation disorder",
+      "estimated_monthly_searches": 49500,
+      "existing_path": "/en/clinical/disorders/excoriation",
+      "content_state": "existing clinician guide",
+      "related_queries_to_validate": [
+        "skin picking disorder",
+        "excoriation disorder symptoms",
+        "body focused repetitive behaviors",
+        "habit reversal training"
+      ],
+      "search_intent": "Clinical and patient intent distinction",
+      "safety_or_mapping_note": "GSC 110 impressions, position 2.8, zero clicks.",
+      "site_gsc_impressions_dec_1_20": 110,
+      "site_gsc_average_position_dec_1_20": 2.8,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": true,
+      "note_on_absence": "At least one active entity keyword field contains the exact phrase; verify destination ownership before adding."
+    },
+    {
+      "market": "US",
+      "priority": "P1",
+      "seed_keyword": "projective identification",
+      "estimated_monthly_searches": 4400,
+      "existing_path": "/en/psychodynamic/article/5",
+      "content_state": "existing psychodynamic essay",
+      "related_queries_to_validate": [
+        "projective identification example",
+        "projective identification vs projection",
+        "projective identification in therapy"
+      ],
+      "search_intent": "Concept, definition, worked example and limits",
+      "safety_or_mapping_note": "GSC 132 impressions position 8.3; avoid speculative assertions.",
+      "site_gsc_impressions_dec_1_20": 132,
+      "site_gsc_average_position_dec_1_20": 8.3,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": false,
+      "note_on_absence": "Exact phrase not found in active entity keyword fields, but page content or longer phrases may still cover the query; not proof of true loss."
+    },
+    {
+      "market": "US",
+      "priority": "P1",
+      "seed_keyword": "burnout syndrome",
+      "estimated_monthly_searches": 5400,
+      "existing_path": "/en/everyone/condition/burnout",
+      "content_state": "existing patient condition",
+      "related_queries_to_validate": [
+        "burnout vs depression",
+        "occupational burnout symptoms",
+        "ICD-11 burnout classification",
+        "burnout recovery"
+      ],
+      "search_intent": "Occupational phenomenon, differential",
+      "safety_or_mapping_note": "GSC 161 impressions position 20.",
+      "site_gsc_impressions_dec_1_20": 161,
+      "site_gsc_average_position_dec_1_20": 20.0,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": false,
+      "note_on_absence": "Exact phrase not found in active entity keyword fields, but page content or longer phrases may still cover the query; not proof of true loss."
+    },
+    {
+      "market": "US",
+      "priority": "P1",
+      "seed_keyword": "depression symptoms",
+      "estimated_monthly_searches": 246000,
+      "existing_path": "/en/everyone/condition/depression",
+      "content_state": "existing patient condition",
+      "related_queries_to_validate": [
+        "signs of depression",
+        "depression symptoms in adults",
+        "when is sadness depression",
+        "anhedonia"
+      ],
+      "search_intent": "Broad patient symptoms and medical differential",
+      "safety_or_mapping_note": "High volume but competitive (KD 78), no guarantee.",
+      "site_gsc_impressions_dec_1_20": null,
+      "site_gsc_average_position_dec_1_20": null,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": true,
+      "note_on_absence": "At least one active entity keyword field contains the exact phrase; verify destination ownership before adding."
+    },
+    {
+      "market": "US",
+      "priority": "P2",
+      "seed_keyword": "generalized anxiety disorder",
+      "estimated_monthly_searches": 110000,
+      "existing_path": "/en/everyone/condition/anxiety",
+      "content_state": "existing patient condition",
+      "related_queries_to_validate": [
+        "GAD symptoms",
+        "generalized anxiety disorder vs normal worry",
+        "how is GAD diagnosed",
+        "GAD treatment"
+      ],
+      "search_intent": "Evidence-based diagnostic framework",
+      "safety_or_mapping_note": "High KD 61, prioritize existing content quality first.",
+      "site_gsc_impressions_dec_1_20": null,
+      "site_gsc_average_position_dec_1_20": null,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": true,
+      "note_on_absence": "At least one active entity keyword field contains the exact phrase; verify destination ownership before adding."
+    },
+    {
+      "market": "US",
+      "priority": "P2",
+      "seed_keyword": "adult adhd",
+      "estimated_monthly_searches": 9900,
+      "existing_path": "/en/everyone/condition/adhd",
+      "content_state": "existing patient condition",
+      "related_queries_to_validate": [
+        "adhd in adults symptoms",
+        "adult adhd diagnosis",
+        "adult adhd vs anxiety",
+        "executive dysfunction"
+      ],
+      "search_intent": "Adult ADHD patient focus",
+      "safety_or_mapping_note": "Avoid superficial popular labels as formal diagnoses.",
+      "site_gsc_impressions_dec_1_20": null,
+      "site_gsc_average_position_dec_1_20": null,
+      "measured_volume": true,
+      "exact_seed_present_in_active_entity_keyword_fields": true,
+      "note_on_absence": "At least one active entity keyword field contains the exact phrase; verify destination ownership before adding."
+    },
+    {
+      "market": "US",
+      "priority": "P2",
+      "seed_keyword": "tardive dyskinesia",
+      "estimated_monthly_searches": null,
+      "existing_path": "/en/everyone/symptoms/tardive-dyskinesia",
+      "content_state": "existing A-Z",
+      "related_queries_to_validate": [
+        "tardive dyskinesia symptoms",
+        "akathisia versus tardive dyskinesia",
+        "involuntary mouth movements",
+        "VMAT2 inhibitors"
+      ],
+      "search_intent": "Motor adverse effects and differentiation",
+      "safety_or_mapping_note": "Volume not returned; GSC 113 impressions.",
+      "site_gsc_impressions_dec_1_20": 113,
+      "site_gsc_average_position_dec_1_20": 8.8,
+      "measured_volume": false,
+      "exact_seed_present_in_active_entity_keyword_fields": false,
+      "note_on_absence": "Exact phrase not found in active entity keyword fields, but page content or longer phrases may still cover the query; not proof of true loss."
+    }
+  ],
+  "important_semantic_routing_flags": [
+    {
+      "query": "otizm belirtileri",
+      "issue": "Exact phrase exists but maps to child/adolescent portal as well as patient symptom destination. Decide one primary audience-intent owner and use contextual links."
+    },
+    {
+      "query": "generalized anxiety disorder",
+      "issue": "Exact phrase appears on multiple unrelated/anxiety+panic entities; avoid strengthening panic URL for generalized anxiety intent."
+    },
+    {
+      "query": "dissociative disorder",
+      "issue": "Search Console currently matches broad query to DID-specific page; ensure general disorder taxonomy is distinguished from DID."
+    }
+  ],
+  "editorially_reviewable_meta_suggestions": [
+    {
+      "path": "/bireysel/hastalik/otizm",
+      "draft": "Otizm belirtileri sosyal iletişim, etkileşim, duyusal özellikler ve tekrarlayıcı davranışlarda görülebilir. Çocuklarda ve yetişkinlerde değerlendirme farklılıklarını öğrenin."
+    },
+    {
+      "path": "/bireysel/hastalik/borderline",
+      "draft": "Borderline kişilik bozukluğunda duygusal dalgalanmalar, ilişkilerde zorlanma ve kendilik algısı güçlükleri görülebilir. Bipolar bozuklukla farkı ve psikoterapi seçenekleri."
+    },
+    {
+      "path": "/en/everyone/symptoms/electroconvulsive-therapy",
+      "draft": "Electroconvulsive therapy (ECT) is an evidence-based treatment under anesthesia for selected severe psychiatric conditions, including major depression and catatonia. Learn benefits and risks."
+    },
+    {
+      "path": "/en/everyone/symptoms/functional-neurological-disorder-fnd",
+      "draft": "Functional neurological disorder (FND), formerly called conversion disorder, causes genuine neurological symptoms. Learn about positive diagnostic signs and evidence-based care."
+    },
+    {
+      "path": "/en/everyone/symptoms/serotonin-syndrome",
+      "draft": "Serotonin syndrome is a potentially life-threatening drug reaction with clonus, autonomic instability and altered mental status. Recognize warning signs requiring urgent assessment."
+    },
+    {
+      "path": "/en/everyone/symptoms/salience-network-insula-dacc",
+      "draft": "The salience network, involving the anterior insula and dorsal anterior cingulate, helps prioritize relevant signals and switch between major brain networks."
+    },
+    {
+      "path": "/en/everyone/condition/panic",
+      "draft": "Panic attacks cause sudden fear, racing heart and other physical symptoms. Learn how symptoms develop, treatment options, and when urgent medical assessment is needed."
+    }
+  ]
+}

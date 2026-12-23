@@ -32,7 +32,7 @@ test('SEO 7.2 (Step 1): all 17 TR medication decimal half-life ranges are preser
 
   for (const id of expectedDecimalIds) {
     const desc = getSeoMetadataForRoute(resolveRouteFromPath(`/klinik/tedaviler/${id}`)).description;
-    assert.match(desc, /\d+\.\d+/, `Decimal half-life truncated on TR medication ${id}: ${desc}`);
+    assert.match(desc, /\d+[.,]\d+/, `Decimal half-life truncated on TR medication ${id}: ${desc}`);
     assert.doesNotMatch(desc, /yarı ömür\s*\([^)]*(?:2-3|1\.5|2\.5)\s*\)/i);
   }
 });

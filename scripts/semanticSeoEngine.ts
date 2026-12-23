@@ -615,7 +615,16 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
 
     const diffTr = (d.differentialDiagnosis || [])
       .flatMap(x => splitDifferentialCandidates(x.condition, 'ayırıcı tanı'));
-    const diffEn = (enLoc.differentialDiagnosis || d.differentialDiagnosis || [])
+    const rawDiffEn = enLoc.differentialDiagnosis || d.differentialDiagnosis || [];
+    const registryDiffEn =
+      rawDiffEn.length === 1 && rawDiffEn[0]?.condition === 'Condition-specific differential and evaluation'
+        ? [
+            { condition: `Related conditions within ${enCat}` },
+            { condition: 'Mood, anxiety, trauma-related, and psychotic spectrum comorbidities' },
+            { condition: 'Substance/medication-induced syndromes and medical/neurological mimics' }
+          ]
+        : rawDiffEn;
+    const diffEn = registryDiffEn
       .flatMap(x => splitDifferentialCandidates(x.condition, 'differential diagnosis'));
 
     const recTr = buildRecord(
@@ -672,6 +681,14 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
     entityKeywords.push(recTr);
 
     const enDisorderCopula = enCopulaForSubject(baseEn);
+    const isSeo81Placeholder =
+      rawDiffEn.length === 1 && rawDiffEn[0]?.condition === 'Condition-specific differential and evaluation';
+    const registrySubtypesEn = isSeo81Placeholder
+      ? [
+          'Severity specifiers (mild, moderate, severe) and course/remission qualifiers per DSM-5-TR & ICD-11.',
+          'Document relevant clinical specifiers (e.g., insight level, anxious distress, psychotic or catatonic features when applicable).'
+        ]
+      : enLoc.subtypesOrSpecifiers || [];
     const recEn = buildRecord(
       {
         id: `disorder-en-${d.id}`,
@@ -711,7 +728,7 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           `${baseEn} clinical guide`,
           `${baseEn} diagnostic criteria`,
           `${baseEn} management guidelines`,
-          ...(enLoc.subtypesOrSpecifiers || [])
+          ...registrySubtypesEn
         ],
         crossLanguageEquivalents: [d.name, baseTr, d.category],
         naturalLanguageQuestions: [

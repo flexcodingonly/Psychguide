@@ -1,0 +1,28 @@
+{
+  "baselineCommit": "5006195115985c19be1d6cdad8760e985fa1d877",
+  "currentRouteCount": 2722,
+  "historicRows": 990,
+  "bodySourceReviewRows": 66,
+  "bibliographyReviewRows": 114,
+  "englishClinicalFallbacksWritten": 60,
+  "distinctPhenomenaConceptsWritten": 36,
+  "bilingualPhenomenaPages": 72,
+  "sourceRegistryCount": 64,
+  "evidenceMappedMedMeta": 3,
+  "weakBibSourceProposals": 21,
+  "66_statusCounts": {
+    "REFERENCES_PREPARED_CONTENT_REVIEW": 3,
+    "NEEDS_CLINICIAN_CONTENT_REVIEW": 17,
+    "SOURCE_MAPPED_81": 43,
+    "LABEL_VERIFIED_META_81": 3
+  },
+  "114_statusCounts": {
+    "NON_CLINICAL_PAGE_SOURCE_NOT_OBLIGATORY": 12,
+    "PATIENT_BIBLIOGRAPHY_GAP": 1,
+    "SPECIFIC_SOURCE_PROPOSED_VERIFY_CLAIM": 21,
+    "NO_FAITHFUL_SOURCE_IDENTIFIED": 3,
+    "CHECK_SPECIFIC_CLAIMS_BEFORE_ADDING_REFERENCE": 5,
+    "PHENOMENA_BILINGUAL_REFERENCES_PREPARED": 72
+  },
+  "important": "Source-mapped editor drafts are NOT independent physician signoff; 990 cohort remains protected; Google rankings require GSC observation."
+}

@@ -1,0 +1,13 @@
+{
+  "metaRecords": 990,
+  "contentReviewRecords": 66,
+  "bibliographyIssueRecords": 114,
+  "trendRecords": 51,
+  "sourceMappedClinical": 43,
+  "sourceMappedAZ": 20,
+  "sourceMappedMedication": 3,
+  "clinicalSourcePatchApplied": true,
+  "phenomenaSourcePatchApplied": true,
+  "AZSourcePatchApplied": true,
+  "guaranteedPhysicianApproved": false
+}

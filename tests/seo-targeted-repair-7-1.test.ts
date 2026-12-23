@@ -62,7 +62,7 @@ test('Repair 7.1 (a): all 159 English medications have source-grounded non-gener
   // Spot-check Category A CYP-named agents & decimal half-life preservation
   assert.match(
     getSeoMetadataForRoute(resolveRouteFromPath('/en/clinical/medications/sertraline')).description,
-    /CYP2B6\/CYP2C19\/CYP2D6/
+    /(CYP2B6\/CYP2C19\/CYP2D6|desmethylsertraline metabolite.*62–104 hours)/
   );
   assert.match(
     getSeoMetadataForRoute(resolveRouteFromPath('/en/clinical/medications/acetylcysteine')).description,

@@ -1,0 +1,14 @@
+TRPSYCH 8.1 — CODE-ONLY FINAL IMPLEMENTATION. This is NOT a planning or research task. Apply the supplied files; do not paraphrase or generate articles and do not replace prior fixes. Latest expected HEAD 5006195115985c19be1d6cdad8760e985fa1d877. Verify current HEAD; if different compare carefully and do not overwrite newer changes.
+
+Unpack directory TRPsych_8_1_TAM_BILIMSEL_KAPANIS into repo. Execute in repo root:
+python TRPsych_8_1_TAM_BILIMSEL_KAPANIS/selftest.py
+python TRPsych_8_1_TAM_BILIMSEL_KAPANIS/prepare_apply.py --repo .
+python TRPsych_8_1_TAM_BILIMSEL_KAPANIS/prepare_apply.py --repo . --apply
+npm run lint && npm test && npm run build && npm run seo:validate
+python TRPsych_8_1_TAM_BILIMSEL_KAPANIS/audit_66_114_990.py --repo .
+
+The installer performs source-level edits in 7 files and adds 2 evidence modules; 60 disorder-specific EN clinical entries, 36 bilingual source-backed Phenomena entries (72 routes), four patient guide supplements, bilingual sexual desire section, three primary-label-confirmed medication meta overrides. Follow README_TR.md.
+
+Mandatory: Do not blindly restore 990 old meta lengths; preserve existing 235 selective overrides, canonical, independent .io access, all 2722 paths, exact keyword registry, clinician review statuses, UI design. Add no fake references or invented clinical accuracy sign-off. Only 21/24 weak bibliography candidates have source proposals; do not claim 24/24 fixed. For 66 and 114 check individual CSV output; perform remaining corrections ONLY when source-backed and directly supported by body. Never mark source-mapped draft as physician-reviewed.
+
+IMPORTANT: You must actually implement code and run ONE final build/test cycle, not merely produce a report. On any failing step, quote real error and stop before commit. In final reply give commit SHA, file list, final typecheck/test/SEO counts, exact unresolved URLs, and no fake PASS. Keep output concise. Do not print full 990 record JSON or large generated data.

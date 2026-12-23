@@ -250,7 +250,10 @@ test('SSR rendering covers Psychopedia Hub, Merak Discovery/Detail/Candidate, Ph
     )
   );
   assert.ok(phenomenaStandaloneHtml.includes('Ipseity Disturbance'));
-  assert.ok(phenomenaStandaloneHtml.includes('Under Development'));
+  assert.ok(
+    phenomenaStandaloneHtml.includes('Source-mapped · Pending Physician Review') ||
+      phenomenaStandaloneHtml.includes('Under Development')
+  );
 });
 
 test('Preserved baseline datasets and expanded SEO route count remain intact', () => {

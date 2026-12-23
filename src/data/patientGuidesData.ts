@@ -1800,3 +1800,95 @@ export const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
     ]
   }
 };
+
+// TRPSYCH_EVIDENCE_81_PATIENT_COMPLETIONS: Evidence-linked narrow additions.
+  {
+    const v = DISORDERS_PATIENT_DATA["autism"];
+    const add = "Erişkin değerlendirmesinde çocukluktan süren sosyal iletişim ve yinelenen davranış örüntülerinin uzunlamasına öyküsü, duyusal profil, eş tanılar ve destek gereksinimi birlikte değerlendirilir. Sosyal maskeleme tek başına tanı koydurmaz; aşıların otizme neden olduğu iddiası bilimsel olarak desteklenmez.";
+    if (v && !v.whatIs.includes(add)) v.whatIs += '\n\n' + add;
+    if (v) {
+      const delta = "DEHB, sosyal anksiyete, dil/iletişim bozuklukları, zihinsel gelişimsel farklılıklar ve obsesif örüntüler ayırıcı tanıda ve eş tanı olarak değerlendirilir; tek çevrim içi test tanı aracı değildir.";
+      if (!v.differentialDiagnosis?.includes(delta)) v.differentialDiagnosis = [v.differentialDiagnosis, delta].filter(Boolean).join('\n\n');
+      const faq = {
+  "q": "Erişkin yaşta otizm tanısı konabilir mi?",
+  "a": "Evet. Başlangıç çocukluktadır ancak tanı erişkinlikte konabilir; gelişimsel öykü ve güncel işlev klinik olarak birlikte değerlendirilir."
+};
+      if (!v.faqs.some((f) => f.q === faq.q)) v.faqs.push(faq);
+      v.sources = [...new Set([...(v.sources || []), ...[
+  "https://www.nice.org.uk/guidance/cg142/chapter/Recommendations",
+  "https://www.nice.org.uk/guidance/ng87/chapter/recommendations"
+]])];
+    }
+  }
+  {
+    const v = DISORDERS_PATIENT_DATA["borderline"];
+    const add = "Duygusal dalgalanmalarla bipolar dönemlerin ayırımında yalnız tetikleyici veya saatlik süre yetmez: uyku ihtiyacı, enerji, dönemsellik, işlev değişimi, öykü ve eş tanılar birlikte araştırılır. Yapılandırılmış psikoterapi tedavinin merkezindedir; kişilik bozukluğunun kendisi için rutin ilaç başlanması önerilmez.";
+    if (v && !v.whatIs.includes(add)) v.whatIs += '\n\n' + add;
+    if (v) {
+      const delta = "Bipolar I/II, travma ilişkili bozukluklar, duygudurum ve madde kullanım durumları ile eş tanılar uzunlamasına öyküyle ayırt edilir. Kendine zarar düşüncesinde yalnız kategorik risk puanı değil bütüncül güvenlik formülasyonu yapılır.";
+      if (!v.differentialDiagnosis?.includes(delta)) v.differentialDiagnosis = [v.differentialDiagnosis, delta].filter(Boolean).join('\n\n');
+      const faq = {
+  "q": "Borderline kişilik bozukluğunda ilaç şart mıdır?",
+  "a": "Hayır. NICE CG78 yapılandırılmış psikoterapiyi ve eşlik eden ayrı durumların değerlendirilmesini önerir; rutin ilaç tedavisi BKB çekirdek belirtileri için tek başına tercih edilmez."
+};
+      if (!v.faqs.some((f) => f.q === faq.q)) v.faqs.push(faq);
+      v.sources = [...new Set([...(v.sources || []), ...[
+  "https://www.nice.org.uk/guidance/cg78/chapter/Recommendations",
+  "https://www.nice.org.uk/guidance/ng225/chapter/Recommendations"
+]])];
+    }
+  }
+  {
+    const v = DISORDERS_PATIENT_DATA["addiction"];
+    const add = "Bağımlılıkta tolerans veya yoksunluk tanı için her zaman zorunlu değildir; maddeyle ilgili kontrol kaybı, zararına rağmen sürdürme ve işlevsellik esas alınır. Alkol ve benzodiazepin yoksunluğu ağır seyredebilir; opioid kullanım bozukluğunda yalnızca detoksifikasyon uzun dönem tedavinin yerine geçmez.";
+    if (v && !v.whatIs.includes(add)) v.whatIs += '\n\n' + add;
+    if (v) {
+      const delta = "Alkol, opioid, sedatif, uyarıcı ve kumar oynama bozukluğu birbirinden farklı tedavi gerektirir. Maddeye bağlı belirtiler ile eşlik eden birincil duygudurum, psikotik veya anksiyete bozuklukları ayrıntılı olarak değerlendirilir; opioid tedavisinde kanıta dayalı ilaç seçenekleri ve nalokson erişimi ayrıca ele alınır.";
+      if (!v.differentialDiagnosis?.includes(delta)) v.differentialDiagnosis = [v.differentialDiagnosis, delta].filter(Boolean).join('\n\n');
+      const faq = {
+  "q": "Bağımlılık tedavisinde yalnız detoks yeterli midir?",
+  "a": "Genellikle hayır. Özellikle opioid kullanım bozukluğunda kanıta dayalı uzun dönem tedavi ve takip önemlidir; alkol veya benzodiazepin yoksunluğu ise hekim gözetimi gerektirebilir."
+};
+      if (!v.faqs.some((f) => f.q === faq.q)) v.faqs.push(faq);
+      v.sources = [...new Set([...(v.sources || []), ...[
+  "https://www.samhsa.gov/substance-use/treatment/options",
+  "https://www.asam.org/quality-care/clinical-guidelines/alcohol-withdrawal-management-guideline"
+]])];
+    }
+  }
+  {
+    const v = DISORDERS_PATIENT_DATA["dementia"];
+    const add = "Demans yalnız unutkanlık değildir; bellek, dil, planlama, görsel-uzamsal beceriler ve davranış alanlarında gerileyen işlevsellik önemlidir. Hafif bilişsel bozukluk, depresyon, uyku/duyu kayıpları ve antikolinerjik ilaç yükü değerlendirilir; deliryumun ani başlangıcı ve dalgalanan dikkati tıbbi acil olabilir.";
+    if (v && !v.whatIs.includes(add)) v.whatIs += '\n\n' + add;
+    if (v) {
+      const delta = "Deliryum saatler-günler içinde ortaya çıkan dikkat/bilinç değişiklikleriyle seyredebilir ve mevcut demansın üzerine eklenebilir. Alzheimer, vasküler, Lewy cisimcikli ve frontotemporal tablolar farklı klinik örüntülere sahiptir.";
+      if (!v.differentialDiagnosis?.includes(delta)) v.differentialDiagnosis = [v.differentialDiagnosis, delta].filter(Boolean).join('\n\n');
+      const faq = {
+  "q": "Unutkanlık her zaman demans mıdır?",
+  "a": "Hayır. Yaşla ilişkili değişiklikler, depresyon, uyku bozuklukları, ilaç etkileri veya hafif bilişsel bozukluk demansla aynı değildir; işlev kaybı ve nedenler klinik olarak incelenir."
+};
+      if (!v.faqs.some((f) => f.q === faq.q)) v.faqs.push(faq);
+      v.sources = [...new Set([...(v.sources || []), ...[
+  "https://www.nice.org.uk/guidance/ng97/chapter/recommendations",
+  "https://www.who.int/publications/i/item/9789240077263"
+]])];
+    }
+  }
+  {
+    const v = DISORDERS_PATIENT_DATA["postpartum"];
+    const add = "Doğum sonrası hüznü genellikle kısa sürelidir; depresyon, intruzif düşünceler ve postpartum psikoz ayrı değerlendirilmelidir. İstenmeyen, kişiye yabancı düşünceler tek başına psikotik inanç veya zarar verme niyetini göstermez. Gerçeklik değerlendirmesinde bozulma, mani, dezorganizasyon ya da yakın riskte acil başvuru gerekir.";
+    if (v && !v.whatIs.includes(add)) v.whatIs += '\n\n' + add;
+    if (v) {
+      const delta = "Postpartum obsesif intruzif düşünce ile sanrısal düşünce arasındaki içgörü/niyet ayrımı klinik güvenlik açısından önemlidir. Bipolar ve postpartum psikoz öyküsü, ağır uykusuzluk ve emzirme dönemi ilaç yarar-zarar dengesi ayrıca incelenir.";
+      if (!v.differentialDiagnosis?.includes(delta)) v.differentialDiagnosis = [v.differentialDiagnosis, delta].filter(Boolean).join('\n\n');
+      const faq = {
+  "q": "Bebeğe zarar gelmesiyle ilgili istemsiz düşünceler psikoz mudur?",
+  "a": "Hayır; istemsiz, rahatsız edici ego-distonik düşünceler tek başına psikoz demek değildir. Niyet, içgörü, eşlik eden mani/psikoz ve güvenlik riski uzman tarafından değerlendirilmelidir."
+};
+      if (!v.faqs.some((f) => f.q === faq.q)) v.faqs.push(faq);
+      v.sources = [...new Set([...(v.sources || []), ...[
+  "https://www.nice.org.uk/guidance/cg192/chapter/Recommendations",
+  "https://www.nice.org.uk/guidance/ng225/chapter/Recommendations"
+]])];
+    }
+  }

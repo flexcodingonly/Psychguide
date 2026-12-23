@@ -14,6 +14,7 @@ import {
 } from './enContentMap';
 import { CURATED_EN_DISORDERS_EXPANSION } from './enDisordersExpansion';
 import { CURATED_EN_MEDICATIONS_EXPANSION } from './enMedicationsExpansion';
+import { SEO81_CLINICAL_EVIDENCE } from './seo81ClinicalEvidence';
 
 // ============================================================================
 // 1. CLINICAL SCALES (41 SCALES — FULL ENGLISH VERBATIM + METADATA)
@@ -1276,6 +1277,38 @@ export function getLocalizedDisorder(d: Disorder, lang: AppLanguage): Disorder {
         'World Health Organization. ICD-11 Clinical Descriptions and Diagnostic Requirements (2022).',
         'CANMAT, NICE, APA, and Maudsley Prescribing Guidelines (14th Ed.).'
       ]
+    };
+  }
+
+  const clinical81 = SEO81_CLINICAL_EVIDENCE[d.id];
+  if (clinical81) {
+    // Preserve identity/codes and existing section structure; remove misleading generic
+    // universal DSM criteria and indiscriminate first-line treatment assertions.
+    return {
+      ...d,
+      name: nameEn,
+      category: catEn,
+      dsmCode: dsmCodeEn,
+      icd11Code: icd11CodeEn,
+      ...(localizedRegulatoryNote ? { regulatoryStatusNote: localizedRegulatoryNote } : {}),
+      summary: clinical81.summary,
+      durationRequired: 'Apply condition-specific DSM-5-TR / ICD-11 timing and impairment thresholds; see the relevant primary manual.',
+      coreCriteria: [clinical81.summary, clinical81.assessmentAndDifferential],
+      exclusions: [clinical81.assessmentAndDifferential],
+      subtypesOrSpecifiers: [],
+      differentialDiagnosis: [{
+        condition: 'Condition-specific differential and evaluation',
+        distinguishingFeatures: clinical81.assessmentAndDifferential
+      }],
+      firstLineTreatments: [{
+        category: 'Biological / Support' as Disorder['firstLineTreatments'][number]['category'],
+        recommendation: clinical81.evidenceBasedCare,
+        levelOfEvidence: 'Source-mapped clinical synthesis (physician review pending)'
+      }],
+      clinicalPearls: [clinical81.clinicalSafetyAndNosology],
+      dsm5TrNotes: `For ${nameEn}, apply the actual DSM-5-TR criteria and specifiers rather than a universal syndrome template.`,
+      icd11Notes: `Consult WHO ICD-11 requirements and nosological differences for ${nameEn}.`,
+      references: clinical81.references.map((r: {label:string;url:string}) => `${r.label} — ${r.url}`)
     };
   }
 

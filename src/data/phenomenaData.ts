@@ -1,5 +1,6 @@
 import type { AppLanguage, UserPortalMode } from '../types';
 import { normalizeSearchText } from '../utils/searchNormalization';
+import { SEO81_PHENOMENA_EVIDENCE } from './seo81PhenomenaEvidence';
 
 export type PhenomenaCategoryId =
   | 'self-consciousness'
@@ -1161,10 +1162,29 @@ export function getPhenomenaStandaloneSummary(term: PhenomenaTerm, lang: AppLang
   framingBody: string;
   classificationLabel: string;
   emptyReferencesNote: string;
+  references?: readonly {label:string;url:string}[];
 } {
   const cat = PHENOMENA_CATEGORIES_MAP[term.categoryId];
   const framing = PHENOMENA_CATEGORY_FRAMING[term.categoryId];
   const isEn = lang === 'en';
+  const subject81 = SEO81_PHENOMENA_EVIDENCE[term.id];
+  if (subject81) {
+    const label = isEn ? term.nameEn : term.nameTr;
+    const definition = isEn ? subject81.definitionEn : subject81.definitionTr;
+    const boundary = isEn ? subject81.boundaryEn : subject81.boundaryTr;
+    const example = isEn ? subject81.clinicalExampleEn : subject81.clinicalExampleTr;
+    const exampleLabel = isEn ? 'Illustrative example (not a diagnostic test)' : 'Örnek (tanı testi değildir)';
+    return {
+      summaryParagraphs: [`${label}: ${definition}`, `${boundary} ${exampleLabel}: ${example}`] as [string, string],
+      framingHeading: isEn ? 'Clinical context and diagnostic boundaries' : 'Klinik bağlam ve tanısal sınırlar',
+      framingBody: boundary,
+      classificationLabel: isEn ? 'Source-mapped clinical concept' : 'Kaynaklı klinik kavram',
+      emptyReferencesNote: isEn
+        ? 'Source references mapped; formal physician review has not yet been completed.'
+        : 'Bilimsel kaynaklar eşleştirilmiştir; hekim son incelemesi henüz tamamlanmamıştır.',
+      references: subject81.references
+    };
+  }
   const aliasText = term.aliases && term.aliases.length > 0 ? term.aliases.join(', ') : '';
 
   const p1 = isEn

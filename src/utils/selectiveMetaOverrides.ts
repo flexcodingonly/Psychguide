@@ -489,4 +489,9 @@ export const SELECTIVE_META_DESC_OVERRIDES: Record<string, string> = {
     'Pimavanserin: CYP3A4/3A5 ile metabolize olur; ana ilaç ~57 saat, aktif AC-279 metaboliti daha uzun sürebilir. QTc ve düzenleyici ülke endikasyonları doğrulanmalıdır.',
   '/en/clinical/medications/pimavanserin':
     'Pimavanserin has CYP3A4/3A5 metabolism with parent half-life ~57h and a longer-lived active metabolite. Review QT prolongation and country-specific approvals.',
+  // SEO 8.1: independently source-checked medication pharmacokinetic metadata.
+  "/en/clinical/medications/sertraline": "Sertraline: SSRI with a parent half-life of ~26 hours and a substantially less active desmethylsertraline metabolite (~62–104 hours). Monitor interactions, tolerability and discontinuation symptoms.",
+  "/en/clinical/medications/tianeptine": "Tianeptine has a parent half-life of about 2.5–3 hours and is metabolized by pathways including beta-oxidation; monitor misuse risk and confirm country-specific authorization.",
+  "/klinik/tedaviler/ramelteon": "Ramelteon MT1/MT2 agonistidir; ana ilacın yarı ömrü yaklaşık 1–2,6 saat, M-II metabolitinin 2–5 saattir. CYP1A2 etkileşimleri ve yerel ruhsat durumu değerlendirilmelidir.",
+
 };

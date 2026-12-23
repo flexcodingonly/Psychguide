@@ -153,13 +153,14 @@ export const PhenomenaView: React.FC<PhenomenaViewProps> = ({
           domainLabel={isEn ? cat.nameEn : cat.nameTr}
           classificationLabel={summary.classificationLabel}
           reviewStatusLabel={
-            isEn ? 'Under Development · Pending Physician Review' : 'Geliştiriliyor · Hekim İncelemesi Bekliyor'
+            isEn ? 'Source-mapped · Pending Physician Review' : 'Kaynaklı · Hekim İncelemesi Bekliyor'
           }
           indexCode={`PH-${String(standaloneIdx + 1).padStart(2, '0')}`}
           title={getPhenomenaTermLabel(standaloneTerm, lang)}
           counterpartTitle={getPhenomenaSecondaryLabel(standaloneTerm, lang)}
           aliases={standaloneTerm.aliases}
           summaryParagraphs={summary.summaryParagraphs}
+          references={summary.references}
           framingHeading={summary.framingHeading}
           framingBody={summary.framingBody}
           addendum={
@@ -178,8 +179,8 @@ export const PhenomenaView: React.FC<PhenomenaViewProps> = ({
           emptyReferencesNote={summary.emptyReferencesNote}
           editorialNotice={
             isEn
-              ? 'This conceptual reference entry is publicly available for educational clarity and differential awareness; formal physician verification and dedicated primary citations are pending.'
-              : 'Bu kavramsal başvuru maddesi bilgilendirme ve ayırıcı çerçeve amacıyla erişime açıktır; hekim incelemesi ve özgül birincil kaynak doğrulaması geliştirme aşamasındadır.'
+              ? 'Scientific references are linked for this concept; formal physician review is still pending.'
+              : 'Bu kavram için özgül bilimsel kaynaklar eşleştirilmiştir; hekim son incelemesi henüz tamamlanmamıştır.'
           }
           routePath={routePath}
           bookmarkConfig={{

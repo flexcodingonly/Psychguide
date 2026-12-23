@@ -1,6 +1,6 @@
 # TRPsikiyatri — Automated SEO Validation Report
 
-- **Generated:** 2026-12-23T11:45:43.476Z
+- **Generated:** 2026-12-23T17:54:33.393Z
 - **Primary Canonical Domain:** `https://trpsikiyatri.com`
 - **Summary:** **21 PASS** · **0 WARN** · **0 FAIL** (21 total checks)
 
@@ -25,7 +25,7 @@
 | CHK-03 | Consistent TRPsikiyatri Brand Suffix (Zero Legacy PSİKİYATRİ / PSYCHIATRY Suffixes) | **PASS** | All 2722 indexable titles use TRPsikiyatri branding. |
 | CHK-04 | Self-Referencing Canonical URLs (https://trpsikiyatri.com) | **PASS** | All 2722 routes emit valid self-referencing canonicals on https://trpsikiyatri.com. |
 | CHK-05 | Reciprocal Bilingual Hreflang (TR <-> EN + x-default) | **PASS** | All 2722 routes have 100% symmetric TR <-> EN reciprocal hreflang pairs. |
-| CHK-06 | Bilingual Sitemap Coverage, Content-Hash Verified <lastmod> & Hreflang Annotations | **PASS** | sitemap.xml=2722 URLs (tr=1361, en=1361), manifest=true, dated=2711/2722 (omitted=11, todayUpdates=8, hashMismatches=0, mismatches=0, segmentedMismatches=0, jsonLdMismatches=0, invalidDates=0, bulkToday=false), competingSitemap=false, missing=0, xhtml:link=true |
+| CHK-06 | Bilingual Sitemap Coverage, Content-Hash Verified <lastmod> & Hreflang Annotations | **PASS** | sitemap.xml=2722 URLs (tr=1361, en=1361), manifest=true, dated=2711/2722 (omitted=11, todayUpdates=191, hashMismatches=0, mismatches=0, segmentedMismatches=0, jsonLdMismatches=0, invalidDates=0, bulkToday=false), competingSitemap=false, missing=0, xhtml:link=true |
 | CHK-07 | Sitemap and route eligibility parity, independent of scoring and review | **PASS** | indexable=2722, sitemap=2722, conflicts=0, excluded=0, leaked=0 |
 | CHK-08 | Internal Related-Link Integrity (Zero Broken Internal Targets) | **PASS** | All prerendered related links across 2722 routes resolve to valid paths. |
 | CHK-09 | Static HTML Prerendering Coverage, Language Consistency & Valid JSON-LD | **PASS** | Verified 2722 static HTML files in dist/: missing=0, invalidJsonLd=0, langMismatch=0 |

@@ -1,0 +1,537 @@
+{
+  "stage": "POST_BUILD_VERIFICATION",
+  "repoRoutesBefore": 2722,
+  "repoRoutesAfter": 2722,
+  "routesAdded": 0,
+  "routesRemoved": 0,
+  "existingMetaChanged": 123,
+  "citationCountsChanged": 178,
+  "phenomenaCandidates": 72,
+  "phenomenaWithCitations": 72,
+  "remainingWeakOrMissingBibliographyCandidates": 86,
+  "remainingBibliographyPaths": [
+    {
+      "path": "/kesfet",
+      "cluster": "platform_explore",
+      "beforeCount": 0,
+      "afterCount": 0
+    },
+    {
+      "path": "/en/explore",
+      "cluster": "platform_explore",
+      "beforeCount": 0,
+      "afterCount": 0
+    },
+    {
+      "path": "/hakkinda",
+      "cluster": "brand_authority",
+      "beforeCount": 0,
+      "afterCount": 0
+    },
+    {
+      "path": "/en/about",
+      "cluster": "brand_authority",
+      "beforeCount": 0,
+      "afterCount": 0
+    },
+    {
+      "path": "/bireysel",
+      "cluster": "patient_hub",
+      "beforeCount": 0,
+      "afterCount": 0
+    },
+    {
+      "path": "/bireysel/belirtiler",
+      "cluster": "psychiatry_az_hub",
+      "beforeCount": 0,
+      "afterCount": 0
+    },
+    {
+      "path": "/en/everyone/symptoms",
+      "cluster": "psychiatry_az_hub",
+      "beforeCount": 0,
+      "afterCount": 0
+    },
+    {
+      "path": "/klinik",
+      "cluster": "clinical_hub",
+      "beforeCount": 0,
+      "afterCount": 0
+    },
+    {
+      "path": "/en/clinical",
+      "cluster": "clinical_hub",
+      "beforeCount": 0,
+      "afterCount": 0
+    },
+    {
+      "path": "/klinik/olcekler",
+      "cluster": "clinical_scales_hub",
+      "beforeCount": 0,
+      "afterCount": 0
+    },
+    {
+      "path": "/en/clinical/scales",
+      "cluster": "clinical_scales_hub",
+      "beforeCount": 0,
+      "afterCount": 0
+    },
+    {
+      "path": "/bireysel/belirtiler/duygu-durum-uyumlu-vs-uyumsuz-psikoz",
+      "cluster": "psychiatry_az_expanded",
+      "beforeCount": 1,
+      "afterCount": 1
+    },
+    {
+      "path": "/bireysel/belirtiler/kisisel-gazlama-darvo-kavrami",
+      "cluster": "psychiatry_az_expanded",
+      "beforeCount": 1,
+      "afterCount": 1
+    },
+    {
+      "path": "/bireysel/belirtiler/kisisel-sosyal-pil-social-battery",
+      "cluster": "psychiatry_az_expanded",
+      "beforeCount": 1,
+      "afterCount": 1
+    },
+    {
+      "path": "/bireysel/belirtiler/mikropsi-makropsi-metamorfopsi",
+      "cluster": "psychiatry_az_expanded",
+      "beforeCount": 1,
+      "afterCount": 1
+    },
+    {
+      "path": "/en/everyone/symptoms/micropsia-macropsia-and-metamorphopsia",
+      "cluster": "psychiatry_az_expanded",
+      "beforeCount": 1,
+      "afterCount": 1
+    },
+    {
+      "path": "/bireysel/belirtiler/salience-agi-belirginlik",
+      "cluster": "psychiatry_az_expanded",
+      "beforeCount": 1,
+      "afterCount": 1
+    },
+    {
+      "path": "/bireysel/belirtiler/serotonin-reseptor-cesitliligi",
+      "cluster": "psychiatry_az_expanded",
+      "beforeCount": 1,
+      "afterCount": 1
+    },
+    {
+      "path": "/en/everyone/symptoms/serotonin-5ht-receptor-diversity",
+      "cluster": "psychiatry_az_expanded",
+      "beforeCount": 1,
+      "afterCount": 1
+    },
+    {
+      "path": "/bireysel/belirtiler/golge-ve-bireylesme-jung",
+      "cluster": "psychiatry_az_expanded",
+      "beforeCount": 1,
+      "afterCount": 1
+    },
+    {
+      "path": "/en/everyone/symptoms/jung-shadow-archetype-individuation",
+      "cluster": "psychiatry_az_expanded",
+      "beforeCount": 1,
+      "afterCount": 1
+    },
+    {
+      "path": "/bireysel/belirtiler/yuceltme-sublimasyon-olgun-savunma",
+      "cluster": "psychiatry_az_expanded",
+      "beforeCount": 1,
+      "afterCount": 1
+    },
+    {
+      "path": "/en/everyone/symptoms/sublimation-vs-repression-mature-defenses",
+      "cluster": "psychiatry_az_expanded",
+      "beforeCount": 1,
+      "afterCount": 1
+    },
+    {
+      "path": "/bireysel/belirtiler/bilissel-esneklik-ve-act-ayrisma",
+      "cluster": "psychiatry_az_expanded",
+      "beforeCount": 1,
+      "afterCount": 1
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-duyusal-uyum-tuketimi-hobi",
+      "cluster": "psychiatry_az_expanded",
+      "beforeCount": 1,
+      "afterCount": 1
+    },
+    {
+      "path": "/bireysel/belirtiler/dogum-sonrasi-baba-depresyonu",
+      "cluster": "psychiatry_az_expanded",
+      "beforeCount": 1,
+      "afterCount": 1
+    },
+    {
+      "path": "/en/clinical/medications/lumateperone",
+      "cluster": "clinical_medication",
+      "beforeCount": 1,
+      "afterCount": 1
+    },
+    {
+      "path": "/en/clinical/medications/protriptyline",
+      "cluster": "clinical_medication",
+      "beforeCount": 1,
+      "afterCount": 1
+    },
+    {
+      "path": "/en/clinical/medications/triazolam",
+      "cluster": "clinical_medication",
+      "beforeCount": 1,
+      "afterCount": 1
+    },
+    {
+      "path": "/en/clinical/medications/medazepam",
+      "cluster": "clinical_medication",
+      "beforeCount": 1,
+      "afterCount": 1
+    },
+    {
+      "path": "/ilaclarin-psikiyatrik-yan-etkileri",
+      "cluster": "adverse_effects_atlas_pending",
+      "beforeCount": 0,
+      "afterCount": 0
+    },
+    {
+      "path": "/en/psychiatric-side-effects-of-medications",
+      "cluster": "adverse_effects_atlas_pending",
+      "beforeCount": 0,
+      "afterCount": 0
+    },
+    {
+      "path": "/merak",
+      "cluster": "curiosity_merak_pending",
+      "beforeCount": 0,
+      "afterCount": 0
+    },
+    {
+      "path": "/en/curiosity",
+      "cluster": "curiosity_merak_pending",
+      "beforeCount": 0,
+      "afterCount": 0
+    },
+    {
+      "path": "/en/curiosity/archive",
+      "cluster": "curiosity_merak_pending",
+      "beforeCount": 0,
+      "afterCount": 0
+    },
+    {
+      "path": "/en/phenomena",
+      "cluster": "phenomena_hub",
+      "beforeCount": 0,
+      "afterCount": 0
+    },
+    {
+      "path": "/phenomena/ipseity-disturbance",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/en/phenomena/ipseity-disturbance",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/phenomena/cenesthesia",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/en/phenomena/cenesthesia",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/phenomena/loss-of-natural-self-evidence",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/en/phenomena/loss-of-natural-self-evidence",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/phenomena/anosognosia",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/en/phenomena/anosognosia",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/phenomena/utilization-behavior",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/en/phenomena/utilization-behavior",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/phenomena/ssri-emotional-blunting",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/en/phenomena/ssri-emotional-blunting",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/phenomena/antidepressant-tachyphylaxis",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/en/phenomena/antidepressant-tachyphylaxis",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/phenomena/neuroleptic-induced-deficit",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/en/phenomena/neuroleptic-induced-deficit",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/phenomena/psychotropic-rebound",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/en/phenomena/psychotropic-rebound",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/phenomena/ssri-activation-syndrome",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/en/phenomena/ssri-activation-syndrome",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/phenomena/lithium-fine-tremor",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/en/phenomena/lithium-fine-tremor",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/phenomena/pareidolia",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/en/phenomena/pareidolia",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/phenomena/eidetic-imagery",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/en/phenomena/eidetic-imagery",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/phenomena/synesthesia",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/en/phenomena/synesthesia",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/phenomena/sensory-gating-deficit",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/en/phenomena/sensory-gating-deficit",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/phenomena/presque-vu",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/en/phenomena/presque-vu",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/phenomena/pgad",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/en/phenomena/pgad",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/phenomena/postcoital-dysphoria",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/en/phenomena/postcoital-dysphoria",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/phenomena/sexual-anhedonia",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/en/phenomena/sexual-anhedonia",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/phenomena/spectatoring",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/en/phenomena/spectatoring",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/phenomena/dual-control-model",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/en/phenomena/dual-control-model",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/phenomena/erotic-plasticity",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/en/phenomena/erotic-plasticity",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/phenomena/courtship-disorder-model",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/en/phenomena/courtship-disorder-model",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/phenomena/rem-dream-enactment",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/en/phenomena/rem-dream-enactment",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/phenomena/hikikomori",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "path": "/en/phenomena/hikikomori",
+      "cluster": "phenomena_concept",
+      "beforeCount": 0,
+      "afterCount": 1
+    }
+  ],
+  "66PendingOriginalRecords": 66,
+  "66ReviewCitationChanges": 20,
+  "keywordRegistryUnchanged": true,
+  "criticalRegressionErrors": [],
+  "status": "PASS_REGRESSION_GUARDS",
+  "liveGSCReboundVerified": false,
+  "physicianApproved": false
+}

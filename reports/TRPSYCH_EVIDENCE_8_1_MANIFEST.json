@@ -1,0 +1,23 @@
+{
+  "baseline": "5006195115985c19be1d6cdad8760e985fa1d877",
+  "status": "APPLIED_NEEDS_BUILD",
+  "filesChangedOrCreated": [
+    "src/i18n/seo81ClinicalEvidence.ts",
+    "src/data/seo81PhenomenaEvidence.ts"
+  ],
+  "conditionSpecificEnglishClinicalRecords": 60,
+  "bilingualPhenomenaRecords": 36,
+  "phenomenaRoutesAffected": 72,
+  "patientGuidesSupplemented": 5,
+  "sexualHealthBilingualTopicSupplemented": 1,
+  "preserves": [
+    "existing URLs",
+    "old SEO overrides",
+    "canonical/hreflang",
+    "keyword registry",
+    "existing body paragraphs",
+    "existing real citations",
+    "physician review status"
+  ],
+  "sourceRegistryCount": 64
+}

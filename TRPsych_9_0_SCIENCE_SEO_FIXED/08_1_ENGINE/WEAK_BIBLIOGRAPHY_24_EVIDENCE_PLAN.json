@@ -1,0 +1,412 @@
+[
+  {
+    "path": "/bireysel/belirtiler/duygu-durum-uyumlu-vs-uyumsuz-psikoz",
+    "action": "ADD_SPECIFIC_CITATION",
+    "references": [
+      {
+        "label": "WHO ICD-11 Clinical descriptions and diagnostic requirements (2024)",
+        "url": "https://www.who.int/publications/i/item/9789240077263",
+        "kind": "diagnostic_framework",
+        "webVerifiedInResearch": true,
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "label": "NICE CG178 Psychosis and schizophrenia",
+        "url": "https://www.nice.org.uk/guidance/cg178/chapter/recommendations",
+        "kind": "practice_guideline",
+        "webVerifiedInResearch": true,
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "rationale": "Specific reference candidate for the corresponding existing clinical assertion; source text and claim must be checked before display.",
+    "sourceKeys": [
+      "WHO",
+      "CG178"
+    ]
+  },
+  {
+    "path": "/bireysel/belirtiler/kacinma-ogrenmesi-ve-guvenlik-davranislari",
+    "action": "ADD_SPECIFIC_CITATION",
+    "references": [
+      {
+        "label": "Experimental study: safety-seeking behavior and panic disorder (1999)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/10372469/",
+        "kind": "clinical_trial",
+        "webVerifiedInResearch": true,
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "label": "NICE CG113 Generalised anxiety and panic disorder",
+        "url": "https://www.nice.org.uk/guidance/cg113/chapter/Recommendations",
+        "kind": "practice_guideline",
+        "webVerifiedInResearch": true,
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "rationale": "Specific reference candidate for the corresponding existing clinical assertion; source text and claim must be checked before display.",
+    "sourceKeys": [
+      "SAFETY_BEHAVIOR",
+      "CG113"
+    ]
+  },
+  {
+    "path": "/bireysel/belirtiler/kisisel-gazlama-darvo-kavrami",
+    "action": "ADD_SPECIFIC_CITATION",
+    "references": [
+      {
+        "label": "DARVO empirical study perpetrator-victim credibility 2023",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37154429/",
+        "kind": "empirical_research",
+        "webVerifiedInResearch": true,
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "rationale": "Specific reference candidate for the corresponding existing clinical assertion; source text and claim must be checked before display.",
+    "sourceKeys": [
+      "DARVO"
+    ]
+  },
+  {
+    "path": "/bireysel/belirtiler/kisisel-sosyal-pil-social-battery",
+    "action": "DO_NOT_FAKE_SOURCE",
+    "references": [],
+    "rationale": "A robust condition-specific primary source is not yet identified; avoid false citation or clinical authority.",
+    "sourceKeys": []
+  },
+  {
+    "path": "/bireysel/belirtiler/kardiyak-okb-vs-okkb-kisilik",
+    "action": "ADD_SPECIFIC_CITATION",
+    "references": [
+      {
+        "label": "American Psychiatric Association DSM-5-TR overview (manual requires access)",
+        "url": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+        "kind": "diagnostic_manual_reference",
+        "webVerifiedInResearch": true,
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "label": "NICE CG31 OCD and BDD",
+        "url": "https://www.nice.org.uk/guidance/cg31/chapter/Recommendations",
+        "kind": "practice_guideline",
+        "webVerifiedInResearch": true,
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "rationale": "Specific reference candidate for the corresponding existing clinical assertion; source text and claim must be checked before display.",
+    "sourceKeys": [
+      "DSM",
+      "CG31"
+    ]
+  },
+  {
+    "path": "/en/everyone/symptoms/ocd-vs-ocpd-personality",
+    "action": "ADD_SPECIFIC_CITATION",
+    "references": [
+      {
+        "label": "American Psychiatric Association DSM-5-TR overview (manual requires access)",
+        "url": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+        "kind": "diagnostic_manual_reference",
+        "webVerifiedInResearch": true,
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "label": "NICE CG31 OCD and BDD",
+        "url": "https://www.nice.org.uk/guidance/cg31/chapter/Recommendations",
+        "kind": "practice_guideline",
+        "webVerifiedInResearch": true,
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "rationale": "Specific reference candidate for the corresponding existing clinical assertion; source text and claim must be checked before display.",
+    "sourceKeys": [
+      "DSM",
+      "CG31"
+    ]
+  },
+  {
+    "path": "/bireysel/belirtiler/mikropsi-makropsi-metamorfopsi",
+    "action": "ADD_SPECIFIC_CITATION",
+    "references": [
+      {
+        "label": "The Alice-in-Wonderland Syndrome: Clinical Review (2018)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29151098/",
+        "kind": "review",
+        "webVerifiedInResearch": true,
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "rationale": "Specific reference candidate for the corresponding existing clinical assertion; source text and claim must be checked before display.",
+    "sourceKeys": [
+      "MICROPSIA"
+    ]
+  },
+  {
+    "path": "/en/everyone/symptoms/micropsia-macropsia-and-metamorphopsia",
+    "action": "ADD_SPECIFIC_CITATION",
+    "references": [
+      {
+        "label": "The Alice-in-Wonderland Syndrome: Clinical Review (2018)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29151098/",
+        "kind": "review",
+        "webVerifiedInResearch": true,
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "rationale": "Specific reference candidate for the corresponding existing clinical assertion; source text and claim must be checked before display.",
+    "sourceKeys": [
+      "MICROPSIA"
+    ]
+  },
+  {
+    "path": "/bireysel/belirtiler/salience-agi-belirginlik",
+    "action": "ADD_SPECIFIC_CITATION",
+    "references": [
+      {
+        "label": "Menon & Uddin: Saliency, switching, attention and control (2010)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20512370/",
+        "kind": "research",
+        "webVerifiedInResearch": true,
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "rationale": "Specific reference candidate for the corresponding existing clinical assertion; source text and claim must be checked before display.",
+    "sourceKeys": [
+      "SALIENCE"
+    ]
+  },
+  {
+    "path": "/bireysel/belirtiler/serotonin-reseptor-cesitliligi",
+    "action": "ADD_SPECIFIC_CITATION",
+    "references": [
+      {
+        "label": "IUPHAR serotonin 5-HT receptor nomenclature and pharmacology review",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7770494/",
+        "kind": "pharmacology_review",
+        "webVerifiedInResearch": true,
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "rationale": "Specific reference candidate for the corresponding existing clinical assertion; source text and claim must be checked before display.",
+    "sourceKeys": [
+      "SEROTONIN_RECEPTORS"
+    ]
+  },
+  {
+    "path": "/en/everyone/symptoms/serotonin-5ht-receptor-diversity",
+    "action": "ADD_SPECIFIC_CITATION",
+    "references": [
+      {
+        "label": "IUPHAR serotonin 5-HT receptor nomenclature and pharmacology review",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7770494/",
+        "kind": "pharmacology_review",
+        "webVerifiedInResearch": true,
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "rationale": "Specific reference candidate for the corresponding existing clinical assertion; source text and claim must be checked before display.",
+    "sourceKeys": [
+      "SEROTONIN_RECEPTORS"
+    ]
+  },
+  {
+    "path": "/bireysel/belirtiler/dorsal-striatum-aliskanlik-bagimlilik",
+    "action": "ADD_SPECIFIC_CITATION",
+    "references": [
+      {
+        "label": "Everitt & Robbins actions to habits to compulsions review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26253543/",
+        "kind": "systematic_review",
+        "webVerifiedInResearch": true,
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "rationale": "Specific reference candidate for the corresponding existing clinical assertion; source text and claim must be checked before display.",
+    "sourceKeys": [
+      "EVERITT_ROBBINS"
+    ]
+  },
+  {
+    "path": "/en/everyone/symptoms/ventral-to-dorsal-striatum-habit-shift",
+    "action": "ADD_SPECIFIC_CITATION",
+    "references": [
+      {
+        "label": "Everitt & Robbins actions to habits to compulsions review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26253543/",
+        "kind": "systematic_review",
+        "webVerifiedInResearch": true,
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "rationale": "Specific reference candidate for the corresponding existing clinical assertion; source text and claim must be checked before display.",
+    "sourceKeys": [
+      "EVERITT_ROBBINS"
+    ]
+  },
+  {
+    "path": "/bireysel/belirtiler/golge-ve-bireylesme-jung",
+    "action": "ADD_SPECIFIC_CITATION",
+    "references": [
+      {
+        "label": "Archetype theory: theoretical foundations, controversies and limits",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31659759/",
+        "kind": "theoretical_review",
+        "webVerifiedInResearch": true,
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "rationale": "Historical/analytical psychology construct; linked article addresses contested scientific foundations, not diagnostic validation.",
+    "sourceKeys": [
+      "JUNG_CRITIQUE"
+    ]
+  },
+  {
+    "path": "/en/everyone/symptoms/jung-shadow-archetype-individuation",
+    "action": "ADD_SPECIFIC_CITATION",
+    "references": [
+      {
+        "label": "Archetype theory: theoretical foundations, controversies and limits",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31659759/",
+        "kind": "theoretical_review",
+        "webVerifiedInResearch": true,
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "rationale": "Historical/analytical psychology construct; linked article addresses contested scientific foundations, not diagnostic validation.",
+    "sourceKeys": [
+      "JUNG_CRITIQUE"
+    ]
+  },
+  {
+    "path": "/bireysel/belirtiler/yuceltme-sublimasyon-olgun-savunma",
+    "action": "ADD_SPECIFIC_CITATION",
+    "references": [
+      {
+        "label": "Vaillant mature adaptive defenses: sublimation review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11392869/",
+        "kind": "theoretical_review",
+        "webVerifiedInResearch": true,
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "rationale": "Specific reference candidate for the corresponding existing clinical assertion; source text and claim must be checked before display.",
+    "sourceKeys": [
+      "VAILLANT_DEFENSE"
+    ]
+  },
+  {
+    "path": "/en/everyone/symptoms/sublimation-vs-repression-mature-defenses",
+    "action": "ADD_SPECIFIC_CITATION",
+    "references": [
+      {
+        "label": "Vaillant mature adaptive defenses: sublimation review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11392869/",
+        "kind": "theoretical_review",
+        "webVerifiedInResearch": true,
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "rationale": "Specific reference candidate for the corresponding existing clinical assertion; source text and claim must be checked before display.",
+    "sourceKeys": [
+      "VAILLANT_DEFENSE"
+    ]
+  },
+  {
+    "path": "/bireysel/belirtiler/bilissel-esneklik-ve-act-ayrisma",
+    "action": "ADD_SPECIFIC_CITATION",
+    "references": [
+      {
+        "label": "ACT psychological flexibility and defusion systematic meta analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38615492/",
+        "kind": "systematic_review",
+        "webVerifiedInResearch": true,
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "rationale": "Specific reference candidate for the corresponding existing clinical assertion; source text and claim must be checked before display.",
+    "sourceKeys": [
+      "ACT_DEFUSION"
+    ]
+  },
+  {
+    "path": "/bireysel/belirtiler/kardiyak-duyusal-uyum-tuketimi-hobi",
+    "action": "DO_NOT_FAKE_SOURCE",
+    "references": [],
+    "rationale": "A robust condition-specific primary source is not yet identified; avoid false citation or clinical authority.",
+    "sourceKeys": []
+  },
+  {
+    "path": "/bireysel/belirtiler/dogum-sonrasi-baba-depresyonu",
+    "action": "ADD_SPECIFIC_CITATION",
+    "references": [
+      {
+        "label": "Paternal depression in pregnancy and postpartum: updated meta-analysis (2016)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27475890/",
+        "kind": "meta_analysis",
+        "webVerifiedInResearch": true,
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "rationale": "Specific reference candidate for the corresponding existing clinical assertion; source text and claim must be checked before display.",
+    "sourceKeys": [
+      "FATHER_POSTPARTUM"
+    ]
+  },
+  {
+    "path": "/en/clinical/medications/lumateperone",
+    "action": "ADD_SPECIFIC_CITATION",
+    "references": [
+      {
+        "label": "U.S. DailyMed Caplyta lumateperone official label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db730b06-6351-47fd-8183-e61e61bbead5",
+        "kind": "regulatory_label",
+        "webVerifiedInResearch": true,
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "rationale": "Specific reference candidate for the corresponding existing clinical assertion; source text and claim must be checked before display.",
+    "sourceKeys": [
+      "LUMATEPERONE_LABEL"
+    ]
+  },
+  {
+    "path": "/en/clinical/medications/protriptyline",
+    "action": "ADD_SPECIFIC_CITATION",
+    "references": [
+      {
+        "label": "Manufacturer protriptyline hydrochloride USP official product information",
+        "url": "https://www.sigmapharm.com/products/protriptyline-hydrochloride-tablets-usp",
+        "kind": "manufacturer_label",
+        "webVerifiedInResearch": true,
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "rationale": "Specific reference candidate for the corresponding existing clinical assertion; source text and claim must be checked before display.",
+    "sourceKeys": [
+      "PROTRIPTYLINE_LABEL"
+    ]
+  },
+  {
+    "path": "/en/clinical/medications/triazolam",
+    "action": "ADD_SPECIFIC_CITATION",
+    "references": [
+      {
+        "label": "U.S. DailyMed triazolam official product label",
+        "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5add318e-11b9-42f8-b052-0d8cebb32fcf",
+        "kind": "regulatory_label",
+        "webVerifiedInResearch": true,
+        "checkedAt": "2026-12-23"
+      }
+    ],
+    "rationale": "Specific reference candidate for the corresponding existing clinical assertion; source text and claim must be checked before display.",
+    "sourceKeys": [
+      "TRIAZOLAM_LABEL"
+    ]
+  },
+  {
+    "path": "/en/clinical/medications/medazepam",
+    "action": "DO_NOT_FAKE_SOURCE",
+    "references": [],
+    "rationale": "A robust condition-specific primary source is not yet identified; avoid false citation or clinical authority. No verified jurisdiction-appropriate primary product information; maintain review flag",
+    "sourceKeys": []
+  }
+]

@@ -16,6 +16,7 @@ import { EXPANDED_ENCYCLOPEDIA_PART8 } from './expandedEncyclopediaPart8';
 import { EXPANDED_ENCYCLOPEDIA_PART9 } from './expandedEncyclopediaPart9';
 import { EXPANDED_ENCYCLOPEDIA_PART10 } from './expandedEncyclopediaPart10';
 import { EXPANDED_ENCYCLOPEDIA_PART4B } from './expandedEncyclopediaPart4b';
+import { SEO90_AZ_CORRECTIONS } from './seo90AZCorrectiveEvidence';
 
 function normEnglishTermKey(raw: string): string {
   return (raw || '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -100,7 +101,24 @@ const { uniqueEntries: EXPANDED_AZ_ENTRIES_UNIQUE, skippedDuplicates: EXPANDED_A
   return { uniqueEntries, skippedDuplicates };
 })();
 
-export const EXPANDED_AZ_ENTRIES: ExpandedAZEntry[] = EXPANDED_AZ_ENTRIES_UNIQUE;
+// SEO 9.0: supplement ONLY specifically identified, evidence-linked A-Z entries.
+// Do not overwrite existing full clinical explanations or reclassify physician review.
+export const EXPANDED_AZ_ENTRIES: ExpandedAZEntry[] = EXPANDED_AZ_ENTRIES_UNIQUE.map((entry) => {
+  const supplement = SEO90_AZ_CORRECTIONS[entry.slug] ?? SEO90_AZ_CORRECTIONS[entry.enSlug];
+  if (!supplement) return entry;
+  const extraTr = supplement.paragraphTr;
+  const extraEn = supplement.paragraphEn;
+  return {
+    ...entry,
+    professionalExplanationTr: entry.professionalExplanationTr.includes(extraTr)
+      ? entry.professionalExplanationTr
+      : `${entry.professionalExplanationTr}\n\n${extraTr}`,
+    professionalExplanationEn: entry.professionalExplanationEn.includes(extraEn)
+      ? entry.professionalExplanationEn
+      : `${entry.professionalExplanationEn}\n\n${extraEn}`,
+    references: [...new Set([...entry.references, ...supplement.references.map((r: {label:string; url:string}) => `${r.label} — ${r.url}`)])]
+  };
+});
 export { EXPANDED_AZ_DUPLICATES_SKIPPED };
 
 export const EXPANDED_AZ_SLUG_ALIASES: Record<string, string> = {

@@ -5344,10 +5344,11 @@ for (let i = 0; i < PHENOMENA_STANDALONE_TERMS.length; i++) {
       alternateUrls: seo.alternateUrls,
       h1: lang === 'en' ? term.nameEn : term.nameTr,
       lead: summary.summaryParagraphs.join(' '),
+      citations: summary.references?.map((r) => `${r.label} — ${r.url}`) ?? [],
       bullets: [
         lang === 'en' ? cat.nameEn : cat.nameTr,
         summary.classificationLabel,
-        lang === 'en' ? 'Under Development · Pending Physician Review' : 'Geliştiriliyor · Hekim İncelemesi Bekliyor'
+        lang === 'en' ? 'Scientific sources mapped · Physician review pending' : 'Bilimsel kaynaklı · Hekim incelemesi bekliyor'
       ],
       editorialNote: summary.emptyReferencesNote,
       sections,

@@ -1,0 +1,450 @@
+{
+  "WHO": {
+    "label": "WHO ICD-11 Clinical descriptions and diagnostic requirements (2024)",
+    "url": "https://www.who.int/publications/i/item/9789240077263",
+    "kind": "diagnostic_framework",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "DSM": {
+    "label": "American Psychiatric Association DSM-5-TR overview (manual requires access)",
+    "url": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+    "kind": "diagnostic_manual_reference",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "CG113": {
+    "label": "NICE CG113 Generalised anxiety and panic disorder",
+    "url": "https://www.nice.org.uk/guidance/cg113/chapter/Recommendations",
+    "kind": "practice_guideline",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "NG87": {
+    "label": "NICE NG87 ADHD",
+    "url": "https://www.nice.org.uk/guidance/ng87/chapter/recommendations",
+    "kind": "practice_guideline",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "CG178": {
+    "label": "NICE CG178 Psychosis and schizophrenia",
+    "url": "https://www.nice.org.uk/guidance/cg178/chapter/recommendations",
+    "kind": "practice_guideline",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "CG185": {
+    "label": "NICE CG185 Bipolar disorder",
+    "url": "https://www.nice.org.uk/guidance/cg185/chapter/recommendations",
+    "kind": "practice_guideline",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "NG222": {
+    "label": "NICE NG222 Depression in adults",
+    "url": "https://www.nice.org.uk/guidance/ng222/chapter/Recommendations",
+    "kind": "practice_guideline",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "CG159": {
+    "label": "NICE CG159 Social anxiety disorder",
+    "url": "https://www.nice.org.uk/guidance/cg159/chapter/Recommendations",
+    "kind": "practice_guideline",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "CG77": {
+    "label": "NICE CG77 Antisocial personality disorder",
+    "url": "https://www.nice.org.uk/guidance/cg77/chapter/Recommendations",
+    "kind": "practice_guideline",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "CG78": {
+    "label": "NICE CG78 Borderline personality disorder",
+    "url": "https://www.nice.org.uk/guidance/cg78/chapter/Recommendations",
+    "kind": "practice_guideline",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "NG69": {
+    "label": "NICE NG69 Eating disorders",
+    "url": "https://www.nice.org.uk/guidance/ng69/chapter/recommendations",
+    "kind": "practice_guideline",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "CG31": {
+    "label": "NICE CG31 OCD and BDD",
+    "url": "https://www.nice.org.uk/guidance/cg31/chapter/Recommendations",
+    "kind": "practice_guideline",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "NG116": {
+    "label": "NICE NG116 PTSD",
+    "url": "https://www.nice.org.uk/guidance/ng116/chapter/recommendations",
+    "kind": "practice_guideline",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "CG120": {
+    "label": "NICE CG120 Psychosis with coexisting substance misuse",
+    "url": "https://www.nice.org.uk/guidance/cg120/chapter/Recommendations",
+    "kind": "practice_guideline",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "NG97": {
+    "label": "NICE NG97 Dementia",
+    "url": "https://www.nice.org.uk/guidance/ng97/chapter/recommendations",
+    "kind": "practice_guideline",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "CG142": {
+    "label": "NICE CG142 Autism in adults",
+    "url": "https://www.nice.org.uk/guidance/cg142/chapter/Recommendations",
+    "kind": "practice_guideline",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "CG192": {
+    "label": "NICE CG192 Antenatal and postnatal mental health",
+    "url": "https://www.nice.org.uk/guidance/cg192/chapter/Recommendations",
+    "kind": "practice_guideline",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "NG225": {
+    "label": "NICE NG225 Self-harm",
+    "url": "https://www.nice.org.uk/guidance/ng225/chapter/Recommendations",
+    "kind": "practice_guideline",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "ASAM_AUD": {
+    "label": "ASAM Clinical practice guideline on alcohol withdrawal",
+    "url": "https://www.asam.org/quality-care/clinical-guidelines/alcohol-withdrawal-management-guideline",
+    "kind": "practice_guideline",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "SAMHSA": {
+    "label": "SAMHSA Substance use treatment options",
+    "url": "https://www.samhsa.gov/substance-use/treatment/options",
+    "kind": "practice_guideline",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "INSOMNIA23": {
+    "label": "European Insomnia Guideline 2023",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38016484/",
+    "kind": "practice_guideline",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "BFRB2019": {
+    "label": "Assessment and treatment of hair-pulling and skin-picking disorders",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30446196/",
+    "kind": "review",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "NINDS_FND": {
+    "label": "NINDS Functional neurological disorder information",
+    "url": "https://www.ninds.nih.gov/health-information/disorders/functional-neurologic-disorder",
+    "kind": "government_info",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "NINDS_NARC": {
+    "label": "NINDS Narcolepsy",
+    "url": "https://www.ninds.nih.gov/health-information/disorders/narcolepsy",
+    "kind": "government_info",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "CDC_TICS": {
+    "label": "CDC Comprehensive behavioral intervention for tics",
+    "url": "https://www.cdc.gov/tourette-syndrome/treatment/index.html",
+    "kind": "government_info",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "SASS": {
+    "label": "Sass and Parnas, Schizophrenia consciousness and self (2003)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/14609238/",
+    "kind": "peer_reviewed_theory",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "CENESTHESIA": {
+    "label": "Cenesthopathy and cognitive complaints in schizophrenia",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29339664/",
+    "kind": "peer_reviewed_study",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "ANOSOGNOSIA": {
+    "label": "Understanding anosognosia for hemiplegia after stroke",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30086101/",
+    "kind": "review",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "LHERMITTE": {
+    "label": "Lhermitte, environmental dependency syndrome",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/3707085/",
+    "kind": "foundational_article",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "BLUNTING": {
+    "label": "Emotional blunting and antidepressants: scoping review",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37184083/",
+    "kind": "review",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "TARDIVE_DYSPHORIA": {
+    "label": "El-Mallakh, tardive dysphoria hypothesis",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21459521/",
+    "kind": "controversial_hypothesis",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "PAREIDOLIA": {
+    "label": "Face pareidolia perception mechanisms",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32697673/",
+    "kind": "experimental_study",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "SYNESTHESIA": {
+    "label": "Synesthesia overview",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22747246/",
+    "kind": "review",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "SENSORY_GATING": {
+    "label": "Sensory gating PPI meta-analysis",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32506125/",
+    "kind": "meta_analysis",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "PGAD_ICSM": {
+    "label": "International Consultation on Sexual Medicine recommendations for PGAD/GPD",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41569089/",
+    "kind": "consensus",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "POSTCOITAL": {
+    "label": "Postcoital dysphoria epidemiology and correlates",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26797056/",
+    "kind": "study",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "PSSD_REVIEW": {
+    "label": "Systematic review persistent sexual function changes after SSRIs",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37294623/",
+    "kind": "systematic_review",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "SPECTATORING": {
+    "label": "Spectatoring and sexual dysfunction",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30595102/",
+    "kind": "study",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "DUAL_CONTROL": {
+    "label": "Dual control model of sexual response, scoping review",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37267113/",
+    "kind": "scoping_review",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "EROTIC_PLASTICITY": {
+    "label": "Baumeister original erotic plasticity hypothesis (2000)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10825779/",
+    "kind": "historical_theory",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "COURTSHIP": {
+    "label": "Freund, historical courtship disorder hypothesis",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/3723606/",
+    "kind": "historical_theory",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "AASM_RBD": {
+    "label": "AASM guideline for REM sleep behavior disorder",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36515157/",
+    "kind": "practice_guideline",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "HIKIKOMORI": {
+    "label": "Hikikomori scientometric review",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37174175/",
+    "kind": "review",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "CULTURE": {
+    "label": "Culture-bound syndromes and idioms of distress",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26332813/",
+    "kind": "review",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "SERTRALINE_LABEL": {
+    "label": "US DailyMed sertraline 2026 label",
+    "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4cf8d5c8-842b-4e7c-9a99-3f41ef8abbdb",
+    "kind": "official_product_label",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "RAMELTEON_LABEL": {
+    "label": "US DailyMed Rozerem ramelteon label",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7a51d289-2013-4d37-adf2-91ea49df7932",
+    "kind": "official_product_label",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "TIANEPTINE_KUB": {
+    "label": "TITCK Stablon Kisa Urun Bilgisi (archived 2020, recheck current KUB)",
+    "url": "https://titck.gov.tr/storage/Archive/2020/kubKtAttachments/TTCKOnaylKBSTABLON_f45ac40e-2f41-4090-b06d-4a805d3d48ec.pdf",
+    "kind": "official_product_label_older",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "TIANEPTINE_REVIEW": {
+    "label": "Tianeptine pharmacology and active MC5 metabolism",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11587517/",
+    "kind": "peer_reviewed_review",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "AASM_HYPERSOMNIA": {
+    "label": "Maski et al. AASM Clinical Practice Guideline: Treatment of Central Disorders of Hypersomnolence (JCSM 2021)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34743789/",
+    "kind": "clinical_practice_guideline",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "PARASOMNIA_REVIEW": {
+    "label": "Parasomnias: Sleep Medicine Review (2018)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6139852/",
+    "kind": "review",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "SEPARATION_ANXIETY": {
+    "label": "MSD Manual Professional: Separation Anxiety Disorder",
+    "url": "https://www.msdmanuals.com/professional/pediatrics/psychiatric-disorders-in-children-and-adolescents/separation-anxiety-disorder",
+    "kind": "clinical_reference",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "FATHER_POSTPARTUM": {
+    "label": "Paternal depression in pregnancy and postpartum: updated meta-analysis (2016)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27475890/",
+    "kind": "meta_analysis",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "MICROPSIA": {
+    "label": "The Alice-in-Wonderland Syndrome: Clinical Review (2018)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29151098/",
+    "kind": "review",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "SALIENCE": {
+    "label": "Menon & Uddin: Saliency, switching, attention and control (2010)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20512370/",
+    "kind": "research",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "SAFETY_BEHAVIOR": {
+    "label": "Experimental study: safety-seeking behavior and panic disorder (1999)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10372469/",
+    "kind": "clinical_trial",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "SEROTONIN_RECEPTORS": {
+    "label": "IUPHAR serotonin 5-HT receptor nomenclature and pharmacology review",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7770494/",
+    "kind": "pharmacology_review",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "EVERITT_ROBBINS": {
+    "label": "Everitt & Robbins actions to habits to compulsions review",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26253543/",
+    "kind": "systematic_review",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "JUNG_CRITIQUE": {
+    "label": "Archetype theory: theoretical foundations, controversies and limits",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31659759/",
+    "kind": "theoretical_review",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "VAILLANT_DEFENSE": {
+    "label": "Vaillant mature adaptive defenses: sublimation review",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11392869/",
+    "kind": "theoretical_review",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "ACT_DEFUSION": {
+    "label": "ACT psychological flexibility and defusion systematic meta analysis",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38615492/",
+    "kind": "systematic_review",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "DARVO": {
+    "label": "DARVO empirical study perpetrator-victim credibility 2023",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37154429/",
+    "kind": "empirical_research",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "LUMATEPERONE_LABEL": {
+    "label": "U.S. DailyMed Caplyta lumateperone official label",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db730b06-6351-47fd-8183-e61e61bbead5",
+    "kind": "regulatory_label",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "TRIAZOLAM_LABEL": {
+    "label": "U.S. DailyMed triazolam official product label",
+    "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5add318e-11b9-42f8-b052-0d8cebb32fcf",
+    "kind": "regulatory_label",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  },
+  "PROTRIPTYLINE_LABEL": {
+    "label": "Manufacturer protriptyline hydrochloride USP official product information",
+    "url": "https://www.sigmapharm.com/products/protriptyline-hydrochloride-tablets-usp",
+    "kind": "manufacturer_label",
+    "webVerifiedInResearch": true,
+    "checkedAt": "2026-12-23"
+  }
+}

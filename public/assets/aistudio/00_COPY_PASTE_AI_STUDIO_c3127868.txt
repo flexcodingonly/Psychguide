@@ -1,0 +1,17 @@
+TRPSIKIYATRI 9.0 — KODU GERÇEKTEN UYGULA / YALNIZCA ANALIZ YAPMA
+
+Attached: TRPsych_9_0_SCIENCE_SEO_FIXED.zip. Read 01_START_HERE.md and use the contents of the archive, not earlier 7.6/8.0/8.1 prompts. The pack contains original human-authored source-mapped clinical text and working scripts. Do NOT regenerate the clinical text with an LLM. Current expected baseline: flexcodingonly/Psychguide main 5006195115985c19be1d6cdad8760e985fa1d877. Verify HEAD and any newer diffs before changing code.
+
+1. Extract ZIP into repository root; ensure a physical folder named TRPsych_9_0_SCIENCE_SEO_FIXED exists, containing 08_1_ENGINE, 04_apply_20_AZ.py and 10_RUN_ONCE.sh. Do not merely upload asset files into public/assets.
+2. In project repository root, execute exactly once:
+   bash TRPsych_9_0_SCIENCE_SEO_FIXED/10_RUN_ONCE.sh .
+3. If an anchor mismatch, source conflict or failing test occurs: investigate the actual error, make the narrow necessary compatibility fix only, rerun targeted checks, and DO NOT claim success until the exact command succeeds. Do not delete previously curated SEO/content. Do not do repeated bulk research.
+4. Review reports/SEO_9_0_AFTER_VERIFICATION.json and reports/SEO9_COMPLETE_ROW_REVIEW/{SUMMARY.json,FULL_990_66_114_51.md}. The 990,66,114,51 records must be checked in entirety. If an issue is only "SOURCE_MAPPED", it is NOT independent clinical physician approval. Document remaining evidence gaps exactly by route.
+5. Inspect git diff carefully. Only if tests and regression checks are successful, create one clear commit with source code, generated SEO outputs, evidence modules, reports; keep protected/canonical/keyword/route structures unchanged. Do not commit temporary rollback data or duplicate ZIP files.
+6. In the final reply give real commit SHA, changed source file list, TypeScript/lint/tests/build/SEO results, 2722 TR+EN count, keyword registry change status, number of bibliography/SEO residual routes, and specific unresolved cases. Never say "all done" based on a report or fake PASS.
+
+IMPORTANT:
+- Existing 235 meta overrides are protected; 3 medication additions are allowed only if no conflicting existing override. Do not blindly elongate 990 historical descriptions.
+- Primary canonical = trpsikiyatri.com; psikiyatri.io independently accessible; preserve all 2722 routes, zero noindex, title/hreflang and 48141 keyword matches.
+- Do not invent citations, local prescribing approvals, clinical ratings, publication dates or physician sign-off. DSM-5-TR and ICD-11 nosologies are distinct; never use a universal diagnostic-specifier template.
+- The pack includes 60 condition-specific English guidelines, 36 bilingual Phenomena terms with clinical examples, 20 bilingual A-Z text corrections, 5 patient guide supplements, one libido topic, three pharmacokinetic meta proposals, 21/24 bibliography source matches, trend data, and 990/66/114/51 row-by-row reports. It does not automatically guarantee Google ranking recovery; verify GSC separately.

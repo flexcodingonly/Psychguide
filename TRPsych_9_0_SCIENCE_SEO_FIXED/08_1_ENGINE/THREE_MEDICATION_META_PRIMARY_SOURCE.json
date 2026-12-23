@@ -1,0 +1,27 @@
+[
+  {
+    "path": "/en/clinical/medications/sertraline",
+    "proposedDescription": "Sertraline: SSRI with a parent half-life of ~26 hours and a substantially less active desmethylsertraline metabolite (~62–104 hours). Monitor interactions, tolerability and discontinuation symptoms.",
+    "sourceKeys": [
+      "SERTRALINE_LABEL"
+    ],
+    "sourceNote": "US DailyMed label. Desmethylsertraline is considerably less pharmacologically active; do not call it equivalent active drug."
+  },
+  {
+    "path": "/en/clinical/medications/tianeptine",
+    "proposedDescription": "Tianeptine has a parent half-life of about 2.5–3 hours and is metabolized by pathways including beta-oxidation; monitor misuse risk and confirm country-specific authorization.",
+    "sourceKeys": [
+      "TIANEPTINE_KUB",
+      "TIANEPTINE_REVIEW"
+    ],
+    "sourceNote": "Historic TİTCK KÜB and review support beta-oxidation/MC5. Avoid unsupported precise metabolite half-life in meta, and do not imply FDA approval."
+  },
+  {
+    "path": "/klinik/tedaviler/ramelteon",
+    "proposedDescription": "Ramelteon MT1/MT2 agonistidir; ana ilacın yarı ömrü yaklaşık 1–2,6 saat, M-II metabolitinin 2–5 saattir. CYP1A2 etkileşimleri ve yerel ruhsat durumu değerlendirilmelidir.",
+    "sourceKeys": [
+      "RAMELTEON_LABEL"
+    ],
+    "sourceNote": "FDA DailyMed Rozerem label. FDA authorization is not equivalent to Türkiye license."
+  }
+]

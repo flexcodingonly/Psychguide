@@ -304,13 +304,17 @@ export const SEXUAL_HEALTH_TOPICS: SexualHealthTopic[] = [
       'Cinsel istek, cinsel etkinliğe yönelik öznel ilgi ve motivasyonu ifade eder. Kendiliğinden ortaya çıkabileceği gibi uygun koşullara ve uyarılmaya yanıt olarak da gelişebilir.',
       'Stres, uyku, depresyon, kronik hastalıklar, ilaçlar, hormonal durum ve ilişkisel faktörler cinsel istekle ilişkili olabilir.',
       'Düşük cinsel istek tek başına bozukluk değildir. Süreklilik, kişisel sıkıntı, bağlam ve bireyin beklentileri değerlendirilmelidir.',
-      'Aseksüellik cinsel işlev bozukluğuyla eş anlamlı değildir.'
+      'Aseksüellik cinsel işlev bozukluğuyla eş anlamlı değildir.',
+      "Klinik değerlendirmede spontan ve yanıtla ortaya çıkan cinsel istek ayırt edilebilir. Düşük istek, ancak kişinin kendi bağlamında kalıcı sıkıntı veya işlev güçlüğü yarattığında tıbbi değerlendirme gerektirebilir; aseksüellik kendi başına bozukluk değildir.",
+      "İlaçlar (özellikle bazı antidepresanlar), depresyon, ilişki dinamikleri, ağrı, hormonal durum ve kronik hastalıklar birlikte gözden geçirilir. Tek bir hormon testi ya da bir kişilik özelliği tanıyı belirlemez."
     ],
     paragraphsEn: [
       'Sexual desire refers to subjective interest in and motivation for sexual activity. It may arise spontaneously or develop responsively in favourable contexts and with stimulation.',
       'Stress, sleep quality, depression, chronic medical illness, medications, endocrine status, and relational dynamics can all interact with sexual desire.',
       'Low sexual desire by itself is not a disorder. Duration, personal distress, interpersonal context, and individual expectations must be carefully evaluated.',
-      'Asexuality is not synonymous with sexual dysfunction.'
+      'Asexuality is not synonymous with sexual dysfunction.',
+      "Sexual desire may be spontaneous or responsive to context and stimulation. Low desire alone is not a disorder; personal distress, duration, context and individual preferences are central, and asexuality is not a pathology.",
+      "Assessment considers medication effects (including antidepressants), pain, mood, sleep, hormonal or medical factors and relationship context; no single laboratory measure establishes the diagnosis."
     ],
     references: ['B1', 'B4', 'G1', 'G2'],
     contentStatus: 'substantive',
