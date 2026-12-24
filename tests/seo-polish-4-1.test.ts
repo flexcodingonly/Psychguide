@@ -135,3 +135,31 @@ test('Verified academic citation extraction resolves only authentic sources and 
   const undatedDate = getVerifiedDateForRoute('professional', 'disorders', 'non-existent-id-xyz', 'tr');
   assert.equal(undatedDate, undefined);
 });
+
+test('Google Tag (GTM-TLKVWKV9) loads once immediately after <head> via external gtm-init.js and CSP allows GTM/GA4 without unsafe-inline scripts', () => {
+  const indexHtml = fs.readFileSync(path.resolve(ROOT, 'index.html'), 'utf-8');
+  const gtmInitPath = path.resolve(ROOT, 'public/gtm-init.js');
+  const htaccess = fs.readFileSync(path.resolve(ROOT, 'public/.htaccess'), 'utf-8');
+  const serverTs = fs.readFileSync(path.resolve(ROOT, 'server.ts'), 'utf-8');
+
+  assert.ok(fs.existsSync(gtmInitPath), 'public/gtm-init.js must exist');
+  const gtmInit = fs.readFileSync(gtmInitPath, 'utf-8');
+  assert.ok(gtmInit.includes('window.dataLayer = window.dataLayer || []'));
+  assert.ok(gtmInit.includes("gtag('js', new Date())"));
+
+  const gtmMatches = indexHtml.match(/https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-TLKVWKV9/g) || [];
+  assert.equal(gtmMatches.length, 1, 'Expected exactly one GTM-TLKVWKV9 script tag in index.html');
+  assert.ok(indexHtml.includes('<script src="/gtm-init.js"></script>'));
+  assert.ok(
+    indexHtml.indexOf('<head>') < indexHtml.indexOf('/gtm-init.js') &&
+      indexHtml.indexOf('/gtm-init.js') < indexHtml.indexOf('<meta charset="UTF-8"'),
+    'Google Tag scripts must appear immediately after <head>'
+  );
+
+  for (const cspSource of [htaccess, serverTs]) {
+    assert.ok(cspSource.includes('https://www.googletagmanager.com'));
+    assert.ok(cspSource.includes('https://*.google-analytics.com'));
+    assert.equal(/script-src[^;]*'unsafe-inline'/.test(cspSource), false, 'script-src must not enable unsafe-inline');
+  }
+});
+
