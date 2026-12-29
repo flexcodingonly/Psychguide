@@ -76,9 +76,12 @@ import {
 } from '../data/neuropsychiatry';
 
 import {
-  EDITORIAL_CONTACT_EMAIL,
-  getSecondaryMainDomains
+  EDITORIAL_CONTACT_EMAIL
 } from './domainConfig';
+import {
+  getOrganizationSameAs,
+  getPersonSameAs
+} from './socialConfig';
 import {
   PRODUCTION_DOMAIN,
   PRIMARY_DOMAIN_HOST,
@@ -241,6 +244,7 @@ function normalizeBrandSuffix(title: string): string {
 }
 
 function getCanonicalAuthorNode(lang: AppLanguage) {
+  const personSameAs = getPersonSameAs();
   return {
     '@type': 'Person',
     '@id': `${PRODUCTION_DOMAIN}/#author`,
@@ -248,6 +252,7 @@ function getCanonicalAuthorNode(lang: AppLanguage) {
     alternateName: ['Dr. Doğuş Sönmez'],
     jobTitle: lang === 'en' ? 'Medical Doctor Working in Psychiatry' : 'Psikiyatri Doktoru',
     url: `${PRODUCTION_DOMAIN}${lang === 'en' ? '/en/about' : '/hakkinda'}`,
+    ...(personSameAs.length > 0 ? { sameAs: personSameAs } : {}),
     description:
       lang === 'en'
         ? 'Independent physician-led scientific editor and founder of TRPsikiyatri and TRPsych Labs.'
@@ -273,7 +278,7 @@ function getCanonicalOrganizationNode(lang: AppLanguage) {
     contactPoint.email = contactEmail;
   }
 
-  const secondaryDomains = getSecondaryMainDomains(PRODUCTION_DOMAIN);
+  const orgSameAs = getOrganizationSameAs(PRODUCTION_DOMAIN);
 
   const node: Record<string, unknown> = {
     '@type': 'Organization',
@@ -281,7 +286,7 @@ function getCanonicalOrganizationNode(lang: AppLanguage) {
     name: 'TRPsych Labs',
     alternateName: ['TRPsikiyatri', 'trpsikiyatri.com', 'psikiyatri.io'],
     url: `${PRODUCTION_DOMAIN}/`,
-    ...(secondaryDomains.length > 0 ? { sameAs: secondaryDomains } : {}),
+    ...(orgSameAs.length > 0 ? { sameAs: orgSameAs } : {}),
     logo: {
       '@type': 'ImageObject',
       url: `${PRODUCTION_DOMAIN}/og-cover.jpg`,
@@ -715,6 +720,8 @@ function buildRouteJsonLd(
     webpageNode.mainEntity = { '@id': String(entityNode['@id']) };
   } else if (faqNode?.['@id']) {
     webpageNode.mainEntity = { '@id': String(faqNode['@id']) };
+  } else if (route.portal === 'about' || route.portal === 'contact') {
+    webpageNode.mainEntity = { '@id': `${PRODUCTION_DOMAIN}/#organization` };
   } else if (includeWebApp && (!route.targetId || route.portal === 'home')) {
     webpageNode.mainEntity = { '@id': `${PRODUCTION_DOMAIN}/#webapp` };
   }
@@ -765,7 +772,8 @@ function buildRouteJsonLd(
       name: BRAND_NAME,
       alternateName: BRAND_ALTERNATE_NAMES,
       inLanguage: ['tr-TR', 'en-US'],
-      publisher: { '@id': `${PRODUCTION_DOMAIN}/#organization` }
+      publisher: { '@id': `${PRODUCTION_DOMAIN}/#organization` },
+      creator: { '@id': `${PRODUCTION_DOMAIN}/#author` }
     },
     getCanonicalOrganizationNode(lang),
     getCanonicalAuthorNode(lang),
@@ -1510,9 +1518,22 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     if (route.targetId && !route.targetId.startsWith('cat:')) {
       const topic = findNeuropsychTopicBySlug(route.targetId);
       if (topic) {
+        const TR_NEUROPSYCH_SEO_SUMMARY_OVERRIDES: Record<string, string> = {
+          'ilac-kaynakli-akatizi':
+            'Akatizi, antipsikotikler ve daha seyrek SSRI/SNRI’ler sonrası gelişen öznel dayanılmaz içsel gerginlik, yerinde duramama ve bacakları hareket ettirme zorlantısıdır; psikotik ajitasyonla karıştırılmamalıdır.',
+          'persistan-postural-algisal-bas-donmesi-pppd':
+            'PPPD (Barany Society & ICD-11), BPPV, vestibüler nörit veya panik atak sonrası 3 aydan uzun süren, vertigosuz sallanma ve karmaşık görsel ortamlarda artan kronik fonksiyonel baş dönmesi bozukluğudur.',
+          'narkolepsi-ve-hipokretin-oreksin-norobiyolojisi':
+            'Narkolepsi Tip 1 (NT1), lateral hipotalamustaki oreksin/hipokretin nöronlarının kaybıyla oluşan; gündüz uyku atakları, katapleksi, uyku paralizisi ve canlı halüsinasyonlarla seyreden merkezi hipersomnidir.',
+          'kleine-levin-sendromu-tekrarlayan-hipersomni':
+            'Kleine-Levin sendromu (KLS), genellikle ergenlikte başlayan; günler–haftalar süren tekrarlayıcı ağır hipersomni (16–20 saat uyku), derealizasyon ve bilişsel yavaşlama atakları arasında tam düzelme ile seyreder.'
+        };
         return finalize(
           `${topic.titleTr} — Nöropsikiyatri | TRPsikiyatri`,
-          pickCleanMetaDesc(topic.summaryTr, `${topic.titleTr}: ${topic.subtitleTr.replace(/\.+$/, '')}.`),
+          pickCleanMetaDesc(
+            TR_NEUROPSYCH_SEO_SUMMARY_OVERRIDES[route.targetId] || topic.summaryTr,
+            `${topic.titleTr}: ${topic.subtitleTr.replace(/\.+$/, '')}.`
+          ),
           'article',
           topic.titleTr,
           [],
@@ -2093,9 +2114,13 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
           trDisorderFallbackWithCat.length <= 225
             ? trDisorderFallbackWithCat
             : `${disorder.name}: DSM-5-TR ve ICD-11 tanı ölçütleri, ayırıcı tanı ve klinik tedavi yaklaşımları.`;
+        const TR_DISORDER_SEO_SUMMARY_OVERRIDES: Record<string, string> = {
+          postpartum_psychosis:
+            'Doğum sonrası ilk 2–4 hafta (sıklıkla ilk 3–14 gün) içinde hızla gelişen; deliryum benzeri şaşkınlık, hızlı duygu değişimleri, sanrılar, varsanılar, uykusuzluk ve anne-bebek açısından acil güvenlik riski taşıyan sendromdur.'
+        };
         return finalize(
           `${disorder.name} (DSM-5-TR / ICD-11) Tanı & Tedavi | TRPsikiyatri`,
-          pickCleanMetaDesc(disorder.summary, trDisorderFallback),
+          pickCleanMetaDesc(TR_DISORDER_SEO_SUMMARY_OVERRIDES[disorder.id] || disorder.summary, trDisorderFallback),
           'article',
           disorder.name,
           [
@@ -2910,7 +2935,7 @@ function getEnglishSeoMetadata(
       const draftFallback = `${draftGuide?.name || route.targetId}: evidence-based patient and family mental health guide covering symptoms and treatment.`;
       return finalize(
         draftGuide ? `${draftGuide.seoHeading} | TRPsikiyatri` : `${route.targetId} — Patient Guide | TRPsikiyatri`,
-        draftGuide?.warmIntro ? pickCleanMetaDesc(draftGuide.warmIntro, draftFallback) : draftFallback,
+        draftGuide?.seoDescription || (draftGuide?.warmIntro ? pickCleanMetaDesc(draftGuide.warmIntro, draftFallback) : draftFallback),
         'article',
         draftGuide?.name || route.targetId,
         draftGuide ? [{ '@type': 'MedicalCondition', name: draftGuide.name, description: draftGuide.warmIntro }] : [],
@@ -2936,7 +2961,7 @@ function getEnglishSeoMetadata(
       const guideFallback = `${g.name}: accessible patient and family mental health guide covering symptoms, causes and treatment.`;
       return finalize(
         `${g.seoHeading} | TRPsikiyatri`,
-        g.warmIntro ? pickCleanMetaDesc(g.warmIntro, guideFallback) : guideFallback,
+        g.seoDescription || (g.warmIntro ? pickCleanMetaDesc(g.warmIntro, guideFallback) : guideFallback),
         'article',
         g.name,
         extraNodes

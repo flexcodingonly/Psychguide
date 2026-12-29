@@ -359,6 +359,7 @@ export interface EnglishDisorderGuide {
   name: string;
   shortTag: string;
   seoHeading: string;
+  seoDescription?: string;
   warmIntro: string;
   whatIs: string;
   whatIsNot: string;
@@ -509,6 +510,7 @@ export const ENGLISH_DISORDER_GUIDES: Record<DisorderKey, EnglishDisorderGuide> 
     name: 'Panic Attacks & Panic Disorder',
     shortTag: 'What Is a Panic Attack?',
     seoHeading: 'What Is a Panic Attack? Symptoms & How It Differs from Cardiac Events',
+    seoDescription: 'Panic attacks peak within minutes with pounding heartbeat and chest tightness; new, unusual, or severe chest pain, breathlessness, or fainting requires urgent medical evaluation.',
     warmIntro: 'Panic symptoms typically peak within minutes, often including pounding heartbeat, chest tightness, and shortness of breath. New, unusual, or severe chest pain, breathlessness, or fainting may require urgent medical evaluation, and panic attacks do not guarantee normal medical investigations.',
     whatIs: 'A sudden surge of intense fear peaking within minutes and gradually subsiding. While diagnosed panic attacks arise from an oversensitive nervous-system alarm rather than heart muscle injury, new or atypical medical symptoms must be evaluated promptly.',
     whatIsNot: 'Panic attacks are not signs of losing your mind—they resemble a sensitive smoke detector firing without an actual fire.',
@@ -920,6 +922,7 @@ export const ENGLISH_DISORDER_GUIDES: Record<DisorderKey, EnglishDisorderGuide> 
     name: 'Eating Disorders (Anorexia, Bulimia, BED & ARFID)',
     shortTag: 'What Are Eating Disorders?',
     seoHeading: 'What Are Eating Disorders? Warning Signs & Individualized Care',
+    seoDescription: 'Eating disorders (anorexia nervosa, bulimia nervosa, binge eating disorder, and ARFID) occur across body weights and require care tailored to diagnosis, age, and medical risk.',
     warmIntro: 'Eating disorders can occur across body weights and affect physical and mental health. Anorexia nervosa, bulimia nervosa, binge eating disorder, and ARFID are distinct conditions, and treatment depends on diagnosis, age, and medical risk.',
     whatIs: 'Severe restriction and low weight (Anorexia), binge eating with compensatory behaviors (Bulimia), recurrent uncontrollable binges without purging (Binge Eating Disorder), or avoidant/restrictive eating unrelated to body-image distress (ARFID).',
     whatIsNot: 'They are never "attention-seeking"—medical complications and nutritional compromise require tailored clinical care regardless of body weight.',
@@ -1049,6 +1052,7 @@ export const ENGLISH_DISORDER_GUIDES: Record<DisorderKey, EnglishDisorderGuide> 
     name: 'Prolonged Grief Disorder & Bereavement',
     shortTag: 'What Is Prolonged Grief?',
     seoHeading: 'Prolonged Grief Disorder: DSM-5-TR, ICD-11 & Grief-Focused Care',
+    seoDescription: 'Prolonged grief disorder differs from normal bereavement (DSM-5-TR ≥12 months in adults, 6 in youth; ICD-11 ≥6 months with cultural context); grief-focused therapy is central.',
     warmIntro: 'Prolonged grief disorder differs from normal bereavement. DSM-5-TR specifies at least 12 months after loss for adults and six months for children and adolescents, while ICD-11 uses a minimum six-month framework with attention to cultural expectations. Grief-focused psychotherapy is central.',
     whatIs: 'Persistent intense yearning, preoccupation with the deceased, identity disruption, and difficulty engaging in daily life that exceeds expected cultural and developmental norms.',
     whatIsNot: 'Persistent grief does not mean everyone has a mental disorder, and people experiencing intense distress never have to wait for diagnostic timelines before seeking supportive care.',

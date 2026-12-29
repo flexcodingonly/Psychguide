@@ -42,6 +42,7 @@ export function localizeSymptomReferences(refs: string[] | undefined): string[] 
 export interface EnSpecificEntry {
   label?: string;
   shortAnswer: string;
+  seoDescription?: string;
 }
 
 export const EN_SYMPTOM_SPECIFIC_ENTRIES: Record<string, EnSpecificEntry> = {
@@ -52,6 +53,8 @@ export const EN_SYMPTOM_SPECIFIC_ENTRIES: Record<string, EnSpecificEntry> = {
   },
   'depresyon-nedir': {
     label: 'What is Major Depression?',
+    seoDescription:
+      'Clinical depression is a treatable medical condition marked by persistent low mood or loss of pleasure, disrupted sleep, low energy, appetite shifts, and poor focus for ≥2 weeks.',
     shortAnswer:
       'Clinical depression is a treatable medical condition—not a temporary mood dip overcome by willpower—marked by persistent low mood or loss of pleasure, disrupted sleep, low energy, appetite shifts, and slowed concentration lasting most of the day for at least two weeks.'
   },
@@ -82,11 +85,15 @@ export const EN_SYMPTOM_SPECIFIC_ENTRIES: Record<string, EnSpecificEntry> = {
   },
   'tukenmislik': {
     label: 'What is Burnout?',
+    seoDescription:
+      'Classified in ICD-11 as an occupational phenomenon from chronic workplace stress, burnout brings energy depletion, cynicism, and reduced efficacy—requiring differentiation from depression.',
     shortAnswer:
       'Defined in ICD-11 as an occupational phenomenon from unmanaged chronic workplace stress, burnout involves profound energy depletion, emotional distancing or cynicism toward work, and reduced professional efficacy—frequently overlapping with or mimicking clinical depression.'
   },
   'travma-tssb': {
     label: 'What is PTSD / Trauma Response?',
+    seoDescription:
+      'PTSD develops when the nervous system remains locked in threat mode after trauma, causing nightmares, flashbacks, avoidance of reminders, and persistent hypervigilance.',
     shortAnswer:
       'Post-traumatic stress reactions occur after terrifying events, disasters, or life threats when the nervous system remains locked in danger mode—producing nightmares, vivid flashbacks, active avoidance of reminders, and constant hypervigilance.'
   },
@@ -97,11 +104,15 @@ export const EN_SYMPTOM_SPECIFIC_ENTRIES: Record<string, EnSpecificEntry> = {
   },
   'yeme-bozuklugu': {
     label: 'What are Eating Disorder Symptoms?',
+    seoDescription:
+      'Eating disorder symptoms center on intense focus on weight, shape, and eating control—spanning anorexia nervosa, bulimia with compensatory behaviors, and binge eating disorder.',
     shortAnswer:
       'Eating disorder symptoms center on intense preoccupation with body weight, shape, and eating control—spanning severe nutritional restriction (anorexia nervosa), binge eating with purging or compensatory behaviors (bulimia), and recurrent uncompensated binge episodes.'
   },
   'bagimlilik': {
     label: 'What is Addiction / Substance Use Disorder?',
+    seoDescription:
+      'Addiction is a treatable neurobiological condition affecting reward and impulse-control circuits, marked by craving and continued alcohol, drug, or gambling use despite clear harm.',
     shortAnswer:
       'Addiction (substance use disorder) is a chronic, treatable neurobiological condition affecting reward and impulse-control circuits, marked by craving and loss of control over alcohol, drugs, or gambling despite clear physical, psychological, or social harm.'
   },
@@ -162,6 +173,8 @@ export const EN_SYMPTOM_SPECIFIC_ENTRIES: Record<string, EnSpecificEntry> = {
   },
   'aleksitimi-nedir': {
     label: 'What is Alexithymia?',
+    seoDescription:
+      'Alexithymia is a cognitive-emotional trait involving difficulty identifying, distinguishing, and verbally describing internal emotions—distinct from emotional coldness or a standalone DSM diagnosis.',
     shortAnswer:
       'Alexithymia ("no words for feelings") is a cognitive-emotional trait involving difficulty identifying, distinguishing, and verbally describing one’s internal emotions—often mistaken for emotional coldness rather than a standalone DSM diagnosis.'
   },
@@ -487,6 +500,8 @@ export const EN_SYMPTOM_SPECIFIC_ENTRIES: Record<string, EnSpecificEntry> = {
   },
   'hipersomni-nedir': {
     label: 'What is Hypersomnia / Hypersomnolence?',
+    seoDescription:
+      'Hypersomnia is unrefreshing prolonged sleep (9–11+ hours) with daytime sleepiness or naps, requiring evaluation for sleep apnea, narcolepsy, thyroid/anemia causes, and depression.',
     shortAnswer:
       'Hypersomnia is unrefreshing prolonged nighttime sleep (9–11+ hours) paired with irresistible daytime sleepiness or long naps—requiring evaluation for obstructive sleep apnea, narcolepsy, hypothyroidism, anemia, and atypical or bipolar depression.'
   },
@@ -517,6 +532,8 @@ export const EN_SYMPTOM_SPECIFIC_ENTRIES: Record<string, EnSpecificEntry> = {
   },
   'mental-yorgunluk': {
     label: 'What is Mental Fatigue / Exhaustion?',
+    seoDescription:
+      'Mental fatigue is rapid cognitive and emotional exhaustion during reading or decisions despite light physical effort—common in depression, burnout, sleep apnea, anemia, and thyroid disease.',
     shortAnswer:
       'Mental fatigue is rapid cognitive and emotional exhaustion during reading, decision-making, or conversation despite light physical effort—common across depression, burnout, chronic anxiety, sleep apnea, anemia, thyroid disease, and post-viral recovery.'
   },
@@ -527,6 +544,8 @@ export const EN_SYMPTOM_SPECIFIC_ENTRIES: Record<string, EnSpecificEntry> = {
   },
   'istah-kilo-degisimi': {
     label: 'Appetite & Weight Changes in Psychiatry',
+    seoDescription:
+      'Appetite and weight changes reflect hypothalamic regulation across mood and eating disorders—from melancholic loss to atypical craving or H1/5-HT2C-mediated psychotropic weight gain.',
     shortAnswer:
       'Appetite and weight shifts reflect hypothalamic regulation across mood, eating, and metabolic conditions—ranging from melancholic appetite loss to atypical carbohydrate craving or H1/5-HT2C-mediated weight gain on agents like olanzapine or mirtazapine.'
   },
@@ -542,6 +561,8 @@ export const EN_SYMPTOM_SPECIFIC_ENTRIES: Record<string, EnSpecificEntry> = {
   },
   'yurutucu-islev-bozuklugu': {
     label: 'What is Executive Dysfunction?',
+    seoDescription:
+      'Executive dysfunction reflects prefrontal difficulty in planning, task initiation, sustained focus, error monitoring, and impulse control in ADHD, depression, burnout, or frontal injury.',
     shortAnswer:
       'Executive dysfunction reflects prefrontal network difficulty in planning, task initiation, sequencing, sustained focus, error monitoring, and impulse braking—a core neurobiological impairment in ADHD, depression, burnout, and frontal injury, never laziness.'
   },
@@ -627,6 +648,8 @@ export const EN_SYMPTOM_SPECIFIC_ENTRIES: Record<string, EnSpecificEntry> = {
   },
   'mentalizasyon-nedir': {
     label: 'What is Mentalization?',
+    seoDescription:
+      'Mentalization is the reflective capacity to imagine the feelings, beliefs, and intentions shaping one’s own and others’ behavior—the core skill strengthened in Mentalization-Based Treatment.',
     shortAnswer:
       'Mentalization is the reflective capacity to flexibly imagine the invisible feelings, beliefs, fears, and intentions motivating both one’s own reactions and other people’s behavior—the core mechanism strengthened in Mentalization-Based Treatment.'
   },
@@ -652,6 +675,8 @@ export const EN_SYMPTOM_SPECIFIC_ENTRIES: Record<string, EnSpecificEntry> = {
   },
   'apati-vs-depresyon': {
     label: 'Apathy vs. Depression Differentiation',
+    seoDescription:
+      'Both apathy and depression cause withdrawal and inactivity, yet depression brings sadness and guilt while pure apathy is emotionally neutral—a key distinction in dementia and stroke.',
     shortAnswer:
       'Both apathy and depression look like withdrawal and inactivity from outside, but depression involves intense sadness, guilt, and emotional pain, whereas pure apathy is emotionally neutral and indifferent—a critical distinction in dementia and stroke.'
   },
@@ -672,6 +697,8 @@ export const EN_SYMPTOM_SPECIFIC_ENTRIES: Record<string, EnSpecificEntry> = {
   },
   'othello-sendromu': {
     label: 'What is Othello Syndrome (Delusional Jealousy)?',
+    seoDescription:
+      'Othello syndrome is an unshakable delusion of spousal infidelity that seizes trivial details as proof, seen in delusional disorder, schizophrenia, alcohol use, and Parkinson therapy.',
     shortAnswer:
       'Othello syndrome is an unshakable, evidence-defying delusion of spousal infidelity—distinct from ordinary jealousy by seizing trivial everyday details as proof, seen in delusional disorder, schizophrenia, chronic alcohol use, and Parkinson therapy.'
   },
@@ -752,11 +779,15 @@ export const EN_SYMPTOM_SPECIFIC_ENTRIES: Record<string, EnSpecificEntry> = {
   },
   'noroleptik-malign-sendrom': {
     label: 'What is Neuroleptic Malignant Syndrome (NMS)?',
+    seoDescription:
+      'Neuroleptic malignant syndrome (NMS) is a rare, life-threatening reaction to dopamine-blocking antipsychotics or L-Dopa withdrawal marked by fever, rigidity, high CK, and confusion.',
     shortAnswer:
       'Neuroleptic malignant syndrome (NMS) is a rare, life-threatening idiosyncratic reaction to dopamine-blocking antipsychotics—or abrupt L-Dopa withdrawal—marked by high fever, lead-pipe rigidity, autonomic instability, elevated CK, and confusion.'
   },
   'qtc-uzamasi-psikiyatri': {
     label: 'Drug-Induced QTc Prolongation in Psychiatry',
+    seoDescription:
+      'QTc reflects ventricular repolarization on ECG; psychotropics blocking cardiac hERG channels raise Torsades de Pointes risk above 500 ms, especially with hypokalemia or drug interactions.',
     shortAnswer:
       'QTc measures heart ventricular repolarization on ECG; certain psychotropics partially block cardiac hERG potassium channels, raising Torsades de Pointes arrhythmia risk above 500 ms—especially with hypokalemia, bradycardia, or interacting drugs.'
   },
@@ -767,6 +798,8 @@ export const EN_SYMPTOM_SPECIFIC_ENTRIES: Record<string, EnSpecificEntry> = {
   },
   'emdr-nedir': {
     label: 'What is EMDR Therapy?',
+    seoDescription:
+      'EMDR is an evidence-based trauma psychotherapy using bilateral stimulation within a structured protocol to reprocess frozen traumatic memories without erasing autobiographical recall.',
     shortAnswer:
       'EMDR (Eye Movement Desensitization and Reprocessing) is an evidence-based trauma psychotherapy using bilateral stimulation within a structured protocol to reprocess frozen traumatic memories—extinguishing panic and alarm without erasing memory.'
   },
@@ -777,6 +810,8 @@ export const EN_SYMPTOM_SPECIFIC_ENTRIES: Record<string, EnSpecificEntry> = {
   },
   'dbt-nedir': {
     label: 'What is Dialectical Behavior Therapy (DBT)?',
+    seoDescription:
+      'Dialectical Behavior Therapy (DBT) combines individual therapy with mindfulness, distress tolerance, emotion regulation, and interpersonal skills balancing acceptance with behavioral change.',
     shortAnswer:
       'Dialectical Behavior Therapy (DBT), developed by Marsha Linehan, blends individual therapy with skills training in mindfulness, distress tolerance, emotion regulation, and interpersonal effectiveness—balancing radical self-acceptance with behavioral change.'
   },
@@ -792,6 +827,8 @@ export const EN_SYMPTOM_SPECIFIC_ENTRIES: Record<string, EnSpecificEntry> = {
   },
   'tms-nedir': {
     label: 'What is Transcranial Magnetic Stimulation (rTMS)?',
+    seoDescription:
+      'Repetitive Transcranial Magnetic Stimulation (rTMS) is an FDA/EMA-cleared noninvasive neuromodulation therapy targeting prefrontal circuits without anesthesia for OCD and resistant depression.',
     shortAnswer:
       'Repetitive Transcranial Magnetic Stimulation (rTMS) is an FDA/EMA-cleared noninvasive neuromodulation treatment delivering focused magnetic pulses to prefrontal circuits (commonly left dlPFC) without anesthesia or surgery for treatment-resistant depression and OCD.'
   }

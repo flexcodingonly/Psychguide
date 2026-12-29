@@ -175,6 +175,180 @@ const dedupeLinks = (items: PrerenderLink[]): PrerenderLink[] => {
   });
 };
 
+const AZ_HEADING_STOP_WORDS = new Set([
+  'nedir',
+  'what',
+  'is',
+  'are',
+  'how',
+  'why',
+  'does',
+  'the',
+  'and',
+  've',
+  'ile',
+  'vs',
+  'key',
+  'differences',
+  'symptoms',
+  'disorder',
+  'response',
+  'therapy',
+  'guide',
+  'overview',
+  'in',
+  'of',
+  'for',
+  'to',
+  'a',
+  'an'
+]);
+
+const normalizeAzHeadingTokens = (str: string): string[] =>
+  str
+    .toLocaleLowerCase('tr-TR')
+    .replace(/[^a-zçğıöşü0-9]+/gi, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter((t) => t.length >= 2)
+    .map((t) => (t.length >= 5 && t.endsWith('s') ? t.slice(0, -1) : t));
+
+const formatAZHeading = (
+  rawLabel: string,
+  rawTerm: string,
+  requireExistingParen = false
+): string => {
+  let label = rawLabel.trim();
+  const term = rawTerm.trim();
+  if (/^What is Salience Network\b/i.test(label)) {
+    label = label.replace(/^What is\s+/i, '').replace(/\?$/, '');
+  }
+  if (!term) return label;
+  if (requireExistingParen && !(label.includes('(') && label.includes(')'))) {
+    return label === term ? label : `${label} (${term})`;
+  }
+  const normLabel = label.toLocaleLowerCase('tr-TR').replace(/[?!.:]+$/g, '').trim();
+  const normTerm = term.toLocaleLowerCase('tr-TR').trim();
+  if (normLabel === normTerm || normLabel.includes(normTerm)) {
+    return label;
+  }
+  const labelTokenSet = new Set(normalizeAzHeadingTokens(label));
+  const termSegments = term.split(/\s*\/\s*/).map((s) => s.trim()).filter(Boolean);
+  const allTermTokens = normalizeAzHeadingTokens(term).filter((t) => !AZ_HEADING_STOP_WORDS.has(t));
+  if (allTermTokens.length > 0 && allTermTokens.every((t) => labelTokenSet.has(t))) {
+    return label;
+  }
+  if (termSegments.some((seg) => {
+    const segTokens = normalizeAzHeadingTokens(seg).filter((t) => !AZ_HEADING_STOP_WORDS.has(t));
+    return segTokens.length > 0 && segTokens.every((t) => labelTokenSet.has(t));
+  })) {
+    return label;
+  }
+  if (term.includes('(') && term.includes(')')) {
+    const headOnly = term.replace(/\s*\([^)]*\)\s*/g, ' ').trim();
+    const headTokens = normalizeAzHeadingTokens(headOnly).filter((t) => !AZ_HEADING_STOP_WORDS.has(t));
+    if (headTokens.length > 0 && headTokens.every((t) => labelTokenSet.has(t))) {
+      return label;
+    }
+  }
+  return `${label} (${term})`;
+};
+
+const PATIENT_CONDITION_CROSSLINK_MAP: Record<
+  string,
+  { disorderId?: string; scaleId?: string; azSlugTr?: string }
+> = {
+  depression: { disorderId: 'mdd', scaleId: 'phq9', azSlugTr: 'depresyon-nedir' },
+  anxiety: { disorderId: 'gad', scaleId: 'gad7', azSlugTr: 'anksiyete-nedir' },
+  panic: { disorderId: 'panic', scaleId: 'pdss', azSlugTr: 'panik-atak' },
+  bipolar: { disorderId: 'bipolar', scaleId: 'ymrs', azSlugTr: 'mani-nedir' },
+  ocd: { disorderId: 'ocd', scaleId: 'ybocs', azSlugTr: 'takinti-okb' },
+  adhd: { disorderId: 'adhd', scaleId: 'asrs', azSlugTr: 'dikkat-eksikligi' },
+  ptsd: { disorderId: 'ptsd', scaleId: 'caps', azSlugTr: 'travma-tssb' },
+  social_anxiety: { disorderId: 'social_anxiety', scaleId: 'gad7', azSlugTr: 'sosyal-fobi' },
+  insomnia: { disorderId: 'insomnia', azSlugTr: 'uykusuzluk' },
+  somatization: { disorderId: 'somatic', scaleId: 'phq15', azSlugTr: 'hastalik-kaygisi' },
+  schizophrenia: { disorderId: 'schizophrenia', scaleId: 'panss', azSlugTr: 'psikoz-nedir' },
+  eating_disorders: { disorderId: 'anorexia', azSlugTr: 'yeme-bozuklugu' },
+  burnout: { disorderId: 'adjustment_disorder', azSlugTr: 'tukenmislik' },
+  addiction: { disorderId: 'alcohol_use', scaleId: 'audit', azSlugTr: 'bagimlilik' },
+  grief: { disorderId: 'prolonged_grief', scaleId: 'icg_yas', azSlugTr: 'uzamis-yas' },
+  borderline: { disorderId: 'borderline', scaleId: 'borderline_best', azSlugTr: 'duygu-duzenleme-guclugu' },
+  specific_phobia: { disorderId: 'specific_phobia', azSlugTr: 'kacinma-ogrenmesi-ve-guvenlik-davranislari' },
+  agoraphobia: { disorderId: 'agoraphobia', azSlugTr: 'agorafobi-nedir' },
+  postpartum: { disorderId: 'perinatal_depression', scaleId: 'edsdo', azSlugTr: 'perinatal-anksiyete-ve-postpartum-takintilar' },
+  pmdd: { disorderId: 'pmdd', azSlugTr: 'premenstruel-disforik-bozukluk-pmdb-cerceve' },
+  dissociative: { disorderId: 'did', azSlugTr: 'dissosiyasyon-nedir' },
+  bdd: { disorderId: 'bdd', azSlugTr: 'beden-dismorfik-algisi-ve-ayna' },
+  trichotillomania: { disorderId: 'trichotillomania', azSlugTr: 'trikotillomani-ve-bfrb' },
+  dementia: { disorderId: 'alzheimer_ncd', scaleId: 'mmse', azSlugTr: 'demans-davranissal-belirti' },
+  autism: { disorderId: 'autism_spectrum', azSlugTr: 'kardiyak-ve-sosyal-maskeleme-otizm' },
+  childhood_adhd: { disorderId: 'childhood_adhd', azSlugTr: 'yurutucu-islev-bozuklugu' },
+  tourette_tic: { disorderId: 'tourette_tic', azSlugTr: 'stereotipi-nedir' },
+  excoriation: { disorderId: 'excoriation', azSlugTr: 'kompulsivite-nedir' },
+  binge_eating: { disorderId: 'binge_eating', azSlugTr: 'istah-kilo-degisimi' },
+  postpartum_psychosis: { disorderId: 'postpartum_psychosis', azSlugTr: 'postpartum-psikoz-acil-farki' }
+};
+
+const buildPatientConditionRelatedLinks = (
+  guideKey: string,
+  lang: 'tr' | 'en',
+  fallbackLinks: PrerenderLink[]
+): PrerenderLink[] => {
+  const mapping = PATIENT_CONDITION_CROSSLINK_MAP[guideKey];
+  if (!mapping) return fallbackLinks;
+  const links: PrerenderLink[] = [];
+
+  if (mapping.disorderId) {
+    const dis = DISORDERS_DATA.find((d) => d.id === mapping.disorderId);
+    if (dis) {
+      const disLabel =
+        lang === 'en'
+          ? `${ENGLISH_DISORDER_NAMES[dis.id] || dis.name} — Clinical Reference`
+          : `${dis.name} — Klinik Tanı Rehberi`;
+      links.push({
+        label: disLabel,
+        href: getRoutePath('professional', 'disorders', dis.id, lang)
+      });
+    }
+  }
+
+  if (mapping.azSlugTr) {
+    const sym = COMMON_SYMPTOMS_DATA.find((s) => s.slug === mapping.azSlugTr);
+    if (sym) {
+      const localized = lang === 'en' ? getLocalizedSymptom(sym, 'en') : sym;
+      links.push({
+        label: localized.label,
+        href: getRoutePath('patient', undefined, `belirtiler/${sym.slug}`, lang)
+      });
+    } else {
+      const exp = EXPANDED_AZ_ENTRIES.find((e) => e.slug === mapping.azSlugTr);
+      if (exp) {
+        links.push({
+          label: lang === 'en' ? exp.labelEn : exp.labelTr,
+          href: getRoutePath('patient', undefined, `belirtiler/${lang === 'en' ? exp.enSlug : exp.slug}`, lang)
+        });
+      }
+    }
+  }
+
+  if (mapping.scaleId) {
+    const scale = SCALES_DATA.find((s) => s.id === mapping.scaleId);
+    if (scale) {
+      const scaleTitle =
+        lang === 'en'
+          ? `${ENGLISH_SCALE_TITLES[scale.id] || scale.name} (${ENGLISH_SCALE_CODES[scale.id] || scale.code})`
+          : `${scale.name} (${scale.code})`;
+      links.push({
+        label: scaleTitle,
+        href: getRoutePath('professional', 'scales', scale.id, lang)
+      });
+    }
+  }
+
+  return dedupeLinks([...links, ...fallbackLinks]);
+};
+
 export interface SemanticSectionBlock {
   heading: string;
   paragraphs?: string[];
@@ -2624,16 +2798,16 @@ for (const pair of ACTIVE_PATIENT_CONDITION_PAIRS) {
     bulletsEn: enGuide.symptomsEmotions.slice(0, 3),
     semanticTr: buildPatientGuideSemanticPayload(pair.guideKey, 'tr', regGuide?.trSeoDesc, regGuide?.trKeywords),
     semanticEn: buildPatientGuideSemanticPayload(pair.guideKey, 'en'),
-    relatedTr: [
+    relatedTr: buildPatientConditionRelatedLinks(pair.guideKey, 'tr', [
       { label: 'Tüm Ruh Sağlığı Durumları', href: '/bireysel/hastaliklar' },
       { label: 'Psikoterapi Rehberi', href: '/bireysel/terapiler' },
       { label: 'Psikiyatri İlaçları SSS', href: '/bireysel/ilaclar-sss' }
-    ],
-    relatedEn: [
+    ]),
+    relatedEn: buildPatientConditionRelatedLinks(pair.guideKey, 'en', [
       { label: 'All Mental Health Conditions', href: '/en/everyone/conditions' },
       { label: 'Psychotherapy Guide', href: '/en/everyone/therapies' },
       { label: 'Medications FAQ', href: '/en/everyone/medications-faq' }
-    ]
+    ])
   });
 }
 
@@ -2796,8 +2970,8 @@ for (const sym of COMMON_SYMPTOMS_DATA) {
     intent: isPillar ? 'general_informational' : 'patient_education',
     priority: isPillar ? '0.95' : '0.8',
     changefreq: 'monthly',
-    h1Tr: `${sym.label} (${sym.medicalTerm})`,
-    h1En: `${localizedEn.label} (${sym.englishTerm})`,
+    h1Tr: formatAZHeading(sym.label, sym.medicalTerm, true),
+    h1En: formatAZHeading(localizedEn.label, sym.englishTerm, false),
     leadTr: sym.shortAnswer,
     leadEn: localizedEn.shortAnswer,
     bulletsTr: (sym.keySigns || []).slice(0, 4),
@@ -3028,8 +3202,8 @@ for (const exp of EXPANDED_AZ_ENTRIES) {
     priority: isReviewed ? '0.8' : '0.7',
     changefreq: 'monthly',
     forceNoIndex: false,
-    h1Tr: `${exp.labelTr} (${exp.medicalTermTr})`,
-    h1En: `${exp.labelEn} (${exp.englishTerm})`,
+    h1Tr: formatAZHeading(exp.labelTr, exp.medicalTermTr, true),
+    h1En: formatAZHeading(exp.labelEn, exp.englishTerm, false),
     leadTr: exp.shortAnswerTr,
     leadEn: exp.shortAnswerEn,
     bulletsTr: (exp.keySignsTr || []).slice(0, 4),
@@ -4082,7 +4256,9 @@ for (const draft of DRAFT_PATIENT_GUIDES) {
           ? (enGuide?.symptomsEmotions || []).slice(0, 3)
           : (trGuide?.symptomsEmotions || draft.trKeywords).slice(0, 3),
       ...semanticPayload,
-      relatedLinks:
+      relatedLinks: buildPatientConditionRelatedLinks(
+        draft.enGuideKey,
+        lang,
         lang === 'en'
           ? [
               { label: 'Mental Health Conditions', href: '/en/everyone/conditions' },
@@ -4093,7 +4269,8 @@ for (const draft of DRAFT_PATIENT_GUIDES) {
               { label: 'Ruh Sağlığı Durumları', href: '/bireysel/hastaliklar' },
               { label: 'Psikoterapi Rehberi', href: '/bireysel/terapiler' },
               { label: 'Psikiyatri İlaçları SSS', href: '/bireysel/ilaclar-sss' }
-            ],
+            ]
+      ),
       breadcrumbs: seo.breadcrumbs || [],
       dateModified: seo.dateModified,
       jsonLd: seo.jsonLd
@@ -5644,6 +5821,20 @@ for (let i = 0; i < NEUROPSYCHIATRY_TOPICS.length; i++) {
     indexableRoutesByPath[routePath] = entry;
     if (lang === 'tr') trIndexableList.push(entry);
     else enIndexableList.push(entry);
+  }
+}
+
+// Strip any accidental self-referential relatedLinks across all generated indexable routes
+for (const entry of [...trIndexableList, ...enIndexableList]) {
+  if (Array.isArray(entry.relatedLinks) && entry.relatedLinks.length > 0) {
+    entry.relatedLinks = entry.relatedLinks.filter(
+      (link) =>
+        Boolean(link.href) &&
+        link.href !== entry.path &&
+        (entry.cluster !== 'patient_condition' && entry.cluster !== 'draft_patient_condition'
+          ? true
+          : Boolean(indexableRoutesByPath[link.href]))
+    );
   }
 }
 

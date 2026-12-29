@@ -29,6 +29,7 @@ import {
   getSecondaryMainDomains,
   resolveConfiguredPrimaryDomain
 } from '../src/utils/domainConfig';
+import { getOrganizationSameAs } from '../src/utils/socialConfig';
 import {
   upsertEnvVariable,
   updateRobotsTxtDomain,
@@ -273,15 +274,21 @@ test('AI visibility & production security baseline rules are present', () => {
   assert.equal(indexHtml.includes('"reviewedBy"'), false, 'index.html JSON-LD must not emit unverified reviewedBy claims');
   assert.equal(/<meta\s+name=["']keywords["']/i.test(indexHtml), false, 'index.html should omit obsolete meta keywords tag');
   assert.ok(indexHtml.includes('<link rel="canonical" href="https://trpsikiyatri.com/"'), 'index.html canonical should point to https://trpsikiyatri.com/');
-  assert.ok(indexHtml.includes('"sameAs": ["https://psikiyatri.io/"]'), 'index.html Organization JSON-LD should include secondary active domain psikiyatri.io in sameAs');
+  const indexLdMatch = indexHtml.match(/<script\s+id=["']static-seo-jsonld["']\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/i);
+  assert.ok(indexLdMatch, 'index.html must include static-seo-jsonld');
+  const indexOrg = (JSON.parse(indexLdMatch[1]) as { '@graph': Array<Record<string, unknown>> })['@graph'].find((n) => n['@type'] === 'Organization');
+  assert.deepEqual(indexOrg?.sameAs, getOrganizationSameAs('https://trpsikiyatri.com'), 'index.html Organization JSON-LD should include psikiyatri.io and verified brand profiles in sameAs');
   assert.ok(indexHtml.includes('mailto:dogussonmez@trpsikiyatri.com'), 'index.html should expose official editorial email');
   assert.ok(indexHtml.includes('112 Acil Çağrı Merkezi') && indexHtml.includes('115 YEDAM') && indexHtml.includes('182 MHRS'));
 
   const robotsTxt = fs.readFileSync(path.resolve(ROOT, 'public/robots.txt'), 'utf-8');
-  assert.ok(robotsTxt.includes('Content-Signal: search=yes, ai-input=yes'));
+  assert.equal(/^\s*Content-Signal\s*:/im.test(robotsTxt), false, 'robots.txt must not emit unsupported Content-Signal directives');
+  assert.ok(robotsTxt.includes('User-agent: Googlebot'));
+  assert.ok(robotsTxt.includes('User-agent: Bingbot'));
   assert.ok(robotsTxt.includes('OAI-SearchBot'));
   assert.ok(robotsTxt.includes('Claude-SearchBot'));
   assert.ok(robotsTxt.includes('Claude-User'));
+  assert.ok(robotsTxt.includes('Disallow: /api/'));
   assert.ok(robotsTxt.includes('Disallow: /*?*q='));
   assert.ok(robotsTxt.includes('Disallow: /*?*search='));
   assert.ok(robotsTxt.includes('Sitemap: https://trpsikiyatri.com/sitemap.xml'));
@@ -536,8 +543,11 @@ test('dual-domain config, set-domain.ts exact env/robots/HTML idempotency, and h
   const robotsSwitched = updateRobotsTxtDomain(robotsBase, 'https://psikiyatri.io');
   assert.ok(robotsSwitched.includes('User-agent: Googlebot'));
   assert.ok(robotsSwitched.includes('OAI-SearchBot'));
-  assert.ok(robotsSwitched.includes('Content-Signal: search=yes, ai-input=yes'));
+  assert.equal(/^\s*Content-Signal\s*:/im.test(robotsSwitched), false, 'Domain-switched robots.txt must omit unsupported Content-Signal directives');
   assert.ok(robotsSwitched.includes('Sitemap: https://psikiyatri.io/sitemap.xml'));
+  const robotsFallback = updateRobotsTxtDomain('', 'https://psikiyatri.io');
+  assert.equal(/^\s*Content-Signal\s*:/im.test(robotsFallback), false, 'Fallback robots.txt template must omit unsupported Content-Signal directives');
+  assert.ok(robotsFallback.includes('Sitemap: https://psikiyatri.io/sitemap.xml'));
   const robotsRestored = updateRobotsTxtDomain(robotsSwitched, 'https://trpsikiyatri.com');
   assert.equal(robotsRestored, robotsBase);
 
@@ -551,12 +561,12 @@ test('dual-domain config, set-domain.ts exact env/robots/HTML idempotency, and h
   const htmlSwitched = updateIndexHtmlDomain(htmlBase, 'https://psikiyatri.io');
   assert.ok(htmlSwitched.includes('<link rel="canonical" href="https://psikiyatri.io/" />'));
   const switchedOrg = extractJsonLd(htmlSwitched)['@graph'].find((n) => n['@type'] === 'Organization');
-  assert.deepEqual(switchedOrg?.sameAs, ['https://trpsikiyatri.com/']);
+  assert.deepEqual(switchedOrg?.sameAs, getOrganizationSameAs('https://psikiyatri.io'));
 
   const htmlRestored = updateIndexHtmlDomain(htmlSwitched, 'https://trpsikiyatri.com');
   assert.ok(htmlRestored.includes('<link rel="canonical" href="https://trpsikiyatri.com/" />'));
   const restoredOrg = extractJsonLd(htmlRestored)['@graph'].find((n) => n['@type'] === 'Organization');
-  assert.deepEqual(restoredOrg?.sameAs, ['https://psikiyatri.io/']);
+  assert.deepEqual(restoredOrg?.sameAs, getOrganizationSameAs('https://trpsikiyatri.com'));
   assert.equal(htmlRestored, updateIndexHtmlDomain(htmlRestored, 'https://trpsikiyatri.com'));
 
   const mcpBase = fs.readFileSync(path.resolve(ROOT, 'public/.well-known/mcp/server-card.json'), 'utf-8');

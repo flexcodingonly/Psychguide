@@ -327,10 +327,45 @@ test('SEO Recovery 7.0: generated route baseline maintains zero-loss identity, h
     '/en/sexuality-and-psychology/sexual-desire-and-libido',
   ]);
 
+  const intentionalSeo91MetaRepairedRoutes = new Set([
+    '/en/everyone/condition/panic',
+    '/en/everyone/condition/eating-disorders',
+    '/en/everyone/condition/grief',
+    '/bireysel/belirtiler/kardiyak-charles-bonnet-sendromu',
+    '/bireysel/belirtiler/serotonin-kesilme-beyin-carpmasi',
+    '/klinik/tanilar/postpartum_psychosis',
+    '/klinik/tanilar/catatonia_syndrome',
+    '/noropsikiyatri/ilac-kaynakli-akatizi',
+    '/noropsikiyatri/persistan-postural-algisal-bas-donmesi-pppd',
+    '/noropsikiyatri/narkolepsi-ve-hipokretin-oreksin-norobiyolojisi',
+    '/noropsikiyatri/kleine-levin-sendromu-tekrarlayan-hipersomni',
+    '/noropsikiyatri/normal-basincli-hidrosefali-nph-ve-bos-testi',
+    '/noropsikiyatri/dopamin-agonisti-yoksunluk-sendromu-daws'
+  ]);
+
+  const intentionalSeo91SelfLinkHubs = new Set([
+    '/bireysel/belirtiler',
+    '/en/everyone/symptoms',
+    '/klinik/hesaplayicilar',
+    '/en/clinical/medcalc',
+    '/klinik/laboratuvar',
+    '/en/clinical/laboratory',
+    '/klinik/sistemik-tip',
+    '/en/clinical/systemic-medicine'
+  ]);
+
   for (const [routePath, baseInfo] of Object.entries(baseline.perRouteBaseline)) {
     const curRoute = current.routes[routePath];
     assert.ok(curRoute, `Missing baseline route ${routePath}`);
     assert.equal(curRoute.title.length, baseInfo.titleLen, `Unexpected title length drift on ${routePath}`);
+    const curCluster = (curRoute as { cluster?: string }).cluster || '';
+    const isAZHeadingCluster =
+      curCluster === 'psychiatry_az' ||
+      curCluster === 'pillar_psychiatry' ||
+      curCluster === 'psychiatry_az_expanded';
+    const isPatientCrossLinkCluster =
+      curCluster === 'patient_condition' || curCluster === 'draft_patient_condition';
+
     const isIntentionalClinicalUpdate =
       routePath.startsWith('/en/clinical/medications/') ||
       routePath === '/klinik/tedaviler/olanzapine' ||
@@ -340,6 +375,14 @@ test('SEO Recovery 7.0: generated route baseline maintains zero-loss identity, h
     if (isIntentionalClinicalUpdate) {
       assert.ok(lastmodManifest[routePath]?.lastmod, `Missing lastmod on ${routePath}`);
       if (baseInfo.lastmod) {
+        assert.ok(
+          lastmodManifest[routePath]!.lastmod! >= baseInfo.lastmod,
+          `Unexpected backward lastmod drift on ${routePath}`
+        );
+      }
+    } else if (isAZHeadingCluster) {
+      if (baseInfo.lastmod) {
+        assert.ok(lastmodManifest[routePath]?.lastmod, `Missing lastmod on ${routePath}`);
         assert.ok(
           lastmodManifest[routePath]!.lastmod! >= baseInfo.lastmod,
           `Unexpected backward lastmod drift on ${routePath}`
@@ -358,6 +401,9 @@ test('SEO Recovery 7.0: generated route baseline maintains zero-loss identity, h
       routePath === '/klinik/acil/agitation-violence' ||
       intentionalSeo76ClinicalRoutes.has(routePath) ||
       intentionalSeo90ClinicalRoutes.has(routePath) ||
+      intentionalSeo91MetaRepairedRoutes.has(routePath) ||
+      isAZHeadingCluster ||
+      isPatientCrossLinkCluster ||
       Object.prototype.hasOwnProperty.call(SELECTIVE_META_DESC_OVERRIDES, routePath);
 
     const intentionalCrossLinkRefreshedTrDisorders = new Set([
@@ -374,7 +420,7 @@ test('SEO Recovery 7.0: generated route baseline maintains zero-loss identity, h
         /\bCYP450 interactions and monitoring\b|CYP450 ve izlem\.?$/i,
         `Generic CYP450 fallback remained on ${routePath}`
       );
-    } else if (intentionalCrossLinkRefreshedTrDisorders.has(routePath)) {
+    } else if (intentionalCrossLinkRefreshedTrDisorders.has(routePath) || intentionalSeo91SelfLinkHubs.has(routePath)) {
       assert.ok(lastmodManifest[routePath]?.clinicalHash, `Missing clinicalHash on cross-link refreshed route ${routePath}`);
       assert.equal(curRoute.description.length, baseInfo.descLen, `Unexpected description length drift on ${routePath}`);
     } else {

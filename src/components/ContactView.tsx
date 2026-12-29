@@ -14,6 +14,7 @@ import {
 import { NavSection, UserPortalMode } from '../types';
 import { copyToClipboard } from '../utils/clipboard';
 import { useLanguage } from '../i18n/LanguageContext';
+import { SocialNetworkCard } from './SocialNetworkCard';
 
 interface ContactViewProps {
   onNavigatePortal: (portal: UserPortalMode, section?: NavSection, targetId?: string) => void;
@@ -379,7 +380,16 @@ export const ContactView: React.FC<ContactViewProps> = ({
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
+        </aside>
+      </div>
 
+      {/* Secondary Row: Official Digital Platforms Hub + Crisis & Support Helplines */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="lg:col-span-7">
+          <SocialNetworkCard isEn={isEn} />
+        </div>
+
+        <aside className="lg:col-span-5 space-y-4">
           <div className="bg-white border border-[#D5DEE7] rounded-3xl p-6 space-y-3">
             <h3 className="font-serif font-semibold text-base text-[#0F1C2E] flex items-center gap-2">
               <PhoneCall className="w-4 h-4 text-[#1B2A41]" />

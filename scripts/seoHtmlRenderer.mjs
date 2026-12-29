@@ -226,6 +226,28 @@ export function buildSemanticSnapshot(route, primaryDomain, is404 = false) {
     ? 'Independent physician-led scientific and educational reference curated by Dr. Mehmet Doğuş Sönmez — Medical Doctor Working in Psychiatry (TRPsych Labs). Not intended for individual diagnosis, prescribing, or emergency medical care. Emergencies: 112 (Turkey/EU), 999 (UK), 911 (US/Canada). Crisis helplines: 988 (US/Canada), NHS 111 (UK), 115 YEDAM (Turkey addiction counseling). Public hospital appointments (Turkey): 182 MHRS.'
     : 'Psikiyatri Doktoru Dr. Mehmet Doğuş Sönmez ve TRPsych Labs tarafından yürütülen bağımsız bilimsel ve eğitici başvuru platformudur. Bireysel tanı, reçete, randevu veya acil müdahale yerine geçmez. Acil durumlar: 112 · Bağımlılık danışma: 115 YEDAM · Kamu hastanesi randevu: 182 MHRS.';
 
+  const isContactRoute = route.path === '/iletisim' || route.path === '/en/contact';
+  const contactChannelsHtml = isContactRoute
+    ? `<section id="open-network" style="margin:24px 0;padding:18px;background:#0B1018;color:#F4F4F5;border:1px solid #1E293B;border-radius:16px;"><h2 style="margin-top:0;color:#fff;">${isEn ? 'TRPsych Labs / Open Network — Official Channels' : 'TRPsych Labs / Açık Ağ — Resmî Platformlar'}</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;list-style:none;padding:0;margin:12px 0 0;">${[
+        ['LinkedIn', 'https://tr.linkedin.com/in/trpsikiyatri-b221b7459'],
+        ['YouTube', 'https://www.youtube.com/channel/UCSzC1ohghaVG8XOKkSNo7nw'],
+        ['Medium', 'https://medium.com/@Trpsikiyatri'],
+        ['Substack', 'https://substack.com/@trpsikiyatri'],
+        ['X', 'https://x.com/TRPsychLabs'],
+        ['Bluesky', 'https://bsky.app/profile/trpsych.bsky.social'],
+        ['Linktree', 'https://linktr.ee/Trpsikiyatri'],
+        ['Carrd', 'https://trpsikiyatri.carrd.co'],
+        ['Taplink', 'https://psikiyatri.taplink.ws'],
+        ['Solo.to', 'https://solo.to/trpsychlabs'],
+        ['Creator Lane', 'https://creatorlanehq.com/l/aysawq8']
+      ]
+        .map(
+          ([label, url]) =>
+            `<li><a href="${escapeHtmlAttr(url)}" target="_blank" rel="noopener noreferrer" style="color:#9AB4CE;text-decoration:none;font-weight:600;">${escapeHtmlText(label)}</a></li>`
+        )
+        .join('')}</ul></section>`
+    : '';
+
   return `
       <header style="box-sizing:border-box;max-width:1120px;margin:0 auto;padding:24px 20px;border-bottom:1px solid #D5DEE7;font-size:15px;line-height:1.5;">
         <strong style="font-size:16px;">TRPsikiyatri</strong> · <span>trpsikiyatri.com · psikiyatri.io · TRPsych Labs</span>
@@ -244,6 +266,7 @@ export function buildSemanticSnapshot(route, primaryDomain, is404 = false) {
           ${sectionsHtml}
           ${tablesHtml}
           ${citationsHtml}
+          ${contactChannelsHtml}
           ${relatedHtml}
         </article>
         <footer style="margin-top:32px;padding-top:16px;border-top:1px solid #D5DEE7;font-size:13px;color:#4E616E;">

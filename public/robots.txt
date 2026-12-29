@@ -18,7 +18,6 @@ Disallow: /*?q=
 Disallow: /*?search=
 Disallow: /*?*q=
 Disallow: /*?*search=
-Content-Signal: search=yes, ai-input=yes
 
 # Primary Bilingual & Language-Segmented Sitemaps
 Sitemap: https://trpsikiyatri.com/sitemap.xml

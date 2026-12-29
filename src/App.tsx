@@ -140,6 +140,8 @@ import {
   MedicalNetworkBackground,
   MedicalBrandLogo
 } from './components/MedicalThemeDecorations';
+import { SocialPlatformIcon } from './components/SocialNetworkCard';
+import { OFFICIAL_SOCIAL_PROFILES } from './utils/socialConfig';
 import {
   Home,
   ChevronRight,
@@ -2551,10 +2553,41 @@ export default function App() {
             </div>
 
             {/* Bottom Signature Bar */}
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-sm text-[#AAB7C4]">
-              <p className="font-medium text-[#CBD5E1]">
-                TRPsikiyatri · psikiyatri.io
-              </p>
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-sm text-[#AAB7C4]">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <p className="font-medium text-[#CBD5E1]">
+                  TRPsikiyatri · psikiyatri.io
+                </p>
+
+                <nav
+                  aria-label={lang === 'en' ? 'Official Channels' : 'Resmî Kanallar'}
+                  className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs"
+                >
+                  {OFFICIAL_SOCIAL_PROFILES.filter((p) => p.verificationStatus === 'verified_brand').map((profile) => (
+                    <a
+                      key={profile.id}
+                      href={profile.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 min-h-[28px] text-[#AAB7C4] hover:text-[#F4F4F5] transition-colors"
+                    >
+                      <SocialPlatformIcon id={profile.id} className="w-3.5 h-3.5 shrink-0" />
+                      <span>{profile.name}</span>
+                    </a>
+                  ))}
+                  <a
+                    href={`${getRoutePath('contact', undefined, undefined, lang)}#open-network`}
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                      e.preventDefault();
+                      handleNavigatePortal('contact');
+                    }}
+                    className="inline-flex items-center min-h-[28px] text-[#9AB4CE] hover:text-[#F4F4F5] transition-colors"
+                  >
+                    {lang === 'en' ? 'All channels →' : 'Tüm kanallar →'}
+                  </a>
+                </nav>
+              </div>
 
               <div className="flex flex-wrap items-center gap-4 text-xs">
                 <a

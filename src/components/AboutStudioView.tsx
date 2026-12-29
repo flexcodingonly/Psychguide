@@ -309,7 +309,7 @@ export const AboutStudioView: React.FC<AboutStudioViewProps> = ({
                 : 'Bilimsel kaynak önerileri, içerik düzeltme bildirimleri, teknik geri bildirimler veya TRPsych Labs proje iş birlikleri için iletişim bölümünü kullanabilirsiniz.'}
             </p>
           </div>
-          <div>
+          <div className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
               onClick={() => onNavigatePortal('contact')}
@@ -319,6 +319,23 @@ export const AboutStudioView: React.FC<AboutStudioViewProps> = ({
               <span>{isEn ? 'Go to Contact Section' : 'İletişim Bölümüne Git'}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
+            <a
+              href={`${getRoutePath('contact', undefined, undefined, lang)}#open-network`}
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                onNavigatePortal('contact');
+                if (typeof window !== 'undefined') {
+                  window.setTimeout(() => {
+                    document.getElementById('open-network')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }, 120);
+                }
+              }}
+              className="min-h-[40px] inline-flex items-center gap-2 px-4 py-2 bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#1B2A41] border border-[#D5DEE7] text-xs font-medium rounded-xl transition-colors"
+            >
+              <span>{isEn ? 'Official Social & Publishing Channels' : 'Resmî Sosyal Medya & Yayın Kanalları'}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </a>
           </div>
         </div>
       </section>

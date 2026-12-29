@@ -6,11 +6,21 @@
 const NON_TERMINAL_ABBR_RE =
   /(?:^|[\s(])(?:Dr|Prof|Uzm|Doç|Mr|Mrs|Ms|St|vs|etc|ör|vb|bkz|approx|ca|fig|no|vol|ed|pp|e\.g|i\.e|et\s+al|\d+)\.$/i;
 
-const DANGLING_TR_RE =
-  /(?:^|[\s(\["'“‘.,;:-])(ve|veya|ile|için|ancak|fakat|ama|ya|da|de|olarak|ilgili|karşı|yönelik|üzere|kapsamında|nedeniyle|sonucu|hakkında|içeren|karakterize|geliştirilmiş|olan|oranında|bulunan|sağlayan|destekleyen|görülen|ilişkili|arasında|üzerinde|altında|sonrasında|öncesinde|alanında|konusunda|bölümü|bir|iki|bu|şu|o|her|hem|ne|gibi|kadar|daha|en|çok|az|üzere|göre|ragmen|rağmen|değil|yerine|aksine|olduğu|bozulduğu|hazırladığı|fırladığında|olmaksızın|kişi)\.?$/iu;
+const DANGLING_TR_SUFFIX_WORDS =
+  've|veya|ile|için|ancak|fakat|ama|ya|da|de|olarak|ilgili|karşı|yönelik|üzere|kapsamında|nedeniyle|sonucu|hakkında|içeren|karakterize|geliştirilmiş|olan|oranında|bulunan|sağlayan|destekleyen|görülen|ilişkili|arasında|üzerinde|altında|sonrasında|öncesinde|alanında|konusunda|bölümü|bir|iki|bu|şu|o|her|hem|ne|gibi|kadar|daha|en|çok|az|göre|ragmen|rağmen|değil|yerine|aksine|olduğu|edildiği|kümelendiği|bozulduğu|hazırladığı|fırladığında|olmaksızın|kişi|gelişen|oluşan|başlayan|seyreden|izlenen|edilen|yapılan|çıkan|kullanan|taşıyan|üreten|giden|getiren|eden|yapan|veren|alan|kalan|geçen|dönen|gösteren|etkileyen|azaltan|artıran|bozan|kişilerde|hastalarda|durumlarda|vakaların|olgularda|davranışın';
 
-const DANGLING_EN_RE =
-  /(?:^|[\s(\["'“‘.,;:-])(and|or|but|with|for|of|in|on|at|to|from|by|as|into|via|including|without|within|through|between|regarding|across|around|the|a|an|that|which|whose|his|her|their|its|our|your|this|these|those|such|both|either|neither|evidence-based|non-psychiatric)\.?$/i;
+const DANGLING_TR_RE = new RegExp(
+  `(?:^|[\\s(\\["'“‘.,;:-])(?!mantığı\\.?$)(${DANGLING_TR_SUFFIX_WORDS}|\\w+(?:d[ıiuü]ğ[ıiuü]|t[ıiuü]ğ[ıiuü]))\\.?$`,
+  'iu'
+);
+
+const DANGLING_EN_SUFFIX_WORDS =
+  'and|or|but|with|for|of|in|on|at|to|from|by|as|into|onto|upon|via|until|before|during|per|than|including|without|within|through|between|regarding|across|around|the|a|an|that|which|whose|his|her|their|its|our|your|this|these|those|such|both|either|neither|no|not|while|when|where|being|most|more|other|new|radical|severe|excessive|chronic|apparent|can|mere|occipitotemporal|alzheimer|evidence-based|non-psychiatric';
+
+const DANGLING_EN_RE = new RegExp(
+  `(?:^|[\\s(\\["'“‘.,;:-])(${DANGLING_EN_SUFFIX_WORDS})\\.?$`,
+  'i'
+);
 
 const VALID_EN_ON_PHRASAL_RE = /(?:^|[\s])(?:early|later|focused|based|depends|rely|relies)\s+on\.?$/i;
 
@@ -69,24 +79,26 @@ function stripUnmatchedClosingParens(input: string): string {
 
 function stripTrailingDanglingWords(input: string): string {
   let out = input.replace(/[,:;.\-–—(\s]+$/g, '').trim();
+  const trStripRe = new RegExp(
+    `(?:^|[\\s(\\["'“‘.,;:-])(?!mantığı$)(${DANGLING_TR_SUFFIX_WORDS}|\\w+(?:d[ıiuü]ğ[ıiuü]|t[ıiuü]ğ[ıiuü]))$`,
+    'iu'
+  );
+  const enStripRe = new RegExp(
+    `(?:^|[\\s(\\["'“‘.,;:-])(${DANGLING_EN_SUFFIX_WORDS})$`,
+    'i'
+  );
   for (let pass = 0; pass < 6; pass++) {
     const withDot = `${out}.`;
     const isEnValidOn = VALID_EN_ON_PHRASAL_RE.test(withDot);
     if (DANGLING_TR_RE.test(withDot)) {
-      const next = out.replace(
-        /(?:^|[\s(\["'“‘.,;:-])(ve|veya|ile|için|ancak|fakat|ama|ya|da|de|olarak|ilgili|karşı|yönelik|üzere|kapsamında|nedeniyle|sonucu|hakkında|içeren|karakterize|geliştirilmiş|olan|oranında|bulunan|sağlayan|destekleyen|görülen|ilişkili|arasında|üzerinde|altında|sonrasında|öncesinde|alanında|konusunda|bölümü|bir|iki|bu|şu|o|her|hem|ne|gibi|kadar|daha|en|çok|az|üzere|göre|ragmen|rağmen|değil|yerine|aksine|olduğu|bozulduğu|hazırladığı|fırladığında|olmaksızın|kişi)$/iu,
-        ''
-      );
+      const next = out.replace(trStripRe, '');
       const cleaned = next.replace(/[,:;.\-–—(\s]+$/g, '').trim();
       if (!cleaned || cleaned === out) break;
       out = cleaned;
       continue;
     }
     if (!isEnValidOn && DANGLING_EN_RE.test(withDot)) {
-      const next = out.replace(
-        /(?:^|[\s(\["'“‘.,;:-])(and|or|but|with|for|of|in|on|at|to|from|by|as|into|via|including|without|within|through|between|regarding|across|around|the|a|an|that|which|whose|his|her|their|its|our|your|this|these|those|such|both|either|neither|evidence-based|non-psychiatric)$/i,
-        ''
-      );
+      const next = out.replace(enStripRe, '');
       const cleaned = next.replace(/[,:;.\-–—(\s]+$/g, '').trim();
       if (!cleaned || cleaned === out) break;
       out = cleaned;
@@ -130,6 +142,14 @@ function collectSentenceEnds(clean: string, maxScan: number): number[] {
   return ends;
 }
 
+function isInsidePairedEmDash(clean: string, dashStartIdx: number): boolean {
+  const afterDash = clean.slice(dashStartIdx + 3);
+  const nextDashOffset = afterDash.indexOf(' — ');
+  if (nextDashOffset < 0) return false;
+  const nextPeriodOffset = afterDash.search(/[.!?](?:\s|$)/);
+  return nextPeriodOffset < 0 || nextDashOffset < nextPeriodOffset;
+}
+
 function tryFormatCore(clean: string, targetCeiling: number, hadEllipsis: boolean): string {
   if (clean.length <= targetCeiling && !hadEllipsis) {
     if (!hasAnyParenImbalance(clean) && !hasOddAsciiQuotes(clean)) {
@@ -154,9 +174,10 @@ function tryFormatCore(clean: string, targetCeiling: number, hadEllipsis: boolea
     }
   }
 
-  // If a complete sentence ends cleanly just above targetCeiling (<= 232), prefer it
-  // over a short (< 65 char) semicolon fragment.
-  const extendedSentenceEnds = collectSentenceEnds(clean, 232).filter((pos) => pos >= 60);
+  // If a complete sentence ends cleanly up to 242 chars, prefer it over a short (< 65) fragment or a mid-word slice.
+  const extendedSentenceEnds = collectSentenceEnds(clean, 242).filter(
+    (pos) => pos >= 60 && !hasOddAsciiQuotes(clean.slice(0, pos))
+  );
 
   // 2. Clause boundary (; or — or –) outside parentheses in [60, targetCeiling - 1]
   let depth = 0;
@@ -173,7 +194,9 @@ function tryFormatCore(clean: string, targetCeiling: number, hadEllipsis: boolea
       continue;
     }
     if (depth === 0 && i >= 60) {
-      if (ch === ';' || (ch === ' ' && (clean.slice(i, i + 3) === ' — ' || clean.slice(i, i + 3) === ' – '))) {
+      const isEmDash = ch === ' ' && clean.slice(i, i + 3) === ' — ';
+      const isEnDash = ch === ' ' && clean.slice(i, i + 3) === ' – ';
+      if (ch === ';' || (isEmDash && !isInsidePairedEmDash(clean, i)) || isEnDash) {
         const candidatePrefix = clean.slice(0, i).replace(/[,:;.\-–—\s(]+$/g, '').trim();
         const candidateWithDot = `${candidatePrefix}.`;
         if (
@@ -188,21 +211,36 @@ function tryFormatCore(clean: string, targetCeiling: number, hadEllipsis: boolea
   }
 
   if (bestMajorClauseEnd > 0) {
-    const clause = stripTrailingDanglingWords(
-      stripUnmatchedClosingParens(clean.slice(0, bestMajorClauseEnd))
-    );
-    if (clause.length < 65 && extendedSentenceEnds.length > 0) {
-      const fullSent = clean.slice(0, extendedSentenceEnds[extendedSentenceEnds.length - 1]).trim();
-      if (!hasAnyParenImbalance(fullSent)) {
-        return fullSent;
+    const rawClause = stripUnmatchedClosingParens(clean.slice(0, bestMajorClauseEnd))
+      .replace(/[,:;.\-–—(\s]+$/g, '')
+      .trim();
+    const rawClauseDot = `${rawClause}.`;
+    const isClauseValid =
+      rawClause.length >= 58 &&
+      !hasAnyParenImbalance(rawClause) &&
+      !DANGLING_TR_RE.test(rawClauseDot) &&
+      (VALID_EN_ON_PHRASAL_RE.test(rawClauseDot) || !DANGLING_EN_RE.test(rawClauseDot));
+
+    if (isClauseValid) {
+      if (rawClause.length < 65 && extendedSentenceEnds.length > 0) {
+        const fullSent = clean.slice(0, extendedSentenceEnds[extendedSentenceEnds.length - 1]).trim();
+        if (!hasAnyParenImbalance(fullSent)) {
+          return fullSent;
+        }
       }
-    }
-    if (clause.length >= 58 && !hasAnyParenImbalance(clause)) {
-      return /[.!?]$/.test(clause) ? clause : `${clause}.`;
+      return /[.!?]$/.test(rawClause) ? rawClause : rawClauseDot;
     }
   }
 
-  // Fallback short sentence >= 45 if nothing longer matched safely
+  // 2B. Prefer complete sentence up to 242 chars rather than chopping mid-sentence in Step 3.
+  if (extendedSentenceEnds.length > 0) {
+    const fullSent = clean.slice(0, extendedSentenceEnds[extendedSentenceEnds.length - 1]).trim();
+    if (!hasAnyParenImbalance(fullSent)) {
+      return fullSent;
+    }
+  }
+
+  // Fallback short sentence >= 48 if nothing longer matched safely
   const fallbackSentenceEnds = sentenceEnds.filter((pos) => pos >= 48);
   if (fallbackSentenceEnds.length > 0 && !/\([^)]*$/.test(clean)) {
     const candidate = clean.slice(0, fallbackSentenceEnds[fallbackSentenceEnds.length - 1]).trim();
@@ -243,8 +281,32 @@ export function formatCleanMetaDescription(text: string, maxLength = 225): strin
 
   let result = tryFormatCore(clean, targetCeiling, hadEllipsis);
 
-  // If trimming around an inline parenthetical left the description too short (< 60 chars) or
-  // forced a mid-clause cut, retry after stripping inline parenthetical glosses cleanly.
+  // If trimming around an inline parenthetical (or paired em-dash gloss) forced a mid-sentence cut or short output,
+  // retry after stripping the inline gloss cleanly.
+  const isMidSentenceResult =
+    result.length < 60 ||
+    hasAnyParenImbalance(result) ||
+    (clean.length > result.length && !clean.startsWith(result.replace(/[.!?]+$/, ''))
+      ? false
+      : clean.length > 242 &&
+        clean.startsWith(result.replace(/[.!?]+$/, '')) &&
+        clean[result.replace(/[.!?]+$/, '').length] !== undefined &&
+        !/[.!?]/.test(clean[result.replace(/[.!?]+$/, '').length]));
+
+  if (isMidSentenceResult && /\s—\s[^—]{6,180}\s—\s/.test(clean)) {
+    const noEmGloss = clean
+      .replace(/\s—\s[^—]{6,180}\s—\s/g, ' ')
+      .replace(/\s+([,.;:!?])/g, '$1')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (noEmGloss && noEmGloss !== clean) {
+      const retry = tryFormatCore(noEmGloss, targetCeiling, hadEllipsis);
+      if (retry.length >= 60 && retry.length <= 245 && !hasAnyParenImbalance(retry)) {
+        result = retry;
+      }
+    }
+  }
+
   if ((result.length < 60 || hasAnyParenImbalance(result)) && /\([^)]+\)/.test(clean)) {
     const noParens = clean
       .replace(/\s*\([^)]*\)\s*/g, ' ')
@@ -283,7 +345,8 @@ export function auditMetaDescriptionQuality(
       issues.push('DANGLING_WORD');
     }
   } else {
-    if (DANGLING_TR_RE.test(trimmed)) {
+    const isNominalQaHeadline = /^[^.!?]{5,120}\?\s+.+(?:gerektiği|tekrarladığı)\.?$/i.test(trimmed);
+    if (!isNominalQaHeadline && DANGLING_TR_RE.test(trimmed)) {
       issues.push('DANGLING_WORD');
     }
   }

@@ -592,9 +592,13 @@ const serverTsContent = fs.existsSync(path.resolve(ROOT, 'server.ts'))
 
 const robotsPreservedOk =
   robotsTxtContent.includes('User-agent: Googlebot') &&
+  robotsTxtContent.includes('User-agent: Bingbot') &&
   robotsTxtContent.includes('OAI-SearchBot') &&
   robotsTxtContent.includes('Claude-SearchBot') &&
-  robotsTxtContent.includes('Content-Signal: search=yes, ai-input=yes') &&
+  robotsTxtContent.includes('User-agent: *') &&
+  robotsTxtContent.includes('Allow: /') &&
+  robotsTxtContent.includes('Disallow: /api/') &&
+  !/^\s*Content-Signal\s*:/im.test(robotsTxtContent) &&
   robotsTxtContent.includes('Disallow: /*?*q=') &&
   robotsTxtContent.includes('Disallow: /*?*search=') &&
   robotsTxtContent.includes(`Sitemap: ${payload.primaryDomain}/sitemap.xml`);

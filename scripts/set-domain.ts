@@ -5,9 +5,11 @@ import path from 'path';
 import { execSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import {
-  getSecondaryMainDomains,
   normalizeOriginUrl
 } from '../src/utils/domainConfig';
+import {
+  getOrganizationSameAs
+} from '../src/utils/socialConfig';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -34,7 +36,7 @@ export function upsertEnvVariable(content: string, key: string, value: string): 
 
 /**
  * Update Sitemap URLs and header host comment in robots.txt while preserving
- * every User-agent, AI crawler permission, Disallow rule, and Content-Signal.
+ * every User-agent, AI crawler permission, and Disallow rule.
  */
 export function updateRobotsTxtDomain(content: string, newDomain: string): string {
   const cleanDomain = normalizeOriginUrl(newDomain) || newDomain.replace(/\/+$/, '');
@@ -60,7 +62,6 @@ Disallow: /*?q=
 Disallow: /*?search=
 Disallow: /*?*q=
 Disallow: /*?*search=
-Content-Signal: search=yes, ai-input=yes
 
 # Primary Bilingual & Language-Segmented Sitemaps
 Sitemap: ${cleanDomain}/sitemap.xml
@@ -150,10 +151,12 @@ export function updateIndexHtmlDomain(indexHtml: string, newDomain: string): str
           }
           if (Array.isArray(val)) return val.map(rewriteOriginInJson);
           if (val && typeof val === 'object') {
+            const rec = val as Record<string, unknown>;
+            const isOrganizationNode = rec['@type'] === 'Organization';
             const out: Record<string, unknown> = {};
-            for (const [k, v] of Object.entries(val)) {
-              if (k === 'sameAs') {
-                out[k] = getSecondaryMainDomains(cleanDomain);
+            for (const [k, v] of Object.entries(rec)) {
+              if (k === 'sameAs' && isOrganizationNode) {
+                out[k] = getOrganizationSameAs(cleanDomain);
               } else {
                 out[k] = rewriteOriginInJson(v);
               }

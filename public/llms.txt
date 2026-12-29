@@ -20,10 +20,10 @@
 
 ## Primary Pillar Pages (English)
 - [TRPsikiyatri Home (EN)](https://trpsikiyatri.com/en)
-- [What is Psychiatry? (Psychiatry (Medical Specialty))](https://trpsikiyatri.com/en/everyone/symptoms/what-is-psychiatry)
-- [What is a Psychiatrist and What Do They Do? (Psychiatrist (Medical Doctor))](https://trpsikiyatri.com/en/everyone/symptoms/what-is-a-psychiatrist)
-- [Psychiatrist vs Psychologist: Key Differences (Psychiatrist vs Psychologist)](https://trpsikiyatri.com/en/everyone/symptoms/psychiatrist-vs-psychologist)
-- [What Conditions Does Psychiatry Treat? (What Conditions Does Psychiatry Treat?)](https://trpsikiyatri.com/en/everyone/symptoms/what-does-psychiatry-treat)
+- [What is Psychiatry?](https://trpsikiyatri.com/en/everyone/symptoms/what-is-psychiatry)
+- [What is a Psychiatrist and What Do They Do?](https://trpsikiyatri.com/en/everyone/symptoms/what-is-a-psychiatrist)
+- [Psychiatrist vs Psychologist: Key Differences](https://trpsikiyatri.com/en/everyone/symptoms/psychiatrist-vs-psychologist)
+- [What Conditions Does Psychiatry Treat?](https://trpsikiyatri.com/en/everyone/symptoms/what-does-psychiatry-treat)
 
 ## Major Portals & Sections (Turkish)
 - [Keşfet Panosu — Tüm Modüller ve Klinik Araçlar (TR)](https://trpsikiyatri.com/kesfet)

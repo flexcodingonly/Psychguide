@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24",
+  "generatedAt": "2026-12-29",
   "primaryDomain": "https://trpsikiyatri.com",
   "summary": {
     "indexableTotal": 2722,
@@ -720,7 +720,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/belirtiler",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/symptoms",
       "priority": "0.95",
-      "relatedLinksCount": 460
+      "relatedLinksCount": 459
     },
     {
       "path": "/bireysel/terapiler",
@@ -928,7 +928,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/depresyon",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/depression",
       "priority": "0.9",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/bireysel/hastalik/anksiyete",
@@ -941,7 +941,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/anksiyete",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/anxiety",
       "priority": "0.9",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/bireysel/hastalik/panik-atak",
@@ -954,7 +954,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/panik-atak",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/panic",
       "priority": "0.9",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/bireysel/hastalik/bipolar",
@@ -967,7 +967,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/bipolar",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/bipolar",
       "priority": "0.9",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/bireysel/hastalik/okb",
@@ -980,7 +980,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/okb",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/ocd",
       "priority": "0.9",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/bireysel/hastalik/dehb",
@@ -993,7 +993,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/dehb",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/adhd",
       "priority": "0.9",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/bireysel/hastalik/tssb",
@@ -1006,7 +1006,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/tssb",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/ptsd",
       "priority": "0.9",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/bireysel/hastalik/sosyal-kaygi",
@@ -1019,7 +1019,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/sosyal-kaygi",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/social-anxiety",
       "priority": "0.9",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/bireysel/hastalik/uykusuzluk",
@@ -1032,7 +1032,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/uykusuzluk",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/insomnia",
       "priority": "0.9",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/bireysel/hastalik/bedensellestirme",
@@ -1045,7 +1045,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/bedensellestirme",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/somatization",
       "priority": "0.9",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/bireysel/hastalik/sizofreni",
@@ -1058,7 +1058,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/sizofreni",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/schizophrenia",
       "priority": "0.9",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/bireysel/hastalik/yeme-bozuklugu",
@@ -1071,7 +1071,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/yeme-bozuklugu",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/eating-disorders",
       "priority": "0.9",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/bireysel/hastalik/tukenmislik",
@@ -1084,7 +1084,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/tukenmislik",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/burnout",
       "priority": "0.9",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/bireysel/hastalik/bagimlilik",
@@ -1097,7 +1097,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/bagimlilik",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/addiction",
       "priority": "0.9",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/bireysel/hastalik/yas",
@@ -1110,7 +1110,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/yas",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/grief",
       "priority": "0.9",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/bireysel/belirtiler/mani-nedir",
@@ -3658,7 +3658,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/belirtiler/saglik-anksiyetesi-vs-somatik-belirti",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/symptoms/illness-anxiety-vs-somatic-symptom-disorder",
       "priority": "0.7",
-      "relatedLinksCount": 6
+      "relatedLinksCount": 5
     },
     {
       "path": "/bireysel/belirtiler/uyum-bozuklugu-nedir",
@@ -4568,7 +4568,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/belirtiler/fonksiyonel-norolojik-bozukluk-fnd",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/symptoms/functional-neurological-disorder-fnd",
       "priority": "0.7",
-      "relatedLinksCount": 6
+      "relatedLinksCount": 5
     },
     {
       "path": "/bireysel/belirtiler/palinopsi-ve-gorsel-algilama-izleri",
@@ -6388,7 +6388,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/belirtiler/kardiyak-guvenlik-ve-qtc-uzamasi",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/symptoms/cardiac-safety-and-qtc-prolongation-in-psychiatry",
       "priority": "0.7",
-      "relatedLinksCount": 6
+      "relatedLinksCount": 5
     },
     {
       "path": "/bireysel/belirtiler/nikotin-ve-cyp1a2-ilac-etkilesimi",
@@ -11809,7 +11809,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/borderline",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/borderline",
       "priority": "0.75",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/bireysel/hastalik/ozgul-fobi",
@@ -11822,7 +11822,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/ozgul-fobi",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/specific-phobia",
       "priority": "0.75",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/bireysel/hastalik/agorafobi",
@@ -11835,7 +11835,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/agorafobi",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/agoraphobia",
       "priority": "0.75",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/bireysel/hastalik/dogum-sonrasi",
@@ -11848,7 +11848,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/dogum-sonrasi",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/postpartum",
       "priority": "0.75",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/bireysel/hastalik/pmdb",
@@ -11861,7 +11861,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/pmdb",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/pmdd",
       "priority": "0.75",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/bireysel/hastalik/dissosiyatif",
@@ -11874,7 +11874,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/dissosiyatif",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/dissociative",
       "priority": "0.75",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/bireysel/hastalik/beden-dismorfik",
@@ -11887,7 +11887,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/beden-dismorfik",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/bdd",
       "priority": "0.75",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/bireysel/hastalik/trikotillomani",
@@ -11900,7 +11900,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/trikotillomani",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/trichotillomania",
       "priority": "0.75",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/bireysel/hastalik/demans",
@@ -11913,7 +11913,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/demans",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/dementia",
       "priority": "0.75",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/bireysel/hastalik/otizm",
@@ -11926,7 +11926,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/otizm",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/autism",
       "priority": "0.75",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/bireysel/hastalik/cocuk-dehb",
@@ -11939,7 +11939,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/cocuk-dehb",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/childhood-adhd",
       "priority": "0.75",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/bireysel/hastalik/tourette-tik",
@@ -11952,7 +11952,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/tourette-tik",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/tourette-tic",
       "priority": "0.75",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/bireysel/hastalik/deri-yolma",
@@ -11965,7 +11965,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/deri-yolma",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/excoriation",
       "priority": "0.75",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/bireysel/hastalik/tikinircasina-yeme",
@@ -11978,7 +11978,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/tikinircasina-yeme",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/binge-eating",
       "priority": "0.75",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/bireysel/hastalik/postpartum-psikoz",
@@ -11991,7 +11991,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/postpartum-psikoz",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/postpartum-psychosis",
       "priority": "0.75",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/cinsellik-ve-psikoloji/cinsellik-ve-ruh-sagligi",
@@ -12836,7 +12836,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/hesaplayicilar",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/medcalc",
       "priority": "0.85",
-      "relatedLinksCount": 25
+      "relatedLinksCount": 24
     },
     {
       "path": "/klinik/laboratuvar",
@@ -12849,7 +12849,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/laboratuvar",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/laboratory",
       "priority": "0.85",
-      "relatedLinksCount": 55
+      "relatedLinksCount": 54
     },
     {
       "path": "/klinik/sistemik-tip",
@@ -12862,7 +12862,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/sistemik-tip",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/systemic-medicine",
       "priority": "0.85",
-      "relatedLinksCount": 45
+      "relatedLinksCount": 44
     },
     {
       "path": "/klinik/hesaplayicilar/ckd-epi-2021-egfr",
@@ -18413,7 +18413,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/belirtiler",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/symptoms",
       "priority": "0.95",
-      "relatedLinksCount": 460
+      "relatedLinksCount": 459
     },
     {
       "path": "/en/everyone/therapies",
@@ -18621,7 +18621,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/depresyon",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/depression",
       "priority": "0.9",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/en/everyone/condition/anxiety",
@@ -18634,7 +18634,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/anksiyete",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/anxiety",
       "priority": "0.9",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/en/everyone/condition/panic",
@@ -18647,7 +18647,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/panik-atak",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/panic",
       "priority": "0.9",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/en/everyone/condition/bipolar",
@@ -18660,7 +18660,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/bipolar",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/bipolar",
       "priority": "0.9",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/en/everyone/condition/ocd",
@@ -18673,7 +18673,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/okb",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/ocd",
       "priority": "0.9",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/en/everyone/condition/adhd",
@@ -18686,7 +18686,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/dehb",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/adhd",
       "priority": "0.9",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/en/everyone/condition/ptsd",
@@ -18699,7 +18699,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/tssb",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/ptsd",
       "priority": "0.9",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/en/everyone/condition/social-anxiety",
@@ -18712,7 +18712,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/sosyal-kaygi",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/social-anxiety",
       "priority": "0.9",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/en/everyone/condition/insomnia",
@@ -18725,7 +18725,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/uykusuzluk",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/insomnia",
       "priority": "0.9",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/everyone/condition/somatization",
@@ -18738,7 +18738,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/bedensellestirme",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/somatization",
       "priority": "0.9",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/en/everyone/condition/schizophrenia",
@@ -18751,7 +18751,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/sizofreni",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/schizophrenia",
       "priority": "0.9",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/en/everyone/condition/eating-disorders",
@@ -18764,7 +18764,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/yeme-bozuklugu",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/eating-disorders",
       "priority": "0.9",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/everyone/condition/burnout",
@@ -18777,7 +18777,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/tukenmislik",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/burnout",
       "priority": "0.9",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/everyone/condition/addiction",
@@ -18790,7 +18790,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/bagimlilik",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/addiction",
       "priority": "0.9",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/en/everyone/condition/grief",
@@ -18803,7 +18803,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/yas",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/grief",
       "priority": "0.9",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/en/everyone/symptoms/what-is-mania",
@@ -21351,7 +21351,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/belirtiler/saglik-anksiyetesi-vs-somatik-belirti",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/symptoms/illness-anxiety-vs-somatic-symptom-disorder",
       "priority": "0.7",
-      "relatedLinksCount": 6
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/everyone/symptoms/what-is-adjustment-disorder",
@@ -22261,7 +22261,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/belirtiler/fonksiyonel-norolojik-bozukluk-fnd",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/symptoms/functional-neurological-disorder-fnd",
       "priority": "0.7",
-      "relatedLinksCount": 6
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/everyone/symptoms/palinopsia-visual-afterimages-psychiatry",
@@ -24081,7 +24081,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/belirtiler/kardiyak-guvenlik-ve-qtc-uzamasi",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/symptoms/cardiac-safety-and-qtc-prolongation-in-psychiatry",
       "priority": "0.7",
-      "relatedLinksCount": 6
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/everyone/symptoms/smoking-cyp1a2-induction-clozapine-olanzapine",
@@ -29502,7 +29502,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/borderline",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/borderline",
       "priority": "0.75",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/en/everyone/condition/specific-phobia",
@@ -29515,7 +29515,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/ozgul-fobi",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/specific-phobia",
       "priority": "0.75",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/everyone/condition/agoraphobia",
@@ -29528,7 +29528,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/agorafobi",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/agoraphobia",
       "priority": "0.75",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/everyone/condition/postpartum",
@@ -29541,7 +29541,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/dogum-sonrasi",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/postpartum",
       "priority": "0.75",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/everyone/condition/pmdd",
@@ -29554,7 +29554,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/pmdb",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/pmdd",
       "priority": "0.75",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/everyone/condition/dissociative",
@@ -29567,7 +29567,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/dissosiyatif",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/dissociative",
       "priority": "0.75",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/everyone/condition/bdd",
@@ -29580,7 +29580,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/beden-dismorfik",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/bdd",
       "priority": "0.75",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/everyone/condition/trichotillomania",
@@ -29593,7 +29593,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/trikotillomani",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/trichotillomania",
       "priority": "0.75",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/everyone/condition/dementia",
@@ -29606,7 +29606,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/demans",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/dementia",
       "priority": "0.75",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/en/everyone/condition/autism",
@@ -29619,7 +29619,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/otizm",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/autism",
       "priority": "0.75",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/everyone/condition/childhood-adhd",
@@ -29632,7 +29632,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/cocuk-dehb",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/childhood-adhd",
       "priority": "0.75",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/everyone/condition/tourette-tic",
@@ -29645,7 +29645,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/tourette-tik",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/tourette-tic",
       "priority": "0.75",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/everyone/condition/excoriation",
@@ -29658,7 +29658,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/deri-yolma",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/excoriation",
       "priority": "0.75",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/everyone/condition/binge-eating",
@@ -29671,7 +29671,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/tikinircasina-yeme",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/binge-eating",
       "priority": "0.75",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/everyone/condition/postpartum-psychosis",
@@ -29684,7 +29684,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/postpartum-psikoz",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/postpartum-psychosis",
       "priority": "0.75",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/sexuality-and-psychology/sexuality-and-mental-health",
@@ -30529,7 +30529,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/hesaplayicilar",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/medcalc",
       "priority": "0.85",
-      "relatedLinksCount": 25
+      "relatedLinksCount": 24
     },
     {
       "path": "/en/clinical/laboratory",
@@ -30542,7 +30542,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/laboratuvar",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/laboratory",
       "priority": "0.85",
-      "relatedLinksCount": 55
+      "relatedLinksCount": 54
     },
     {
       "path": "/en/clinical/systemic-medicine",
@@ -30555,7 +30555,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/sistemik-tip",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/systemic-medicine",
       "priority": "0.85",
-      "relatedLinksCount": 45
+      "relatedLinksCount": 44
     },
     {
       "path": "/en/clinical/medcalc/ckd-epi-2021-egfr",

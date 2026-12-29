@@ -167,6 +167,7 @@ const DISORDER_TARGET_LABELS_EN: Record<string, string> = {
 interface EnSymptomOverride {
   label: string;
   shortAnswer: string;
+  seoDescription?: string;
   laySynonyms?: string[];
   keySigns?: string[];
   dailyLifeExamples?: string[];
@@ -300,6 +301,8 @@ const CURATED_EN_SYMPTOM_DETAILS: Record<string, EnSymptomOverride> = {
   },
   'hipomani-nedir': {
     label: 'What is Hypomania?',
+    seoDescription:
+      'Hypomania is a milder, shorter elevation in mood, energy, and talkativeness (≥4 consecutive days) without psychosis or hospitalization—a hallmark of Bipolar II Disorder.',
     shortAnswer:
       'Hypomania is a milder, shorter-duration elevation in mood, energy, and talkativeness (≥4 consecutive days) without psychosis or hospitalization—a defining feature of Bipolar II Disorder that frequently alternates with severe depressive episodes.',
     laySynonyms: ['Mild mania', 'Bipolar II high phase', 'Elevated energy period']
@@ -330,12 +333,16 @@ const CURATED_EN_SYMPTOM_DETAILS: Record<string, EnSymptomOverride> = {
   },
   'katatoni-nedir': {
     label: 'What is Catatonia?',
+    seoDescription:
+      'Catatonia is a treatable neuropsychiatric syndrome of stupor, mutism, posturing, waxy flexibility, or agitation across mood, psychotic, and medical illnesses, responsive to lorazepam or ECT.',
     shortAnswer:
       'Catatonia is a treatable neuropsychiatric psychomotor syndrome marked by stupor, mutism, rigid posturing, waxy flexibility, negativism, or sudden purposeless agitation—arising in mood, psychotic, and medical conditions and responding rapidly to lorazepam or ECT.',
     laySynonyms: ['Psychomotor freezing', 'Mutism and rigid posture', 'Catatonic stupor']
   },
   'halusinasyon-nedir': {
     label: 'What is a Hallucination?',
+    seoDescription:
+      'A hallucination is a vivid auditory, visual, tactile, or olfactory sensory perception occurring without an external stimulus across psychosis, delirium, mood episodes, and neurological illness.',
     shortAnswer:
       'A hallucination is a vivid sensory perception (auditory, visual, tactile, or olfactory) occurring without an external physical stimulus—seen in psychotic disorders, delirium, severe mood episodes, sleep transitions, and neurological conditions.',
     laySynonyms: ['Hearing voices', 'Seeing things not there', 'Sensory hallucination']
@@ -372,6 +379,8 @@ const CURATED_EN_SYMPTOM_DETAILS: Record<string, EnSymptomOverride> = {
   },
   'akatizi-nedir': {
     label: 'What is Akathisia?',
+    seoDescription:
+      'Akathisia is an intensely distressing inner restlessness with a compulsion to pace or shift legs, most commonly caused by antipsychotics or SSRIs and often mistaken for agitation.',
     shortAnswer:
       'Akathisia is an intensely distressing inner sensation of motor restlessness paired with a compulsion to pace, rock, or shift legs—most commonly an adverse effect of antipsychotics or occasionally SSRIs, often misdiagnosed as worsening agitation.',
     laySynonyms: ['Inner restlessness from medication', 'Inability to sit still']
@@ -517,6 +526,8 @@ const CURATED_EN_SYMPTOM_DETAILS: Record<string, EnSymptomOverride> = {
   },
   'psikiyatri-neye-bakar': {
     label: 'What Conditions Does Psychiatry Treat?',
+    seoDescription:
+      'Psychiatry evaluates and treats mood and anxiety disorders, OCD, PTSD, psychosis, ADHD, sleep, eating, substance use, somatic symptom disorders, delirium, and dementia.',
     laySynonyms: ['Conditions treated by psychiatrists', 'Scope of clinical psychiatry', 'Psychiatric disorders overview'],
     shortAnswer:
       'Psychiatry evaluates and treats mood disorders (depression, bipolar), anxiety and panic disorders, OCD, PTSD, psychotic disorders, ADHD, sleep and eating disorders, substance use disorders, somatic symptom disorders, and neurocognitive conditions such as delirium and dementia.',
@@ -562,24 +573,32 @@ const CURATED_EN_SYMPTOM_DETAILS: Record<string, EnSymptomOverride> = {
   },
   'organik-beyin-sendromu': {
     label: 'Secondary / Medical Psychiatric Syndromes',
+    seoDescription:
+      'Thyroid disorders, B12/iron deficiency, infections, autoimmune disease, steroids, brain tumors, and epilepsy can mimic psychiatric illness, requiring systematic medical exclusion.',
     shortAnswer:
       'Many medical conditions—including thyroid disorders, vitamin B12 or iron deficiency, infections, autoimmune disease, corticosteroids, brain tumors, and epilepsy—can closely mimic depression, panic attacks, mania, or psychosis, making systematic medical exclusion essential.',
     laySynonyms: ['secondary psychiatric syndrome', 'organic psychiatric mimic', 'medical rule-out in psychiatry']
   },
   'otoimmun-ensefalit-psikoz': {
     label: 'Autoimmune Encephalitis (e.g., Anti-NMDAR)',
+    seoDescription:
+      'Autoimmune encephalitis (such as anti-NMDA receptor encephalitis) causes rapid-onset psychosis, catatonia, memory loss, seizures, and autonomic instability treatable with early immunotherapy.',
     shortAnswer:
       'Autoimmune encephalitis (most commonly anti-NMDA receptor encephalitis) occurs when antibodies target neuronal receptors, producing rapid-onset psychosis, catatonia, memory loss, seizures, and autonomic instability that can respond dramatically to early immunotherapy.',
     laySynonyms: ['anti-NMDAR encephalitis', 'autoimmune psychosis', 'limbic encephalitis neuropsychiatry']
   },
   'demans-davranissal-belirti': {
     label: 'Behavioral & Psychological Symptoms of Dementia (BPSD)',
+    seoDescription:
+      'Behavioral and Psychological Symptoms of Dementia (BPSD) include agitation, evening confusion (sundowning), wandering, delusions, sleep reversal, and mood shifts in dementia.',
     shortAnswer:
       'Behavioral and Psychological Symptoms of Dementia (BPSD) encompass agitation, evening confusion ("sundowning"), wandering, theft or misidentification delusions, sleep-wake reversal, and mood changes arising during Alzheimer or other dementias.',
     laySynonyms: ['BPSD', 'sundowning dementia', 'dementia agitation psychosis']
   },
   'snri-nedir': {
     label: 'Serotonin-Norepinephrine Reuptake Inhibitor (SNRI)',
+    seoDescription:
+      'SNRIs (venlafaxine, duloxetine, desvenlafaxine) inhibit serotonin and norepinephrine reuptake for depression and anxiety while also modulating pain in fibromyalgia and neuropathy.',
     shortAnswer:
       'SNRIs (such as venlafaxine, duloxetine, and desvenlafaxine) inhibit both serotonin and norepinephrine reuptake to treat major depression and anxiety disorders while also modulating descending pain pathways in fibromyalgia and diabetic neuropathy.',
     laySynonyms: ['SNRI antidepressants', 'venlafaxine duloxetine mechanism', 'dual reuptake inhibitor']
@@ -592,12 +611,16 @@ const CURATED_EN_SYMPTOM_DETAILS: Record<string, EnSymptomOverride> = {
   },
   'tolerans-vs-bagimlilik': {
     label: 'Tolerance, Physical Dependence vs. Addiction',
+    seoDescription:
+      'Tolerance (needing higher doses) and physical dependence (discontinuation symptoms on abrupt stopping) differ fundamentally from addiction, which involves craving and compulsive use.',
     shortAnswer:
       'Tolerance (needing higher doses for the same effect) and physical dependence (transient discontinuation symptoms upon abrupt cessation) differ fundamentally from addiction (substance use disorder), which involves craving, loss of control, and compulsive use despite harm.',
     laySynonyms: ['physical dependence vs addiction', 'tolerance vs substance use disorder', 'antidepressant non-addictive']
   },
   'kesilme-sendromu': {
     label: 'Antidepressant Discontinuation Syndrome',
+    seoDescription:
+      'Abruptly stopping antidepressants (especially short-half-life SSRIs/SNRIs like venlafaxine or paroxetine) can trigger dizziness, flu-like malaise, insomnia, and brief brain zaps within days.',
     shortAnswer:
       'Antidepressant discontinuation syndrome occurs 1–4 days after abruptly stopping or rapidly tapering regular therapy (most often shorter half-life agents like venlafaxine or paroxetine), causing flu-like malaise, dizziness, nausea, insomnia, and brief electric-shock sensations ("brain zaps").',
     laySynonyms: ['SSRI withdrawal brain zaps', 'antidepressant tapering symptoms', 'venlafaxine paroxetine discontinuation']
@@ -1448,7 +1471,7 @@ export function getLocalizedSymptom(sym: CommonSymptomTerm, lang: AppLanguage): 
     ? curated.whenToSeekHelp.join(' ')
     : profile.whenToSeekHelp;
 
-  const formattedShort = formatCleanMetaDescription(shortAnswer, 235);
+  const formattedShort = formatCleanMetaDescription(curated?.seoDescription || specific?.seoDescription || shortAnswer, 235);
   const fallbackDesc = formatCleanMetaDescription(`${label} (${categoryEn}): ${shortAnswer}`, 235);
   const cleanSeoDescription = auditMetaDescriptionQuality(formattedShort, 'en').valid
     ? formattedShort

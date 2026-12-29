@@ -24,14 +24,6 @@
       <description>Dikkat dağınıklığı, yürütücü işlev güçlüğü, erteleme ve dürtüsellik. Yetişkin DEHB belirtileri ve bilimsel tedavi seçenekleri.</description>
     </item>
     <item>
-      <title>EKT (Elektrokonvülsif tedavi) (Elektrokonvülsif Tedavi (EKT))</title>
-      <link>https://trpsikiyatri.com/bireysel/belirtiler/ekt-nedir</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/bireysel/belirtiler/ekt-nedir</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 GMT</pubDate>
-      <category>psychiatry az</category>
-      <description>EKT nedir? Filmlerdeki yanlış algının aksine genel anestezi ve kas gevşetici altında ağrısız uygulanışı, endikasyonları ve hafıza yan etkileri.</description>
-    </item>
-    <item>
       <title>Olanzapin (Atipik Antipsikotik (2./3. Kuşak))</title>
       <link>https://trpsikiyatri.com/klinik/tedaviler/olanzapine</link>
       <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tedaviler/olanzapine</guid>
@@ -149,7 +141,7 @@
       <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tanilar/catatonia_syndrome</guid>
       <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
       <category>clinical disorder</category>
-      <description>Stupor, mutizm, postür alma, balmumu esnekliği, negativizm, ekolali veya amaçsız aşırı eksitasyon gibi ≥3 psikomotor belirtinin kümelendiği.</description>
+      <description>Katatoni (Klinik Sendrom &amp; Belirteç) (Özel Klinik Tablolar / Sendromlar): DSM-5-TR/ICD-11 tanı ölçütleri, ayırıcı tanı ve kanıta dayalı tedavi rehberi.</description>
     </item>
     <item>
       <title>Santral Uyku Apnesi (CSA) (327.21 / 786.04 (G47.31 / R06.3) / 7A40)</title>
@@ -326,6 +318,14 @@
       <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
       <category>clinical disorder</category>
       <description>Cinsiyet Hoşnutsuzluğu (DSM-5-TR) / Cinsiyet Uyumsuzluğu (ICD-11) (Cinsel Sağlık ve Perinatal Psikiyatri): DSM-5-TR/ICD-11 tanı ölçütleri, ayırıcı tanı ve kanıta dayalı tedavi rehberi.</description>
+    </item>
+    <item>
+      <title>Halüsinojen Kullanım Bozukluğu (305.30 / 304.50 (F16.10 / F16.20) / 6C49)</title>
+      <link>https://trpsikiyatri.com/klinik/tanilar/hallucinogen_use</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tanilar/hallucinogen_use</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical disorder</category>
+      <description>LSD, psilosibin, meskalin, DMT veya MDMA/entaktojen türevleri gibi halüsinojenik maddelerin tekrarlayıcı zararlı kullanımı ve akut algısal/otonomik bozuklukları (fensiklidin ayrı kodlanır).</description>
     </item>
   </channel>
 </rss>
