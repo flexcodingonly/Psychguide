@@ -391,9 +391,9 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
             <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
               {ui.home.medsKicker}
             </span>
-            <h3 className="font-serif font-semibold text-2xl sm:text-[26px] text-[#0F1C2E] leading-snug">
+            <h2 className="font-serif font-semibold text-2xl sm:text-[26px] text-[#0F1C2E] leading-snug">
               {ui.home.medsTitle}
-            </h3>
+            </h2>
             <p className="text-sm text-[#3B4E5C] leading-relaxed">
               {ui.home.medsDesc}
             </p>
@@ -432,9 +432,9 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
             <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
               {ui.home.therapyKicker}
             </span>
-            <h3 className="font-serif font-semibold text-2xl sm:text-[26px] text-[#0F1C2E] leading-snug">
+            <h2 className="font-serif font-semibold text-2xl sm:text-[26px] text-[#0F1C2E] leading-snug">
               {ui.home.therapyTitle}
-            </h3>
+            </h2>
             <p className="text-sm text-[#3B4E5C] leading-relaxed">
               {ui.home.therapyDesc}
             </p>
@@ -780,13 +780,44 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
           </div>
           <p className="text-xs sm:text-sm text-[#4a2b2a] leading-relaxed flex-1">
             {ui.home.emergencyLinePrefix}{' '}
-            <a
-              href={isEn ? 'tel:988' : 'tel:112'}
-              onClick={(e) => e.stopPropagation()}
-              className="font-semibold text-[#8c2d29] underline underline-offset-2 hover:text-[#661b18]"
-            >
-              {ui.home.emergencyLineStrong}
-            </a>{' '}
+            {isEn ? (
+              <>
+                <a
+                  href="tel:112"
+                  onClick={(e) => e.stopPropagation()}
+                  className="font-semibold text-[#8c2d29] underline underline-offset-2 hover:text-[#661b18]"
+                >
+                  112 (EU/Turkey)
+                </a>
+                {', '}
+                <a
+                  href="tel:999"
+                  onClick={(e) => e.stopPropagation()}
+                  className="font-semibold text-[#8c2d29] underline underline-offset-2 hover:text-[#661b18]"
+                >
+                  999 (UK)
+                </a>
+                {', or '}
+                <a
+                  href="tel:911"
+                  onClick={(e) => e.stopPropagation()}
+                  className="font-semibold text-[#8c2d29] underline underline-offset-2 hover:text-[#661b18]"
+                >
+                  911 (US/Canada)
+                </a>
+                {' (US/Canada crisis line: 988) '}
+              </>
+            ) : (
+              <>
+                <a
+                  href="tel:112"
+                  onClick={(e) => e.stopPropagation()}
+                  className="font-semibold text-[#8c2d29] underline underline-offset-2 hover:text-[#661b18]"
+                >
+                  {ui.home.emergencyLineStrong}
+                </a>{' '}
+              </>
+            )}
             {ui.home.emergencyLineSuffix}
           </p>
           <span className="min-h-[44px] text-xs font-medium text-[#8c2d29] inline-flex items-center gap-1 shrink-0">

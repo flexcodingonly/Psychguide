@@ -1435,6 +1435,27 @@ function getDrugClassProfileEn(drugClassEn: string, nameEn: string) {
       ]
     };
   }
+  if (c.includes('muscarinic') || c.includes('5-ht2a inverse')) {
+    const isMuscarinic = c.includes('muscarinic');
+    return {
+      indications: isMuscarinic
+        ? ['Adult Schizophrenia (non-D2 M1/M4 muscarinic mechanism)']
+        : ["Hallucinations and Delusions Associated with Parkinson's Disease Psychosis (FDA)"],
+      sideEffects: isMuscarinic
+        ? ['Nausea, vomiting, dyspepsia, constipation, gastroesophageal reflux', 'Increased blood pressure and heart rate; urinary retention', 'Minimal EPS, akathisia, hyperprolactinemia, or metabolic weight gain']
+        : ['Peripheral edema, nausea, confusional state', 'QTc prolongation, falls', 'No D2 blockade (does not worsen Parkinsonian motor symptoms)'],
+      warnings: isMuscarinic
+        ? ['Urinary retention, active biliary/hepatic impairment (contraindicated), delayed gastric emptying, elevated heart rate/BP, angioedema.']
+        : ['Boxed warning: increased mortality in elderly patients with dementia-related psychosis outside approved PDP indication; monitor QTc prolongation.'],
+      labs: isMuscarinic
+        ? ['Baseline & periodic liver enzymes (AST/ALT/bilirubin), blood pressure, heart rate, urinary/biliary screening']
+        : ['Baseline & periodic ECG (QTc), serum K/Mg, clinical monitoring for edema, falls, and confusion'],
+      pregnancy: 'Limited human pregnancy and lactation data; individualize benefit-risk counseling.',
+      pearls: isMuscarinic
+        ? [`${nameEn} must be taken on an empty stomach (≥1 h before or ≥2 h after meals) so peripheral trospium absorption limits cholinergic GI adverse effects.`]
+        : [`${nameEn} acts as a selective 5-HT2A inverse agonist without D2 affinity; full clinical response may take 4–6 weeks.`]
+    };
+  }
   if (c.includes('antipsychotic') || c.includes('lai')) {
     return {
       indications: ['Schizophrenia Spectrum Disorders', 'Acute Bipolar Mania / Maintenance (agent-specific)', 'Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)'],

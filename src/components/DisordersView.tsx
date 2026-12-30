@@ -614,9 +614,15 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
               <div className="w-11 h-11 rounded-xl bg-white border border-[#D5DEE7] flex items-center justify-center shrink-0 mt-0.5">
                 <DisorderClinicalGlyph id={activeDisorder.id} category={activeDisorder.category} size="md" />
               </div>
-              <h2 className="text-2xl sm:text-3xl font-serif font-semibold text-[#0F1C2E] tracking-tight">
-                {getDisorderName(activeDisorder)}
-              </h2>
+              {selectedDisorderId ? (
+                <h1 className="text-2xl sm:text-3xl font-serif font-semibold text-[#0F1C2E] tracking-tight">
+                  {getDisorderName(activeDisorder)}
+                </h1>
+              ) : (
+                <h2 className="text-2xl sm:text-3xl font-serif font-semibold text-[#0F1C2E] tracking-tight">
+                  {getDisorderName(activeDisorder)}
+                </h2>
+              )}
             </div>
             <p className="text-sm text-[#3B4E5C] mt-2 leading-relaxed">
               {activeDisorder.summary}
@@ -684,14 +690,19 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
             {activeTab === 'criteria' && (
               <div className="space-y-6">
                 <div>
-                  <h3 className="font-serif font-semibold text-lg text-[#0F1C2E] mb-3 flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#1B2A41]" />
-                    <span>
-                      {isEn
-                        ? 'Core Diagnostic Framework (DSM-5-TR & ICD-11 Synthesis)'
-                        : 'Temel Klinik Tanı Çerçevesi (DSM-5-TR & ICD-11 Özeti)'}
-                    </span>
-                  </h3>
+                  {(() => {
+                    const SubHeading = selectedDisorderId ? 'h2' : 'h3';
+                    return (
+                      <SubHeading className="font-serif font-semibold text-lg text-[#0F1C2E] mb-3 flex items-center gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-[#1B2A41]" />
+                        <span>
+                          {isEn
+                            ? 'Core Diagnostic Framework (DSM-5-TR & ICD-11 Synthesis)'
+                            : 'Temel Klinik Tanı Çerçevesi (DSM-5-TR & ICD-11 Özeti)'}
+                        </span>
+                      </SubHeading>
+                    );
+                  })()}
                   <div className="space-y-2.5">
                     {activeDisorder.coreCriteria.map((criterion, idx) => (
                       <div key={idx} className="p-3.5 bg-[#F7F8F6] border border-[#D5DEE7] flex items-start gap-3 text-xs sm:text-sm text-[#0F1C2E] rounded-xl">
@@ -706,10 +717,15 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
 
                 {/* Exclusions */}
                 <div>
-                  <h3 className="font-serif font-semibold text-lg text-[#0F1C2E] mb-2.5 flex items-center gap-2">
-                    <AlertCircle className="w-4 h-4 text-[#8c2d29]" />
-                    <span>{isEn ? 'Exclusion Criteria' : 'Dışlama Kriterleri'}</span>
-                  </h3>
+                  {(() => {
+                    const SubHeading = selectedDisorderId ? 'h2' : 'h3';
+                    return (
+                      <SubHeading className="font-serif font-semibold text-lg text-[#0F1C2E] mb-2.5 flex items-center gap-2">
+                        <AlertCircle className="w-4 h-4 text-[#8c2d29]" />
+                        <span>{isEn ? 'Exclusion Criteria' : 'Dışlama Kriterleri'}</span>
+                      </SubHeading>
+                    );
+                  })()}
                   <div className="space-y-2">
                     {activeDisorder.exclusions.map((exclusion, idx) => (
                       <div key={idx} className="p-3 bg-[#fdf3f2] border border-[#ebcbc8] text-xs sm:text-[13px] text-[#8c2d29] flex items-start gap-2 rounded-xl">
@@ -723,9 +739,14 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
                 {/* Subtypes & Specifiers */}
                 {activeDisorder.subtypesOrSpecifiers && (
                   <div>
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#566A77] mb-2.5 font-mono">
-                      {isEn ? 'Clinical Specifiers & Subtypes' : 'Klinik Belirleyiciler & Alt Tipler'}
-                    </h3>
+                    {(() => {
+                      const SubHeading = selectedDisorderId ? 'h2' : 'h3';
+                      return (
+                        <SubHeading className="text-xs font-bold uppercase tracking-wider text-[#566A77] mb-2.5 font-mono">
+                          {isEn ? 'Clinical Specifiers & Subtypes' : 'Klinik Belirleyiciler & Alt Tipler'}
+                        </SubHeading>
+                      );
+                    })()}
                     <div className="flex flex-wrap gap-2">
                       {activeDisorder.subtypesOrSpecifiers.map((sub, idx) => (
                         <span key={idx} className="px-3 py-1 bg-[#F7F8F6] text-[#3B4E5C] border border-[#D5DEE7] text-xs font-medium rounded-lg">
@@ -798,9 +819,15 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
                 <div className="space-y-3">
                   {activeDisorder.differentialDiagnosis.map((item, idx) => (
                     <div key={idx} className="p-4 border border-[#D5DEE7] bg-white rounded-xl">
-                      <h3 className="font-serif font-semibold text-base text-[#0F1C2E]">
-                        {item.condition}
-                      </h3>
+                      {selectedDisorderId ? (
+                        <h2 className="font-serif font-semibold text-base text-[#0F1C2E]">
+                          {item.condition}
+                        </h2>
+                      ) : (
+                        <h3 className="font-serif font-semibold text-base text-[#0F1C2E]">
+                          {item.condition}
+                        </h3>
+                      )}
                       <p className="text-xs sm:text-sm text-[#3B4E5C] mt-1.5 leading-relaxed">
                         {item.distinguishingFeatures}
                       </p>
@@ -849,9 +876,15 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
             {activeTab === 'pearls' && (
               <div className="space-y-3">
                 <div className="p-4 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl">
-                  <h3 className="font-serif font-semibold text-base text-[#0F1C2E]">
-                    {isEn ? 'Clinical Practice Pearls & Consultation Notes' : 'Klinik Pratik Notları & Konsültasyon İpuçları'}
-                  </h3>
+                  {selectedDisorderId ? (
+                    <h2 className="font-serif font-semibold text-base text-[#0F1C2E]">
+                      {isEn ? 'Clinical Practice Pearls & Consultation Notes' : 'Klinik Pratik Notları & Konsültasyon İpuçları'}
+                    </h2>
+                  ) : (
+                    <h3 className="font-serif font-semibold text-base text-[#0F1C2E]">
+                      {isEn ? 'Clinical Practice Pearls & Consultation Notes' : 'Klinik Pratik Notları & Konsültasyon İpuçları'}
+                    </h3>
+                  )}
                   <p className="text-xs sm:text-[13px] text-[#4E616E] mt-0.5 leading-relaxed">
                     {isEn
                       ? 'High-yield practical points to verify during diagnostic assessment and treatment follow-up:'
@@ -876,9 +909,15 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
               if (relatedToolLinks.length === 0) return null;
               return (
                 <div className="mt-6 pt-5 border-t border-[#D5DEE7]">
-                  <h3 className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#566A77] mb-3">
-                    {isEn ? 'Related Clinical Tools & Connections' : 'İlgili Klinik Araçlar ve Bağlantılar'}
-                  </h3>
+                  {selectedDisorderId ? (
+                    <h2 className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#566A77] mb-3">
+                      {isEn ? 'Related Clinical Tools & Connections' : 'İlgili Klinik Araçlar ve Bağlantılar'}
+                    </h2>
+                  ) : (
+                    <h3 className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#566A77] mb-3">
+                      {isEn ? 'Related Clinical Tools & Connections' : 'İlgili Klinik Araçlar ve Bağlantılar'}
+                    </h3>
+                  )}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {relatedToolLinks.slice(0, 6).map((item) => (
                       <a

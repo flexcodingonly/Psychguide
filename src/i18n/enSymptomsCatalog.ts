@@ -124,7 +124,7 @@ export const EN_SYMPTOM_SPECIFIC_ENTRIES: Record<string, EnSpecificEntry> = {
   'intihar-dusuncesi': {
     label: 'Suicidal Ideation & Urgent Safety Response',
     shortAnswer:
-      'Thoughts of wishing for death, feeling life is pointless, or thinking about self-harm are always urgent crisis signals requiring immediate support. Never stay alone—reach out to a trusted person, visit the nearest emergency department, or call 988 / 112 / 999.'
+      'Thoughts of wishing for death, feeling life is pointless, or thinking about self-harm are always urgent crisis signals requiring immediate support. Never stay alone—reach out to a trusted person, visit the nearest emergency department, or call local emergency/crisis services (112 EU/Turkey, 999 UK, 911 or 988 US/Canada).'
   },
   'duygudurum-dalgalanmasi': {
     label: 'Mood Swings & Affective Instability',
@@ -794,42 +794,42 @@ export const EN_SYMPTOM_SPECIFIC_ENTRIES: Record<string, EnSpecificEntry> = {
   'bdt-nedir': {
     label: 'What is Cognitive Behavioral Therapy (CBT)?',
     shortAnswer:
-      'Cognitive Behavioral Therapy (CBT) is a structured, heavily researched psychotherapy targeting how automatic thoughts and avoidance/safety behaviors sustain distress across depression, panic, GAD, social anxiety, OCD, PTSD, and insomnia.'
+      'CBT is a family of structured, collaborative psychotherapies using an individualized formulation of links between thoughts, emotions, behavior and bodily responses. Techniques can include behavioral activation, graded behavioral experiments, cognitive restructuring and exposure when appropriate. The exact techniques depend on the disorder and protocol; CBT is not one single mechanism applied identically to every condition.'
   },
   'emdr-nedir': {
     label: 'What is EMDR Therapy?',
     seoDescription:
-      'EMDR is an evidence-based trauma psychotherapy using bilateral stimulation within a structured protocol to reprocess frozen traumatic memories without erasing autobiographical recall.',
+      'EMDR is a structured, phased trauma-focused psychotherapy using bilateral stimulation while processing distressing memories; research into its full mechanisms continues.',
     shortAnswer:
-      'EMDR (Eye Movement Desensitization and Reprocessing) is an evidence-based trauma psychotherapy using bilateral stimulation within a structured protocol to reprocess frozen traumatic memories—extinguishing panic and alarm without erasing memory.'
+      'EMDR is a structured, phased, trauma-focused psychotherapy in which distressing memories and associated appraisals are processed while bilateral stimulation may be used. Its full mechanisms and the specific incremental contribution of eye movements remain subjects of research. It is not merely eye movement exercises, nor should rapid universal cures be promised.'
   },
   'erp-terapisi': {
     label: 'What is Exposure and Response Prevention (ERP)?',
     shortAnswer:
-      'Exposure and Response Prevention (ERP) is the gold-standard first-line psychotherapy for OCD and phobias: patients gradually face feared triggers without performing washing, checking, or mental neutralizing rituals until anxiety habituates.'
+      'ERP is a CBT-based treatment for obsessive-compulsive disorder. It uses planned, clinically safe contact with obsession-related triggers while preventing rituals, mental compulsions, reassurance seeking and neutralizing responses. The goal is not merely immediate anxiety reduction; it includes new learning that compulsions are not required and greater tolerance of uncertainty.'
   },
   'dbt-nedir': {
     label: 'What is Dialectical Behavior Therapy (DBT)?',
     seoDescription:
-      'Dialectical Behavior Therapy (DBT) combines individual therapy with mindfulness, distress tolerance, emotion regulation, and interpersonal skills balancing acceptance with behavioral change.',
+      'DBT is a structured behavioral psychotherapy integrating acceptance and change across mindfulness, distress tolerance, emotion regulation, and interpersonal effectiveness.',
     shortAnswer:
-      'Dialectical Behavior Therapy (DBT), developed by Marsha Linehan, blends individual therapy with skills training in mindfulness, distress tolerance, emotion regulation, and interpersonal effectiveness—balancing radical self-acceptance with behavioral change.'
+      'DBT is a structured behavioral psychotherapy integrating acceptance and change principles. Core skills domains include mindfulness, distress tolerance, emotion regulation and interpersonal effectiveness. Comprehensive DBT often combines individual therapy, skills training and therapist-team consultation; isolated skills lessons should not be conflated with the full treatment package.'
   },
   'sema-terapi': {
     label: 'What is Schema Therapy?',
     shortAnswer:
-      'Schema Therapy (Jeffrey Young) integrates CBT, attachment theory, Gestalt, and psychodynamic concepts to heal deep-rooted early maladaptive schemas and coping modes driving personality disorders and chronic depression.'
+      'Schema therapy is an integrative psychotherapy addressing early maladaptive schemas, coping styles and momentary schema modes. It combines cognitive, experiential, behavioral and relationship-focused methods. It does not simply teach positive thinking or claim a single neurobiological mechanism.'
   },
   'ekt-nedir': {
     label: 'What is Electroconvulsive Therapy (ECT)?',
     shortAnswer:
-      'Electroconvulsive therapy (ECT) uses general anesthesia and muscle relaxation for selected severe depression or catatonia. Benefits and risks—including confusion, memory effects and anesthesia risks—require individual assessment and informed consent.'
+      'ECT is a medical brain-stimulation treatment that deliberately induces a controlled therapeutic seizure using an electrical stimulus under general anesthesia and muscle relaxation. It is not cognitive restructuring, trauma reprocessing or exposure therapy. Indication, consent, anesthesia risks, medical comorbidity and medication interactions are reviewed before treatment, with clinical monitoring during each procedure.'
   },
   'tms-nedir': {
     label: 'What is Transcranial Magnetic Stimulation (rTMS)?',
     seoDescription:
-      'Repetitive Transcranial Magnetic Stimulation (rTMS) is an FDA/EMA-cleared noninvasive neuromodulation therapy targeting prefrontal circuits without anesthesia for OCD and resistant depression.',
+      'rTMS is a non-invasive neuromodulation treatment delivering magnetic pulses via a scalp coil to modulate cortical circuits while awake without routine anesthesia.',
     shortAnswer:
-      'Repetitive Transcranial Magnetic Stimulation (rTMS) is an FDA/EMA-cleared noninvasive neuromodulation treatment delivering focused magnetic pulses to prefrontal circuits (commonly left dlPFC) without anesthesia or surgery for treatment-resistant depression and OCD.'
+      'rTMS is a non-invasive neuromodulation treatment that uses repeated magnetic pulses from a scalp coil to induce electrical currents and modulate cortical circuits. Standard depression protocols are generally delivered while the patient is awake, without routine general anesthesia or an intended therapeutic seizure. It is distinct from ECT and from psychotherapy.'
   }
 };

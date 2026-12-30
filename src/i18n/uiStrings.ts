@@ -245,7 +245,7 @@ export const UI_STRINGS = {
       about: 'About',
       contact: 'Contact',
       legal: 'Terms & Privacy',
-      copyright: '© 2026 TRPsych Labs (psikiyatri.io · trpsikiyatri.com · trpsikiyatri.org · trpsikiyatri.online). Educational & clinical decision-support resource. In emergencies call 988 / 112 / 911.',
+      copyright: '© 2026 TRPsych Labs (psikiyatri.io · trpsikiyatri.com · trpsikiyatri.org · trpsikiyatri.online). Educational & clinical decision-support resource. In emergencies call local emergency services (112 EU/TR, 999 UK, 911 US/CA; 988 crisis US/CA).',
       author: 'Medical Doctor · Psychiatry · Dr. Mehmet Doğuş Sönmez · TRPsych Labs',
       aboutBtn: 'About TRPsych Labs'
     },

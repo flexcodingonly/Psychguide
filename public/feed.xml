@@ -6,7 +6,215 @@
     <atom:link href="https://trpsikiyatri.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Hekim liderliğinde DSM-5-TR/ICD-11 tanı rehberleri, psikotrop ilaç monografları ve kanıta dayalı ruh sağlığı güncellemeleri.</description>
     <language>tr-tr</language>
-    <lastBuildDate>Wed, 23 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Amisülprid (Atipik Antipsikotik (2. Kuşak))</title>
+      <link>https://trpsikiyatri.com/klinik/tedaviler/amisulpride</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tedaviler/amisulpride</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Amisülprid (Solian): Atipik Antipsikotik (2. Kuşak); büyük oranda değişmeden renal atılım (minimal hepatik metabolizma, 12 saat yarı ömür); renal doz ayarı, QTc uzaması ve prolaktin izlemi.</description>
+    </item>
+    <item>
+      <title>Aripiprazol (Atipik Antipsikotik (3. Kuşak / Parsiyel Agonist))</title>
+      <link>https://trpsikiyatri.com/klinik/tedaviler/aripiprazole</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tedaviler/aripiprazole</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Aripiprazol: CYP2D6/3A4 ile metabolize olur; ana ilaç ~75 saat, aktif dehidroaripiprazol ~94 saat yarı ömürlüdür. Uzun eliminasyon ve akatizi izlemi önemlidir.</description>
+    </item>
+    <item>
+      <title>Asenapin (Atipik Antipsikotik (2. Kuşak))</title>
+      <link>https://trpsikiyatri.com/klinik/tedaviler/asenapine</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tedaviler/asenapine</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Asenapin (Sycrest / Saphris): Atipik Antipsikotik (2. Kuşak); UGT1A4 doğrudan glukuronidasyonu ve CYP1A2 (24 saat yarı ömür; fluvoksamin düzeyi artırır); sublingual emilim, EPS ve metabolik izlem.</description>
+    </item>
+    <item>
+      <title>Brekspiprazol (Atipik Antipsikotik (3. Kuşak / Parsiyel Agonist))</title>
+      <link>https://trpsikiyatri.com/klinik/tedaviler/brexpiprazole</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tedaviler/brexpiprazole</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Brekspiprazol (Rexulti): endikasyonlar, başlangıç-hedef doz, yarı ömür (~91 saat), CYP3A4/CYP2D6 metabolizması ve güvenlik izlemi.</description>
+    </item>
+    <item>
+      <title>Kariprazin (Atipik Antipsikotik (3. Kuşak / Parsiyel Agonist))</title>
+      <link>https://trpsikiyatri.com/klinik/tedaviler/cariprazine</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tedaviler/cariprazine</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Kariprazin: CYP3A4 başta olmak üzere metabolize olur; ana ilaç ~2–4 gün, aktif didesmetilkariprazin haftalarca sürebilir. Doz değişikliğinin etkisi gecikebilir.</description>
+    </item>
+    <item>
+      <title>Klozapin (Atipik Antipsikotik (2. Kuşak))</title>
+      <link>https://trpsikiyatri.com/klinik/tedaviler/clozapine</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tedaviler/clozapine</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Klozapin (Leponex, Clonex): Atipik Antipsikotik (2. Kuşak); CYP1A2 (ana yol; sigara/fluvoksamin düzeyi değiştirir), CYP3A4/CYP2D6; ANC, miyokardit, ileus ve plazma düzeyi izlemi.</description>
+    </item>
+    <item>
+      <title>İloperidon (Atipik Antipsikotik (2. Kuşak))</title>
+      <link>https://trpsikiyatri.com/klinik/tedaviler/iloperidone</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tedaviler/iloperidone</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>İloperidon (Fanapt): endikasyonlar, başlangıç-hedef doz, yarı ömür (18 saat), CYP2D6/CYP3A4 metabolizması ve güvenlik izlemi.</description>
+    </item>
+    <item>
+      <title>Lumateperon (Atipik Antipsikotik (2. Kuşak))</title>
+      <link>https://trpsikiyatri.com/klinik/tedaviler/lumateperone</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tedaviler/lumateperone</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Lumateperon (Caplyta): endikasyonlar, başlangıç-hedef doz, yarı ömür (~18 saat), CYP3A4/CYP2C8/CYP1A2 metabolizması ve güvenlik izlemi.</description>
+    </item>
+    <item>
+      <title>Lurasidon (Atipik Antipsikotik (2. Kuşak))</title>
+      <link>https://trpsikiyatri.com/klinik/tedaviler/lurasidone</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tedaviler/lurasidone</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Lurasidon (Latuda): endikasyonlar, başlangıç-hedef doz, yarı ömür (18 - 40 saat), CYP3A4 metabolizması ve enzim inhibisyonu ve güvenlik izlemi.</description>
+    </item>
+    <item>
+      <title>Olanzapin (Atipik Antipsikotik (2. Kuşak))</title>
+      <link>https://trpsikiyatri.com/klinik/tedaviler/olanzapine</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tedaviler/olanzapine</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Olanzapin (Zyprexa, Rexapin): Atipik Antipsikotik (2. Kuşak); UGT1A4 glukuronidasyonu ve CYP1A2 (21–54 saat yarı ömür; sigara/fluvoksamin etkiler); kilo, glukoz, lipid ve sedasyon izlemi.</description>
+    </item>
+    <item>
+      <title>Olanzapin / Samidorfan (Atipik Antipsikotik (2. Kuşak))</title>
+      <link>https://trpsikiyatri.com/klinik/tedaviler/olanzapine_samidorphan</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tedaviler/olanzapine_samidorphan</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Olanzapin / Samidorfan (Lybalvi): Atipik Antipsikotik (2. Kuşak); CYP1A2/UGT1A4 (olanzapin) ve CYP3A4 (samidorfan) klirensi; opioid-dışı başlangıç doğrulaması ve metabolik/sedasyon izlemi.</description>
+    </item>
+    <item>
+      <title>Paliperidon (Atipik Antipsikotik (2. Kuşak))</title>
+      <link>https://trpsikiyatri.com/klinik/tedaviler/paliperidone</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tedaviler/paliperidone</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Paliperidon (Invega, Xeplion): Atipik Antipsikotik (2. Kuşak); minimal hepatik metabolizma (%59 değişmeden renal atılım; minör CYP2D6/3A4, 23 saat yarı ömür); renal doz, metabolik ve prolaktin izlemi.</description>
+    </item>
+    <item>
+      <title>Pimavanserin (Atipik Antipsikotik (Selektif 5-HT2A Ters Agonisti))</title>
+      <link>https://trpsikiyatri.com/klinik/tedaviler/pimavanserin</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tedaviler/pimavanserin</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Pimavanserin: CYP3A4/3A5 ile metabolize olur; ana ilaç ~57 saat, aktif AC-279 metaboliti daha uzun sürebilir. QTc ve düzenleyici ülke endikasyonları doğrulanmalıdır.</description>
+    </item>
+    <item>
+      <title>Ketiapin (Atipik Antipsikotik (2. Kuşak))</title>
+      <link>https://trpsikiyatri.com/klinik/tedaviler/quetiapine</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tedaviler/quetiapine</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Ketiapin: CYP3A4 ile metabolize olur; ana ilaç ~6–7, aktif norketiapin ~12 saat yarı ömürlüdür. Sedasyon, ortostatik hipotansiyon ve metabolik risk izlenir.</description>
+    </item>
+    <item>
+      <title>Risperidon (Atipik Antipsikotik (2. Kuşak))</title>
+      <link>https://trpsikiyatri.com/klinik/tedaviler/risperidone</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tedaviler/risperidone</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Risperidon: CYP2D6 ile aktif paliperidona dönüşür; ana ilaç hızlı metabolize edicilerde ~3, aktif metabolit ~21–24 saat yarı ömürlüdür. Prolaktin/EPS izlemi önemlidir.</description>
+    </item>
+    <item>
+      <title>Sertindol (Atipik Antipsikotik (2. Kuşak))</title>
+      <link>https://trpsikiyatri.com/klinik/tedaviler/sertindole</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tedaviler/sertindole</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Sertindol (Serdolect): endikasyonlar, başlangıç-hedef doz, yarı ömür (~3 gün), CYP2D6/CYP3A4 metabolizması ve güvenlik izlemi.</description>
+    </item>
+    <item>
+      <title>Sülpirid (Atipik Antipsikotik (2. Kuşak))</title>
+      <link>https://trpsikiyatri.com/klinik/tedaviler/sulpiride</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tedaviler/sulpiride</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Sülpirid (Dogmatil, Sülpir): Atipik Antipsikotik (2. Kuşak); ağırlıklı değişmeden renal atılım (minimal hepatik metabolizma, 6–8 saat yarı ömür); renal doz ayarı, prolaktin ve QTc güvenlik izlemi.</description>
+    </item>
+    <item>
+      <title>Ksanomelin / Trospiyum (Atipik Antipsikotik (Muskarinik M1/M4 Agonisti))</title>
+      <link>https://trpsikiyatri.com/klinik/tedaviler/xanomeline_trospium</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tedaviler/xanomeline_trospium</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Ksanomelin / Trospiyum (Cobenfy): Atipik Antipsikotik (Muskarinik M1/M4 Agonisti); CYP2D6/FMO (ksanomelin ~5 saat) ve renal tübüler sekresyon (trospiyum ~6 saat); aç karnına dozaj, Gİ/antikolinerjik ve KCFT/renal izlem.</description>
+    </item>
+    <item>
+      <title>Ziprasidon (Atipik Antipsikotik (2. Kuşak))</title>
+      <link>https://trpsikiyatri.com/klinik/tedaviler/ziprasidone</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tedaviler/ziprasidone</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Ziprasidon (Zeldox): Atipik Antipsikotik (2. Kuşak); aldehit oksidaz (~2/3) ve CYP3A4 (~1/3) metabolizması (7 saat yarı ömür); &gt;=500 kcal öğünle emilim, QTc ve elektrolit izlemi.</description>
+    </item>
+    <item>
+      <title>BDT nedir? (Bilişsel Davranışçı Terapi (BDT / CBT))</title>
+      <link>https://trpsikiyatri.com/bireysel/belirtiler/bdt-nedir</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/bireysel/belirtiler/bdt-nedir</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>psychiatry az</category>
+      <description>BDT nedir? Düşünce kalıpları, duygular ve kaçınma davranışları arasındaki döngüyü nasıl değiştirir? Seans süresi ve kanıt düzeyi.</description>
+    </item>
+    <item>
+      <title>DBT (Diyalektik Terapi) (Diyalektik Davranışçı Terapi (DBT))</title>
+      <link>https://trpsikiyatri.com/bireysel/belirtiler/dbt-nedir</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/bireysel/belirtiler/dbt-nedir</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>psychiatry az</category>
+      <description>DBT nedir? Marsha Linehan tarafından geliştirilen kabul ve değişim dengesi ile 4 temel beceri modülü.</description>
+    </item>
+    <item>
+      <title>EKT (Elektrokonvülsif tedavi)</title>
+      <link>https://trpsikiyatri.com/bireysel/belirtiler/ekt-nedir</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/bireysel/belirtiler/ekt-nedir</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>psychiatry az</category>
+      <description>EKT nedir? Genel anestezi ve kas gevşetici altında kontrollü terapötik nöbet oluşturulması, klinik kullanım alanları ve bellek/anestezi güvenliği.</description>
+    </item>
+    <item>
+      <title>EMDR nedir? (EMDR (Göz Hareketleriyle Duyarsızlaştırma ve Yeniden İşleme))</title>
+      <link>https://trpsikiyatri.com/bireysel/belirtiler/emdr-nedir</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/bireysel/belirtiler/emdr-nedir</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>psychiatry az</category>
+      <description>EMDR terapisi nedir? Anıları siler mi, yoksa travmatik anının duygusal yükünü işleyerek normale mi dönüştürür?</description>
+    </item>
+    <item>
+      <title>ERP terapisi (OKB) (Maruz Bırakma ve Tepki Önleme (ERP))</title>
+      <link>https://trpsikiyatri.com/bireysel/belirtiler/erp-terapisi</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/bireysel/belirtiler/erp-terapisi</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>psychiatry az</category>
+      <description>ERP terapisi nedir? OKB tedavisinde neden birinci basamak önerilir? Kaygıyı ritüelsiz atlatarak engelleyici öğrenme süreci.</description>
+    </item>
+    <item>
+      <title>Şema terapi (Şema Terapi (Erken Dönem Uyumsuz Şemalar))</title>
+      <link>https://trpsikiyatri.com/bireysel/belirtiler/sema-terapi</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/bireysel/belirtiler/sema-terapi</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>psychiatry az</category>
+      <description>Şema terapi nedir? Jeffrey Young modeliyle çocukluktan gelen köklü yaşam tuzaklarını (şemaları) ve baş etme modlarını dönüştürme.</description>
+    </item>
+    <item>
+      <title>TMS (Manyetik uyarım) (Tekrarlayıcı Transkraniyal Manyetik Uyarım (rTMS / TBS))</title>
+      <link>https://trpsikiyatri.com/bireysel/belirtiler/tms-nedir</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/bireysel/belirtiler/tms-nedir</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>psychiatry az</category>
+      <description>rTMS nedir? Genellikle uyanık ve anestezisiz manyetik darbelerle kortikal devre modülasyonu, seçilmiş kullanım alanları ve nöbet/implant güvenlik taraması.</description>
+    </item>
     <item>
       <title>Alkol ve Madde Bağımlılığı Nedir? Tedavi ve Destek (115 YEDAM)</title>
       <link>https://trpsikiyatri.com/bireysel/hastalik/bagimlilik</link>
@@ -22,14 +230,6 @@
       <pubDate>Wed, 23 Dec 2026 09:00:00 GMT</pubDate>
       <category>patient condition</category>
       <description>Dikkat dağınıklığı, yürütücü işlev güçlüğü, erteleme ve dürtüsellik. Yetişkin DEHB belirtileri ve bilimsel tedavi seçenekleri.</description>
-    </item>
-    <item>
-      <title>Olanzapin (Atipik Antipsikotik (2./3. Kuşak))</title>
-      <link>https://trpsikiyatri.com/klinik/tedaviler/olanzapine</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tedaviler/olanzapine</guid>
-      <pubDate>Tue, 22 Dec 2026 09:00:00 GMT</pubDate>
-      <category>clinical medication</category>
-      <description>Olanzapin (Zyprexa, Rexapin): Atipik Antipsikotik (2./3. Kuşak); UGT1A4 glukuronidasyonu ve CYP1A2 (21–54 saat yarı ömür; sigara/fluvoksamin etkiler); kilo, glukoz, lipid ve sedasyon izlemi.</description>
     </item>
     <item>
       <title>Akut Ajitasyon ve Şiddet Yönetimi</title>
@@ -126,206 +326,6 @@
       <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
       <category>clinical disorder</category>
       <description>Yüksek doz kafein (&gt;250 mg+) sonrası gelişen akut anksiyete, çarpıntı, tremor, uykusuzluk tablosu ve günlük düzenli tüketimin ani kesilmesiyle 24 saat içinde çıkan zonklayıcı baş ağrısı/yorgunluk yoksunluğu.</description>
-    </item>
-    <item>
-      <title>Kannabis (Esrar) Kullanım Bozukluğu (304.30 (F12.20) / 305.20 (F12.10) / 6C41.2)</title>
-      <link>https://trpsikiyatri.com/klinik/tanilar/cannabis_use</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tanilar/cannabis_use</guid>
-      <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
-      <category>clinical disorder</category>
-      <description>Doğal esrar veya sentetik kannabinoidlerin işlevsellikte bozulmaya, motivasyon düşüklüğüne, psikoz riskine veya yoksunluk belirtilerine karşın kontrolsüz ve yineleyici kullanımı.</description>
-    </item>
-    <item>
-      <title>Katatoni (Klinik Sendrom &amp; Belirteç) (293.89 (F06.1 — başka bozukluğa eşlik eden belirteç / genel tıbbi durum) / 6A40 (Katatoni — ICD-11’de bağımsız sendrom grubu olarak yükselmiştir))</title>
-      <link>https://trpsikiyatri.com/klinik/tanilar/catatonia_syndrome</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tanilar/catatonia_syndrome</guid>
-      <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
-      <category>clinical disorder</category>
-      <description>Katatoni (Klinik Sendrom &amp; Belirteç) (Özel Klinik Tablolar / Sendromlar): DSM-5-TR/ICD-11 tanı ölçütleri, ayırıcı tanı ve kanıta dayalı tedavi rehberi.</description>
-    </item>
-    <item>
-      <title>Santral Uyku Apnesi (CSA) (327.21 / 786.04 (G47.31 / R06.3) / 7A40)</title>
-      <link>https://trpsikiyatri.com/klinik/tanilar/central_sleep_apnea</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tanilar/central_sleep_apnea</guid>
-      <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
-      <category>clinical disorder</category>
-      <description>Üst havayolu tıkanıklığı olmaksızın solunum merkezinden gelen nöral dürtünün geçici durması veya Cheyne-Stokes solunumuyla seyreden uyku solunum bozukluğu (sıklıkla kalp yetmezliği, inme veya opioid kullanımına ikincil).</description>
-    </item>
-    <item>
-      <title>Çocukluk Çağı DEHB ve Gelişimsel Farklılaşma (314.0x (F90.0 / F90.1 / F90.2) / 6A05)</title>
-      <link>https://trpsikiyatri.com/klinik/tanilar/childhood_adhd</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tanilar/childhood_adhd</guid>
-      <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
-      <category>clinical disorder</category>
-      <description>12 yaşından önce başlayan ve en az iki farklı ortamda (ev ve okul) gelişimsel düzeye uyumsuz dikkatsizlik ve/veya hiperaktivite-dürtüsellik belirtileri.</description>
-    </item>
-    <item>
-      <title>Çocukluk Çağı Başlangıçlı Akıcılık Bozukluğu (Kekemelik) (315.35 (F80.81) / 6A01.1)</title>
-      <link>https://trpsikiyatri.com/klinik/tanilar/childhood_fluency</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tanilar/childhood_fluency</guid>
-      <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
-      <category>clinical disorder</category>
-      <description>Konuşmanın normal akıcılığında ve zamanlamasında yaşa uygun olmayan sık ses/hece tekrarları, ses uzatmaları, sözcük içi duraksamalar veya dolambaçlı anlatımlarla giden bozukluk.</description>
-    </item>
-    <item>
-      <title>Sirkadiyen Ritim Uyku-Uyanıklık Bozuklukları (307.45 (G47.20–G47.29) / 7A60–7A6Z)</title>
-      <link>https://trpsikiyatri.com/klinik/tanilar/circadian_rhythm_sleep</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tanilar/circadian_rhythm_sleep</guid>
-      <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
-      <category>clinical disorder</category>
-      <description>İçsel sirkadiyen saat ile çevresel/sosyal uyku-uyanıklık takvimi arasındaki kalıcı uyumsuzluğa bağlı aşırı uykululuk, uyuyamama ve işlev kaybı (Gecikmiş Uyku Evresi, Erken Evre, Vardiyalı Çalışma, Non-24 Saat).</description>
-    </item>
-    <item>
-      <title>Kompleks Travma Sonrası Stres Bozukluğu (K-TSSB) (DSM-5-TR’de bağımsız kod yoktur (TSSB altında ele alınır) / 6B41)</title>
-      <link>https://trpsikiyatri.com/klinik/tanilar/complex_ptsd</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tanilar/complex_ptsd</guid>
-      <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
-      <category>clinical disorder</category>
-      <description>Çoğunlukla uzun süreli, tekrarlayan ve kaçışın zor olduğu travmalara maruziyet sonrası klasik TSSB çekirdeğine eklenen duygu düzenleme güçlüğü, olumsuz benlik algısı ve ilişkisel kopukluk tablosu.</description>
-    </item>
-    <item>
-      <title>Davranım Bozukluğu (Conduct Disorder) (312.81 / 312.82 / 312.89 (F91.1 / F91.2 / F91.9) / 6C91)</title>
-      <link>https://trpsikiyatri.com/klinik/tanilar/conduct_disorder</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tanilar/conduct_disorder</guid>
-      <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
-      <category>clinical disorder</category>
-      <description>Başkalarının temel haklarını ya da yaşa uygun toplumsal norm ve kuralları sürekli ve yineleyici biçimde çiğneyen saldırganlık, mülke zarar verme, dolandırıcılık/hırsızlık ve ciddi kural ihlali örüntüsü.</description>
-    </item>
-    <item>
-      <title>Siklotimik Bozukluk (Siklotimi) (301.13 (F34.0) / 6A62)</title>
-      <link>https://trpsikiyatri.com/klinik/tanilar/cyclothymia</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tanilar/cyclothymia</guid>
-      <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
-      <category>clinical disorder</category>
-      <description>En az 2 yıl boyunca (çocuk/ergende 1 yıl) tam hipomani ve majör depresyon eşiklerini karşılamayan, ancak çok sayıda hipomanik ve depresif belirti dönemleriyle seyreden kronik dalgalı duygudurum bozukluğu.</description>
-    </item>
-    <item>
-      <title>Gelişimsel Koordinasyon Bozukluğu (Dispraksi) (315.4 (F82) / 6A04)</title>
-      <link>https://trpsikiyatri.com/klinik/tanilar/dcd_coordination</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tanilar/dcd_coordination</guid>
-      <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
-      <category>clinical disorder</category>
-      <description>Çocuğun kronolojik yaşına ve öğrenme fırsatına göre koordine motor becerilerin (ince ve kaba motor) kazanımı ve uygulanmasının belirgin biçimde beklentinin altında olması.</description>
-    </item>
-    <item>
-      <title>Sanrılı (Hezeyanlı) Bozukluk (297.1 (F22) / 6A24)</title>
-      <link>https://trpsikiyatri.com/klinik/tanilar/delusional</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tanilar/delusional</guid>
-      <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
-      <category>clinical disorder</category>
-      <description>En az 1 ay süren bir veya daha fazla sanrının varlığı ile karakterize; şizofreni A ölçütünün karşılanmadığı ve sanrının etkisi dışında işlevselliğin belirgin bozulmadığı tablo.</description>
-    </item>
-    <item>
-      <title>Dissosiyatif Kimlik Bozukluğu (DKB) (300.14 (F44.81) / 6B64)</title>
-      <link>https://trpsikiyatri.com/klinik/tanilar/did</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tanilar/did</guid>
-      <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
-      <category>clinical disorder</category>
-      <description>Bilinç, bellek, kimlik, algı veya motor kontrolde süreksizlikle birlikte iki veya daha fazla belirgin kişilik durumunun varlığı ve günlük olaylara dair yineleyici bellek boşlukları.</description>
-    </item>
-    <item>
-      <title>Dissosiyatif Amnezi (300.12 (F44.0) / Füg: 300.13 (F44.1) / 6B61)</title>
-      <link>https://trpsikiyatri.com/klinik/tanilar/dissociative_amnesia</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tanilar/dissociative_amnesia</guid>
-      <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
-      <category>clinical disorder</category>
-      <description>Sıradan unutkanlıkla açıklanamayan, çoğunlukla travmatik veya yoğun stresli otobiyografik bilgileri anımsayamama; nadiren amaçlı yolculuk/kayıp kimlik içeren dissosiyatif füg eşlik edebilir.</description>
-    </item>
-    <item>
-      <title>Yıkıcı Duygudurum Düzenleyememe Bozukluğu (DMDD) (296.99 (F34.81) / 6C90.0 (ICD-11 ODD kronik irritabilite belirleyicisi; ayrı DMDD kodu yok))</title>
-      <link>https://trpsikiyatri.com/klinik/tanilar/dmdd_dysregulation</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tanilar/dmdd_dysregulation</guid>
-      <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
-      <category>clinical disorder</category>
-      <description>Çocukluk ve ergenlikte şiddetli, yineleyici öfke nöbetleri ve bu nöbetler arasında günün büyük kısmında süren kalıcı kronik irritabl/öfkeli duygudurum tablosu.</description>
-    </item>
-    <item>
-      <title>Depersonalizasyon / Derealizasyon Bozukluğu (300.6 (F48.1) / 6B66)</title>
-      <link>https://trpsikiyatri.com/klinik/tanilar/dpdr</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tanilar/dpdr</guid>
-      <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
-      <category>clinical disorder</category>
-      <description>Gerçeklik değerlendirmesi tamamen sağlam kalmakla birlikte kişinin kendi bedenine/zihnine dışarıdan bakıyormuş gibi yabancılaşması (depersonalizasyon) veya çevrenin yapay/sisli/rüya gibi algılanması (derealizasyon).</description>
-    </item>
-    <item>
-      <title>Sınırsız Toplumsal Katılım Bozukluğu (DSED) (313.89 (F94.2) / 6B45)</title>
-      <link>https://trpsikiyatri.com/klinik/tanilar/dsed_social_engagement</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tanilar/dsed_social_engagement</guid>
-      <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
-      <category>clinical disorder</category>
-      <description>Erken dönem ağır ihmal veya kurum bakımı sonrası yabancı yetişkinlere karşı çekincesiz, aşırı aşina sözel/fiziksel yaklaşım ve ayrılma kaygısı göstermeden yabancılarla gitmeye isteklilik örüntüsü.</description>
-    </item>
-    <item>
-      <title>Enkoprezis (Dışkı Kaçırma Bozukluğu) (307.7 (F98.1) / 6C01)</title>
-      <link>https://trpsikiyatri.com/klinik/tanilar/encopresis</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tanilar/encopresis</guid>
-      <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
-      <category>clinical disorder</category>
-      <description>Gelişimsel veya kronolojik yaşı ≥4 olan çocukta uygunsuz yerlere (giysi ya da zemin) yineleyici biçimde istem dışı veya kasti dışkı kaçırma (çoğunlukla taşma inkontinansı).</description>
-    </item>
-    <item>
-      <title>Epilepsi İlişkili Psikoz ve İnteriktal Disforik Bozukluk (293.81 / 293.83 (F06.2 / F06.3) / 6E61 / 6E62)</title>
-      <link>https://trpsikiyatri.com/klinik/tanilar/epilepsy_neuropsych</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tanilar/epilepsy_neuropsych</guid>
-      <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
-      <category>clinical disorder</category>
-      <description>Epilepsi hastalarında nöbetlerle ilişkili iktal, postiktal veya interiktal kronik psikoz ile dalgalı interiktal duygudurum-irritabilite sendromları ve antiepileptik ilaç kaynaklı psikiyatrik yan etkiler.</description>
-    </item>
-    <item>
-      <title>Yapay Bozukluk (Kendine / Başkasına Yönelik) (300.19 (F68.10 / F68.A) / 6D50 / 6D51)</title>
-      <link>https://trpsikiyatri.com/klinik/tanilar/factitious</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tanilar/factitious</guid>
-      <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
-      <category>clinical disorder</category>
-      <description>Belirgin dışsal çıkar (para, hukuki kaçış, işten kaytarma) olmaksızın tıbbi/psikiyatrik belirtileri kasıtlı olarak üretme, çarpıtma veya hastalık/yaralanma oluşturma örüntüsü.</description>
-    </item>
-    <item>
-      <title>İşlevsel Nörolojik Belirti Bozukluğu (Konversiyon Bozukluğu) (300.11 (F44.4–F44.7) / 6B60 (Dissosiyatif Nörolojik Belirti Bozukluğu))</title>
-      <link>https://trpsikiyatri.com/klinik/tanilar/fnd_conversion</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tanilar/fnd_conversion</guid>
-      <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
-      <category>clinical disorder</category>
-      <description>İstemli motor veya duyusal işlevlerde (paralizi, psikojenik non-epileptik nöbet, afoni, körlük, yürüyüş bozukluğu) bilinen nörolojik/tıbbi hastalıklarla uyumsuz ve pozitif klinik muayene bulgularıyla desteklenen tablo.</description>
-    </item>
-    <item>
-      <title>Frontotemporal Nörobilişsel Bozukluk (FTD) (331.19 / 294.1x (G31.09 + F02.8x) / 6D83)</title>
-      <link>https://trpsikiyatri.com/klinik/tanilar/frontotemporal_ncd</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tanilar/frontotemporal_ncd</guid>
-      <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
-      <category>clinical disorder</category>
-      <description>Genellikle 45–65 yaş aralığında başlayan; erken dönemde belirgin kişilik-davranış değişikliği (disinhibisyon, apati, empati kaybı, hiperfaji) veya ilerleyici dil bozukluğuyla (primer progresif afazi) giden demans.</description>
-    </item>
-    <item>
-      <title>Kumar Bozukluğu (312.31 (F63.0) / 6C50)</title>
-      <link>https://trpsikiyatri.com/klinik/tanilar/gambling_disorder</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tanilar/gambling_disorder</guid>
-      <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
-      <category>clinical disorder</category>
-      <description>Madde dışı davranışsal bağımlılık modeli: büyüyen bahis ihtiyacı (tolerans), bırakınca huzursuzluk (yoksunluk), kayıpları telafi etmek için tekrar oynama (&quot;kayıp kovalama&quot;) ve ağır finansal-ilişkisel yıkım.</description>
-    </item>
-    <item>
-      <title>Oyun Oynama Bozukluğu (Gaming Disorder) (DSM-5-TR Bölüm III (İleri Araştırma Durumu: IGD) / 6C51 (Çevrimiçi 6C51.0 / Çevrimdışı 6C51.1))</title>
-      <link>https://trpsikiyatri.com/klinik/tanilar/gaming_disorder</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tanilar/gaming_disorder</guid>
-      <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
-      <category>clinical disorder</category>
-      <description>Dijital veya video oyunları üzerinde kontrol kaybı, oyunun diğer tüm yaşam ilgilerinin ve günlük sorumlulukların önüne geçmesi ve olumsuz sonuçlara karşın ısrarla sürdürülmesiyle karakterize davranışsal bağımlılık.</description>
-    </item>
-    <item>
-      <title>Cinsiyet Hoşnutsuzluğu (DSM-5-TR) / Cinsiyet Uyumsuzluğu (ICD-11) (302.85 (F64.0 Ergen/Erişkin) | 302.6 (F64.2 Çocuk) / HA60 (Ergen/Erişkin HA60 | Çocukluk HA61 — ICD-11 Bölüm 17))</title>
-      <link>https://trpsikiyatri.com/klinik/tanilar/gender_incongruence</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tanilar/gender_incongruence</guid>
-      <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
-      <category>clinical disorder</category>
-      <description>Cinsiyet Hoşnutsuzluğu (DSM-5-TR) / Cinsiyet Uyumsuzluğu (ICD-11) (Cinsel Sağlık ve Perinatal Psikiyatri): DSM-5-TR/ICD-11 tanı ölçütleri, ayırıcı tanı ve kanıta dayalı tedavi rehberi.</description>
-    </item>
-    <item>
-      <title>Halüsinojen Kullanım Bozukluğu (305.30 / 304.50 (F16.10 / F16.20) / 6C49)</title>
-      <link>https://trpsikiyatri.com/klinik/tanilar/hallucinogen_use</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/klinik/tanilar/hallucinogen_use</guid>
-      <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
-      <category>clinical disorder</category>
-      <description>LSD, psilosibin, meskalin, DMT veya MDMA/entaktojen türevleri gibi halüsinojenik maddelerin tekrarlayıcı zararlı kullanımı ve akut algısal/otonomik bozuklukları (fensiklidin ayrı kodlanır).</description>
     </item>
   </channel>
 </rss>

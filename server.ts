@@ -1417,7 +1417,10 @@ export async function createApp(options?: { isProductionOverride?: boolean }) {
         setHeaders: (res, filePath) => {
           if (/\.html$/i.test(filePath) && path.basename(filePath) !== '404.html') {
             res.setHeader('Cache-Control', 'no-cache, must-revalidate');
-            res.setHeader('Link', '</llms.txt>; rel="describedby"');
+            res.setHeader(
+              'Link',
+              '</llms.txt>; rel="describedby", </.well-known/mcp/server-card.json>; rel="service-desc"'
+            );
           } else if (/\.(html|json)$/i.test(filePath)) {
             res.setHeader('Cache-Control', 'no-cache, must-revalidate');
           } else if (/^.+-[A-Za-z0-9_-]{6,}\.(js|css|jpe?g|png|webp|svg|woff2?)$/i.test(path.basename(filePath))) {
@@ -1462,7 +1465,10 @@ export async function createApp(options?: { isProductionOverride?: boolean }) {
       const statusCode = is404 ? 404 : 200;
 
       if (!is404) {
-        res.setHeader('Link', '</llms.txt>; rel="describedby"');
+        res.setHeader(
+          'Link',
+          '</llms.txt>; rel="describedby", </.well-known/mcp/server-card.json>; rel="service-desc"'
+        );
         if (route.noIndex) {
           res.setHeader('X-Robots-Tag', 'noindex, follow');
         }
@@ -1476,7 +1482,7 @@ export async function createApp(options?: { isProductionOverride?: boolean }) {
         if (!is404 && route.canonicalUrl) {
           res.setHeader(
             'Link',
-            `<${route.canonicalUrl}>; rel="canonical", </llms.txt>; rel="describedby"`
+            `<${route.canonicalUrl}>; rel="canonical", </llms.txt>; rel="describedby", </.well-known/mcp/server-card.json>; rel="service-desc"`
           );
         }
 

@@ -454,7 +454,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART8: ExpandedAZEntry[] = [
     disorderKey: 'postpartum',
     relatedSlugs: ['somut-duygu-postpartum-huzun-vs-depresyon', 'zarar-ve-tabu-obsesyonlari-hakkinda'],
     emergencyTr: ['Doğum sonrası ani kafa karışıklığı, hiç uyumama, garip inançlar veya anne/bebeğe zarar riski varsa DERHAL 112 / Acil Servis!'],
-    emergencyEn: ['Postpartum psychosis is a medical emergency: seek immediate hospital evaluation / 988 / 112 / 999'],
+    emergencyEn: ['Postpartum psychosis is a medical emergency: seek immediate hospital evaluation (112 EU/TR, 999 UK, 911 or 988 US/CA)'],
     refs: ['Bergink et al. Lancet Psychiatry Postpartum Psychosis', 'NICE Antenatal & Postnatal CG192']
   }),
   buildCompactAZEntry({

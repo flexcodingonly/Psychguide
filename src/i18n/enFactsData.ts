@@ -466,7 +466,7 @@ export const PSYCHIATRIC_FACTS_50_EN: PsychiatricFact[] = [
     orgName: 'American Psychiatric Association',
     sourceDoc: 'APA Practice Guideline for the Assessment and Treatment of Patients With Suicidal Behaviors',
     category: 'Kriz & İntihar Önleme',
-    implication: 'Unbearable crisis pain is not permanent—reach out immediately to emergency services (988 / 112) or a clinician.'
+    implication: 'Unbearable crisis pain is not permanent—reach out immediately to local emergency services (112 EU/Turkey, 999 UK, 911 or 988 US/Canada) or a clinician.'
   },
   {
     id: 46,

@@ -374,19 +374,23 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
   const [showAllRelatedClinical, setShowAllRelatedClinical] = useState<boolean>(false);
   const [showAllRelatedSlugs, setShowAllRelatedSlugs] = useState<boolean>(false);
 
-  const isSpecificDisorderDetail = Boolean(
-    initialTarget &&
-      initialTarget !== 'hastaliklar' &&
-      initialTarget !== 'disorders' &&
-      initialTarget !== 'conditions'
-  );
+  const isSpecificDisorderDetail =
+    activeTab === 'disorders' &&
+    Boolean(
+      initialTarget &&
+        initialTarget !== 'hastaliklar' &&
+        initialTarget !== 'disorders' &&
+        initialTarget !== 'conditions'
+    );
   const isSpecificSymptomDetail =
+    activeTab === 'symptoms' &&
     (Boolean(
       initialTarget &&
         (initialTarget.startsWith('belirtiler/') || initialTarget.startsWith('symptoms/'))
     ) ||
       Boolean(selectedExpandedSlug)) &&
     azSubMode === 'encyclopedia';
+  const hasDetailH1 = isSpecificDisorderDetail || isSpecificSymptomDetail;
 
   const [expandedFaqIndex, setExpandedFaqIndex] = useState<number | null>(0);
   const [expandedMythIndex, setExpandedMythIndex] = useState<number | null>(0);
@@ -1032,9 +1036,15 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
               {isEn ? 'PATIENT & FAMILY EDUCATION CENTER' : 'HASTA & AİLE BİLGİLENDİRME MERKEZİ'}
             </span>
-            <h1 className="font-serif font-semibold text-2xl sm:text-3xl text-[#0F1C2E] leading-tight">
-              {isEn ? 'Mental Health Information Portal' : 'Ruh Sağlığı Bilgilendirme Portalı'}
-            </h1>
+            {hasDetailH1 ? (
+              <p className="font-serif font-semibold text-2xl sm:text-3xl text-[#0F1C2E] leading-tight">
+                {isEn ? 'Mental Health Information Portal' : 'Ruh Sağlığı Bilgilendirme Portalı'}
+              </p>
+            ) : (
+              <h1 className="font-serif font-semibold text-2xl sm:text-3xl text-[#0F1C2E] leading-tight">
+                {isEn ? 'Mental Health Information Portal' : 'Ruh Sağlığı Bilgilendirme Portalı'}
+              </h1>
+            )}
           </div>
 
           <button
@@ -1087,7 +1097,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             {
               id: 'emergencies',
               href: getRoutePath('patient', undefined, isEn ? 'emergency' : 'acil-durumlar', lang),
-              label: isEn ? 'Crisis Helplines (988 / 112)' : 'Acil Kriz Destek (112)',
+              label: isEn ? 'Crisis Helplines' : 'Acil Kriz Destek (112)',
               icon: <AlertTriangle className="w-3.5 h-3.5" />
             }
           ].map((tab) => {
@@ -1123,7 +1133,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
           TAB 1: HASTALIKLAR & TANI REHBERLERİ
           ======================================================== */}
       {activeTab === 'disorders' && (
-        <main className="space-y-6">
+        <div className="space-y-6">
           {requestedClinicalDisorder && requestedClinicalMeta && requestedClinicalDisorder.id.toLowerCase() !== currentDisorder.key && (
             <section className="bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="space-y-1">
@@ -1317,9 +1327,15 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                 <div className="w-11 h-11 rounded-xl bg-[#E9EEF3] border border-[#D5DEE7] flex items-center justify-center shrink-0 mt-0.5">
                   <DisorderClinicalGlyph id={selectedDisorder} size="md" />
                 </div>
-                <h2 className="font-serif font-semibold text-2xl sm:text-3xl lg:text-[34px] text-[#0F1C2E] leading-tight [text-wrap:balance]">
-                  {currentDisorder.seoHeading}
-                </h2>
+                {isSpecificDisorderDetail ? (
+                  <h1 className="font-serif font-semibold text-2xl sm:text-3xl lg:text-[34px] text-[#0F1C2E] leading-tight [text-wrap:balance]">
+                    {currentDisorder.seoHeading}
+                  </h1>
+                ) : (
+                  <h2 className="font-serif font-semibold text-2xl sm:text-3xl lg:text-[34px] text-[#0F1C2E] leading-tight [text-wrap:balance]">
+                    {currentDisorder.seoHeading}
+                  </h2>
+                )}
               </div>
 
               {hasArticleContent && (
@@ -1385,9 +1401,14 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             {/* Section 1: What is it & What is it not */}
             {currentDisorder.whatIs && (
               <section id="sec-nedir" className="space-y-4 scroll-mt-24 max-w-[68ch]">
-                <h3 className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E]">
-                  {isEn ? `1. What Is ${currentDisorder.name}?` : `1. ${currentDisorder.name} Nedir?`}
-                </h3>
+                {(() => {
+                  const SectionHeading = isSpecificDisorderDetail ? 'h2' : 'h3';
+                  return (
+                    <SectionHeading className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E]">
+                      {isEn ? `1. What Is ${currentDisorder.name}?` : `1. ${currentDisorder.name} Nedir?`}
+                    </SectionHeading>
+                  );
+                })()}
                 <p className="text-[15px] sm:text-base text-[#2D3E4A] leading-[1.75]">
                   {currentDisorder.whatIs}
                 </p>
@@ -1409,9 +1430,14 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             {symptomGroups.length > 0 && (
               <section id="sec-belirtiler" className="space-y-4 border-t border-[#D5DEE7] pt-7 scroll-mt-24">
                 <div className="space-y-1 max-w-[68ch]">
-                  <h3 className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E]">
-                    {isEn ? '2. Most Common Symptoms' : '2. En Yaygın Belirtileri Nelerdir?'}
-                  </h3>
+                  {(() => {
+                    const SectionHeading = isSpecificDisorderDetail ? 'h2' : 'h3';
+                    return (
+                      <SectionHeading className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E]">
+                        {isEn ? '2. Most Common Symptoms' : '2. En Yaygın Belirtileri Nelerdir?'}
+                      </SectionHeading>
+                    );
+                  })()}
                   <p className="text-xs sm:text-sm text-[#4E616E]">
                     {isEn
                       ? 'If several of these symptoms persist and interfere with daily life, a clinical evaluation is recommended.'
@@ -1450,9 +1476,14 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             {/* Section 3: Causes */}
             {currentDisorder.causes.length > 0 && (
               <section id="sec-nedenler" className="space-y-4 border-t border-[#D5DEE7] pt-7 scroll-mt-24">
-                <h3 className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E]">
-                  {isEn ? '3. Underlying Causes (Biological & Environmental Factors)' : '3. Neden Olur? (Biyolojik ve Çevresel Etkenler)'}
-                </h3>
+                {(() => {
+                  const SectionHeading = isSpecificDisorderDetail ? 'h2' : 'h3';
+                  return (
+                    <SectionHeading className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E]">
+                      {isEn ? '3. Underlying Causes (Biological & Environmental Factors)' : '3. Neden Olur? (Biyolojik ve Çevresel Etkenler)'}
+                    </SectionHeading>
+                  );
+                })()}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   {currentDisorder.causes.map((c, idx) => (
                     <div
@@ -1472,9 +1503,14 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             {/* Section 4: How it's treated */}
             {treatmentCards.length > 0 && (
               <section id="sec-tedavi" className="space-y-4 border-t border-[#D5DEE7] pt-7 scroll-mt-24">
-                <h3 className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E]">
-                  {isEn ? '4. Evidence-Based Treatments & Recovery' : '4. Tedavi Seçenekleri ve İyileşme Süreci'}
-                </h3>
+                {(() => {
+                  const SectionHeading = isSpecificDisorderDetail ? 'h2' : 'h3';
+                  return (
+                    <SectionHeading className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E]">
+                      {isEn ? '4. Evidence-Based Treatments & Recovery' : '4. Tedavi Seçenekleri ve İyileşme Süreci'}
+                    </SectionHeading>
+                  );
+                })()}
                 <div
                   className={`grid grid-cols-1 gap-4 ${
                     treatmentCards.length === 1
@@ -1502,10 +1538,15 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             {hasFamilySection && (
               <section id="sec-aile" className="space-y-4 border-t border-[#D5DEE7] pt-7 scroll-mt-24">
                 <div className="space-y-1 max-w-[68ch]">
-                  <h3 className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E] flex items-center gap-2">
-                    <Users className="w-5 h-5 text-[#1B2A41] shrink-0" />
-                    <span>{isEn ? '5. Guide for Families & Loved Ones' : '5. Aile ve Yakınlar İçin Rehber'}</span>
-                  </h3>
+                  {(() => {
+                    const SectionHeading = isSpecificDisorderDetail ? 'h2' : 'h3';
+                    return (
+                      <SectionHeading className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E] flex items-center gap-2">
+                        <Users className="w-5 h-5 text-[#1B2A41] shrink-0" />
+                        <span>{isEn ? '5. Guide for Families & Loved Ones' : '5. Aile ve Yakınlar İçin Rehber'}</span>
+                      </SectionHeading>
+                    );
+                  })()}
                   <p className="text-xs sm:text-sm text-[#4E616E]">
                     {isEn
                       ? 'When someone close to you is struggling, supportive language reduces shame and encourages appropriate care.'
@@ -1595,10 +1636,15 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             {/* Section 7: FAQs Accordion */}
             {currentDisorder.faqs.length > 0 && (
               <section id="sec-sss" className="space-y-3 border-t border-[#D5DEE7] pt-7 scroll-mt-24 max-w-[68ch]">
-                <h3 className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E] flex items-center gap-2">
-                  <HelpCircle className="w-5 h-5 text-[#1B2A41] shrink-0" />
-                  <span>{isEn ? '6. Frequently Asked Questions (FAQ)' : '6. Sıkça Sorulan Sorular (SSS)'}</span>
-                </h3>
+                {(() => {
+                  const SectionHeading = isSpecificDisorderDetail ? 'h2' : 'h3';
+                  return (
+                    <SectionHeading className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E] flex items-center gap-2">
+                      <HelpCircle className="w-5 h-5 text-[#1B2A41] shrink-0" />
+                      <span>{isEn ? '6. Frequently Asked Questions (FAQ)' : '6. Sıkça Sorulan Sorular (SSS)'}</span>
+                    </SectionHeading>
+                  );
+                })()}
 
                 <div className="space-y-2.5 pt-1">
                   {currentDisorder.faqs.map((faq, idx) => {
@@ -1755,14 +1801,14 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               </div>
             </section>
           )}
-        </main>
+        </div>
       )}
 
       {/* ========================================================
           TAB 2: DOĞRU BİLİNEN YANLIŞLAR (UNIFIED & SEAMLESS)
           ======================================================== */}
       {activeTab === 'approaches_info' && (
-        <main className="space-y-6">
+        <div className="space-y-6">
           {/* Unified Filter and Search Bar */}
           <div className="bg-white border border-[#D5DEE7] rounded-2xl p-3.5 sm:p-4 space-y-2.5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
@@ -1837,9 +1883,9 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                         <span className="text-[#8c2d29] font-semibold text-xs uppercase shrink-0 mt-0.5">
                           {isEn ? 'MYTH:' : 'YANLIŞ:'}
                         </span>
-                        <h3 className="text-xs sm:text-sm font-medium text-[#0F1C2E] leading-snug">
+                        <h2 className="text-xs sm:text-sm font-medium text-[#0F1C2E] leading-snug">
                           {m.myth}
-                        </h3>
+                        </h2>
                       </div>
                     </div>
 
@@ -1938,14 +1984,14 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             </div>
             <PsychiatricFactsExplorer />
           </section>
-        </main>
+        </div>
       )}
 
       {/* ========================================================
           TAB 3: TERAPİLER HAKKINDA
           ======================================================== */}
       {activeTab === 'therapies' && (
-        <main className="space-y-6">
+        <div className="space-y-6">
           <section className="bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl p-5 sm:p-7 space-y-2">
             <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
               {isEn
@@ -2235,14 +2281,14 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               })}
             </div>
           </section>
-        </main>
+        </div>
       )}
 
       {/* ========================================================
           TAB 3: İLAÇLAR SSS (SIKÇA SORULAN SORULAR)
           ======================================================== */}
       {activeTab === 'meds_faq' && (
-        <main className="bg-white border border-[#D5DEE7] rounded-3xl p-6 sm:p-9 space-y-6">
+        <div className="bg-white border border-[#D5DEE7] rounded-3xl p-6 sm:p-9 space-y-6">
           <div className="space-y-2 border-b border-[#D5DEE7] pb-5">
             <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
               {isEn ? 'MEDICATION GUIDE' : 'İLAÇ BİLGİLERİ'}
@@ -2298,14 +2344,14 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               </button>
             </div>
           </div>
-        </main>
+        </div>
       )}
 
       {/* ========================================================
           TAB 4: ACİL DURUMLAR & KRİZ DESTEK HATLARI
           ======================================================== */}
       {activeTab === 'emergencies' && (
-        <main className="space-y-6">
+        <div className="space-y-6">
           <section className="bg-white border border-[#D5DEE7] rounded-3xl p-6 sm:p-8 space-y-6">
             <div className="space-y-2 border-b border-[#D5DEE7] pb-5">
               <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#8c2d29] block">
@@ -2491,14 +2537,14 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               </div>
             )}
           </section>
-        </main>
+        </div>
       )}
 
       {/* ========================================================
           TAB 5: BELİRTİLER VE PSİKİYATRİK KAVRAMLAR — PSİKİYATRİ A–Z
           ======================================================== */}
       {activeTab === 'symptoms' && (
-        <main className="space-y-6">
+        <div className="space-y-6">
           {!isSpecificSymptomDetail && (
             <PsychopediaDisplay context="az_directory" active="az" onNavigatePortal={handlePortalJump} />
           )}
@@ -2923,9 +2969,15 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               </div>
 
               <div className="space-y-1">
-                <h3 className="font-serif font-semibold text-2xl sm:text-[30px] text-[#0F1C2E] leading-tight">
-                  {isEn ? pendingExpandedMeta.labelEn : pendingExpandedMeta.labelTr}
-                </h3>
+                {isSpecificSymptomDetail ? (
+                  <h1 className="font-serif font-semibold text-2xl sm:text-[30px] text-[#0F1C2E] leading-tight">
+                    {isEn ? pendingExpandedMeta.labelEn : pendingExpandedMeta.labelTr}
+                  </h1>
+                ) : (
+                  <h3 className="font-serif font-semibold text-2xl sm:text-[30px] text-[#0F1C2E] leading-tight">
+                    {isEn ? pendingExpandedMeta.labelEn : pendingExpandedMeta.labelTr}
+                  </h3>
+                )}
                 <div className="text-xs sm:text-sm text-[#4E616E] flex flex-wrap items-center gap-x-2 gap-y-1">
                   <span className="font-medium text-[#1B2A41]">
                     {isEn ? pendingExpandedMeta.englishTerm : pendingExpandedMeta.medicalTermTr}
@@ -3109,11 +3161,19 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               </div>
 
               <div className="space-y-1">
-                <h3 className="font-serif font-semibold text-2xl sm:text-[30px] text-[#0F1C2E] leading-tight">
-                  {activeExpandedTerm
-                    ? (isEn ? activeExpandedTerm.englishLabel : activeExpandedTerm.label)
-                    : (isEn ? activeSymptomEn.label : activeSymptom.label)}
-                </h3>
+                {isSpecificSymptomDetail ? (
+                  <h1 className="font-serif font-semibold text-2xl sm:text-[30px] text-[#0F1C2E] leading-tight">
+                    {activeExpandedTerm
+                      ? (isEn ? activeExpandedTerm.englishLabel : activeExpandedTerm.label)
+                      : (isEn ? activeSymptomEn.label : activeSymptom.label)}
+                  </h1>
+                ) : (
+                  <h3 className="font-serif font-semibold text-2xl sm:text-[30px] text-[#0F1C2E] leading-tight">
+                    {activeExpandedTerm
+                      ? (isEn ? activeExpandedTerm.englishLabel : activeExpandedTerm.label)
+                      : (isEn ? activeSymptomEn.label : activeSymptom.label)}
+                  </h3>
+                )}
                 <div className="text-xs sm:text-sm text-[#4E616E] flex flex-wrap items-center gap-x-2 gap-y-1">
                   <span className="font-medium text-[#1B2A41]">
                     {isEn ? activeSymptom.englishTerm : activeSymptom.medicalTerm}
@@ -3160,13 +3220,24 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                     ))}
                   </ul>
                 </div>
-                <a
-                  href={isEn ? 'tel:988' : 'tel:112'}
-                  className="min-h-[40px] px-4 py-2 bg-[#8c2d29] hover:bg-[#73221f] text-white text-xs font-medium rounded-xl inline-flex items-center justify-center gap-1.5 shrink-0 transition-colors"
-                >
-                  <PhoneCall className="w-3.5 h-3.5" />
-                  <span>{isEn ? 'Call 988 / 112' : '112 Acil Ara'}</span>
-                </a>
+                {isEn ? (
+                  <button
+                    type="button"
+                    onClick={() => handleSelectTab('emergencies')}
+                    className="min-h-[40px] px-4 py-2 bg-[#8c2d29] hover:bg-[#73221f] text-white text-xs font-medium rounded-xl inline-flex items-center justify-center gap-1.5 shrink-0 transition-colors cursor-pointer"
+                  >
+                    <PhoneCall className="w-3.5 h-3.5" />
+                    <span>Regional Crisis Lines (112 / 999 / 911)</span>
+                  </button>
+                ) : (
+                  <a
+                    href="tel:112"
+                    className="min-h-[40px] px-4 py-2 bg-[#8c2d29] hover:bg-[#73221f] text-white text-xs font-medium rounded-xl inline-flex items-center justify-center gap-1.5 shrink-0 transition-colors"
+                  >
+                    <PhoneCall className="w-3.5 h-3.5" />
+                    <span>112 Acil Ara</span>
+                  </a>
+                )}
               </div>
             )}
 
@@ -3539,7 +3610,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               </div>
             );
           })()}
-        </main>
+        </div>
       )}
 
       {/* Section 18 Patient Education & Crisis Limitation Banner */}

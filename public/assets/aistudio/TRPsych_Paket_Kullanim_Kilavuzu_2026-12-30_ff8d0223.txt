@@ -1,0 +1,12 @@
+TRPSYCH Labs / 2026-12-30 — TEK PROMPT + VERİ PAKETİ
+
+1. AI Studio'ya ZIP içerisindeki JSON dosyasını ve TXT promptunu ver.
+2. Aynı anda tek kez çalıştır: prompt tek commit, tıbbi içerik ve kod düzeltmelerini uygulatır.
+3. 7 tedavi x 2 dil = 14 hedef URL için bilimsel metin hazır.
+4. 11 ek kısa konu x 2 dil = 22 hedef URL için özgün kaynaklı genişletme metni hazır.
+5. Kalan kısa içerikler kod tarafından taranacak; uzman doğrulaması olmayan metin bitmiş sayılmayacak.
+6. Hostinger/WAF kaynaklı 429 veya .org DNS/TLS erişimi commit ile giderilemeyebilir: raporda ayrı belirtilir.
+7. Tüm route'lar ve mevcut keyword/metadata korunacak; SEO araştırması yapılmayacak.
+
+DATA CONTRACT: sevenTreatmentBilingualFixes, sourceGroundedExpansionSeeds, referenceLibrary, shortContentRemediation, acceptance.
+References are source links and do not automatically equal physician sign-off. This package is not itself a deployed change.

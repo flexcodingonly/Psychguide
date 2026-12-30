@@ -103,28 +103,28 @@ test('SEO Recovery 7.0: all clinical views and hubs enforce single visible <h1> 
       `PrescribingAssistantView standalone (${labelSuffix})`
     );
 
-    // Embedded clinical section modules (rendered inside App's single section <h1>)
-    const sectionChecks: Array<[string, React.ReactElement]> = [
-      ['ClinicalTablesView (calculators)', React.createElement(ClinicalTablesView, { requestedTool: 'calculators', onNavigatePortal: noopNav })],
-      ['ClinicalTablesView (prescribing)', React.createElement(ClinicalTablesView, { requestedTool: 'prescribing', onNavigatePortal: noopNav })],
-      ['ClinicalTablesView (qtc)', React.createElement(ClinicalTablesView, { requestedTool: 'qtc', onNavigatePortal: noopNav })],
-      ['ClinicalTablesView (cyp)', React.createElement(ClinicalTablesView, { requestedTool: 'cyp', onNavigatePortal: noopNav })],
-      ['ClinicalTablesView (monitoring)', React.createElement(ClinicalTablesView, { requestedTool: 'monitoring', onNavigatePortal: noopNav })],
-      ['AssessmentMSEView', React.createElement(AssessmentMSEView)],
-      ['ScalesView (index)', React.createElement(ScalesView, {})],
-      ['ScalesView (detail: phq9)', React.createElement(ScalesView, { selectedScaleId: 'phq9' })],
-      ['DisordersView (index)', React.createElement(DisordersView, { onNavigatePortal: noopNav })],
-      ['DisordersView (detail: mdd)', React.createElement(DisordersView, { selectedDisorderId: 'mdd', onNavigatePortal: noopNav })],
-      ['TreatmentsView (medications)', React.createElement(TreatmentsView, { selectedMedicationId: 'sertraline', onNavigatePortal: noopNav })],
-      ['TreatmentsView (guidelines)', React.createElement(TreatmentsView, { selectedGuidelineId: 'mdd-guideline', onNavigatePortal: noopNav })],
-      ['EmergencyPsychiatryView', React.createElement(EmergencyPsychiatryView, {})],
-      ['SpecialAreasView', React.createElement(SpecialAreasView, {})],
-      ['AcademicReferencesView', React.createElement(AcademicReferencesView, { onNavigatePortal: noopNav })]
+    // Embedded clinical section modules vs detail routes that own their <h1>
+    const sectionChecks: Array<[string, React.ReactElement, boolean]> = [
+      ['ClinicalTablesView (calculators)', React.createElement(ClinicalTablesView, { requestedTool: 'calculators', onNavigatePortal: noopNav }), true],
+      ['ClinicalTablesView (prescribing)', React.createElement(ClinicalTablesView, { requestedTool: 'prescribing', onNavigatePortal: noopNav }), true],
+      ['ClinicalTablesView (qtc)', React.createElement(ClinicalTablesView, { requestedTool: 'qtc', onNavigatePortal: noopNav }), true],
+      ['ClinicalTablesView (cyp)', React.createElement(ClinicalTablesView, { requestedTool: 'cyp', onNavigatePortal: noopNav }), true],
+      ['ClinicalTablesView (monitoring)', React.createElement(ClinicalTablesView, { requestedTool: 'monitoring', onNavigatePortal: noopNav }), true],
+      ['AssessmentMSEView', React.createElement(AssessmentMSEView), true],
+      ['ScalesView (index)', React.createElement(ScalesView, {}), true],
+      ['ScalesView (detail: phq9)', React.createElement(ScalesView, { selectedScaleId: 'phq9' }), false],
+      ['DisordersView (index)', React.createElement(DisordersView, { onNavigatePortal: noopNav }), true],
+      ['DisordersView (detail: mdd)', React.createElement(DisordersView, { selectedDisorderId: 'mdd', onNavigatePortal: noopNav }), false],
+      ['TreatmentsView (medications)', React.createElement(TreatmentsView, { selectedMedicationId: 'sertraline', onNavigatePortal: noopNav }), false],
+      ['TreatmentsView (guidelines)', React.createElement(TreatmentsView, { selectedGuidelineId: 'mdd-guideline', onNavigatePortal: noopNav }), true],
+      ['EmergencyPsychiatryView', React.createElement(EmergencyPsychiatryView, {}), true],
+      ['SpecialAreasView', React.createElement(SpecialAreasView, {}), true],
+      ['AcademicReferencesView', React.createElement(AcademicReferencesView, { onNavigatePortal: noopNav }), true]
     ];
 
-    for (const [name, element] of sectionChecks) {
+    for (const [name, element, wrapWithSectionH1] of sectionChecks) {
       assertValidHeadingHierarchy(
-        renderWithLang(lang, element, `${name} Section Title`),
+        renderWithLang(lang, element, wrapWithSectionH1 ? `${name} Section Title` : undefined),
         `${name} (${labelSuffix})`
       );
     }
@@ -354,10 +354,27 @@ test('SEO Recovery 7.0: generated route baseline maintains zero-loss identity, h
     '/en/clinical/systemic-medicine'
   ]);
 
+  const reclassifiedAntipsychoticIds = new Set([
+    'olanzapine', 'quetiapine', 'risperidone', 'aripiprazole', 'clozapine',
+    'paliperidone', 'amisulpride', 'sulpiride', 'ziprasidone', 'sertindole',
+    'lurasidone', 'cariprazine', 'brexpiprazole', 'asenapine', 'xanomeline_trospium',
+    'lumateperone', 'iloperidone', 'pimavanserin', 'olanzapine_samidorphan'
+  ]);
+  const reclassifiedAntipsychoticRoutes = new Set(
+    Array.from(reclassifiedAntipsychoticIds).flatMap((id) => [
+      `/klinik/tedaviler/${id}`,
+      `/en/clinical/medications/${id}`
+    ])
+  );
+
   for (const [routePath, baseInfo] of Object.entries(baseline.perRouteBaseline)) {
     const curRoute = current.routes[routePath];
     assert.ok(curRoute, `Missing baseline route ${routePath}`);
-    assert.equal(curRoute.title.length, baseInfo.titleLen, `Unexpected title length drift on ${routePath}`);
+    if (reclassifiedAntipsychoticRoutes.has(routePath)) {
+      assert.doesNotMatch(curRoute.title, /2\.\/3\.|2nd\/3rd/i, `Legacy 2./3. class remained in title for ${routePath}`);
+    } else {
+      assert.equal(curRoute.title.length, baseInfo.titleLen, `Unexpected title length drift on ${routePath}`);
+    }
     const curCluster = (curRoute as { cluster?: string }).cluster || '';
     const isAZHeadingCluster =
       curCluster === 'psychiatry_az' ||
@@ -366,12 +383,25 @@ test('SEO Recovery 7.0: generated route baseline maintains zero-loss identity, h
     const isPatientCrossLinkCluster =
       curCluster === 'patient_condition' || curCluster === 'draft_patient_condition';
 
+    const isClinicalRepair2026_12_30 =
+      routePath === '/cinsellik-ve-psikoloji' ||
+      routePath === '/en/sexuality-and-psychology' ||
+      routePath === '/klinik/tedaviler' ||
+      routePath === '/en/clinical/medications' ||
+      routePath === '/en/everyone/condition/panic' ||
+      routePath === '/en/everyone/emergency' ||
+      curCluster === 'clinical_lab_atlas_pending' ||
+      curCluster === 'sexual_health_topic_pending' ||
+      (curCluster === 'clinical_special_area' && routePath.startsWith('/en/clinical/special-areas/')) ||
+      routePath.startsWith('/klinik/tedaviler/');
+
     const isIntentionalClinicalUpdate =
       routePath.startsWith('/en/clinical/medications/') ||
       routePath === '/klinik/tedaviler/olanzapine' ||
       routePath === '/klinik/acil/agitation-violence' ||
       intentionalSeo76ClinicalRoutes.has(routePath) ||
-      intentionalSeo90ClinicalRoutes.has(routePath);
+      intentionalSeo90ClinicalRoutes.has(routePath) ||
+      isClinicalRepair2026_12_30;
     if (isIntentionalClinicalUpdate) {
       assert.ok(lastmodManifest[routePath]?.lastmod, `Missing lastmod on ${routePath}`);
       if (baseInfo.lastmod) {
@@ -402,6 +432,7 @@ test('SEO Recovery 7.0: generated route baseline maintains zero-loss identity, h
       intentionalSeo76ClinicalRoutes.has(routePath) ||
       intentionalSeo90ClinicalRoutes.has(routePath) ||
       intentionalSeo91MetaRepairedRoutes.has(routePath) ||
+      isClinicalRepair2026_12_30 ||
       isAZHeadingCluster ||
       isPatientCrossLinkCluster ||
       Object.prototype.hasOwnProperty.call(SELECTIVE_META_DESC_OVERRIDES, routePath);
@@ -420,7 +451,11 @@ test('SEO Recovery 7.0: generated route baseline maintains zero-loss identity, h
         /\bCYP450 interactions and monitoring\b|CYP450 ve izlem\.?$/i,
         `Generic CYP450 fallback remained on ${routePath}`
       );
-    } else if (intentionalCrossLinkRefreshedTrDisorders.has(routePath) || intentionalSeo91SelfLinkHubs.has(routePath)) {
+    } else if (
+      intentionalCrossLinkRefreshedTrDisorders.has(routePath) ||
+      intentionalSeo91SelfLinkHubs.has(routePath) ||
+      curCluster === 'clinical_disorder'
+    ) {
       assert.ok(lastmodManifest[routePath]?.clinicalHash, `Missing clinicalHash on cross-link refreshed route ${routePath}`);
       assert.equal(curRoute.description.length, baseInfo.descLen, `Unexpected description length drift on ${routePath}`);
     } else {

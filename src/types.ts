@@ -110,7 +110,10 @@ export interface Medication {
   drugClass: 
     | 'SSRI'
     | 'SNRI'
-    | 'Atipik Antipsikotik (2./3. Kuşak)'
+    | 'Atipik Antipsikotik (2. Kuşak)'
+    | 'Atipik Antipsikotik (3. Kuşak / Parsiyel Agonist)'
+    | 'Atipik Antipsikotik (Muskarinik M1/M4 Agonisti)'
+    | 'Atipik Antipsikotik (Selektif 5-HT2A Ters Agonisti)'
     | 'Tipik Antipsikotik (1. Kuşak)'
     | 'Uzun Etkili Depo Antipsikotik (LAI)'
     | 'Duygudurum Dengeleyici'

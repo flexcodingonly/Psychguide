@@ -1,0 +1,837 @@
+{
+  "$schema": "TRPsych targeted content+repair data contract 1.0",
+  "created": "2026-12-30",
+  "repo": "flexcodingonly/Psychguide",
+  "intent": "Implementation data, NOT SEO keyword research or ranking recommendations",
+  "canonicalPolicy": {
+    "primary": "https://trpsikiyatri.com",
+    "secondaryAccessible200": "https://psikiyatri.io",
+    "secondaryHtmlCanonicalPointsToPrimary": true,
+    "neverRedirectSecondaryGlobally": true,
+    "note": "Google may consolidate duplicates, separate indexing of identical copies is not guaranteed."
+  },
+  "referenceLibrary": {
+    "apa_ect": {
+      "title": "American Psychiatric Association — What is Electroconvulsive Therapy?",
+      "url": "https://www.psychiatry.org/patients-families/ect",
+      "type": "clinical_authority"
+    },
+    "nimh_brain": {
+      "title": "NIMH — Brain Stimulation Therapies",
+      "url": "https://www.nimh.nih.gov/health/topics/brain-stimulation-therapies/brain-stimulation-therapies",
+      "type": "government_medical"
+    },
+    "nice_ng222": {
+      "title": "NICE NG222 — Depression in adults: treatment and management",
+      "url": "https://www.nice.org.uk/guidance/ng222/",
+      "type": "guideline"
+    },
+    "who_psych": {
+      "title": "WHO mhGAP — Brief Structured Psychological Treatment for Depression (2023)",
+      "url": "https://www.who.int/teams/mental-health-and-substance-use/treatment-care/mental-health-gap-action-programme/evidence-centre/depression/brief-structured-psychological-treatment",
+      "type": "guideline"
+    },
+    "nice_cg31": {
+      "title": "NICE CG31 — Obsessive-compulsive disorder and body dysmorphic disorder: treatment",
+      "url": "https://www.nice.org.uk/guidance/cg31",
+      "type": "guideline"
+    },
+    "canmat_ocd25": {
+      "title": "CANMAT/ICOCS 2025 — International guideline for OCD",
+      "url": "https://www.sciencedirect.com/science/article/pii/S002239562500785X",
+      "type": "guideline"
+    },
+    "va_emdr": {
+      "title": "VA National Center for PTSD — EMDR for PTSD",
+      "url": "https://www.ptsd.va.gov/professional/treat/txessentials/emdr_pro.asp",
+      "type": "clinical_authority"
+    },
+    "va_ptsd": {
+      "title": "VA/DoD 2023 PTSD guideline — Overview of psychotherapies",
+      "url": "https://www.ptsd.va.gov/professional/treat/txessentials/overview_therapy.asp",
+      "type": "guideline"
+    },
+    "apa_bpd24": {
+      "title": "APA 2024 — Practice Guideline for Patients with BPD",
+      "url": "https://psychiatryonline.org/doi/full/10.1176/appi.ajp.24181010",
+      "type": "guideline"
+    },
+    "bpd_review": {
+      "title": "Systematic review of psychotherapies for BPD (2024)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37902689/",
+      "type": "systematic_review"
+    },
+    "nice_ipg542": {
+      "title": "NICE IPG542 — Repetitive transcranial magnetic stimulation for depression",
+      "url": "https://www.nice.org.uk/guidance/ipg542",
+      "type": "guideline"
+    },
+    "acog_fsd": {
+      "title": "ACOG Practice Bulletin 213 — Female sexual dysfunction",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31241598/",
+      "type": "guideline"
+    },
+    "isswsh_hsdd": {
+      "title": "ISSWSH guideline — Systemic testosterone for HSDD",
+      "url": "https://journals.sagepub.com/doi/full/10.1089/jwh.2021.29037",
+      "type": "guideline"
+    },
+    "nice_ng23": {
+      "title": "NICE NG23 — Menopause identification and management",
+      "url": "https://www.nice.org.uk/guidance/ng23",
+      "type": "guideline"
+    },
+    "mayo_anorg": {
+      "title": "Mayo Clinic — Anorgasmia, causes and treatment",
+      "url": "https://www.mayoclinic.org/diseases-conditions/anorgasmia/symptoms-causes/syc-20369422",
+      "type": "medical_resource"
+    },
+    "mayo_fsd": {
+      "title": "Mayo Clinic — Female sexual dysfunction, symptoms and causes",
+      "url": "https://www.mayoclinic.org/diseases-conditions/female-sexual-dysfunction/symptoms-causes/syc-20372549",
+      "type": "medical_resource"
+    },
+    "samhsa_988": {
+      "title": "SAMHSA — 988 FAQs",
+      "url": "https://www.samhsa.gov/mental-health/988/faqs",
+      "type": "government"
+    },
+    "can_988": {
+      "title": "Government of Canada — Crisis support and emergency services",
+      "url": "https://www.canada.ca/en/public-health/services/mental-health-services/mental-health-get-help.html",
+      "type": "government"
+    },
+    "google_canonical": {
+      "title": "Google Search Central — Consolidate duplicate URLs",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls",
+      "type": "technical_standard"
+    },
+    "google_429": {
+      "title": "Google Search Central — Troubleshoot crawling errors",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors",
+      "type": "technical_standard"
+    },
+    "rfc8631": {
+      "title": "RFC 8631 — Link relation types for web services",
+      "url": "https://www.rfc-editor.org/rfc/rfc8631",
+      "type": "technical_standard"
+    }
+  },
+  "sevenTreatmentBilingualFixes": [
+    {
+      "id": "CBT",
+      "kind": "verified_draft_for_existing_route_not_auto_physician_approved",
+      "paths": {
+        "tr": "/bireysel/belirtiler/bdt-nedir",
+        "en": "/en/everyone/symptoms/cognitive-behavioral-therapy"
+      },
+      "terms": {
+        "tr": "Bilişsel Davranışçı Terapi",
+        "en": "Cognitive Behavioral Therapy (CBT)"
+      },
+      "content": {
+        "tr": {
+          "definition_and_mechanism": "BDT, düşünceler, duygular, bedensel tepkiler ve davranışlar arasındaki döngüleri ortak bir vaka formülasyonu ile ele alan yapılandırılmış psikoterapiler ailesidir. Terapist ve danışan kaçınma, güvenlik davranışları, davranışsal pekiştireçler ve işlevsiz değerlendirmeler üzerinde birlikte çalışır. Bilişsel yeniden yapılandırma, davranışsal aktivasyon, deneyler ve uygun durumlarda maruziyet, tanıya ve protokole göre seçilir; her BDT aynı tekniklerden oluşmaz.",
+          "clinical_uses": "Depresyon ve birçok anksiyete bozukluğunda kanıta dayalı bir seçenektir. OKB için maruz bırakma ve tepki önleme bileşeni özellikle önemlidir; TSSB için travma odaklı, protokole özgü BDT yaklaşımları değerlendirilir. Terapi biçimi, yoğunluğu, eşlik eden durumlar ve hastanın tercihleri ortak kararla belirlenir.",
+          "safety_and_limits": "BDT “olumsuz düşünceyi olumlu düşünceyle değiştirmek” şeklinde indirgenmemelidir. Seans arası uygulama yararlı olabilir ancak zorlayıcı deneyler kişiye göre planlanır. Psikoz, intihar riski veya manide akut güvenlik değerlendirmesi psikoterapi modalitesinden önce gelir.",
+          "key_points": [
+            "Ortak formülasyon ve ölçülebilir hedefler",
+            "Tanıya özgü teknik seçimi",
+            "Davranışsal deney / aktivasyon / bilişsel çalışma",
+            "Tedavi etkinliği ve güvenliğin düzenli değerlendirmesi"
+          ]
+        },
+        "en": {
+          "definition_and_mechanism": "CBT is a family of structured, collaborative psychotherapies using an individualized formulation of links between thoughts, emotions, behavior and bodily responses. Techniques can include behavioral activation, graded behavioral experiments, cognitive restructuring and exposure when appropriate. The exact techniques depend on the disorder and protocol; CBT is not one single mechanism applied identically to every condition.",
+          "clinical_uses": "Evidence supports disorder-specific CBT protocols for depression and several anxiety presentations. In OCD, ERP is a key CBT component; in PTSD, dedicated trauma-focused protocols may be used. Delivery format and combinations with medication depend on severity, comorbidity, availability and patient preference.",
+          "safety_and_limits": "CBT should not be reduced to positive thinking or generic reassurance. Exposure tasks require a clinically appropriate rationale and collaborative planning. Acute mania, high suicide risk or medical instability require appropriate assessment and care beyond routine CBT scheduling.",
+          "key_points": [
+            "Collaborative formulation and measurable goals",
+            "Disorder-specific intervention choice",
+            "Behavioral activation, experiments and/or cognitive interventions",
+            "Regular outcome and safety review"
+          ]
+        }
+      },
+      "referenceIds": [
+        "who_psych",
+        "nice_ng222",
+        "nice_cg31"
+      ],
+      "forbidden_conflations": [
+        "CBT is not EMDR, DBT, ECT, rTMS, or a universal exposure-only protocol."
+      ],
+      "mergePolicy": "Replace ONLY mismatched generic template fields in underlying authored data; retain clinically accurate existing content and specific citations. Fix both DOM + prerender outputs. No duplicate paragraphs."
+    },
+    {
+      "id": "EMDR",
+      "kind": "verified_draft_for_existing_route_not_auto_physician_approved",
+      "paths": {
+        "tr": "/bireysel/belirtiler/emdr-nedir",
+        "en": "/en/everyone/symptoms/eye-movement-desensitization-and-reprocessing"
+      },
+      "terms": {
+        "tr": "EMDR",
+        "en": "Eye Movement Desensitization and Reprocessing (EMDR)"
+      },
+      "content": {
+        "tr": {
+          "definition_and_mechanism": "EMDR, özellikle travma sonrası stres bozukluğu için geliştirilmiş, yapılandırılmış ve aşamalı travma odaklı bir psikoterapidir. Travmatik anıların çağrılması ve yeniden işlenmesi sırasında çift yönlü uyarım uygulanabilir; tam etki mekanizmasına ve çift yönlü uyarımın özgül katkısına ilişkin araştırmalar devam etmektedir. EMDR’yi yalnızca göz hareketlerinden oluşan veya her travma belirtisini tek seansta gideren bir yöntem olarak tanımlamak doğru değildir.",
+          "clinical_uses": "TSSB için birçok kılavuzda birinci basamak travma odaklı psikoterapi seçenekleri arasındadır. Tedavi; hazırlık, tolerans penceresi, eşlik eden dissosiyasyon, güvenlik, danışanın tercihi ve terapistin eğitimi dikkate alınarak yürütülür.",
+          "safety_and_limits": "Akut tehlike, dissosiyatif belirtiler, ağır madde kullanımı veya eşlik eden hastalıklar varsa tedavi planı yeniden değerlendirilmelidir. Her tanıda diğer bütün psikoterapilere üstünlük iddia edilmemelidir.",
+          "key_points": [
+            "Travmaya odaklı, aşamalı bir yaklaşım",
+            "PTSD için kılavuz destekli",
+            "Hazırlık ve güvenlik planı önemli",
+            "Teknik bileşenler ve mekanizma hakkında ölçülü iddialar"
+          ]
+        },
+        "en": {
+          "definition_and_mechanism": "EMDR is a structured, phased, trauma-focused psychotherapy in which distressing memories and associated appraisals are processed while bilateral stimulation may be used. Its full mechanisms and the specific incremental contribution of eye movements remain subjects of research. It is not merely eye movement exercises, nor should rapid universal cures be promised.",
+          "clinical_uses": "EMDR is among guideline-supported first-line trauma-focused psychotherapies for PTSD. Preparation, stabilization needs, dissociation, safety and patient preference should shape treatment planning, and delivery requires a properly trained clinician.",
+          "safety_and_limits": "Consider acute risk, dissociation, substance use and other comorbidities when planning trauma processing. Avoid claims that EMDR is uniquely superior for all disorders or that its mechanisms are fully settled.",
+          "key_points": [
+            "Phased, trauma-focused treatment",
+            "Guideline-supported for PTSD",
+            "Preparation and safety matter",
+            "Avoid overstating mechanism or comparative efficacy"
+          ]
+        }
+      },
+      "referenceIds": [
+        "va_emdr",
+        "va_ptsd"
+      ],
+      "forbidden_conflations": [
+        "Not CBT cognitive restructuring, DBT skills, brain stimulation or ECT."
+      ],
+      "mergePolicy": "Replace ONLY mismatched generic template fields in underlying authored data; retain clinically accurate existing content and specific citations. Fix both DOM + prerender outputs. No duplicate paragraphs."
+    },
+    {
+      "id": "ERP",
+      "kind": "verified_draft_for_existing_route_not_auto_physician_approved",
+      "paths": {
+        "tr": "/bireysel/belirtiler/erp-terapisi",
+        "en": "/en/everyone/symptoms/exposure-and-response-prevention"
+      },
+      "terms": {
+        "tr": "Maruz Bırakma ve Tepki Önleme (ERP)",
+        "en": "Exposure and Response Prevention (ERP)"
+      },
+      "content": {
+        "tr": {
+          "definition_and_mechanism": "ERP, OKB tedavisinde kullanılan BDT temelli bir yöntemdir. Kişi, klinik olarak güvenli ve planlanmış koşullarda obsesyonla ilişkili tetikleyicilerle karşılaşırken kompulsiyonları, zihinsel ritüelleri ve etkisizleştirme davranışlarını yapmamayı öğrenir. Amaç yalnızca kaygının hemen düşmesi değildir; belirsizliğe tolerans ve kompulsiyon olmadan öğrenme geliştirmektir.",
+          "clinical_uses": "OKB’de ilk basamak psikolojik tedavilerden biridir. Maruziyet hiyerarşisi, kişinin işlevselliği ve eşlik eden durumları gözetilerek ortak hazırlanır; gizli kompulsiyonlar da değerlendirilir.",
+          "safety_and_limits": "ERP gerçek hijyen ve güvenlik gerekliliklerinin ihlali anlamına gelmez. Rızasız, aşağılayıcı veya tehlikeli maruziyetlerden kaçınılmalıdır; OKB ile ilişkisiz her kaygı tablosuna aynı protokol uygulanmamalıdır.",
+          "key_points": [
+            "Obsesyon tetikleyicileriyle planlı karşılaşma",
+            "Davranışsal ve zihinsel ritüellere tepki önleme",
+            "Belirsizliğe tolerans ve yeni öğrenme",
+            "Rızaya ve güvenliğe dayalı hiyerarşi"
+          ]
+        },
+        "en": {
+          "definition_and_mechanism": "ERP is a CBT-based treatment for obsessive-compulsive disorder. It uses planned, clinically safe contact with obsession-related triggers while preventing rituals, mental compulsions, reassurance seeking and neutralizing responses. The goal is not merely immediate anxiety reduction; it includes new learning that compulsions are not required and greater tolerance of uncertainty.",
+          "clinical_uses": "ERP is a key first-line psychological treatment for OCD. Exposure hierarchies are individualized and include attention to covert rituals and accommodation. Treatment intensity and possible medication combination depend on severity and preferences.",
+          "safety_and_limits": "ERP does not mean ignoring legitimate safety or infection-control requirements. Avoid coercive or hazardous exposure exercises and do not assume one ERP script applies to every anxiety disorder.",
+          "key_points": [
+            "Planned trigger exposure",
+            "Prevention of overt and covert rituals",
+            "Tolerance of uncertainty and inhibitory learning",
+            "Collaborative, safe hierarchy"
+          ]
+        }
+      },
+      "referenceIds": [
+        "nice_cg31",
+        "canmat_ocd25"
+      ],
+      "forbidden_conflations": [
+        "ERP is not ECT, generic trauma reprocessing, or uncontrolled exposure to medical hazards."
+      ],
+      "mergePolicy": "Replace ONLY mismatched generic template fields in underlying authored data; retain clinically accurate existing content and specific citations. Fix both DOM + prerender outputs. No duplicate paragraphs."
+    },
+    {
+      "id": "DBT",
+      "kind": "verified_draft_for_existing_route_not_auto_physician_approved",
+      "paths": {
+        "tr": "/bireysel/belirtiler/dbt-nedir",
+        "en": "/en/everyone/symptoms/dialectical-behavior-therapy"
+      },
+      "terms": {
+        "tr": "Diyalektik Davranışçı Terapi (DBT)",
+        "en": "Dialectical Behavior Therapy (DBT)"
+      },
+      "content": {
+        "tr": {
+          "definition_and_mechanism": "DBT; kabul ve değişimi dengeleyen, davranışsal analiz, farkındalık ve beceri öğretimine dayanan yapılandırılmış bir psikoterapidir. Temel beceri alanları farkındalık, sıkıntıya dayanma, duygu düzenleme ve kişilerarası etkililiktir. Kapsamlı modelde bireysel terapi, beceri eğitimi ve klinisyen ekip desteği gibi birden çok bileşen bulunabilir.",
+          "clinical_uses": "Sınırda kişilik bozukluğu, yineleyici kendine zarar verme ve belirgin duygu düzenleme güçlükleri gibi alanlarda kanıtı vardır; diğer klinik alanlardaki destek düzeyi farklılık gösterir. Hedefler arasında hayatı tehdit eden davranışların azaltılması, terapiyi bozan etkenlerin yönetimi ve yaşam kalitesinin iyileştirilmesi yer alabilir.",
+          "safety_and_limits": "DBT’yi yalnızca “nefes egzersizi” ya da yalnızca grup beceri eğitimi olarak sunma. İntihar riski yüksek kişide bireyselleştirilmiş risk yönetimi ve kriz hizmetlerine erişim gerekir.",
+          "key_points": [
+            "Kabul ve değişim diyalektiği",
+            "Dört temel beceri alanı",
+            "Davranış zinciri analizi ve hedef hiyerarşisi",
+            "Kapsamlı program ile tekil beceri eğitimi farklıdır"
+          ]
+        },
+        "en": {
+          "definition_and_mechanism": "DBT is a structured behavioral psychotherapy integrating acceptance and change principles. Core skills domains include mindfulness, distress tolerance, emotion regulation and interpersonal effectiveness. Comprehensive DBT often combines individual therapy, skills training and therapist-team consultation; isolated skills lessons should not be conflated with the full treatment package.",
+          "clinical_uses": "DBT has evidence in borderline personality disorder and recurrent self-harm, particularly when emotion dysregulation is prominent; support for other indications differs. Treatment hierarchies commonly prioritize life-threatening behavior, therapy-interfering behaviors and quality-of-life targets.",
+          "safety_and_limits": "Do not present DBT as breathing exercises alone or treat skills groups as equivalent to comprehensive DBT. Individualized crisis and suicide-risk management are essential where applicable.",
+          "key_points": [
+            "Acceptance and change dialectic",
+            "Four core skills domains",
+            "Behavior chain analysis and target hierarchy",
+            "Distinguish comprehensive DBT from skills-only programs"
+          ]
+        }
+      },
+      "referenceIds": [
+        "apa_bpd24",
+        "bpd_review"
+      ],
+      "forbidden_conflations": [
+        "Not transcranial stimulation, ECT, generic CBT, or a universal trauma-processing treatment."
+      ],
+      "mergePolicy": "Replace ONLY mismatched generic template fields in underlying authored data; retain clinically accurate existing content and specific citations. Fix both DOM + prerender outputs. No duplicate paragraphs."
+    },
+    {
+      "id": "SCHEMA",
+      "kind": "verified_draft_for_existing_route_not_auto_physician_approved",
+      "paths": {
+        "tr": "/bireysel/belirtiler/sema-terapi",
+        "en": "/en/everyone/symptoms/schema-therapy"
+      },
+      "terms": {
+        "tr": "Şema Terapi",
+        "en": "Schema Therapy"
+      },
+      "content": {
+        "tr": {
+          "definition_and_mechanism": "Şema terapi; erken dönem uyumsuz şemaları, baş etme örüntülerini ve “mod” olarak adlandırılan duygusal-davranışsal durumları ele alan bütünleştirici bir psikoterapidir. Bilişsel, yaşantısal, davranışsal ve ilişki odaklı müdahaleler birlikte kullanılabilir. Amaç yalnızca düşünceleri olumluya çevirmek değil, kalıcı örüntüleri ve ihtiyaçlarla ilişkiyi değiştirmektir.",
+          "clinical_uses": "Özellikle kişilik bozuklukları ve kronik, yineleyici örüntüler bağlamında araştırılmıştır. Tedavinin süre ve yoğunluğu sorunun karmaşıklığına bağlıdır; diğer yapılandırılmış psikoterapilere genel üstünlük iddia edilemez.",
+          "safety_and_limits": "Yaşantısal teknikler travma öyküsü olan kişilerde uygun tempo ve güvenlikle uygulanmalıdır. Her belirtileri “çocukluk şeması”na indirgemekten kaçın.",
+          "key_points": [
+            "Şemalar, baş etme biçimleri, modlar",
+            "Bilişsel, yaşantısal ve davranışsal müdahaleler",
+            "İlişki bağlamına duyarlılık",
+            "Kanıtın uygulama alanına göre değerlendirilmesi"
+          ]
+        },
+        "en": {
+          "definition_and_mechanism": "Schema therapy is an integrative psychotherapy addressing early maladaptive schemas, coping styles and momentary schema modes. It combines cognitive, experiential, behavioral and relationship-focused methods. It does not simply teach positive thinking or claim a single neurobiological mechanism.",
+          "clinical_uses": "Schema therapy has been studied particularly in personality-disorder presentations and chronic patterns. Treatment may be longer and more individualized than brief symptom-focused interventions. Current comparisons do not support declaring any one psychotherapy universally superior.",
+          "safety_and_limits": "Experiential techniques need pacing and safety, especially with traumatic histories. Avoid reducing every symptom to childhood schemas or claiming that schema therapy replaces indicated medical care.",
+          "key_points": [
+            "Schemas, coping styles and modes",
+            "Cognitive, experiential and behavioral methods",
+            "Attention to relational patterns",
+            "Evidence varies by indication"
+          ]
+        }
+      },
+      "referenceIds": [
+        "apa_bpd24",
+        "bpd_review"
+      ],
+      "forbidden_conflations": [
+        "Schema therapy is not identical to DBT, CBT, EMDR or neuromodulation."
+      ],
+      "mergePolicy": "Replace ONLY mismatched generic template fields in underlying authored data; retain clinically accurate existing content and specific citations. Fix both DOM + prerender outputs. No duplicate paragraphs."
+    },
+    {
+      "id": "ECT",
+      "kind": "verified_draft_for_existing_route_not_auto_physician_approved",
+      "paths": {
+        "tr": "/bireysel/belirtiler/ekt-nedir",
+        "en": "/en/everyone/symptoms/electroconvulsive-therapy"
+      },
+      "terms": {
+        "tr": "Elektrokonvülsif Tedavi (EKT)",
+        "en": "Electroconvulsive Therapy (ECT)"
+      },
+      "content": {
+        "tr": {
+          "definition_and_mechanism": "EKT, anestezi ve kas gevşetici altında verilen kontrollü elektriksel uyaranla terapötik nöbet oluşturulan tıbbi bir nöromodülasyon tedavisidir. BDT, EMDR ya da maruziyet terapisi değildir. Uygulama öncesinde endikasyon, anestezi riski, eşlik eden hastalıklar, ilaç etkileşimleri ve onam değerlendirilir; nöbet ve fizyolojik parametreler klinik ekip tarafından izlenir.",
+          "clinical_uses": "Ağır depresyon, psikotik belirtili depresyon ve katatoni gibi durumlarda özellikle hızlı yanıtın klinik önem taşıdığı senaryolarda değerlendirilebilir; bipolar depresyon veya bazı ciddi sendromlarda da uzman kararı gerekebilir. Tedavi sonrası yinelemeyi önleyici farmakoterapi/psikoterapi veya idame EKT seçenekleri hastaya göre planlanır.",
+          "safety_and_limits": "Geçici konfüzyon, anterograd/retrograd bellek yakınmaları ve anestezi riskleri açıkça anlatılmalıdır. Bellek etkilerinin kişiden kişiye farklılaşabildiği kabul edilmeli; “tamamen risksiz” veya “belleği hiç etkilemez” denmemelidir.",
+          "key_points": [
+            "Kontrollü nöbet, genel anestezi ve kas gevşetici",
+            "Ağır depresyon ve katatoni gibi endikasyonlar",
+            "Bellek/anestezi güvenliği ve bilgilendirilmiş onam",
+            "Yinelemeyi önlemeye yönelik devam planı"
+          ]
+        },
+        "en": {
+          "definition_and_mechanism": "ECT is a medical brain-stimulation treatment that deliberately induces a controlled therapeutic seizure using an electrical stimulus under general anesthesia and muscle relaxation. It is not cognitive restructuring, trauma reprocessing or exposure therapy. Indication, consent, anesthesia risks, medical comorbidity and medication interactions are reviewed before treatment, with clinical monitoring during each procedure.",
+          "clinical_uses": "ECT may be considered for severe depression, depression with psychotic features and catatonia, particularly when a rapid response matters. Specialist teams may use it in other carefully selected severe presentations. Continuation medication, psychotherapy or maintenance strategies may be needed to prevent relapse.",
+          "safety_and_limits": "Potential adverse effects include transient confusion, memory difficulties and anesthesia-related risks. Individual cognitive outcomes vary; do not call ECT risk-free or claim that memory is always unaffected.",
+          "key_points": [
+            "Controlled seizure under anesthesia and muscle relaxation",
+            "Selected severe depression and catatonia indications",
+            "Consent, memory and anesthesia safety",
+            "Continuation/relapse prevention planning"
+          ]
+        }
+      },
+      "referenceIds": [
+        "apa_ect",
+        "nimh_brain",
+        "nice_ng222"
+      ],
+      "forbidden_conflations": [
+        "Never attribute cognitive restructuring, graded exposure, DBT skills, schema healing or EMDR processing to ECT."
+      ],
+      "mergePolicy": "Replace ONLY mismatched generic template fields in underlying authored data; retain clinically accurate existing content and specific citations. Fix both DOM + prerender outputs. No duplicate paragraphs."
+    },
+    {
+      "id": "rTMS",
+      "kind": "verified_draft_for_existing_route_not_auto_physician_approved",
+      "paths": {
+        "tr": "/bireysel/belirtiler/tms-nedir",
+        "en": "/en/everyone/symptoms/transcranial-magnetic-stimulation"
+      },
+      "terms": {
+        "tr": "Tekrarlayıcı Transkraniyal Manyetik Uyarım (rTMS)",
+        "en": "Repetitive Transcranial Magnetic Stimulation (rTMS)"
+      },
+      "content": {
+        "tr": {
+          "definition_and_mechanism": "rTMS, saçlı deri üzerindeki bobinden verilen tekrarlayıcı manyetik darbelerle beyin korteksinde elektriksel akımlar indükleyerek nöronal devre etkinliğini modüle etmeyi amaçlayan noninvaziv nöromodülasyon yöntemidir. Standart depresyon protokollerinde genellikle hasta uyanıktır, rutin genel anestezi ve terapötik nöbet oluşturma hedeflenmez; bu yönüyle EKT’den farklıdır.",
+          "clinical_uses": "Özellikle bazı depresyon olgularında, önceki tedavilere yanıt yetersizliğinde değerlendirilebilir. Uygulama hedefi, protokol, seans sayısı ve resmî endikasyon ülkeye ve cihaza göre değişebilir; OKB için bazı cihaz/protokollerin ayrı düzenleyici onayları bulunmaktadır.",
+          "safety_and_limits": "Sık yan etkiler baş ağrısı ve uygulama bölgesi rahatsızlığıdır. Nadir nöbet riski, mani/hipomani tetiklenmesi olasılığı, baş-boyun bölgesindeki metal/elektronik implantlar ve nöbet öyküsü yönünden tarama gerekir. Kanıt gücü ve kalıcı yanıt tüm endikasyonlar için eşit değildir.",
+          "key_points": [
+            "Manyetik darbelerle kortikal devre modülasyonu",
+            "Genellikle uyanık, anestezisiz uygulama",
+            "Depresyonda kılavuz destekli seçilmiş kullanım",
+            "Nöbet, implant ve mani riski taraması"
+          ]
+        },
+        "en": {
+          "definition_and_mechanism": "rTMS is a non-invasive neuromodulation treatment that uses repeated magnetic pulses from a scalp coil to induce electrical currents and modulate cortical circuits. Standard depression protocols are generally delivered while the patient is awake, without routine general anesthesia or an intended therapeutic seizure. It is distinct from ECT and from psychotherapy.",
+          "clinical_uses": "rTMS is used for selected depressive presentations, including when prior treatments have not worked adequately. Stimulation targets, schedules, protocols and regulatory clearances vary by country/device; certain OCD protocols have separate approvals.",
+          "safety_and_limits": "Common adverse effects include headache and scalp discomfort. Screening must consider seizure risk, possible mood switching, relevant metallic/electronic implants and neurological history. Effectiveness and durability vary by diagnosis and protocol.",
+          "key_points": [
+            "Magnetic-pulse modulation of cortical circuits",
+            "Usually outpatient and awake",
+            "Selected evidence-supported depressive indications",
+            "Seizure, implant and mood-switching safety screening"
+          ]
+        }
+      },
+      "referenceIds": [
+        "nimh_brain",
+        "nice_ipg542"
+      ],
+      "forbidden_conflations": [
+        "Do not mix rTMS mechanism with ECT seizure induction or trauma-focused psychotherapy."
+      ],
+      "mergePolicy": "Replace ONLY mismatched generic template fields in underlying authored data; retain clinically accurate existing content and specific citations. Fix both DOM + prerender outputs. No duplicate paragraphs."
+    }
+  ],
+  "sourceGroundedExpansionSeeds": [
+    {
+      "id": "ANORGASMIA",
+      "paths": {
+        "tr": "/cinsellik-ve-psikoloji/anorgazmi",
+        "en": "/en/sexuality-and-psychology/anorgasmia"
+      },
+      "sectionTitle": {
+        "tr": "Klinik değerlendirme ve yaklaşım",
+        "en": "Clinical assessment and approach"
+      },
+      "newParagraphs": {
+        "tr": [
+          "Orgazm güçlüğünün her durumda psikiyatrik bozukluk anlamına gelmediği belirtilmelidir. Sorunun yaşam boyu mu sonradan mı başladığı, her bağlamda mı yoksa belirli durumlarda mı görüldüğü ve kişide belirgin sıkıntı oluşturup oluşturmadığı değerlendirilir. Partnerli ve bireysel uyarım koşulları, yeterli uyarılma süresi ve ağrı da görüşmede ele alınır.",
+          "Antidepresanlar (özellikle bazı SSRI/SNRI ajanları), antipsikotikler ve diğer ilaçlar, menopozla ilişkili değişiklikler, nörolojik/endokrin durumlar ve ilişki-etkileşim bağlamı olası katkılardır. Tedavide eğitim, iletişim, cinsel terapi ve altta yatan nedenin yönetimi bireyselleştirilir; ilaç değişikliği hekim denetimi olmadan önerilmez."
+        ],
+        "en": [
+          "Difficulty reaching orgasm is not automatically a psychiatric disorder. Distinguish lifelong from acquired problems, generalized from situational patterns, and whether the person experiences clinically significant distress. Review pain, adequacy and type of stimulation, context and relationship factors without assuming a single cause.",
+          "Potential contributors include SSRIs/SNRIs and other medicines, hormonal or menopausal change, neurological and endocrine conditions, and psychological or relational factors. Management may involve education, communication, specialist psychosexual care or targeted evaluation; never recommend unsupervised medication changes."
+        ]
+      },
+      "referenceIds": [
+        "acog_fsd",
+        "mayo_anorg"
+      ],
+      "limitations": [
+        "Avoid diagnosis from orgasm frequency alone."
+      ],
+      "mergePolicy": "Append as nonredundant evidence-led material in authored data, preserving all existing paragraphs, warnings, references and route metadata. Human physician review pending."
+    },
+    {
+      "id": "AROUSAL",
+      "paths": {
+        "tr": "/cinsellik-ve-psikoloji/cinsel-uyarilma",
+        "en": "/en/sexuality-and-psychology/sexual-arousal"
+      },
+      "sectionTitle": {
+        "tr": "Öznel ve bedensel uyarılma",
+        "en": "Subjective and genital arousal"
+      },
+      "newParagraphs": {
+        "tr": [
+          "Cinsel uyarılmanın öznel deneyimi ile genital fizyolojik yanıt birebir eşzamanlı veya aynı şiddette olmak zorunda değildir. Arzu, uyarılma, rahatlık ve rıza birbirinden ayrılmalıdır. İstenmeyen bir fizyolojik tepkinin rıza anlamına gelmediği özellikle açık yazılmalıdır.",
+          "Uyku, stres, ilaçlar, hormonal durum, ilişkisel güvenlik ve ağrı etkileşim içindedir. Şikâyet sürekli, sıkıntı verici veya ağrıyla birlikteyse uygun tıbbi değerlendirme ve psikoseksüel destek seçenekleri açıklanmalıdır."
+        ],
+        "en": [
+          "Subjective sexual excitement and genital physiological arousal do not necessarily occur at the same time or intensity. Desire, arousal, comfort and consent are distinct; an involuntary physiological response does not imply consent.",
+          "Sleep, stress, medications, hormones, pain and relational safety can all affect the experience. Persistent or distressing change deserves individualized assessment rather than a simplistic hormone or psychological explanation."
+        ]
+      },
+      "referenceIds": [
+        "acog_fsd",
+        "mayo_fsd"
+      ],
+      "limitations": [],
+      "mergePolicy": "Append as nonredundant evidence-led material in authored data, preserving all existing paragraphs, warnings, references and route metadata. Human physician review pending."
+    },
+    {
+      "id": "PAIN",
+      "paths": {
+        "tr": "/cinsellik-ve-psikoloji/disparoni-ve-vulvodini",
+        "en": "/en/sexuality-and-psychology/dyspareunia-and-vulvodynia"
+      },
+      "sectionTitle": {
+        "tr": "Ağrının biyopsikososyal değerlendirilmesi",
+        "en": "Biopsychosocial assessment of sexual pain"
+      },
+      "newParagraphs": {
+        "tr": [
+          "Cinsel ilişkide ağrı tek bir nedene indirgenmemelidir. Lokalizasyon, başlangıç, temas/penetrasyonla ilişkisi, cilt-mukoza bulguları, enfeksiyon veya inflamasyon olasılığı, hormonal değişiklikler ve pelvik taban kas işlevi değerlendirilir. Vulvodini tanısında başka açıklayıcı nedenlerin dışlanması ve kronik ağrının özelliklerinin tanımlanması önemlidir.",
+          "Pelvik taban fizyoterapisi, jinekolojik veya ürolojik değerlendirme ve psikoseksüel destek gerektiğinde birlikte planlanabilir. Kişi ağrılı etkinliğe zorlanmamalı; yalnızca psikolojik olduğu iddia edilmemelidir."
+        ],
+        "en": [
+          "Sexual pain requires a biopsychosocial differential rather than a single psychological attribution. Consider pain site and onset, contact or penetration triggers, dermatologic/inflammatory or infectious conditions, genitourinary change and pelvic-floor function.",
+          "When indicated, coordinate gynecologic/urologic assessment, pelvic-floor physical therapy and psychosexual support. Never normalize coercion, advise persisting through pain or label symptoms imaginary."
+        ]
+      },
+      "referenceIds": [
+        "acog_fsd",
+        "mayo_fsd",
+        "nice_ng23"
+      ],
+      "limitations": [],
+      "mergePolicy": "Append as nonredundant evidence-led material in authored data, preserving all existing paragraphs, warnings, references and route metadata. Human physician review pending."
+    },
+    {
+      "id": "DESIRE_DISCREPANCY",
+      "paths": {
+        "tr": "/cinsellik-ve-psikoloji/cinsel-istek-farkliliklari",
+        "en": "/en/sexuality-and-psychology/sexual-desire-discrepancies"
+      },
+      "sectionTitle": {
+        "tr": "İstek uyumsuzluğu bir tanı değildir",
+        "en": "Desire discrepancy is not itself a diagnosis"
+      },
+      "newParagraphs": {
+        "tr": [
+          "İlişkide partnerlerin cinsel istek düzeylerinin farklı olması tek başına hastalık değildir. Değerlendirmede kişinin sıkıntısı, rızası, ilişki bağlamı, baskı ve güvenlik, stres, ilaçlar, uyku, hormonal ve bedensel etkenler ayrıştırılır.",
+          "İletişim ve karşılıklı sınırlar, her iki tarafın gereksinimlerinin baskısız konuşulması için önemlidir. Hedef, bir partneri diğerinin sıklık beklentisine uydurmak değil, tatmin ve özerkliği koruyan sürdürülebilir seçenekler bulmaktır."
+        ],
+        "en": [
+          "Differences in sexual desire between partners are not inherently pathological. Assess distress, consent, relational context, coercion or safety, fatigue, medication effects, hormonal and medical contributors.",
+          "Care may focus on communication and mutual boundaries rather than making one partner conform to a prescribed frequency. Respect autonomy, avoid pressure, and assess any coexisting disorder separately."
+        ]
+      },
+      "referenceIds": [
+        "acog_fsd",
+        "isswsh_hsdd"
+      ],
+      "limitations": [],
+      "mergePolicy": "Append as nonredundant evidence-led material in authored data, preserving all existing paragraphs, warnings, references and route metadata. Human physician review pending."
+    },
+    {
+      "id": "DEPRESSION_SEX",
+      "paths": {
+        "tr": "/cinsellik-ve-psikoloji/depresyon-ve-cinsellik",
+        "en": "/en/sexuality-and-psychology/depression-and-sexuality"
+      },
+      "sectionTitle": {
+        "tr": "Depresyon, tedavi ve cinsel işlev",
+        "en": "Depression, treatment and sexual function"
+      },
+      "newParagraphs": {
+        "tr": [
+          "Depresyon cinsel ilgi, motivasyon, enerji, haz alma ve ilişki yakınlığını etkileyebilir. Cinsel belirtiler hastalığın kendisine, antidepresanların istenmeyen etkilerine, eşlik eden anksiyete veya bedensel durumlara bağlı olabilir. Yakınmanın ilaç öncesi başlangıcı ve tedavi sırasındaki seyri ayrıştırılmalıdır.",
+          "Tedavi planında depresyonun şiddeti ve yineleme riski gözetilir. Cinsel yan etki ortaya çıktığında seçenekler hekimle tartışılır; ilacın aniden kesilmesi uygun değildir."
+        ],
+        "en": [
+          "Depression can alter desire, reward, energy and relationship intimacy. Sexual symptoms may reflect the disorder itself, medication adverse effects, anxiety or medical comorbidity. Establish onset relative to episodes and medication changes.",
+          "Treatment decisions balance symptom control, relapse risk and sexual wellbeing. Discuss adverse effects with the prescriber rather than abruptly stopping antidepressants."
+        ]
+      },
+      "referenceIds": [
+        "who_psych",
+        "mayo_fsd"
+      ],
+      "limitations": [],
+      "mergePolicy": "Append as nonredundant evidence-led material in authored data, preserving all existing paragraphs, warnings, references and route metadata. Human physician review pending."
+    },
+    {
+      "id": "SSRI_SEX",
+      "paths": {
+        "tr": "/cinsellik-ve-psikoloji/ssri-ve-snri-iliskili-cinsel-yan-etkiler",
+        "en": "/en/sexuality-and-psychology/ssri-and-snri-sexual-side-effects"
+      },
+      "sectionTitle": {
+        "tr": "İlaç ilişkili cinsel yan etkilerin yönetimi",
+        "en": "Managing medication-associated sexual effects"
+      },
+      "newParagraphs": {
+        "tr": [
+          "SSRI ve SNRI ilaçlarla libido azalması, uyarılma değişiklikleri, gecikmiş orgazm ve ejakülasyon sorunları görülebilir; risk ve şiddet ajana, doza ve kişisel etkenlere göre değişir. Antidepresan başlanmadan önceki cinsel işlev düzeyinin kaydı yan etki ile depresyon belirtisini ayırmaya yardımcıdır.",
+          "Seçenekler altta yatan bozukluğun seyrine göre tedaviyi gözden geçirme, doz/ajan değerlendirmesi ve destekleyici yaklaşımlar olabilir. “İlaç tatili” veya kontrolsüz kesme önerilmemeli, kalıcı belirtilerle ilgili belirsizlikler abartılmadan aktarılmalıdır."
+        ],
+        "en": [
+          "SSRIs and SNRIs can be associated with reduced desire, altered arousal, delayed orgasm and ejaculation difficulties; susceptibility varies with drug, dose and individual context. Document pre-treatment sexual functioning when possible.",
+          "Management should be clinician-led and take depression relapse risk into account. Do not recommend abrupt cessation or routine drug holidays; discuss persistent symptoms with appropriate acknowledgment of evidence limitations."
+        ]
+      },
+      "referenceIds": [
+        "acog_fsd",
+        "mayo_anorg"
+      ],
+      "limitations": [],
+      "mergePolicy": "Append as nonredundant evidence-led material in authored data, preserving all existing paragraphs, warnings, references and route metadata. Human physician review pending."
+    },
+    {
+      "id": "BIPOLAR_SEX",
+      "paths": {
+        "tr": "/cinsellik-ve-psikoloji/bipolar-bozukluk-ve-cinsellik",
+        "en": "/en/sexuality-and-psychology/bipolar-disorder-and-sexuality"
+      },
+      "sectionTitle": {
+        "tr": "Duygudurum dönemleri ve güvenlik",
+        "en": "Mood episodes and safety"
+      },
+      "newParagraphs": {
+        "tr": [
+          "Mani veya hipomani dönemlerinde dürtüsellik, artmış cinsel etkinlik ve riskli kararlar görülebilir; ancak yalnızca cinsel istekte artış bipolar bozukluk tanısı koydurmaz. Depresif dönemlerde ilgi, enerji ve haz azalabilir.",
+          "Duygudurum stabilizasyonu, ilaçların cinsel yan etkileri, rıza ve güvenlik, gebelikten korunma ve cinsel yolla bulaşan enfeksiyonlardan korunma gibi konular damgalamadan değerlendirilmelidir."
+        ],
+        "en": [
+          "Manic or hypomanic episodes may involve impulsivity and changes in sexual behavior, but heightened desire alone is not diagnostic of bipolar disorder. Depressive episodes can reduce pleasure, energy and interest.",
+          "Assessment should consider mood stability, medication side effects, consent, safety and sexual health without moralizing or assuming risky behavior is universal."
+        ]
+      },
+      "referenceIds": [
+        "acog_fsd",
+        "mayo_fsd"
+      ],
+      "limitations": [
+        "Do not conflate sexual desire alone with mania."
+      ],
+      "mergePolicy": "Append as nonredundant evidence-led material in authored data, preserving all existing paragraphs, warnings, references and route metadata. Human physician review pending."
+    },
+    {
+      "id": "SCHIZOPHRENIA_SEX",
+      "paths": {
+        "tr": "/cinsellik-ve-psikoloji/sizofreni-ve-cinsel-saglik",
+        "en": "/en/sexuality-and-psychology/schizophrenia-and-sexual-health"
+      },
+      "sectionTitle": {
+        "tr": "Psikoz, tedavi ve yaşam kalitesi",
+        "en": "Psychosis, treatment and quality of life"
+      },
+      "newParagraphs": {
+        "tr": [
+          "Şizofreniyle yaşayan kişilerin cinsel sağlık, yakın ilişki ve üreme sağlığı gereksinimleri vardır; bunlar yalnızca psikotik belirtilere indirgenemez. Negatif belirtiler, depresyon, sosyal dışlanma ve eşlik eden somatik durumlar cinsel işlevi etkileyebilir.",
+          "Antipsikotiklerin hiperprolaktinemi, sedasyon ve metabolik yan etkileri önemli olabilir. Gerektiğinde prolaktin ve endokrin değerlendirme yapılır; tedavi değişikliği psikotik alevlenme riski gözetilerek uzmanla planlanır."
+        ],
+        "en": [
+          "People living with schizophrenia have sexual, relational and reproductive health needs that should not be reduced to psychotic symptoms. Negative symptoms, depression, stigma and medical conditions may affect sexual functioning.",
+          "Antipsychotics can contribute through hyperprolactinemia, sedation and metabolic effects. Consider appropriate clinical evaluation and balance any medication changes against relapse risk under specialist supervision."
+        ]
+      },
+      "referenceIds": [
+        "acog_fsd",
+        "mayo_fsd"
+      ],
+      "limitations": [
+        "No blanket claims of incapacity for consent."
+      ],
+      "mergePolicy": "Append as nonredundant evidence-led material in authored data, preserving all existing paragraphs, warnings, references and route metadata. Human physician review pending."
+    },
+    {
+      "id": "PTSD_INTIMACY",
+      "paths": {
+        "tr": "/cinsellik-ve-psikoloji/tssb-dissosiyasyon-ve-yakinlik",
+        "en": "/en/sexuality-and-psychology/ptsd-dissociation-and-intimacy"
+      },
+      "sectionTitle": {
+        "tr": "Travma sonrası yakınlık ve sınırlar",
+        "en": "Post-trauma intimacy and boundaries"
+      },
+      "newParagraphs": {
+        "tr": [
+          "TSSB’de kaçınma, aşırı uyarılmışlık, olumsuz bilişler, uyku sorunları ve bazen dissosiyasyon yakın ilişki güvenliğini ve cinsel yaşantıyı etkileyebilir. Her travma yaşamış kişinin cinsel işlev sorunu geliştireceği varsayılmamalıdır.",
+          "Travma duyarlı değerlendirmede rıza, tetikleyiciler, bedensel güvenlik, kişinin kontrol hissi ve terapötik tempo ön plandadır. TSSB için kanıta dayalı travma odaklı psikoterapi gerekirken cinsel yakınlığa ilişkin desteğin ayrıca bireyselleştirilmesi yararlı olabilir."
+        ],
+        "en": [
+          "PTSD-related avoidance, hyperarousal, negative cognitions, sleep disruption and sometimes dissociation may affect intimacy. Not every trauma survivor develops sexual difficulties.",
+          "Trauma-informed care respects consent, bodily safety, triggers and personal pacing. Evidence-based PTSD therapies can address trauma symptoms while sexual and relational difficulties may require tailored support."
+        ]
+      },
+      "referenceIds": [
+        "va_ptsd",
+        "va_emdr"
+      ],
+      "limitations": [],
+      "mergePolicy": "Append as nonredundant evidence-led material in authored data, preserving all existing paragraphs, warnings, references and route metadata. Human physician review pending."
+    },
+    {
+      "id": "MENOPAUSE_SEX",
+      "paths": {
+        "tr": "/cinsellik-ve-psikoloji/menopoz-ve-cinsel-saglik",
+        "en": "/en/sexuality-and-psychology/menopause-and-sexual-health"
+      },
+      "sectionTitle": {
+        "tr": "Menopozda cinsel sağlığın bütüncül değerlendirmesi",
+        "en": "Comprehensive menopause sexual health care"
+      },
+      "newParagraphs": {
+        "tr": [
+          "Menopoz çevresinde genitoüriner sendrom, vajinal kuruluk ve ağrı cinsel yaşantıyı etkileyebilir; ancak tüm yakınmaların hormonal olduğu varsayılmamalıdır. İlişki bağlamı, uyku, depresyon, ilaçlar ve diğer tıbbi nedenler değerlendirilir.",
+          "Genitoüriner semptomlar için NICE kılavuzunda yerel vajinal östrojen ve diğer seçenekler klinik duruma göre ele alınır. Hormon kullanımı kişisel riskler ve kontrendikasyonlar değerlendirilmeden önerilmemelidir."
+        ],
+        "en": [
+          "Genitourinary symptoms, dryness and pain can affect sexuality around menopause, but sexual concerns should not automatically be attributed to hormones. Sleep, mood, medications, relationships and medical context matter.",
+          "NICE guidance discusses vaginal estrogen and alternatives for genitourinary symptoms according to clinical context. Individual risks, preferences and contraindications must be considered before hormonal treatments."
+        ]
+      },
+      "referenceIds": [
+        "nice_ng23",
+        "acog_fsd"
+      ],
+      "limitations": [],
+      "mergePolicy": "Append as nonredundant evidence-led material in authored data, preserving all existing paragraphs, warnings, references and route metadata. Human physician review pending."
+    },
+    {
+      "id": "RESPONSE_NEURO",
+      "paths": {
+        "tr": "/cinsellik-ve-psikoloji/cinsel-yanitin-norobiyolojisi",
+        "en": "/en/sexuality-and-psychology/neurobiology-of-sexual-response"
+      },
+      "sectionTitle": {
+        "tr": "Nörobiyolojik modelin sınırları",
+        "en": "Limits of neurobiological models"
+      },
+      "newParagraphs": {
+        "tr": [
+          "Cinsel yanıt merkezi ve periferik sinir sistemi, vasküler yanıt, endokrin etkenler, dikkat, ödül, beklenti ve ilişkisel bağlamın etkileşimiyle oluşur. Tek bir nörotransmiter veya hormon üzerinden deterministik “libido formülü” kurulamaz.",
+          "Nörobiyolojik modeller klinik değerlendirmeye yardımcı olabilir; fakat uyarılma, arzu ve rıza özdeş değildir. Kişisel değişkenlik, bağlam ve deneyim önemlidir."
+        ],
+        "en": [
+          "Sexual response emerges from interacting central and peripheral neural, vascular, endocrine, motivational, attentional and relational processes. No single neurotransmitter or hormone supplies a deterministic libido formula.",
+          "Neurobiological models inform clinical understanding but cannot replace individual history or consent-focused care. Desire, arousal and consent are distinct."
+        ]
+      },
+      "referenceIds": [
+        "acog_fsd",
+        "mayo_fsd"
+      ],
+      "limitations": [],
+      "mergePolicy": "Append as nonredundant evidence-led material in authored data, preserving all existing paragraphs, warnings, references and route metadata. Human physician review pending."
+    }
+  ],
+  "shortContentRemediation": {
+    "scope": "All existing indexable route entries, not only the seeds supplied",
+    "baselineGeneratedAt": "2026-12-29 accessible GitHub HEAD",
+    "baselineIndexableRoutes": 2722,
+    "auditOnlyNotSiteWideSeoResearch": true,
+    "priorMeasuredShortUnder150Words": 587,
+    "note": "587 is an approximate audit count of initial generated route text, not guaranteed number of genuinely thin rendered pages. Recalculate against current authored content and live rendered content; never equate it to 587 proven SEO violations.",
+    "priorityClusters": [
+      "sexual_health_topic_pending",
+      "curiosity_merak_pending",
+      "clinical_lab_atlas_pending",
+      "clinical_medcalc_pending",
+      "phenomena_concept",
+      "psychodynamic_article"
+    ],
+    "completionRule": "For every short route inspect original authored record and any existing React-only material; append only clinically accurate, non-redundant, adequately referenced topic-specific paragraphs. Never generate templated filler or make unsupported source claims. Flag insufficient evidence/pending-review routes explicitly rather than claiming completed; preserve all existing routes without blanket noindex."
+  },
+  "h1Fix": {
+    "files": [
+      "src/components/PatientGuideView.tsx",
+      "src/App.tsx",
+      "scripts/seoHtmlRenderer.mjs"
+    ],
+    "knownIncorrect": [
+      "/en/everyone/symptoms/electroconvulsive-therapy",
+      "/en/everyone/symptoms/serotonin-syndrome",
+      "/en/everyone/symptoms/functional-neurological-disorder-fnd",
+      "/bireysel/belirtiler/ruminasyon-nedir",
+      "/klinik/tedaviler/paliperidone"
+    ],
+    "expected": "One topic-specific H1 on all detailed pages in both raw HTML and rendered DOM. Portal name must be plain text or lower heading when details active. No duplicate H1; do not substitute generic H1."
+  },
+  "smallFixes": {
+    "mcpLinkHeaders": {
+      "description": "Only if actual MCP card is publicly reachable: add RFC8631 service-desc alongside existing describedby, with valid syntax and no duplicates in Apache & Express",
+      "target": "/.well-known/mcp/server-card.json",
+      "relation": "service-desc",
+      "doNotClaimGoogleRankingBenefit": true
+    },
+    "crisisNumbers": {
+      "TR": {
+        "emergency": "112"
+      },
+      "EU": {
+        "emergency": "112"
+      },
+      "UK": {
+        "emergency": "999"
+      },
+      "US": {
+        "emergency": "911",
+        "crisis": "988"
+      },
+      "CA": {
+        "emergency": "911",
+        "crisis": "988"
+      },
+      "rule": "Display country-specific numbers with labels, never make English language auto-dial 988 globally; verified regional emergency numbers without location inference."
+    },
+    "orgAlias": {
+      "domain": "trpsikiyatri.org",
+      "status": "inconclusive_failure_of_live_probe",
+      "action": "If server access available repair DNS/TLS and 301 to primary preserving path and query; otherwise mark HOSTING_ACTION_REQUIRED."
+    },
+    "paliperidoneLabel": {
+      "problem": "Uniform 2nd/3rd-generation label for heterogeneous agents may be clinically misleading",
+      "action": "Audit individual medication classification in authoritative labels; change only medically inaccurate classifications, no unsourced dose edits."
+    }
+  },
+  "rate429": {
+    "known": "AtomSEO obtained 429 responses during high-volume crawling; independent sampled pages returned 200. Googlebot status UNKNOWN.",
+    "applicationLimiter": "Inspect server.ts; existing /mcp endpoint limiter must remain scoped to /mcp, NOT clinical routes.",
+    "hostingLayer": "Hostinger WAF/LiteSpeed/CDN may issue 429 outside GitHub control",
+    "safeAction": "Fix only reproduced app-wide 429 bugs. If external, produce exact hosting/WAF evidence request and log-analysis instructions; do not turn off WAF or bypass security based on user agent alone.",
+    "GooglebotAuthenticity": "Verify with reverse DNS then forward DNS or Google published IP ranges; user agent text alone is spoofable."
+  },
+  "acceptance": {
+    "routeMinimum": 2722,
+    "TR_EN_PARITY": true,
+    "noUnintendedNoindex": true,
+    "noCanonicalToSecondary": true,
+    "noMassMetaKeywordRewrites": true,
+    "noClinicalDataDeletion": true,
+    "tests": [
+      "npm run lint",
+      "npm test",
+      "npm run seo:validate",
+      "npm run build",
+      "npm run build:cpanel"
+    ],
+    "operationalProof": [
+      "http200 for important pages",
+      "correct SSR+DOM H1",
+      "no duplicate Link headers",
+      "stable canonical two domains",
+      "no invented claim Googlebot 429 fixed"
+    ],
+    "commit": "one reversible logical change with concise report of any external blockers"
+  }
+}

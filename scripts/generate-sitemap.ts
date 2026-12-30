@@ -96,6 +96,7 @@ import {
   cleanEnglishBrandList
 } from '../src/i18n/enContentMap';
 import { CLINICAL_GUIDELINES_DATA_EN } from '../src/i18n/enGuidelinesData';
+import { SPECIAL_AREAS_DATA_EN } from '../src/i18n/enProtocolsPart1';
 import {
   ACADEMIC_REFERENCES_DATA_EN,
   OFFICIAL_GUIDELINES_REGISTRY_EN
@@ -4018,6 +4019,12 @@ for (const e of EMERGENCY_TOPICS_DATA) {
 // 14. All 8 Special Areas
 for (const sp of SPECIAL_AREAS_DATA) {
   const enSp = ENGLISH_SPECIAL_AREA_META[sp.id];
+  const enArea = SPECIAL_AREAS_DATA_EN.find((item) => item.id === sp.id);
+  const enPrinciples = enArea?.corePrinciples || [
+    'Subspecialty organic differential diagnosis and organ-function screening',
+    'Individualized benefit-risk assessment and minimum effective dosing',
+    'Cross-specialty clinical coordination and structured safety monitoring'
+  ];
   routeSpecs.push({
     routeBase: { portal: 'professional', section: 'special_areas', targetId: sp.id },
     cluster: 'clinical_special_area',
@@ -4028,13 +4035,9 @@ for (const sp of SPECIAL_AREAS_DATA) {
     h1Tr: sp.title,
     h1En: enSp?.title || sp.title,
     leadTr: sp.summary,
-    leadEn: enSp?.desc || sp.summary,
+    leadEn: enArea?.summary || enSp?.desc || sp.summary,
     bulletsTr: (sp.corePrinciples || []).slice(0, 4),
-    bulletsEn: [
-      'Subspecialty organic differential diagnosis and organ-function screening',
-      'Individualized benefit-risk assessment and minimum effective dosing',
-      'Cross-specialty clinical coordination and structured safety monitoring'
-    ],
+    bulletsEn: enPrinciples.slice(0, 4),
     relatedTr: [
       { label: 'Tüm Özel Klinik Alanlar', href: '/klinik/ozel-alanlar' },
       { label: 'Reçeteleme Asistanı', href: '/receteleme-asistani' },
@@ -4069,27 +4072,41 @@ for (const sp of SPECIAL_AREAS_DATA) {
     },
     semanticEn: {
       summaryMeta: [
-        { label: 'Subspecialty Focus', value: enSp?.title || sp.id },
-        { label: 'Clinical Basis', value: sp.legalOrProtocolReference.replace(/[çğıöşüÇĞİÖŞÜ]/g, '') || 'International Clinical Consensus' }
+        { label: 'Subspecialty Focus', value: enSp?.title || enArea?.title || sp.id },
+        { label: 'Clinical Basis', value: enArea?.legalOrProtocolReference || sp.legalOrProtocolReference.replace(/[çğıöşüÇĞİÖŞÜ]/g, '') || 'International Clinical Consensus' }
       ],
       editorialNote:
         'Subspecialty psychiatric care requires heightened vigilance for altered pharmacokinetics, organ dysfunction, drug-disease interactions, and reproductive or developmental safety.',
       sections: [
         {
-          heading: 'Clinical Focus & Prescribing Safeguards',
-          paragraphs: [
-            enSp?.desc || 'Subspecialty clinical psychiatry guidance.',
-            'Decisions integrate medical comorbidities, polypharmacy checks, laboratory baseline/follow-up parameters, and multidisciplinary care coordination tailored to vulnerable patient populations.'
-          ],
+          heading: 'Core Clinical Principles',
+          paragraphs: [enArea?.summary || enSp?.desc || 'Subspecialty clinical psychiatry guidance.'],
           listType: 'ul',
-          items: [
-            'Screen medical, metabolic, hepatic, renal, and neurological contributors before finalizing diagnosis',
-            'Prefer monotherapy at the lowest effective dose while avoiding unnecessary anticholinergic burden',
-            'Document informed benefit-risk counseling and local regulatory safety requirements'
-          ]
-        }
+          items: enPrinciples
+        },
+        ...(enArea?.highYieldPearls?.length
+          ? [
+              {
+                heading: 'High-Yield Clinical Pearls',
+                listType: 'ul' as const,
+                items: enArea.highYieldPearls
+              }
+            ]
+          : [])
       ],
-      citations: ['Maudsley Prescribing Guidelines (14th Ed.)', 'ACOG / AGS Beers / ASAM / AACAP Clinical Standards']
+      tables: enArea?.clinicalMatrix?.length
+        ? [
+            {
+              caption: 'Clinical Condition Matrix & Evidence-Based Recommendations',
+              headers: ['Clinical Condition', 'Features', 'Recommendation & Protocol'],
+              rows: enArea.clinicalMatrix.map((row) => [row.label, row.description, row.recommendation])
+            }
+          ]
+        : undefined,
+      citations: [
+        enArea?.legalOrProtocolReference || 'International Clinical Consensus',
+        'Maudsley Prescribing Guidelines (14th Ed.)'
+      ]
     }
   });
 }
@@ -4317,7 +4334,20 @@ for (const topic of SEXUAL_HEALTH_TOPICS) {
                 heading: topic.titleEn,
                 paragraphs: topic.paragraphsEn,
                 ...(topic.bulletsEn?.length ? { listType: 'ul' as const, items: topic.bulletsEn } : {})
-              }
+              },
+              ...(topic.sectionsEn || []).map((sec) => ({
+                heading: sec.heading,
+                paragraphs: sec.paragraphs
+              })),
+              ...(topic.limitationsEn?.length
+                ? [
+                    {
+                      heading: 'Clinical Boundaries',
+                      listType: 'ul' as const,
+                      items: topic.limitationsEn
+                    }
+                  ]
+                : [])
             ],
             ...(topic.table
               ? {
@@ -4348,7 +4378,20 @@ for (const topic of SEXUAL_HEALTH_TOPICS) {
                 heading: topic.titleTr,
                 paragraphs: topic.paragraphsTr,
                 ...(topic.bulletsTr?.length ? { listType: 'ul' as const, items: topic.bulletsTr } : {})
-              }
+              },
+              ...(topic.sectionsTr || []).map((sec) => ({
+                heading: sec.heading,
+                paragraphs: sec.paragraphs
+              })),
+              ...(topic.limitationsTr?.length
+                ? [
+                    {
+                      heading: 'Klinik Sınırlar',
+                      listType: 'ul' as const,
+                      items: topic.limitationsTr
+                    }
+                  ]
+                : [])
             ],
             ...(topic.table
               ? {
@@ -4690,9 +4733,25 @@ for (const lab of LAB_ATLAS_META_ITEMS) {
               ...((lang === 'en' ? detail.therapeuticTargetsEn : detail.therapeuticTargetsTr)
                 ? [{ term: lang === 'en' ? 'Therapeutic Targets' : 'Terapötik Hedefler', description: lang === 'en' ? detail.therapeuticTargetsEn : detail.therapeuticTargetsTr }]
                 : []),
-              { term: lang === 'en' ? 'Psychiatric & Psychopharmacologic Impact' : 'Psikiyatrik ve Psikofarmakolojik Etki', description: `${lang === 'en' ? detail.psychiatricManifestationsEn : detail.psychiatricManifestationsTr} — ${lang === 'en' ? detail.psychopharmacologyImpactEn : detail.psychopharmacologyImpactTr}` }
+              ...((lang === 'en' ? detail.criticalValuesEn : detail.criticalValuesTr)
+                ? [{ term: lang === 'en' ? 'Critical Alerts' : 'Kritik Değerler', description: lang === 'en' ? detail.criticalValuesEn : detail.criticalValuesTr }]
+                : []),
+              { term: lang === 'en' ? 'Psychiatric & Psychopharmacologic Impact' : 'Psikiyatrik ve Psikofarmakolojik Etki', description: `${lang === 'en' ? detail.psychiatricManifestationsEn : detail.psychiatricManifestationsTr} — ${lang === 'en' ? detail.psychopharmacologyImpactEn : detail.psychopharmacologyImpactTr}` },
+              { term: lang === 'en' ? 'Monitoring Schedule' : 'İzlem Sıklığı', description: lang === 'en' ? detail.monitoringFrequencyEn : detail.monitoringFrequencyTr }
             ]
-          }
+          },
+          ...((lang === 'en' ? detail.clinicalPearlsEn : detail.clinicalPearlsTr)?.length
+            ? [
+                {
+                  heading: lang === 'en' ? 'Clinical Pearls & Preanalytical Caveats' : 'Klinik İpuçları ve Preanalitik Notlar',
+                  listType: 'ul' as const,
+                  items: [
+                    ...(lang === 'en' ? detail.clinicalPearlsEn : detail.clinicalPearlsTr),
+                    ...(lang === 'en' ? detail.preanalyticalFactorsEn : detail.preanalyticalFactorsTr).slice(0, 2)
+                  ]
+                }
+              ]
+            : [])
         ]
       : [
           {

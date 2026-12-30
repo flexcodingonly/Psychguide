@@ -17,8 +17,9 @@ ErrorDocument 404 /404.html
   Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
   Header always set Strict-Transport-Security "max-age=31536000" env=IS_HTTPS
 
-  # RFC 8288 AI content discovery header on 2xx/3xx responses (non-duplicating)
+  # RFC 8288 AI content discovery & RFC 8631 MCP Server Card headers (non-duplicating)
   Header merge Link "</llms.txt>; rel=\"describedby\""
+  Header merge Link "</.well-known/mcp/server-card.json>; rel=\"service-desc\""
 
   # Markdown negotiation headers (prevent Markdown alternates from competing in SERPs)
   <FilesMatch "\.md$">

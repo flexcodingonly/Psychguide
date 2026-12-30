@@ -324,7 +324,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART9: ExpandedAZEntry[] = [
     disorderKey: 'acil-durumlar',
     relatedSlugs: ['intihar-dusuncesi', 'guvenlik-plani-klinik', 'pasif-olum-istegi-farki'],
     emergencyTr: ['Kendine zarar verme planı veya acil niyet varsa hemen 112 (TR) / 988 (US) / 999 (UK) veya en yakın Acil Servis'],
-    emergencyEn: ['Immediate emergency assistance via 988 / 112 / 999 or nearest ER for active intent'],
+    emergencyEn: ['Immediate emergency assistance via 112 (EU/TR), 999 (UK), 911/988 (US/CA), or nearest ER for active intent'],
     refs: ['NICE Self-Harm Guideline NG225', 'VA/DoD Suicide Risk Guideline (2024)']
   }),
   buildCompactAZEntry({

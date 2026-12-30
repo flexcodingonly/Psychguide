@@ -2822,8 +2822,8 @@ function getEnglishSeoMetadata(
 
     if (route.targetId === 'acil-durumlar' || route.targetId === 'acil_durumlar' || route.targetId === 'emergency') {
       return finalize(
-        'Crisis Support & 24/7 Mental Health Emergency Helplines (988 / 112 / 999) | TRPsikiyatri',
-        'Immediate steps during a psychiatric emergency plus international and Turkish crisis numbers (988, 112, 999, 115 YEDAM).',
+        'Crisis Support & 24/7 Mental Health Emergency Helplines (112 / 999 / 988) | TRPsikiyatri',
+        'Immediate steps during a psychiatric emergency plus regional crisis numbers: 112 (EU/Turkey), 999/111 (UK), 988/911 (US/Canada), and 115 YEDAM.',
         'article',
         'Crisis Support'
       );

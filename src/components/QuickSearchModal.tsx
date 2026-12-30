@@ -624,7 +624,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
           subtitle: isEn
             ? (e.quickSummary || enEm?.desc || '').slice(0, 90)
             : `${e.category} · ${(e.quickSummary || '').slice(0, 80)}...`,
-          badge: isEn ? '988 / 112' : '112 / Acil',
+          badge: isEn ? 'Emergency' : '112 / Acil',
           score,
           icon: <Flame className="w-4 h-4 text-[#8c2d29]" />,
           action: () => {

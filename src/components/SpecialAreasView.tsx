@@ -121,9 +121,15 @@ export const SpecialAreasView: React.FC<SpecialAreasViewProps> = ({
               {isEn ? 'Guideline Reference:' : 'Kılavuz Referansı:'} {currentArea.legalOrProtocolReference}
             </span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#0F1C2E] mt-2 font-serif">
-            {currentArea.title}
-          </h2>
+          {propSelectedAreaId ? (
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#0F1C2E] mt-2 font-serif">
+              {currentArea.title}
+            </h1>
+          ) : (
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0F1C2E] mt-2 font-serif">
+              {currentArea.title}
+            </h2>
+          )}
           <p className="text-xs sm:text-sm text-[#0F1C2E] mt-3 leading-relaxed bg-[#E9EEF3] p-4 border border-[#D5DEE7] rounded-xl">
             {currentArea.summary}
           </p>
@@ -158,9 +164,15 @@ export const SpecialAreasView: React.FC<SpecialAreasViewProps> = ({
 
         {/* Core Principles */}
         <div className="space-y-2.5">
-          <h3 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] tracking-wider">
-            {isEn ? 'Core Clinical Principles & Approach' : 'Temel Klinik İlkeler & Yaklaşım'}
-          </h3>
+          {propSelectedAreaId ? (
+            <h2 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] tracking-wider">
+              {isEn ? 'Core Clinical Principles & Approach' : 'Temel Klinik İlkeler & Yaklaşım'}
+            </h2>
+          ) : (
+            <h3 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] tracking-wider">
+              {isEn ? 'Core Clinical Principles & Approach' : 'Temel Klinik İlkeler & Yaklaşım'}
+            </h3>
+          )}
           <div className="grid grid-cols-1 gap-2">
             {currentArea.corePrinciples.map((cp, idx) => (
               <div key={idx} className="flex items-start gap-2.5 p-3.5 bg-[#F7F8F6] border border-[#D5DEE7] text-xs sm:text-sm text-[#0F1C2E] rounded-xl">
@@ -173,14 +185,24 @@ export const SpecialAreasView: React.FC<SpecialAreasViewProps> = ({
 
         {/* Clinical Matrix / Specific Sub-Entities */}
         <div className="space-y-3">
-          <h3 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] tracking-wider">
-            {isEn ? 'Clinical Condition Matrix & Evidence-Based Recommendations' : 'Klinik Durum Matrisi & Kanıta Dayalı Öneriler'}
-          </h3>
+          {propSelectedAreaId ? (
+            <h2 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] tracking-wider">
+              {isEn ? 'Clinical Condition Matrix & Evidence-Based Recommendations' : 'Klinik Durum Matrisi & Kanıta Dayalı Öneriler'}
+            </h2>
+          ) : (
+            <h3 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] tracking-wider">
+              {isEn ? 'Clinical Condition Matrix & Evidence-Based Recommendations' : 'Klinik Durum Matrisi & Kanıta Dayalı Öneriler'}
+            </h3>
+          )}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
             {currentArea.clinicalMatrix.map((item, idx) => (
               <div key={idx} className="p-4 bg-[#F7F8F6] border border-[#D5DEE7] space-y-3 flex flex-col justify-between rounded-xl">
                 <div>
-                  <h4 className="font-semibold text-sm text-[#0F1C2E] font-serif">{item.label}</h4>
+                  {propSelectedAreaId ? (
+                    <h3 className="font-semibold text-sm text-[#0F1C2E] font-serif">{item.label}</h3>
+                  ) : (
+                    <h4 className="font-semibold text-sm text-[#0F1C2E] font-serif">{item.label}</h4>
+                  )}
                   <p className="text-xs text-[#3B4E5C] mt-1.5 leading-relaxed">{item.description}</p>
                 </div>
                 <div className="p-3 bg-[#E9EEF3] border border-[#D5DEE7] text-xs text-[#0F1C2E] rounded-lg">
@@ -196,9 +218,15 @@ export const SpecialAreasView: React.FC<SpecialAreasViewProps> = ({
 
         {/* High Yield Pearls */}
         <div className="p-4 sm:p-5 bg-[#F7F8F6] border border-[#D5DEE7] space-y-2.5 rounded-xl">
-          <h3 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] tracking-wider">
-            {isEn ? 'High-Yield Clinical Pearls & Consultation Notes' : 'Klinik Pratikte Yüksek Değerli İpuçları & Konsültasyon Notları'}
-          </h3>
+          {propSelectedAreaId ? (
+            <h2 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] tracking-wider">
+              {isEn ? 'High-Yield Clinical Pearls & Consultation Notes' : 'Klinik Pratikte Yüksek Değerli İpuçları & Konsültasyon Notları'}
+            </h2>
+          ) : (
+            <h3 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] tracking-wider">
+              {isEn ? 'High-Yield Clinical Pearls & Consultation Notes' : 'Klinik Pratikte Yüksek Değerli İpuçları & Konsültasyon Notları'}
+            </h3>
+          )}
           <ul className="space-y-1.5 text-xs sm:text-sm text-[#3B4E5C] list-disc list-inside">
             {currentArea.highYieldPearls.map((pearl, idx) => (
               <li key={idx} className="leading-relaxed">{pearl}</li>

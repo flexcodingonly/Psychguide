@@ -558,7 +558,7 @@ export const ENGLISH_DISORDER_GUIDES: Record<DisorderKey, EnglishDisorderGuide> 
       },
       {
         q: 'Can panic attacks guarantee all medical tests are normal?',
-        a: 'No. Panic attacks do not guarantee normal medical investigations. Seek urgent care (911/988/112) whenever chest pain, breathlessness, or fainting is new, unusual, or severe.'
+        a: 'No. Panic attacks do not guarantee normal medical investigations. Seek urgent local emergency care (112 EU/Turkey, 999 UK, 911 US/Canada) whenever chest pain, breathlessness, or fainting is new, unusual, or severe.'
       }
     ]
   },
@@ -2300,7 +2300,10 @@ export const ENGLISH_DISORDER_NAMES: Record<string, { name: string; category: st
 export const ENGLISH_DRUG_CLASS: Record<string, string> = {
   SSRI: 'SSRI',
   SNRI: 'SNRI',
-  'Atipik Antipsikotik (2./3. Kuşak)': 'Atypical Antipsychotic (2nd/3rd Gen)',
+  'Atipik Antipsikotik (2. Kuşak)': 'Atypical Antipsychotic (2nd Gen)',
+  'Atipik Antipsikotik (3. Kuşak / Parsiyel Agonist)': 'Atypical Antipsychotic (3rd Gen / Partial Agonist)',
+  'Atipik Antipsikotik (Muskarinik M1/M4 Agonisti)': 'Atypical Antipsychotic (Muscarinic M1/M4 Agonist)',
+  'Atipik Antipsikotik (Selektif 5-HT2A Ters Agonisti)': 'Atypical Antipsychotic (Selective 5-HT2A Inverse Agonist)',
   'Tipik Antipsikotik (1. Kuşak)': 'Typical Antipsychotic (1st Gen)',
   'Uzun Etkili Depo Antipsikotik (LAI)': 'Long-Acting Injectable Antipsychotic (LAI)',
   'Duygudurum Dengeleyici': 'Mood Stabilizer',
@@ -2636,7 +2639,7 @@ export function getEnglishSymptomView(sym: CommonSymptomTerm): EnglishSymptomDet
     comparisonTitle: 'Differential Clinical Comparison',
     evaluationTitle: 'Clinical & Medical Workup',
     seekHelpTitle: 'When to Seek Medical Evaluation',
-    emergencyTitle: 'Urgent Safety Signs (Call 988 / 112 / Emergency Room)'
+    emergencyTitle: 'Urgent Safety Signs (Local Emergency Services / ER)'
   };
 }
 

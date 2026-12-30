@@ -229,7 +229,7 @@ const CURATED_EN_SYMPTOM_DETAILS: Record<string, EnSymptomOverride> = {
     ],
     emergencySigns: [
       'Delusions, hallucinations, severe agitation, or refusal of food and fluids.',
-      'Any threat of self-harm, aggression, or acute inability to maintain personal safety (call 988 / 112 or visit the emergency department).'
+      'Any threat of self-harm, aggression, or acute inability to maintain personal safety (call local emergency services—112 EU/TR, 999 UK, 911 or 988 US/CA—or visit the emergency department).'
     ],
     faqs: [
       {
@@ -286,7 +286,7 @@ const CURATED_EN_SYMPTOM_DETAILS: Record<string, EnSymptomOverride> = {
     ],
     emergencySigns: [
       'Command hallucinations instructing self-harm or harm to others.',
-      'Acute confusion, fever, stiff neck, seizures, or postpartum onset (call 988 / 112 immediately).'
+      'Acute confusion, fever, stiff neck, seizures, or postpartum onset (call local emergency services—112 EU/TR, 999 UK, 911 US/CA—immediately).'
     ],
     faqs: [
       {
@@ -421,7 +421,7 @@ const CURATED_EN_SYMPTOM_DETAILS: Record<string, EnSymptomOverride> = {
       'When emotional, cognitive, sleep, or behavioral symptoms persist for weeks or impair work, school, relationships, or self-care.'
     ],
     emergencySigns: [
-      'Active suicidal thoughts, self-harm risk, acute confusion/delirium, or severe psychotic agitation require immediate emergency evaluation (call 988 / 112 / 999).'
+      'Active suicidal thoughts, self-harm risk, acute confusion/delirium, or severe psychotic agitation require immediate emergency evaluation (112 EU/TR, 999 UK, 911 or 988 US/CA).'
     ],
     faqs: [
       {
@@ -470,7 +470,7 @@ const CURATED_EN_SYMPTOM_DETAILS: Record<string, EnSymptomOverride> = {
       'When symptoms last more than two weeks, interfere with daily functioning, involve severe sleep/mood shifts, or require medical or medication evaluation.'
     ],
     emergencySigns: [
-      'Suicidal ideation, severe agitation, or acute loss of contact with reality require urgent emergency care (call 988 / 112 / 999).'
+      'Suicidal ideation, severe agitation, or acute loss of contact with reality require urgent emergency care (112 EU/TR, 999 UK, 911 or 988 US/CA).'
     ],
     faqs: [
       {
@@ -515,7 +515,7 @@ const CURATED_EN_SYMPTOM_DETAILS: Record<string, EnSymptomOverride> = {
       'If unsure where to start and symptoms markedly disrupt sleep, mood, or daily functioning, scheduling an evaluation with a psychiatrist provides both medical and psychotherapeutic guidance.'
     ],
     emergencySigns: [
-      'Immediate safety risks, suicidal plans, or acute psychosis require emergency medical services (988 / 112 / 999).'
+      'Immediate safety risks, suicidal plans, or acute psychosis require emergency medical services (112 EU/TR, 999 UK, 911 or 988 US/CA).'
     ],
     faqs: [
       {
@@ -562,7 +562,7 @@ const CURATED_EN_SYMPTOM_DETAILS: Record<string, EnSymptomOverride> = {
       'Seek a psychiatric evaluation whenever persistent changes in mood, anxiety, sleep, cognition, perception, or substance use impair daily life.'
     ],
     emergencySigns: [
-      'Suicidal crisis, acute delirium/confusion, severe withdrawal, or dangerous agitation require emergency medical attention (988 / 112 / 999).'
+      'Suicidal crisis, acute delirium/confusion, severe withdrawal, or dangerous agitation require emergency medical attention (112 EU/TR, 999 UK, 911 or 988 US/CA).'
     ],
     faqs: [
       {
@@ -624,6 +624,367 @@ const CURATED_EN_SYMPTOM_DETAILS: Record<string, EnSymptomOverride> = {
     shortAnswer:
       'Antidepressant discontinuation syndrome occurs 1–4 days after abruptly stopping or rapidly tapering regular therapy (most often shorter half-life agents like venlafaxine or paroxetine), causing flu-like malaise, dizziness, nausea, insomnia, and brief electric-shock sensations ("brain zaps").',
     laySynonyms: ['SSRI withdrawal brain zaps', 'antidepressant tapering symptoms', 'venlafaxine paroxetine discontinuation']
+  },
+  'bdt-nedir': {
+    label: 'What is Cognitive Behavioral Therapy (CBT)?',
+    laySynonyms: ['CBT', 'cognitive restructuring', 'behavioral activation'],
+    shortAnswer:
+      'CBT is a family of structured, collaborative psychotherapies using an individualized formulation of links between thoughts, emotions, behavior and bodily responses. Techniques can include behavioral activation, graded behavioral experiments, cognitive restructuring and exposure when appropriate. The exact techniques depend on the disorder and protocol; CBT is not one single mechanism applied identically to every condition.',
+    keySigns: [
+      'Collaborative formulation and measurable goals',
+      'Disorder-specific intervention choice',
+      'Behavioral activation, experiments and/or cognitive interventions',
+      'Regular outcome and safety review'
+    ],
+    dailyLifeExamples: [
+      'Working collaboratively with a therapist on a personalized formulation linking avoidance habits, catastrophic appraisals, and bodily tension.',
+      'Testing fearful predictions gradually using planned behavioral experiments rather than forced positive self-talk.'
+    ],
+    clinicalFeatures: [
+      'Evidence supports disorder-specific CBT protocols for depression and several anxiety presentations. In OCD, ERP is a key CBT component; in PTSD, dedicated trauma-focused protocols may be used.',
+      'Delivery format and combinations with medication depend on severity, comorbidity, availability and patient preference.'
+    ],
+    comparisonWithSimilar: [
+      {
+        comparedTo: 'Other Psychotherapies & Brain Stimulation',
+        difference: 'CBT focuses on present maintaining cycles of cognition and behavior; it is distinct from psychodynamic exploration, trauma-focused EMDR processing, comprehensive DBT skills programs, ECT, or cortical magnetic pulses.'
+      }
+    ],
+    associatedConditions: {
+      psychiatric: ['Major Depressive Disorder', 'Anxiety Disorders (Panic, GAD, Social Anxiety)', 'OCD (using ERP protocols) and PTSD (trauma-focused protocols)'],
+      medicalNeuroDrug: ['Acute mania, severe psychosis, high suicide risk, or medical instability require urgent clinical stabilization before routine outpatient therapy scheduling.'],
+      nonPathological: ['Structured problem-solving or stress-management skills outside clinical diagnosis']
+    },
+    evaluationProcess: [
+      'Initial diagnostic interview to establish clinical severity, medical rule-outs, collaborative formulation, and measurable therapy goals.',
+      'Regular outcome tracking and safety review throughout treatment.'
+    ],
+    whenToSeekHelp: [
+      'CBT should not be reduced to positive thinking or generic reassurance. Exposure tasks require a clinically appropriate rationale and collaborative planning.',
+      'Acute mania, high suicide risk or medical instability require appropriate assessment and care beyond routine CBT scheduling.'
+    ],
+    emergencySigns: [
+      'Acute suicidal ideation, severe self-harm risk, acute mania, or medical emergency requires immediate emergency medical services rather than routine outpatient scheduling.'
+    ],
+    faqs: [
+      {
+        q: 'Is Cognitive Behavioral Therapy simply replacing negative thoughts with positive ones?',
+        a: 'No. CBT is a collaborative, disorder-specific treatment built around an individualized formulation using cognitive evaluation, behavioral activation, and behavioral experiments tailored to each presentation.'
+      },
+      {
+        q: 'Does every condition receive the exact same CBT technique?',
+        a: 'No. Protocols differ by diagnosis—such as behavioral activation and cognitive work for depression, ERP components for OCD, or specialized trauma-focused protocols for PTSD.'
+      }
+    ]
+  },
+  'emdr-nedir': {
+    label: 'What is EMDR Therapy?',
+    laySynonyms: ['EMDR therapy', 'trauma-focused psychotherapy', 'bilateral stimulation therapy'],
+    shortAnswer:
+      'EMDR is a structured, phased, trauma-focused psychotherapy in which distressing memories and associated appraisals are processed while bilateral stimulation may be used. Its full mechanisms and the specific incremental contribution of eye movements remain subjects of research. It is not merely eye movement exercises, nor should rapid universal cures be promised.',
+    keySigns: [
+      'Phased, trauma-focused treatment',
+      'Guideline-supported for PTSD',
+      'Preparation and safety matter',
+      'Avoid overstating mechanism or comparative efficacy'
+    ],
+    dailyLifeExamples: [
+      'Recalling a past traumatic incident with reduced autonomic alarm after structured stabilization and phased memory reprocessing.',
+      'Building grounding and affect-tolerance preparation before engaging trauma memory processing.'
+    ],
+    clinicalFeatures: [
+      'EMDR is among guideline-supported first-line trauma-focused psychotherapies for PTSD.',
+      'Preparation, stabilization needs, dissociation, safety and patient preference should shape treatment planning, and delivery requires a properly trained clinician.'
+    ],
+    comparisonWithSimilar: [
+      {
+        comparedTo: 'Trauma-Focused CBT & Other Modalities',
+        difference: 'EMDR uses phased bilateral stimulation while processing traumatic memories and appraisals, whereas trauma-focused CBT emphasizes structured cognitive/exposure protocols; EMDR is distinct from DBT skills, ECT, or magnetic brain stimulation.'
+      }
+    ],
+    associatedConditions: {
+      psychiatric: ['Post-Traumatic Stress Disorder (PTSD)', 'Selected trauma-related presentations'],
+      medicalNeuroDrug: ['Consider acute risk, severe dissociation, heavy substance use, and unstable medical/psychiatric comorbidities before initiating trauma processing.'],
+      nonPathological: ['Normal bereavement or transient stress reactions without PTSD criteria']
+    },
+    evaluationProcess: [
+      'Trauma, dissociation, substance-use, and acute safety screening conducted by an appropriately trained clinician prior to trauma-processing phases.',
+      'Establish window-of-tolerance preparation and safety planning before memory work.'
+    ],
+    whenToSeekHelp: [
+      'Consider acute risk, dissociation, substance use and other comorbidities when planning trauma processing.',
+      'Avoid claims that EMDR is uniquely superior for all disorders or that its mechanisms are fully settled.'
+    ],
+    emergencySigns: [
+      'Acute danger, suicidal crisis, severe dissociative decompensation, or unstable substance withdrawal warrants urgent clinical evaluation.'
+    ],
+    faqs: [
+      {
+        q: 'Does EMDR erase traumatic memories?',
+        a: 'No. EMDR does not erase factual recall; within a structured, phased protocol it helps reprocess distressing trauma memories and appraisals so alarm reactions diminish.'
+      },
+      {
+        q: 'Is EMDR just eye movement exercises?',
+        a: 'No. It is a multi-phase trauma-focused psychotherapy requiring preparation, safety planning, and trained clinical delivery; research into the exact incremental role of eye movements continues.'
+      }
+    ]
+  },
+  'erp-terapisi': {
+    label: 'What is Exposure and Response Prevention (ERP)?',
+    laySynonyms: ['ERP for OCD', 'exposure and ritual prevention', 'OCD psychotherapy'],
+    shortAnswer:
+      'ERP is a CBT-based treatment for obsessive-compulsive disorder. It uses planned, clinically safe contact with obsession-related triggers while preventing rituals, mental compulsions, reassurance seeking and neutralizing responses. The goal is not merely immediate anxiety reduction; it includes new learning that compulsions are not required and greater tolerance of uncertainty.',
+    keySigns: [
+      'Planned trigger exposure',
+      'Prevention of overt and covert rituals',
+      'Tolerance of uncertainty and inhibitory learning',
+      'Collaborative, safe hierarchy'
+    ],
+    dailyLifeExamples: [
+      'Encountering an intrusive doubt trigger and delaying both visible checking rituals and covert mental neutralizing to learn uncertainty can be tolerated.',
+      'Addressing family reassurance accommodation step by step along an agreed exposure hierarchy.'
+    ],
+    clinicalFeatures: [
+      'ERP is a key first-line psychological treatment for OCD. Exposure hierarchies are individualized and include attention to covert rituals and accommodation.',
+      'Treatment intensity and possible medication combination depend on severity and preferences.'
+    ],
+    comparisonWithSimilar: [
+      {
+        comparedTo: 'Unstructured Talk Therapy & Non-OCD Modalities',
+        difference: 'Generic reassurance or endless content debate can reinforce OCD doubt, whereas ERP directly targets ritual prevention and tolerance of uncertainty. ERP is distinct from trauma reprocessing or neuromodulation.'
+      }
+    ],
+    associatedConditions: {
+      psychiatric: ['Obsessive-Compulsive Disorder (OCD)', 'Related obsessive-compulsive and phobic presentations'],
+      medicalNeuroDrug: ['Heavy benzodiazepine use can dampen inhibitory learning during planned exposure exercises; review medication timing clinically.'],
+      nonPathological: ['Everyday caution or reasonable hygiene routines without distressing obsessions or rituals']
+    },
+    evaluationProcess: [
+      'Systematic mapping of obsessions, overt compulsions, covert mental rituals, and accommodation triggers into a collaborative graded hierarchy.',
+      'Consent-based pacing with realistic safety boundaries.'
+    ],
+    whenToSeekHelp: [
+      'ERP does not mean ignoring legitimate safety or infection-control requirements.',
+      'Avoid coercive or hazardous exposure exercises and do not assume one ERP script applies to every anxiety presentation.'
+    ],
+    emergencySigns: [
+      'Acute suicidal distress or severe functional collapse causing dehydration/malnutrition requires urgent emergency psychiatric care.'
+    ],
+    faqs: [
+      {
+        q: 'Does ERP force people into dangerous or unhygienic situations?',
+        a: 'No. ERP uses collaborative, clinically safe, consent-based exposure tasks respecting legitimate medical, hygiene, and safety requirements.'
+      },
+      {
+        q: 'Is reducing anxiety right away the main goal of ERP?',
+        a: 'No. Beyond anxiety habituation, ERP promotes inhibitory learning and greater tolerance of uncertainty without relying on overt or mental rituals.'
+      }
+    ]
+  },
+  'dbt-nedir': {
+    label: 'What is Dialectical Behavior Therapy (DBT)?',
+    laySynonyms: ['DBT', 'emotion regulation skills therapy', 'Marsha Linehan DBT'],
+    shortAnswer:
+      'DBT is a structured behavioral psychotherapy integrating acceptance and change principles. Core skills domains include mindfulness, distress tolerance, emotion regulation and interpersonal effectiveness. Comprehensive DBT often combines individual therapy, skills training and therapist-team consultation; isolated skills lessons should not be conflated with the full treatment package.',
+    keySigns: [
+      'Acceptance and change dialectic',
+      'Four core skills domains',
+      'Behavior chain analysis and target hierarchy',
+      'Distinguish comprehensive DBT from skills-only programs'
+    ],
+    dailyLifeExamples: [
+      'Using behavior chain analysis after an intense interpersonal conflict and applying distress tolerance skills rather than impulsive self-harm.',
+      'Balancing emotional validation with structured interpersonal boundary skills.'
+    ],
+    clinicalFeatures: [
+      'DBT has evidence in borderline personality disorder and recurrent self-harm, particularly when emotion dysregulation is prominent; support for other indications differs.',
+      'Treatment hierarchies commonly prioritize life-threatening behavior, therapy-interfering behaviors and quality-of-life targets.'
+    ],
+    comparisonWithSimilar: [
+      {
+        comparedTo: 'Skills-Only Groups & Other Psychotherapies',
+        difference: 'Comprehensive DBT integrates individual psychotherapy, structured skills groups, and team consultation—distinct from standalone breathing exercises, standard CBT cognitive restructuring alone, or brain stimulation.'
+      }
+    ],
+    associatedConditions: {
+      psychiatric: ['Borderline Personality Disorder (BPD)', 'Recurrent Self-Harm & Severe Emotion Dysregulation'],
+      medicalNeuroDrug: ['Ongoing suicide and medical lethality risk require individualized safety planning and crisis-service access.'],
+      nonPathological: ['Everyday emotional reactivity that does not cause recurrent self-harm or severe dysregulation']
+    },
+    evaluationProcess: [
+      'Structured risk assessment, life-threatening target hierarchy planning, and coordination between individual DBT and skills training components.'
+    ],
+    whenToSeekHelp: [
+      'Do not treat DBT as breathing exercises alone or equate standalone skills groups with comprehensive DBT.',
+      'Individualized crisis and suicide-risk management are essential where applicable.'
+    ],
+    emergencySigns: [
+      'Active suicidal intent, acute self-injury requiring medical care, or inability to keep safe requires immediate emergency hospital evaluation.'
+    ],
+    faqs: [
+      {
+        q: 'Is attending a DBT skills group the same as comprehensive DBT?',
+        a: 'No. Comprehensive DBT combines individual therapy, four-module skills training, and therapist-team consultation guided by a target hierarchy.'
+      },
+      {
+        q: 'What are the four core DBT skills modules?',
+        a: 'Mindfulness, distress tolerance, emotion regulation, and interpersonal effectiveness—integrating acceptance with behavioral change.'
+      }
+    ]
+  },
+  'sema-terapi': {
+    label: 'What is Schema Therapy?',
+    laySynonyms: ['Early maladaptive schemas', 'Schema modes', 'Jeffrey Young schema therapy'],
+    shortAnswer:
+      'Schema therapy is an integrative psychotherapy addressing early maladaptive schemas, coping styles and momentary schema modes. It combines cognitive, experiential, behavioral and relationship-focused methods. It does not simply teach positive thinking or claim a single neurobiological mechanism.',
+    keySigns: [
+      'Schemas, coping styles and modes',
+      'Cognitive, experiential and behavioral methods',
+      'Attention to relational patterns',
+      'Evidence varies by indication'
+    ],
+    dailyLifeExamples: [
+      'Recognizing when a chronic defectiveness or abandonment theme triggers a detached protector or punitive parent mode during relationships.',
+      'Gradually building a grounded Healthy Adult response through experiential and relational work.'
+    ],
+    clinicalFeatures: [
+      'Schema therapy has been studied particularly in personality-disorder presentations and chronic patterns. Treatment may be longer and more individualized than brief symptom-focused interventions.',
+      'Current comparisons do not support declaring any one psychotherapy universally superior.'
+    ],
+    comparisonWithSimilar: [
+      {
+        comparedTo: 'Brief Symptom Therapies & Neuromodulation',
+        difference: 'Schema therapy targets longitudinal early maladaptive themes and relational modes over a longer horizon; it is not identical to DBT, standard CBT, trauma-focused EMDR, or medical brain stimulation.'
+      }
+    ],
+    associatedConditions: {
+      psychiatric: ['Personality Disorders', 'Chronic, Recurrent Relational & Mood Patterns'],
+      medicalNeuroDrug: ['Experiential techniques require careful pacing and clinical safety assessment in patients with complex trauma histories.'],
+      nonPathological: ['Reflective self-development without pervasive personality pathology']
+    },
+    evaluationProcess: [
+      'Longitudinal developmental history, schema and mode formulation, and collaborative pacing assessment—especially when trauma histories are present.'
+    ],
+    whenToSeekHelp: [
+      'Experiential techniques need pacing and safety, especially with traumatic histories.',
+      'Avoid reducing every symptom to childhood schemas or claiming that schema therapy replaces indicated medical care.'
+    ],
+    emergencySigns: [
+      'Acute suicidal crisis, severe affective instability, or medical emergencies require immediate clinical and hospital evaluation.'
+    ],
+    faqs: [
+      {
+        q: 'Is schema therapy proven superior to all other psychotherapies?',
+        a: 'No. Evidence varies by indication, and current comparative studies do not support claiming any single psychotherapy is universally superior.'
+      },
+      {
+        q: 'Does schema therapy attribute every psychiatric symptom to childhood schemas?',
+        a: 'No. Medical, biological, and acute clinical factors must still be properly evaluated, and experiential work requires safe clinical pacing.'
+      }
+    ]
+  },
+  'ekt-nedir': {
+    label: 'What is Electroconvulsive Therapy (ECT)?',
+    laySynonyms: ['ECT', 'Controlled therapeutic seizure under anesthesia', 'Medical neuromodulation'],
+    shortAnswer:
+      'ECT is a medical brain-stimulation treatment that deliberately induces a controlled therapeutic seizure using an electrical stimulus under general anesthesia and muscle relaxation. It is not cognitive restructuring, trauma reprocessing or exposure therapy. Indication, consent, anesthesia risks, medical comorbidity and medication interactions are reviewed before treatment, with clinical monitoring during each procedure.',
+    keySigns: [
+      'Controlled seizure under anesthesia and muscle relaxation',
+      'Selected severe depression and catatonia indications',
+      'Consent, memory and anesthesia safety',
+      'Continuation/relapse prevention planning'
+    ],
+    dailyLifeExamples: [
+      'Delivering hospital-monitored ECT under anesthesia for life-threatening catatonia or severe depressive refusal of food and fluids when rapid response is critical.',
+      'Coordinating continuation pharmacotherapy or maintenance strategies following an acute ECT index course to prevent relapse.'
+    ],
+    clinicalFeatures: [
+      'ECT may be considered for severe depression, depression with psychotic features and catatonia, particularly when a rapid response matters. Specialist teams may use it in other carefully selected severe presentations.',
+      'Continuation medication, psychotherapy or maintenance strategies may be needed to prevent relapse.'
+    ],
+    comparisonWithSimilar: [
+      {
+        comparedTo: 'Non-Invasive Magnetic Stimulation (rTMS)',
+        difference: 'ECT requires general anesthesia and muscle relaxation to induce a controlled therapeutic seizure in hospital settings for severe/urgent indications, whereas standard rTMS delivers awake outpatient magnetic pulses without intended seizures.'
+      }
+    ],
+    associatedConditions: {
+      psychiatric: ['Severe Major Depression', 'Depression with Psychotic Features', 'Catatonia and Selected Severe Mood Presentations'],
+      medicalNeuroDrug: ['Pre-procedural anesthesia evaluation, cardiovascular/intracranial risk review, medication interaction checks, and informed consent are mandatory before treatment.'],
+      nonPathological: ['Not indicated for mild everyday distress or routine outpatient stress management']
+    },
+    evaluationProcess: [
+      'Comprehensive psychiatric indication review, pre-anesthesia and medical clearance, baseline cognitive evaluation, medication reconciliation, and documented informed consent.',
+      'Continuous physiological and seizure monitoring during each procedure.'
+    ],
+    whenToSeekHelp: [
+      'Potential adverse effects include transient confusion, memory difficulties and anesthesia-related risks.',
+      'Individual cognitive outcomes vary; do not call ECT risk-free or claim that memory is always unaffected.'
+    ],
+    emergencySigns: [
+      'Severe catatonia, acute food/fluid refusal, or imminent suicidal crisis requires urgent inpatient hospital assessment rather than routine clinic scheduling.'
+    ],
+    faqs: [
+      {
+        q: 'Is ECT performed while awake without anesthesia?',
+        a: 'No. Modern ECT is a hospital medical procedure performed under general anesthesia and muscle relaxation with continuous physiological monitoring.'
+      },
+      {
+        q: 'Can ECT affect memory?',
+        a: 'Yes. Transient post-procedure confusion and short-term anterograde or retrograde memory difficulties can occur and vary among individuals; risks and benefits are reviewed during informed consent.'
+      }
+    ]
+  },
+  'tms-nedir': {
+    label: 'What is Transcranial Magnetic Stimulation (rTMS)?',
+    laySynonyms: ['rTMS', 'TMS magnetic stimulation', 'Non-invasive cortical neuromodulation'],
+    shortAnswer:
+      'rTMS is a non-invasive neuromodulation treatment that uses repeated magnetic pulses from a scalp coil to induce electrical currents and modulate cortical circuits. Standard depression protocols are generally delivered while the patient is awake, without routine general anesthesia or an intended therapeutic seizure. It is distinct from ECT and from psychotherapy.',
+    keySigns: [
+      'Magnetic-pulse modulation of cortical circuits',
+      'Usually outpatient and awake',
+      'Selected evidence-supported depressive indications',
+      'Seizure, implant and mood-switching safety screening'
+    ],
+    dailyLifeExamples: [
+      'Attending scheduled outpatient rTMS sessions while awake and resuming normal daily activities afterward.',
+      'Undergoing thorough pre-treatment screening for metallic/electronic implants and seizure history prior to motor-threshold calibration.'
+    ],
+    clinicalFeatures: [
+      'rTMS is used for selected depressive presentations, including when prior treatments have not worked adequately.',
+      'Stimulation targets, schedules, protocols and regulatory clearances vary by country/device; certain OCD protocols have separate approvals.'
+    ],
+    comparisonWithSimilar: [
+      {
+        comparedTo: 'ECT & Psychotherapies',
+        difference: 'Unlike ECT, standard rTMS requires no routine anesthesia and does not aim to induce a seizure; it is also a medical neuromodulation device therapy rather than a form of psychotherapy.'
+      }
+    ],
+    associatedConditions: {
+      psychiatric: ['Selected Depressive Presentations (including inadequate response to prior treatments)', 'Device/protocol-specific OCD clearances where approved'],
+      medicalNeuroDrug: ['Screen carefully for seizure history, bipolar mood-switching risk, and ferromagnetic or electronic implants in the head/neck region (cochlear implants, aneurysm clips).'],
+      nonPathological: ['Not a general wellness or cognitive-enhancement gadget for non-clinical stress']
+    },
+    evaluationProcess: [
+      'Diagnostic review, prior-treatment adequacy check, seizure and mood-switch screening, implant safety verification, and cortical motor-threshold calibration.'
+    ],
+    whenToSeekHelp: [
+      'Common adverse effects include headache and scalp discomfort. Screening must consider seizure risk, possible mood switching, relevant metallic/electronic implants and neurological history.',
+      'Effectiveness and durability vary by diagnosis and protocol.'
+    ],
+    emergencySigns: [
+      'Any suspected seizure during treatment, emergent mania/hypomania, or acute suicidal crisis requires immediate medical and psychiatric evaluation.'
+    ],
+    faqs: [
+      {
+        q: 'Does rTMS require general anesthesia like ECT?',
+        a: 'No. Standard rTMS protocols are delivered in outpatient clinics while the patient is awake without general anesthesia or intended seizures.'
+      },
+      {
+        q: 'Who needs special safety screening before rTMS?',
+        a: 'Patients with a seizure history, bipolar spectrum mood-switching vulnerability, or metallic/electronic implants in or near the head and neck require careful pre-treatment medical screening.'
+      }
+    ]
   }
 };
 
@@ -827,7 +1188,7 @@ function getEntityClinicalProfile(sym: CommonSymptomTerm, term: string, entryTyp
       ],
       emergency: [
         'Complete sleeplessness paired with psychosis, grandiosity, severe agitation, or dangerous impulsivity.',
-        'Active suicidal thoughts or inability to maintain personal safety (call 988 / 112 / 999).'
+        'Active suicidal thoughts or inability to maintain personal safety (112 EU/TR, 999 UK, 911 or 988 US/CA).'
       ]
     },
     depression: {
@@ -853,7 +1214,7 @@ function getEntityClinicalProfile(sym: CommonSymptomTerm, term: string, entryTyp
       ],
       emergency: [
         'Active suicidal thoughts, self-harm plans, or psychotic/nihilistic delusions.',
-        'Refusal of food and fluids or severe psychomotor stupor (call 988 / 112 / 999).'
+        'Refusal of food and fluids or severe psychomotor stupor (112 EU/TR, 999 UK, 911 or 988 US/CA).'
       ]
     },
     psychosis: {
@@ -957,7 +1318,7 @@ function getEntityClinicalProfile(sym: CommonSymptomTerm, term: string, entryTyp
       ],
       emergency: [
         'New, severe chest pain, fainting, or shortness of breath (rule out acute cardiac/pulmonary emergency first).',
-        'Acute panic crisis accompanied by self-harm thoughts or inability to maintain safety (call 988 / 112 / 999).'
+        'Acute panic crisis accompanied by self-harm thoughts or inability to maintain safety (112 EU/TR, 999 UK, 911 or 988 US/CA).'
       ]
     },
     panic: {
@@ -983,7 +1344,7 @@ function getEntityClinicalProfile(sym: CommonSymptomTerm, term: string, entryTyp
       ],
       emergency: [
         'New, unusual, or severe chest pain, radiating arm/jaw pain, syncope, or marked dyspnea requires immediate emergency evaluation.',
-        'Severe crisis with suicidal distress (call 988 / 112 / 999).'
+        'Severe crisis with suicidal distress (112 EU/TR, 999 UK, 911 or 988 US/CA).'
       ]
     },
     ocd: {
@@ -1034,7 +1395,7 @@ function getEntityClinicalProfile(sym: CommonSymptomTerm, term: string, entryTyp
         'Medical screening for co-occurring head trauma, sleep apnea, or substance misuse.'
       ],
       emergency: [
-        'Severe dissociative flashbacks risking accidental injury or acute suicidal crisis (call 988 / 112 / 999).'
+        'Severe dissociative flashbacks risking accidental injury or acute suicidal crisis (112 EU/TR, 999 UK, 911 or 988 US/CA).'
       ]
     },
     dissoc: {
@@ -1136,7 +1497,7 @@ function getEntityClinicalProfile(sym: CommonSymptomTerm, term: string, entryTyp
       ],
       emergency: [
         'New acute red-flag physical symptoms (chest pain, focal neurological deficit, high fever) always require standard medical triage.',
-        'Severe despair or suicidal ideation from chronic health anxiety (call 988 / 112 / 999).'
+        'Severe despair or suicidal ideation from chronic health anxiety (112 EU/TR, 999 UK, 911 or 988 US/CA).'
       ]
     },
     adhd: {
@@ -1161,7 +1522,7 @@ function getEntityClinicalProfile(sym: CommonSymptomTerm, term: string, entryTyp
         'Rule out mood, anxiety, sleep disorders, thyroid/B12/iron deficits, and cardiovascular baseline before stimulant prescribing.'
       ],
       emergency: [
-        'Severe impulsivity leading to dangerous driving, substance overdose, or acute self-harm crisis (call 988 / 112 / 999).'
+        'Severe impulsivity leading to dangerous driving, substance overdose, or acute self-harm crisis (112 EU/TR, 999 UK, 911 or 988 US/CA).'
       ]
     },
     neurodev: {
@@ -1211,7 +1572,7 @@ function getEntityClinicalProfile(sym: CommonSymptomTerm, term: string, entryTyp
         'Labs (CBC, CMP, electrolytes, TSH, B12, folate, urinalysis) plus neuroimaging (CT/MRI) or EEG as clinically indicated.'
       ],
       emergency: [
-        'Sudden confusion, slurred speech, facial/limb weakness, acute visual hallucinations, or head trauma (call 988 / 112 / 999 immediately).'
+        'Sudden confusion, slurred speech, facial/limb weakness, acute visual hallucinations, or head trauma (call local emergency services immediately: 112 EU/TR, 999 UK, 911 US/CA).'
       ]
     },
     personality: {
@@ -1236,7 +1597,7 @@ function getEntityClinicalProfile(sym: CommonSymptomTerm, term: string, entryTyp
         'Collaborative psychotherapy formulation identifying triggers, safety plans, and reflective strengths.'
       ],
       emergency: [
-        'Acute self-harm urges, impulsive overdose risk, or relational violence threat (call 988 / 112 / 999).'
+        'Acute self-harm urges, impulsive overdose risk, or relational violence threat (112 EU/TR, 999 UK, 911 or 988 US/CA).'
       ]
     },
     burnout_grief: {
@@ -1261,7 +1622,7 @@ function getEntityClinicalProfile(sym: CommonSymptomTerm, term: string, entryTyp
         'Baseline fatigue labs (CBC, ferritin, TSH, vitamin B12, CMP) when indicated.'
       ],
       emergency: [
-        'Severe hopelessness, inability to care for oneself, or suicidal ideation during grief or burnout (call 988 / 112 / 999).'
+        'Severe hopelessness, inability to care for oneself, or suicidal ideation during grief or burnout (112 EU/TR, 999 UK, 911 or 988 US/CA).'
       ]
     },
     addiction: {
@@ -1286,7 +1647,7 @@ function getEntityClinicalProfile(sym: CommonSymptomTerm, term: string, entryTyp
         'Hepatic/renal labs, thiamine status, and ECG as indicated.'
       ],
       emergency: [
-        'Severe alcohol/sedative withdrawal (tremor, confusion, autonomic instability, seizures) or acute overdose (call 988 / 112 / 999).'
+        'Severe alcohol/sedative withdrawal (tremor, confusion, autonomic instability, seizures) or acute overdose (112 EU/TR, 999 UK, 911 US/CA).'
       ]
     },
     emergency_tox: {
@@ -1311,7 +1672,7 @@ function getEntityClinicalProfile(sym: CommonSymptomTerm, term: string, entryTyp
         'Continuous safety observation and toxicology/poison-control consultation.'
       ],
       emergency: [
-        'Any active suicidal plan, high fever with muscle rigidity/clonus, confusion, fainting, or suspected overdose requires immediate emergency room / 112 / 988 / 999 care.'
+        'Any active suicidal plan, high fever with muscle rigidity/clonus, confusion, fainting, or suspected overdose requires immediate emergency care (ER, 112 EU/TR, 999 UK, 911 or 988 US/CA).'
       ]
     },
     pharma: {
@@ -1336,29 +1697,29 @@ function getEntityClinicalProfile(sym: CommonSymptomTerm, term: string, entryTyp
         'Targeted monitoring (serum drug levels, metabolic labs, TSH, ECG/QTc) tailored to the specific agent.'
       ],
       emergency: [
-        'Sudden severe rash/blisters (SJS), high fever with rigidity/clonus, fainting, or acute suicidal worsening warrants emergency care (988 / 112 / 999).'
+        'Sudden severe rash/blisters (SJS), high fever with rigidity/clonus, fainting, or acute suicidal worsening warrants emergency care (112 EU/TR, 999 UK, 911 or 988 US/CA).'
       ]
     },
     psychotherapy: {
       signs: [
-        `Structured, evidence-based psychotherapeutic or neuromodulation intervention represented by ${term}`,
-        'Defined clinical mechanism—cognitive restructuring, graded exposure, trauma reprocessing, DBT skills, schema healing, or cortical modulation',
-        'Indicated across specific mood, anxiety, OCD, PTSD, or personality presentations based on clinical severity'
+        `Structured, evidence-informed psychological care represented by ${term}`,
+        'Collaborative clinical formulation matched to individual symptom severity and diagnosis',
+        'Indication-specific protocols selected according to evidence and patient preferences'
       ],
       examples: [
-        `Applying structured sessions, between-session practice, or physician-supervised neuromodulation within ${term}.`,
-        'Pairing psychotherapy with pharmacotherapy when moderate-to-severe symptoms warrant combined care.'
+        `Applying structured sessions and collaborative follow-up within ${term}.`,
+        'Coordinating psychological interventions alongside medical care when clinically appropriate.'
       ],
       features: [
-        `International guidelines (APA, NICE, CANMAT, TPD) establish clear disorder-specific indications, session structure, and safety contraindications for ${term}.`,
-        'Selecting an accredited clinician trained in the specific evidence-based modality improves treatment adherence and outcomes.'
+        `International guidelines (APA, NICE, CANMAT, WHO, TPD) distinguish disorder-specific indications, protocol requirements, and safety boundaries across treatments.`,
+        'Delivery by an appropriately trained clinician supports safe planning and outcome tracking.'
       ],
-      psych: ['Evidence-Based Psychotherapies (CBT, ERP, EMDR, DBT, Schema)', 'Clinical Neuromodulation (ECT, rTMS)', 'Combined Psychosocial & Medical Care'],
-      med: ['Pre-procedural medical clearance (e.g., anesthesia/cardiology for ECT; seizure/metallic-implant screening for rTMS)', 'Exclusion of acute psychosis, delirium, or unstable medical mimics before starting outpatient therapy'],
+      psych: ['Mood, Anxiety, OCD, PTSD & Personality Care', 'Integrated Psychosocial & Medical Support'],
+      med: ['Exclusion of acute psychosis, mania, delirium, or unstable medical mimics before starting outpatient psychotherapy'],
       nonPath: ['Supportive counseling or psychoeducation during normal life transitions'],
       evalSteps: [
         'Comprehensive diagnostic assessment matching clinical severity and patient goals to the right modality.',
-        'Periodic outcome tracking using validated symptom scales and multidisciplinary coordination when needed.'
+        'Periodic outcome tracking using validated symptom scales and safety review.'
       ],
       emergency: [
         'Active suicidal crisis, severe catatonia, or acute medical instability requires urgent hospital evaluation rather than routine outpatient scheduling.'
@@ -1385,7 +1746,7 @@ function getEntityClinicalProfile(sym: CommonSymptomTerm, term: string, entryTyp
         'Clinical interview, Mental Status Examination (MSE), collateral history, safety screening, and targeted labs or ECG when indicated.'
       ],
       emergency: [
-        'Suicidal crisis, acute delirium/confusion, severe withdrawal, or dangerous psychosis require immediate emergency care (988 / 112 / 999).'
+        'Suicidal crisis, acute delirium/confusion, severe withdrawal, or dangerous psychosis require immediate emergency care (112 EU/TR, 999 UK, 911 or 988 US/CA).'
       ]
     },
     pmdd_sexual: {
@@ -1410,7 +1771,7 @@ function getEntityClinicalProfile(sym: CommonSymptomTerm, term: string, entryTyp
         'Targeted hormonal/prolactin/TSH labs when clinically indicated.'
       ],
       emergency: [
-        'Severe premenstrual suicidal distress or depression warrants prompt psychiatric safety evaluation (call 988 / 112 / 999).'
+        'Severe premenstrual suicidal distress or depression warrants prompt psychiatric safety evaluation (112 EU/TR, 999 UK, 911 or 988 US/CA).'
       ]
     }
   };

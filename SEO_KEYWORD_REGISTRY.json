@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29",
+  "generatedAt": "2026-12-30",
   "engineVersion": "4.0-global-intelligence",
   "seoEngine5Revision": "6.0-zero-loss-recovery",
   "brand": {
@@ -22,16 +22,16 @@
     "conversationalQueryGroups": 52,
     "entityKeywordEntries": 3622,
     "internalSearchSynonymKeys": 121,
-    "totalCandidatesGenerated": 65020,
-    "uniqueMappedQueries": 48141,
-    "distinctSearchIntents": 45180,
-    "duplicatesRemoved": 12465,
+    "totalCandidatesGenerated": 65019,
+    "uniqueMappedQueries": 48174,
+    "distinctSearchIntents": 45211,
+    "duplicatesRemoved": 12451,
     "editorialPendingReviewCount": 298,
     "measuredDemandAvailable": false,
     "coverageByLanguage": {
-      "tr": 23073,
-      "enUsAndCanonical": 25068,
-      "enGbVariants": 1119
+      "tr": 23082,
+      "enUsAndCanonical": 25092,
+      "enGbVariants": 1121
     },
     "coverageByCategory": [
       {
@@ -44,13 +44,13 @@
         "category": "MEDICATION_MONOGRAPH",
         "entitiesTr": 196,
         "entitiesEn": 196,
-        "uniqueQueries": 10372
+        "uniqueQueries": 10378
       },
       {
         "category": "PSYCHIATRY_AZ",
         "entitiesTr": 628,
         "entitiesEn": 629,
-        "uniqueQueries": 14319
+        "uniqueQueries": 14348
       },
       {
         "category": "PSYCHOPATHOLOGY_MSE",
@@ -104,7 +104,7 @@
         "category": "SPECIAL_POPULATION",
         "entitiesTr": 61,
         "entitiesEn": 62,
-        "uniqueQueries": 1888
+        "uniqueQueries": 1894
       },
       {
         "category": "EMERGENCY_PSYCHIATRY",
@@ -162,7 +162,7 @@
     "status": "PASS",
     "primaryKeywordCollisionCount": 0,
     "bareDisorderSynonymOnSymptomCount": 0,
-    "highOverlapSecondaryTermCount": 163,
+    "highOverlapSecondaryTermCount": 162,
     "highOverlapSecondaryTerms": [
       {
         "language": "en",
@@ -477,48 +477,6 @@
           "merak-en-subjective-doubles",
           "merak-en-reduplicative-paramnesia",
           "merak-en-phantom-boarder"
-        ]
-      },
-      {
-        "language": "tr",
-        "term": "Atipik Antipsikotik (2./3. Kuşak)",
-        "distinctUrlCount": 19,
-        "sampleUrls": [
-          "https://trpsikiyatri.com/klinik/tedaviler/olanzapine",
-          "https://trpsikiyatri.com/klinik/tedaviler/quetiapine",
-          "https://trpsikiyatri.com/klinik/tedaviler/risperidone",
-          "https://trpsikiyatri.com/klinik/tedaviler/aripiprazole",
-          "https://trpsikiyatri.com/klinik/tedaviler/clozapine",
-          "https://trpsikiyatri.com/klinik/tedaviler/paliperidone"
-        ],
-        "sampleIds": [
-          "med-tr-olanzapine",
-          "med-tr-quetiapine",
-          "med-tr-risperidone",
-          "med-tr-aripiprazole",
-          "med-tr-clozapine",
-          "med-tr-paliperidone"
-        ]
-      },
-      {
-        "language": "en",
-        "term": "Atypical Antipsychotic (2nd/3rd Gen)",
-        "distinctUrlCount": 19,
-        "sampleUrls": [
-          "https://trpsikiyatri.com/en/clinical/medications/olanzapine",
-          "https://trpsikiyatri.com/en/clinical/medications/quetiapine",
-          "https://trpsikiyatri.com/en/clinical/medications/risperidone",
-          "https://trpsikiyatri.com/en/clinical/medications/aripiprazole",
-          "https://trpsikiyatri.com/en/clinical/medications/clozapine",
-          "https://trpsikiyatri.com/en/clinical/medications/paliperidone"
-        ],
-        "sampleIds": [
-          "med-en-olanzapine",
-          "med-en-quetiapine",
-          "med-en-risperidone",
-          "med-en-aripiprazole",
-          "med-en-clozapine",
-          "med-en-paliperidone"
         ]
       },
       {
@@ -943,6 +901,48 @@
       },
       {
         "language": "tr",
+        "term": "Atipik Antipsikotik (2. Kuşak)",
+        "distinctUrlCount": 14,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/klinik/tedaviler/olanzapine",
+          "https://trpsikiyatri.com/klinik/tedaviler/quetiapine",
+          "https://trpsikiyatri.com/klinik/tedaviler/risperidone",
+          "https://trpsikiyatri.com/klinik/tedaviler/clozapine",
+          "https://trpsikiyatri.com/klinik/tedaviler/paliperidone",
+          "https://trpsikiyatri.com/klinik/tedaviler/amisulpride"
+        ],
+        "sampleIds": [
+          "med-tr-olanzapine",
+          "med-tr-quetiapine",
+          "med-tr-risperidone",
+          "med-tr-clozapine",
+          "med-tr-paliperidone",
+          "med-tr-amisulpride"
+        ]
+      },
+      {
+        "language": "en",
+        "term": "Atypical Antipsychotic (2nd Gen)",
+        "distinctUrlCount": 14,
+        "sampleUrls": [
+          "https://trpsikiyatri.com/en/clinical/medications/olanzapine",
+          "https://trpsikiyatri.com/en/clinical/medications/quetiapine",
+          "https://trpsikiyatri.com/en/clinical/medications/risperidone",
+          "https://trpsikiyatri.com/en/clinical/medications/clozapine",
+          "https://trpsikiyatri.com/en/clinical/medications/paliperidone",
+          "https://trpsikiyatri.com/en/clinical/medications/amisulpride"
+        ],
+        "sampleIds": [
+          "med-en-olanzapine",
+          "med-en-quetiapine",
+          "med-en-risperidone",
+          "med-en-clozapine",
+          "med-en-paliperidone",
+          "med-en-amisulpride"
+        ]
+      },
+      {
+        "language": "tr",
         "term": "Tipik Antipsikotik (1. Kuşak)",
         "distinctUrlCount": 14,
         "sampleUrls": [
@@ -984,24 +984,24 @@
         ]
       },
       {
-        "language": "tr",
-        "term": "Psikofarmakoloji, Seyir & Yan Etki",
+        "language": "en",
+        "term": "Major Depressive Disorder",
         "distinctUrlCount": 14,
         "sampleUrls": [
-          "https://trpsikiyatri.com/bireysel/belirtiler/bagimlilik",
-          "https://trpsikiyatri.com/bireysel/belirtiler/ssri-nedir",
-          "https://trpsikiyatri.com/bireysel/belirtiler/snri-nedir",
-          "https://trpsikiyatri.com/bireysel/belirtiler/antipsikotik-nedir",
-          "https://trpsikiyatri.com/bireysel/belirtiler/duygudurum-duzenleyici",
-          "https://trpsikiyatri.com/bireysel/belirtiler/augmentasyon-nedir"
+          "https://trpsikiyatri.com/en/everyone/symptoms/major-depression",
+          "https://trpsikiyatri.com/en/everyone/symptoms/what-is-anhedonia",
+          "https://trpsikiyatri.com/en/everyone/symptoms/restricted",
+          "https://trpsikiyatri.com/en/everyone/symptoms/melancholia",
+          "https://trpsikiyatri.com/en/everyone/symptoms/what-is-rumination",
+          "https://trpsikiyatri.com/en/everyone/symptoms/bradyphrenia"
         ],
         "sampleIds": [
-          "az-tr-bagimlilik",
-          "az-tr-ssri-nedir",
-          "az-tr-snri-nedir",
-          "az-tr-antipsikotik-nedir",
-          "az-tr-duygudurum-duzenleyici",
-          "az-tr-augmentasyon-nedir"
+          "az-en-major-depression",
+          "az-en-what-is-anhedonia",
+          "az-en-restricted",
+          "az-en-melancholia",
+          "az-en-what-is-rumination",
+          "az-en-bradyphrenia"
         ]
       }
     ]
@@ -23919,7 +23919,7 @@
       "primaryKeyword": "Olanzapin dozaj, etki mekanizması ve yan etkileri",
       "secondaryKeywords": [
         "Olanzapin",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (2. Kuşak)",
         "Zyprexa",
         "Rexapin",
         "Ozaprin",
@@ -23960,7 +23960,7 @@
       ],
       "crossLanguageEquivalents": [
         "Olanzapine",
-        "Atypical Antipsychotic (2nd/3rd Gen)"
+        "Atypical Antipsychotic (2nd Gen)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -23968,7 +23968,7 @@
         "Olanzapin yan etkileri ve izlem gereksinimleri nelerdir?"
       ],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (2. Kuşak)",
         "Şizofreni",
         "Bipolar I Akut Manik veya Karma Dönem",
         "Bipolar I İdame Tedavisi"
@@ -23989,7 +23989,7 @@
       "primaryKeyword": "Olanzapine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Olanzapine",
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (2nd Gen)",
         "Zyprexa",
         "Rexapin",
         "Ozaprin",
@@ -24031,7 +24031,7 @@
       ],
       "crossLanguageEquivalents": [
         "Olanzapin",
-        "Atipik Antipsikotik (2./3. Kuşak)"
+        "Atipik Antipsikotik (2. Kuşak)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -24039,7 +24039,7 @@
         "What are the key drug interactions and side effects of Olanzapine?"
       ],
       "relatedEntities": [
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (2nd Gen)",
         "Schizophrenia",
         "Bipolar I Acute Manic or Mixed Episodes",
         "Bipolar I Maintenance"
@@ -24059,7 +24059,7 @@
       "primaryKeyword": "Ketiapin dozaj, etki mekanizması ve yan etkileri",
       "secondaryKeywords": [
         "Ketiapin",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (2. Kuşak)",
         "Seroquel",
         "Cedrina",
         "Gyrex",
@@ -24097,7 +24097,7 @@
       ],
       "crossLanguageEquivalents": [
         "Quetiapine",
-        "Atypical Antipsychotic (2nd/3rd Gen)"
+        "Atypical Antipsychotic (2nd Gen)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -24105,7 +24105,7 @@
         "Ketiapin yan etkileri ve izlem gereksinimleri nelerdir?"
       ],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (2. Kuşak)",
         "Şizofreni",
         "Bipolar I Akut Mani",
         "Bipolar Depresyon"
@@ -24126,7 +24126,7 @@
       "primaryKeyword": "Quetiapine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Quetiapine",
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (2nd Gen)",
         "Seroquel",
         "Cedrina",
         "Gyrex",
@@ -24162,7 +24162,7 @@
       ],
       "crossLanguageEquivalents": [
         "Ketiapin",
-        "Atipik Antipsikotik (2./3. Kuşak)"
+        "Atipik Antipsikotik (2. Kuşak)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -24170,7 +24170,7 @@
         "What are the key drug interactions and side effects of Quetiapine?"
       ],
       "relatedEntities": [
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (2nd Gen)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -24190,7 +24190,7 @@
       "primaryKeyword": "Risperidon dozaj, etki mekanizması ve yan etkileri",
       "secondaryKeywords": [
         "Risperidon",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (2. Kuşak)",
         "Risperdal",
         "Rizap",
         "Ricus",
@@ -24228,7 +24228,7 @@
       ],
       "crossLanguageEquivalents": [
         "Risperidone",
-        "Atypical Antipsychotic (2nd/3rd Gen)"
+        "Atypical Antipsychotic (2nd Gen)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -24236,7 +24236,7 @@
         "Risperidon yan etkileri ve izlem gereksinimleri nelerdir?"
       ],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (2. Kuşak)",
         "Şizofreni",
         "Bipolar I Akut Manik veya Karma Dönem",
         "Otizm Spektrum Bozukluğunda İrritabilite (≥5 yaş)"
@@ -24257,7 +24257,7 @@
       "primaryKeyword": "Risperidone pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Risperidone",
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (2nd Gen)",
         "Risperdal",
         "Rizap",
         "Ricus",
@@ -24294,7 +24294,7 @@
       ],
       "crossLanguageEquivalents": [
         "Risperidon",
-        "Atipik Antipsikotik (2./3. Kuşak)"
+        "Atipik Antipsikotik (2. Kuşak)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -24302,7 +24302,7 @@
         "What are the key drug interactions and side effects of Risperidone?"
       ],
       "relatedEntities": [
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (2nd Gen)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -24322,7 +24322,7 @@
       "primaryKeyword": "Aripiprazol dozaj, etki mekanizması ve yan etkileri",
       "secondaryKeywords": [
         "Aripiprazol",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (3. Kuşak / Parsiyel Agonist)",
         "Abilify",
         "Aripa",
         "Abizol",
@@ -24362,7 +24362,7 @@
       ],
       "crossLanguageEquivalents": [
         "Aripiprazole",
-        "Atypical Antipsychotic (2nd/3rd Gen)"
+        "Atypical Antipsychotic (3rd Gen / Partial Agonist)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -24370,7 +24370,7 @@
         "Aripiprazol yan etkileri ve izlem gereksinimleri nelerdir?"
       ],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (3. Kuşak / Parsiyel Agonist)",
         "Şizofreni",
         "Bipolar I Akut Mani ve İdame",
         "Major Depresif Bozukluk Güçlendirme (FDA)"
@@ -24391,7 +24391,7 @@
       "primaryKeyword": "Aripiprazole pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Aripiprazole",
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (3rd Gen / Partial Agonist)",
         "Abilify",
         "Aripa",
         "Abizol",
@@ -24428,7 +24428,7 @@
       ],
       "crossLanguageEquivalents": [
         "Aripiprazol",
-        "Atipik Antipsikotik (2./3. Kuşak)"
+        "Atipik Antipsikotik (3. Kuşak / Parsiyel Agonist)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -24436,7 +24436,7 @@
         "What are the key drug interactions and side effects of Aripiprazole?"
       ],
       "relatedEntities": [
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (3rd Gen / Partial Agonist)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -24456,7 +24456,7 @@
       "primaryKeyword": "Klozapin dozaj, etki mekanizması ve yan etkileri",
       "secondaryKeywords": [
         "Klozapin",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (2. Kuşak)",
         "Leponex",
         "Clonex",
         "Klozapin dozaj ve yan etkileri",
@@ -24490,7 +24490,7 @@
       ],
       "crossLanguageEquivalents": [
         "Clozapine",
-        "Atypical Antipsychotic (2nd/3rd Gen)"
+        "Atypical Antipsychotic (2nd Gen)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -24498,7 +24498,7 @@
         "Klozapin yan etkileri ve izlem gereksinimleri nelerdir?"
       ],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (2. Kuşak)",
         "Tedaviye Dirençli Şizofreni (≥2 yeterli antipsikotiğe yanıtsızlık)",
         "Şizofreni veya Şizoafektif Bozuklukta Tekrarlayan İntihar Davranışı Riskinin Azaltılması (FDA)"
       ]
@@ -24518,7 +24518,7 @@
       "primaryKeyword": "Clozapine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Clozapine",
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (2nd Gen)",
         "Leponex",
         "Clonex",
         "Clozapine dosing and pharmacology",
@@ -24553,7 +24553,7 @@
       ],
       "crossLanguageEquivalents": [
         "Klozapin",
-        "Atipik Antipsikotik (2./3. Kuşak)"
+        "Atipik Antipsikotik (2. Kuşak)"
       ],
       "regionalVariants": [
         "reduction of recurrent suicidal behaviour in schizophrenia or schizoaffective disorder (fda-approved)",
@@ -24564,7 +24564,7 @@
         "What are the key drug interactions and side effects of Clozapine?"
       ],
       "relatedEntities": [
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (2nd Gen)",
         "Treatment-Resistant Schizophrenia (failure of >=2 adequate antipsychotic trials)",
         "Reduction of Recurrent Suicidal Behavior in Schizophrenia or Schizoaffective Disorder (FDA-approved)"
       ]
@@ -27148,7 +27148,7 @@
       "primaryKeyword": "Paliperidon dozaj, etki mekanizması ve yan etkileri",
       "secondaryKeywords": [
         "Paliperidon",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (2. Kuşak)",
         "Invega",
         "Xeplion",
         "Trevicta",
@@ -27179,7 +27179,7 @@
       ],
       "crossLanguageEquivalents": [
         "Paliperidone",
-        "Atypical Antipsychotic (2nd/3rd Gen)"
+        "Atypical Antipsychotic (2nd Gen)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -27187,7 +27187,7 @@
         "Paliperidon yan etkileri ve izlem gereksinimleri nelerdir?"
       ],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (2. Kuşak)",
         "Şizofreni",
         "Şizoafektif Bozukluk (FDA; bazı EMA/TR formları)"
       ]
@@ -27207,7 +27207,7 @@
       "primaryKeyword": "Paliperidone pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Paliperidone",
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (2nd Gen)",
         "Invega",
         "Xeplion",
         "Trevicta",
@@ -27241,7 +27241,7 @@
       ],
       "crossLanguageEquivalents": [
         "Paliperidon",
-        "Atipik Antipsikotik (2./3. Kuşak)"
+        "Atipik Antipsikotik (2. Kuşak)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -27249,7 +27249,7 @@
         "What are the key drug interactions and side effects of Paliperidone?"
       ],
       "relatedEntities": [
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (2nd Gen)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -27269,7 +27269,7 @@
       "primaryKeyword": "Amisülprid dozaj, etki mekanizması ve yan etkileri",
       "secondaryKeywords": [
         "Amisülprid",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (2. Kuşak)",
         "Solian",
         "Amisülprid dozaj ve yan etkileri",
         "Amisülprid CYP450",
@@ -27295,7 +27295,7 @@
       ],
       "crossLanguageEquivalents": [
         "Amisulpride",
-        "Atypical Antipsychotic (2nd/3rd Gen)"
+        "Atypical Antipsychotic (2nd Gen)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -27303,7 +27303,7 @@
         "Amisülprid yan etkileri ve izlem gereksinimleri nelerdir?"
       ],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (2. Kuşak)",
         "Akut ve Kronik Şizofreni (pozitif ve negatif semptomlar - EMA/TR; FDA onayı şizofrenide YOKTUR)"
       ]
     },
@@ -27322,7 +27322,7 @@
       "primaryKeyword": "Amisulpride pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Amisulpride",
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (2nd Gen)",
         "Solian",
         "Amisulpride dosing and pharmacology",
         "Amisulpride CYP450 interactions",
@@ -27353,7 +27353,7 @@
       ],
       "crossLanguageEquivalents": [
         "Amisülprid",
-        "Atipik Antipsikotik (2./3. Kuşak)"
+        "Atipik Antipsikotik (2. Kuşak)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -27361,7 +27361,7 @@
         "What are the key drug interactions and side effects of Amisulpride?"
       ],
       "relatedEntities": [
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (2nd Gen)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -27381,7 +27381,7 @@
       "primaryKeyword": "Sülpirid dozaj, etki mekanizması ve yan etkileri",
       "secondaryKeywords": [
         "Sülpirid",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (2. Kuşak)",
         "Dogmatil",
         "Sülpir",
         "Merese",
@@ -27411,7 +27411,7 @@
       ],
       "crossLanguageEquivalents": [
         "Sulpiride",
-        "Atypical Antipsychotic (2nd/3rd Gen)"
+        "Atypical Antipsychotic (2nd Gen)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -27419,7 +27419,7 @@
         "Sülpirid yan etkileri ve izlem gereksinimleri nelerdir?"
       ],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (2. Kuşak)",
         "Akut ve Kronik Şizofreni (EMA/TR ulusal ruhsatları; FDA onayı YOKTUR)"
       ]
     },
@@ -27438,7 +27438,7 @@
       "primaryKeyword": "Sulpiride pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Sulpiride",
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (2nd Gen)",
         "Dogmatil",
         "Sulpir",
         "Merese",
@@ -27473,7 +27473,7 @@
       ],
       "crossLanguageEquivalents": [
         "Sülpirid",
-        "Atipik Antipsikotik (2./3. Kuşak)"
+        "Atipik Antipsikotik (2. Kuşak)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -27481,7 +27481,7 @@
         "What are the key drug interactions and side effects of Sulpiride?"
       ],
       "relatedEntities": [
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (2nd Gen)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -27501,7 +27501,7 @@
       "primaryKeyword": "Ziprasidon dozaj, etki mekanizması ve yan etkileri",
       "secondaryKeywords": [
         "Ziprasidon",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (2. Kuşak)",
         "Zeldox",
         "Ziprasidon dozaj ve yan etkileri",
         "Ziprasidon CYP450",
@@ -27534,7 +27534,7 @@
       ],
       "crossLanguageEquivalents": [
         "Ziprasidone",
-        "Atypical Antipsychotic (2nd/3rd Gen)"
+        "Atypical Antipsychotic (2nd Gen)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -27542,7 +27542,7 @@
         "Ziprasidon yan etkileri ve izlem gereksinimleri nelerdir?"
       ],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (2. Kuşak)",
         "Şizofreni",
         "Bipolar I Akut Manik veya Karma Dönem (ve lityum/valproata ek idame - FDA)",
         "Akut Ajitasyon (IM form)"
@@ -27563,7 +27563,7 @@
       "primaryKeyword": "Ziprasidone pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Ziprasidone",
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (2nd Gen)",
         "Zeldox",
         "Ziprasidone dosing and pharmacology",
         "Ziprasidone CYP450 interactions",
@@ -27597,7 +27597,7 @@
       ],
       "crossLanguageEquivalents": [
         "Ziprasidon",
-        "Atipik Antipsikotik (2./3. Kuşak)"
+        "Atipik Antipsikotik (2. Kuşak)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -27605,7 +27605,7 @@
         "What are the key drug interactions and side effects of Ziprasidone?"
       ],
       "relatedEntities": [
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (2nd Gen)",
         "Schizophrenia",
         "Bipolar I Acute Manic or Mixed Episodes (+ adjunct maintenance to lithium/valproate — FDA)",
         "Acute Agitation (IM)"
@@ -27625,7 +27625,7 @@
       "primaryKeyword": "Sertindol dozaj, etki mekanizması ve yan etkileri",
       "secondaryKeywords": [
         "Sertindol",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (2. Kuşak)",
         "Serdolect",
         "Sertindol dozaj ve yan etkileri",
         "Sertindol CYP450",
@@ -27654,7 +27654,7 @@
       ],
       "crossLanguageEquivalents": [
         "Sertindole",
-        "Atypical Antipsychotic (2nd/3rd Gen)"
+        "Atypical Antipsychotic (2nd Gen)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -27662,7 +27662,7 @@
         "Sertindol yan etkileri ve izlem gereksinimleri nelerdir?"
       ],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (2. Kuşak)",
         "Şizofreni (yalnızca başka bir antipsikotiği tolere edemeyen hastalarda 2. basamak - EMA/TR; FDA onayı YOKTUR)"
       ]
     },
@@ -27681,7 +27681,7 @@
       "primaryKeyword": "Sertindole pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Sertindole",
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (2nd Gen)",
         "Serdolect",
         "Sertindole dosing and pharmacology",
         "Sertindole CYP450 interactions",
@@ -27715,7 +27715,7 @@
       ],
       "crossLanguageEquivalents": [
         "Sertindol",
-        "Atipik Antipsikotik (2./3. Kuşak)"
+        "Atipik Antipsikotik (2. Kuşak)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -27723,7 +27723,7 @@
         "What are the key drug interactions and side effects of Sertindole?"
       ],
       "relatedEntities": [
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (2nd Gen)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -27743,7 +27743,7 @@
       "primaryKeyword": "Lurasidon dozaj, etki mekanizması ve yan etkileri",
       "secondaryKeywords": [
         "Lurasidon",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (2. Kuşak)",
         "Latuda",
         "Lurasidon dozaj ve yan etkileri",
         "Lurasidon CYP450",
@@ -27773,7 +27773,7 @@
       ],
       "crossLanguageEquivalents": [
         "Lurasidone",
-        "Atypical Antipsychotic (2nd/3rd Gen)"
+        "Atypical Antipsychotic (2nd Gen)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -27781,7 +27781,7 @@
         "Lurasidon yan etkileri ve izlem gereksinimleri nelerdir?"
       ],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (2. Kuşak)",
         "Şizofreni (FDA/EMA)",
         "Bipolar I Depresyon (monoterapi veya lityum/valproata ek - FDA onaylı; EMA/TR ruhsat kapsamı doğrulanmalıdır)"
       ]
@@ -27801,7 +27801,7 @@
       "primaryKeyword": "Lurasidone pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Lurasidone",
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (2nd Gen)",
         "Latuda",
         "Lurasidone dosing and pharmacology",
         "Lurasidone CYP450 interactions",
@@ -27834,7 +27834,7 @@
       ],
       "crossLanguageEquivalents": [
         "Lurasidon",
-        "Atipik Antipsikotik (2./3. Kuşak)"
+        "Atipik Antipsikotik (2. Kuşak)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -27842,7 +27842,7 @@
         "What are the key drug interactions and side effects of Lurasidone?"
       ],
       "relatedEntities": [
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (2nd Gen)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -27862,7 +27862,7 @@
       "primaryKeyword": "Kariprazin dozaj, etki mekanizması ve yan etkileri",
       "secondaryKeywords": [
         "Kariprazin",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (3. Kuşak / Parsiyel Agonist)",
         "Reagila",
         "Kariprazin dozaj ve yan etkileri",
         "Kariprazin CYP450",
@@ -27893,7 +27893,7 @@
       ],
       "crossLanguageEquivalents": [
         "Cariprazine",
-        "Atypical Antipsychotic (2nd/3rd Gen)"
+        "Atypical Antipsychotic (3rd Gen / Partial Agonist)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -27901,7 +27901,7 @@
         "Kariprazin yan etkileri ve izlem gereksinimleri nelerdir?"
       ],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (3. Kuşak / Parsiyel Agonist)",
         "Şizofreni (negatif semptomlar dahil - EMA/TR/FDA)",
         "Bipolar I Mani/Karma ve Bipolar I Depresyon (FDA)",
         "MDB Güçlendirme (FDA)"
@@ -27922,7 +27922,7 @@
       "primaryKeyword": "Cariprazine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Cariprazine",
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (3rd Gen / Partial Agonist)",
         "Reagila",
         "Cariprazine dosing and pharmacology",
         "Cariprazine CYP450 interactions",
@@ -27954,7 +27954,7 @@
       ],
       "crossLanguageEquivalents": [
         "Kariprazin",
-        "Atipik Antipsikotik (2./3. Kuşak)"
+        "Atipik Antipsikotik (3. Kuşak / Parsiyel Agonist)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -27962,7 +27962,7 @@
         "What are the key drug interactions and side effects of Cariprazine?"
       ],
       "relatedEntities": [
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (3rd Gen / Partial Agonist)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -27982,7 +27982,7 @@
       "primaryKeyword": "Brekspiprazol dozaj, etki mekanizması ve yan etkileri",
       "secondaryKeywords": [
         "Brekspiprazol",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (3. Kuşak / Parsiyel Agonist)",
         "Rexulti",
         "Brekspiprazol dozaj ve yan etkileri",
         "Brekspiprazol CYP450",
@@ -28015,7 +28015,7 @@
       ],
       "crossLanguageEquivalents": [
         "Brexpiprazole",
-        "Atypical Antipsychotic (2nd/3rd Gen)"
+        "Atypical Antipsychotic (3rd Gen / Partial Agonist)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -28023,7 +28023,7 @@
         "Brekspiprazol yan etkileri ve izlem gereksinimleri nelerdir?"
       ],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (3. Kuşak / Parsiyel Agonist)",
         "Şizofreni (FDA/EMA)",
         "Major Depresif Bozukluk Güçlendirme (FDA)",
         "Alzheimer Demansına Bağlı Ajitasyon (FDA - özel onaylı)"
@@ -28044,7 +28044,7 @@
       "primaryKeyword": "Brexpiprazole pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Brexpiprazole",
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (3rd Gen / Partial Agonist)",
         "Rexulti",
         "Brexpiprazole dosing and pharmacology",
         "Brexpiprazole CYP450 interactions",
@@ -28078,7 +28078,7 @@
       ],
       "crossLanguageEquivalents": [
         "Brekspiprazol",
-        "Atipik Antipsikotik (2./3. Kuşak)"
+        "Atipik Antipsikotik (3. Kuşak / Parsiyel Agonist)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -28086,7 +28086,7 @@
         "What are the key drug interactions and side effects of Brexpiprazole?"
       ],
       "relatedEntities": [
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (3rd Gen / Partial Agonist)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -33273,7 +33273,7 @@
       "primaryKeyword": "Asenapin dozaj, etki mekanizması ve yan etkileri",
       "secondaryKeywords": [
         "Asenapin",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (2. Kuşak)",
         "Sycrest / Saphris (Türkiye’de aktif ticari bulunurluğu ve ruhsat durumu TİTCK üzerinden kontrol edilmelidir)",
         "Asenapin dozaj ve yan etkileri",
         "Asenapin CYP450",
@@ -33304,7 +33304,7 @@
       ],
       "crossLanguageEquivalents": [
         "Asenapine",
-        "Atypical Antipsychotic (2nd/3rd Gen)"
+        "Atypical Antipsychotic (2nd Gen)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -33312,7 +33312,7 @@
         "Asenapin yan etkileri ve izlem gereksinimleri nelerdir?"
       ],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (2. Kuşak)",
         "Bipolar I Bozukluk (akut mani/karma dönem ve idame)",
         "Şizofreni (erişkin)"
       ]
@@ -33332,7 +33332,7 @@
       "primaryKeyword": "Asenapine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Asenapine",
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (2nd Gen)",
         "Sycrest",
         "Saphris",
         "Asenapine dosing and pharmacology",
@@ -33367,7 +33367,7 @@
       ],
       "crossLanguageEquivalents": [
         "Asenapin",
-        "Atipik Antipsikotik (2./3. Kuşak)"
+        "Atipik Antipsikotik (2. Kuşak)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -33375,7 +33375,7 @@
         "What are the key drug interactions and side effects of Asenapine?"
       ],
       "relatedEntities": [
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (2nd Gen)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -35256,7 +35256,7 @@
       "primaryKeyword": "Ksanomelin / Trospiyum dozaj, etki mekanizması ve yan etkileri",
       "secondaryKeywords": [
         "Ksanomelin / Trospiyum",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (Muskarinik M1/M4 Agonisti)",
         "Cobenfy (ABD FDA onaylı — EMA ve TR ruhsatı henüz yok)",
         "Cobenfy",
         "KarXT",
@@ -35284,7 +35284,7 @@
       ],
       "crossLanguageEquivalents": [
         "Xanomeline / Trospium",
-        "Atypical Antipsychotic (2nd/3rd Gen)"
+        "Atypical Antipsychotic (Muscarinic M1/M4 Agonist)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -35292,7 +35292,7 @@
         "Ksanomelin / Trospiyum yan etkileri ve izlem gereksinimleri nelerdir?"
       ],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (Muskarinik M1/M4 Agonisti)",
         "Erişkin Şizofreni (D2-bağımsız M1/M4 muskarinik agonisti — EMERGENT-1/2/3 faz çalışmaları)"
       ]
     },
@@ -35311,7 +35311,7 @@
       "primaryKeyword": "Xanomeline / Trospium pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Xanomeline / Trospium",
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (Muscarinic M1/M4 Agonist)",
         "Cobenfy",
         "KarXT",
         "Xanomeline / Trospium dosing and pharmacology",
@@ -35339,7 +35339,7 @@
       ],
       "crossLanguageEquivalents": [
         "Ksanomelin / Trospiyum",
-        "Atipik Antipsikotik (2./3. Kuşak)"
+        "Atipik Antipsikotik (Muskarinik M1/M4 Agonisti)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -35347,7 +35347,7 @@
         "What are the key drug interactions and side effects of Xanomeline / Trospium?"
       ],
       "relatedEntities": [
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (Muscarinic M1/M4 Agonist)",
         "Adult Schizophrenia (D2-independent M1/M4 muscarinic agonist — EMERGENT-1/2/3 trials)"
       ]
     },
@@ -35365,7 +35365,7 @@
       "primaryKeyword": "Lumateperon dozaj, etki mekanizması ve yan etkileri",
       "secondaryKeywords": [
         "Lumateperon",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (2. Kuşak)",
         "Caplyta (ABD FDA onaylı — EMA ve TR ruhsatı yok)",
         "Caplyta",
         "Lumateperon dozaj ve yan etkileri",
@@ -35401,7 +35401,7 @@
       ],
       "crossLanguageEquivalents": [
         "Lumateperone",
-        "Atypical Antipsychotic (2nd/3rd Gen)"
+        "Atypical Antipsychotic (2nd Gen)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -35409,7 +35409,7 @@
         "Lumateperon yan etkileri ve izlem gereksinimleri nelerdir?"
       ],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (2. Kuşak)",
         "Erişkin Şizofreni",
         "Bipolar I ve II Depresif Epizod (monoterapi veya lityum/valproat eki)",
         "MDB Ek (Adjunctive) Tedavisi"
@@ -35430,7 +35430,7 @@
       "primaryKeyword": "Lumateperone pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Lumateperone",
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (2nd Gen)",
         "Caplyta",
         "Lumateperone dosing and pharmacology",
         "Lumateperone CYP450 interactions",
@@ -35466,7 +35466,7 @@
       ],
       "crossLanguageEquivalents": [
         "Lumateperon",
-        "Atipik Antipsikotik (2./3. Kuşak)"
+        "Atipik Antipsikotik (2. Kuşak)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -35474,7 +35474,7 @@
         "What are the key drug interactions and side effects of Lumateperone?"
       ],
       "relatedEntities": [
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (2nd Gen)",
         "Adult Schizophrenia",
         "Bipolar I & II Depressive Episodes (monotherapy or lithium/valproate adjunct)",
         "Adjunctive MDD"
@@ -35494,7 +35494,7 @@
       "primaryKeyword": "İloperidon dozaj, etki mekanizması ve yan etkileri",
       "secondaryKeywords": [
         "İloperidon",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (2. Kuşak)",
         "Fanapt (ABD FDA onaylı — EMA reddetmiş olup TR ruhsatı yok)",
         "İloperidon dozaj ve yan etkileri",
         "İloperidon CYP450",
@@ -35524,7 +35524,7 @@
       ],
       "crossLanguageEquivalents": [
         "Iloperidone",
-        "Atypical Antipsychotic (2nd/3rd Gen)"
+        "Atypical Antipsychotic (2nd Gen)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -35532,7 +35532,7 @@
         "İloperidon yan etkileri ve izlem gereksinimleri nelerdir?"
       ],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (2. Kuşak)",
         "Erişkin Şizofreni",
         "Bipolar I Bozukluk Akut Manik veya Karma Epizod (FDA)"
       ]
@@ -35552,7 +35552,7 @@
       "primaryKeyword": "Iloperidone pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Iloperidone",
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (2nd Gen)",
         "Fanapt",
         "Iloperidone dosing and pharmacology",
         "Iloperidone CYP450 interactions",
@@ -35583,7 +35583,7 @@
       ],
       "crossLanguageEquivalents": [
         "İloperidon",
-        "Atipik Antipsikotik (2./3. Kuşak)"
+        "Atipik Antipsikotik (2. Kuşak)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -35591,7 +35591,7 @@
         "What are the key drug interactions and side effects of Iloperidone?"
       ],
       "relatedEntities": [
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (2nd Gen)",
         "Adult Schizophrenia",
         "Acute Manic/Mixed Episodes of Bipolar I Disorder (FDA)"
       ]
@@ -35610,7 +35610,7 @@
       "primaryKeyword": "Pimavanserin dozaj, etki mekanizması ve yan etkileri",
       "secondaryKeywords": [
         "Pimavanserin",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (Selektif 5-HT2A Ters Agonisti)",
         "Nuplazid (ABD FDA onaylı — EMA ve TR ruhsatı yok)",
         "Nuplazid",
         "Pimavanserin dozaj ve yan etkileri",
@@ -35636,7 +35636,7 @@
         "Pimavanserin Parkinson Hastalığı Psikozuna (PDP) Bağlı Halüsinasyonlar ve Hezeyanlar (motor semptomları kötüleştirmeden)"
       ],
       "crossLanguageEquivalents": [
-        "Atypical Antipsychotic (2nd/3rd Gen)"
+        "Atypical Antipsychotic (Selective 5-HT2A Inverse Agonist)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -35644,7 +35644,7 @@
         "Pimavanserin yan etkileri ve izlem gereksinimleri nelerdir?"
       ],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (Selektif 5-HT2A Ters Agonisti)",
         "Parkinson Hastalığı Psikozuna (PDP) Bağlı Halüsinasyonlar ve Hezeyanlar (motor semptomları kötüleştirmeden)"
       ]
     },
@@ -35663,7 +35663,7 @@
       "primaryKeyword": "Pimavanserin pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Pimavanserin",
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (Selective 5-HT2A Inverse Agonist)",
         "Nuplazid",
         "Pimavanserin dosing and pharmacology",
         "Pimavanserin CYP450 interactions",
@@ -35689,7 +35689,7 @@
         "Pimavanserin Hallucinations and Delusions Associated with Parkinson’s Disease Psychosis (PDP)"
       ],
       "crossLanguageEquivalents": [
-        "Atipik Antipsikotik (2./3. Kuşak)"
+        "Atipik Antipsikotik (Selektif 5-HT2A Ters Agonisti)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -35697,7 +35697,7 @@
         "What are the key drug interactions and side effects of Pimavanserin?"
       ],
       "relatedEntities": [
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (Selective 5-HT2A Inverse Agonist)",
         "Hallucinations and Delusions Associated with Parkinson’s Disease Psychosis (PDP)"
       ]
     },
@@ -35828,7 +35828,7 @@
       "primaryKeyword": "Olanzapin / Samidorfan dozaj, etki mekanizması ve yan etkileri",
       "secondaryKeywords": [
         "Olanzapin / Samidorfan",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (2. Kuşak)",
         "Lybalvi (ABD FDA onaylı — EMA ve TR ruhsatı yok)",
         "Lybalvi",
         "Olanzapin / Samidorfan dozaj ve yan etkileri",
@@ -35860,7 +35860,7 @@
       ],
       "crossLanguageEquivalents": [
         "Olanzapine / Samidorphan",
-        "Atypical Antipsychotic (2nd/3rd Gen)"
+        "Atypical Antipsychotic (2nd Gen)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -35868,7 +35868,7 @@
         "Olanzapin / Samidorfan yan etkileri ve izlem gereksinimleri nelerdir?"
       ],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atipik Antipsikotik (2. Kuşak)",
         "Erişkin Şizofreni",
         "Bipolar I Bozukluk (Akut Manik/Karma Epizod ve İdame — monoterapi veya lityum/valproat eki)"
       ]
@@ -35888,7 +35888,7 @@
       "primaryKeyword": "Olanzapine / Samidorphan pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Olanzapine / Samidorphan",
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (2nd Gen)",
         "Lybalvi",
         "Olanzapine / Samidorphan dosing and pharmacology",
         "Olanzapine / Samidorphan CYP450 interactions",
@@ -35920,7 +35920,7 @@
       ],
       "crossLanguageEquivalents": [
         "Olanzapin / Samidorfan",
-        "Atipik Antipsikotik (2./3. Kuşak)"
+        "Atipik Antipsikotik (2. Kuşak)"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
@@ -35928,7 +35928,7 @@
         "What are the key drug interactions and side effects of Olanzapine / Samidorphan?"
       ],
       "relatedEntities": [
-        "Atypical Antipsychotic (2nd/3rd Gen)",
+        "Atypical Antipsychotic (2nd Gen)",
         "Adult Schizophrenia",
         "Bipolar I Disorder (Acute Manic/Mixed & Maintenance)"
       ]
@@ -58383,17 +58383,19 @@
         "Cognitive Behavioral Therapy (CBT) associated conditions",
         "Cognitive Behavioral Therapy (CBT) psychiatric evaluation",
         "Cognitive Behavioral Therapy (CBT) when to seek help",
-        "Evidence-Based Psychotherapies (CBT, ERP, EMDR, DBT, Schema)",
-        "Clinical Neuromodulation (ECT, rTMS)",
-        "Combined Psychosocial & Medical Care",
-        "Cognitive Behavioral Therapy (CBT) in Evidence-Based Psychotherapies (CBT, ERP, EMDR, DBT, Schema)",
-        "Cognitive Behavioral Therapy (CBT) in Clinical Neuromodulation (ECT, rTMS)",
-        "Cognitive Behavioral Therapy (CBT) in Combined Psychosocial & Medical Care",
+        "Major Depressive Disorder",
+        "Anxiety Disorders (Panic, GAD, Social Anxiety)",
+        "OCD (using ERP protocols) and PTSD (trauma-focused protocols)",
+        "Cognitive Behavioral Therapy (CBT) in Major Depressive Disorder",
+        "Cognitive Behavioral Therapy (CBT) in Anxiety Disorders (Panic, GAD, Social Anxiety)",
+        "Cognitive Behavioral Therapy (CBT) in OCD (using ERP protocols) and PTSD (trauma-focused protocols)",
         "Cognitive Behavioral Therapy (CBT) non-pathological variants",
         "Psychotherapy & Clinical Terms"
       ],
       "synonyms": [
-        "Treatment & Clinical Term in Psychiatry",
+        "CBT",
+        "cognitive restructuring",
+        "behavioral activation",
         "Cognitive Behavioral Therapy (CBT) in psychiatry"
       ],
       "crossLanguageEquivalents": [
@@ -58413,16 +58415,17 @@
         "cognitive behavioural therapy (cbt) associated conditions",
         "cognitive behavioural therapy (cbt) psychiatric evaluation",
         "cognitive behavioural therapy (cbt) when to seek help",
-        "cognitive behavioural therapy (cbt) in evidence-based psychotherapies (cbt, erp, emdr, dbt, schema)",
-        "cognitive behavioural therapy (cbt) in clinical neuromodulation (ect, rtms)",
-        "cognitive behavioural therapy (cbt) in combined psychosocial & medical care",
+        "cognitive behavioural therapy (cbt) in major depressive disorder",
+        "cognitive behavioural therapy (cbt) in anxiety disorders (panic, gad, social anxiety)",
+        "cognitive behavioural therapy (cbt) in ocd (using erp protocols) and ptsd (trauma-focused protocols)",
         "cognitive behavioural therapy (cbt) non-pathological variants",
         "talking therapies & clinical terms",
+        "behavioural activation",
         "cognitive behavioural therapy (cbt) in psychiatry"
       ],
       "naturalLanguageQuestions": [
-        "Does experiencing Cognitive Behavioral Therapy (CBT) automatically indicate a single psychiatric diagnosis?",
-        "How is Cognitive Behavioral Therapy (CBT) evaluated by a psychiatrist?"
+        "Is Cognitive Behavioral Therapy simply replacing negative thoughts with positive ones?",
+        "Does every condition receive the exact same CBT technique?"
       ],
       "relatedEntities": [
         "erp-terapisi",
@@ -58453,8 +58456,8 @@
         "EMDR (Göz Hareketleriyle Duyarsızlaştırma ve Yeniden İşleme) ilişkili durumlar",
         "EMDR (Göz Hareketleriyle Duyarsızlaştırma ve Yeniden İşleme) değerlendirme",
         "EMDR (Göz Hareketleriyle Duyarsızlaştırma ve Yeniden İşleme) ne zaman doktora başvurulmalı",
-        "TSSB, Kompleks TSSB, Fobiler, Travmatik Yas, Travma İlişkili Kaygı",
-        "EMDR (Göz Hareketleriyle Duyarsızlaştırma ve Yeniden İşleme) ve TSSB, Kompleks TSSB, Fobiler, Travmatik Yas, Travma İlişkili Kaygı",
+        "TSSB, Kompleks TSSB, Travma İlişkili Belirtiler",
+        "EMDR (Göz Hareketleriyle Duyarsızlaştırma ve Yeniden İşleme) ve TSSB, Kompleks TSSB, Travma İlişkili Belirtiler",
         "Psikoterapi & Klinik Terimler"
       ],
       "synonyms": [
@@ -58498,17 +58501,17 @@
         "Eye Movement Desensitization and Reprocessing associated conditions",
         "Eye Movement Desensitization and Reprocessing psychiatric evaluation",
         "Eye Movement Desensitization and Reprocessing when to seek help",
-        "Evidence-Based Psychotherapies (CBT, ERP, EMDR, DBT, Schema)",
-        "Clinical Neuromodulation (ECT, rTMS)",
-        "Combined Psychosocial & Medical Care",
-        "Eye Movement Desensitization and Reprocessing in Evidence-Based Psychotherapies (CBT, ERP, EMDR, DBT, Schema)",
-        "Eye Movement Desensitization and Reprocessing in Clinical Neuromodulation (ECT, rTMS)",
-        "Eye Movement Desensitization and Reprocessing in Combined Psychosocial & Medical Care",
+        "Post-Traumatic Stress Disorder (PTSD)",
+        "Selected trauma-related presentations",
+        "Eye Movement Desensitization and Reprocessing in Post-Traumatic Stress Disorder (PTSD)",
+        "Eye Movement Desensitization and Reprocessing in Selected trauma-related presentations",
         "Eye Movement Desensitization and Reprocessing non-pathological variants",
         "Psychotherapy & Clinical Terms"
       ],
       "synonyms": [
-        "Treatment & Clinical Term in Psychiatry",
+        "EMDR therapy",
+        "trauma-focused psychotherapy",
+        "bilateral stimulation therapy",
         "Eye Movement Desensitization and Reprocessing in psychiatry"
       ],
       "crossLanguageEquivalents": [
@@ -58517,11 +58520,12 @@
         "Psikoterapi & Klinik Terimler"
       ],
       "regionalVariants": [
-        "talking therapies & clinical terms"
+        "talking therapies & clinical terms",
+        "trauma-focused talking therapies"
       ],
       "naturalLanguageQuestions": [
-        "Does experiencing Eye Movement Desensitization and Reprocessing automatically indicate a single psychiatric diagnosis?",
-        "How are Eye Movement Desensitization and Reprocessing evaluated by a psychiatrist?"
+        "Does EMDR erase traumatic memories?",
+        "Is EMDR just eye movement exercises?"
       ],
       "relatedEntities": [
         "travma-tssb",
@@ -58551,8 +58555,8 @@
         "Maruz Bırakma ve Tepki Önleme (ERP) ilişkili durumlar",
         "Maruz Bırakma ve Tepki Önleme (ERP) değerlendirme",
         "Maruz Bırakma ve Tepki Önleme (ERP) ne zaman doktora başvurulmalı",
-        "OKB, Beden Dismorfik Bozukluğu, Özgül Fobi, Hastalık Kaygısı, Agorafobi",
-        "Maruz Bırakma ve Tepki Önleme (ERP) ve OKB, Beden Dismorfik Bozukluğu, Özgül Fobi, Hastalık Kaygısı, Agorafobi",
+        "OKB, Beden Dismorfik Bozukluğu, Özgül Fobi, Sağlık Kaygısı, Agorafobi",
+        "Maruz Bırakma ve Tepki Önleme (ERP) ve OKB, Beden Dismorfik Bozukluğu, Özgül Fobi, Sağlık Kaygısı, Agorafobi",
         "Psikoterapi & Klinik Terimler"
       ],
       "synonyms": [
@@ -58596,17 +58600,17 @@
         "Exposure and Response Prevention (ERP) associated conditions",
         "Exposure and Response Prevention (ERP) psychiatric evaluation",
         "Exposure and Response Prevention (ERP) when to seek help",
-        "Evidence-Based Psychotherapies (CBT, ERP, EMDR, DBT, Schema)",
-        "Clinical Neuromodulation (ECT, rTMS)",
-        "Combined Psychosocial & Medical Care",
-        "Exposure and Response Prevention (ERP) in Evidence-Based Psychotherapies (CBT, ERP, EMDR, DBT, Schema)",
-        "Exposure and Response Prevention (ERP) in Clinical Neuromodulation (ECT, rTMS)",
-        "Exposure and Response Prevention (ERP) in Combined Psychosocial & Medical Care",
+        "Obsessive-Compulsive Disorder (OCD)",
+        "Related obsessive-compulsive and phobic presentations",
+        "Exposure and Response Prevention (ERP) in Obsessive-Compulsive Disorder (OCD)",
+        "Exposure and Response Prevention (ERP) in Related obsessive-compulsive and phobic presentations",
         "Exposure and Response Prevention (ERP) non-pathological variants",
         "Psychotherapy & Clinical Terms"
       ],
       "synonyms": [
-        "Treatment & Clinical Term in Psychiatry",
+        "ERP for OCD",
+        "exposure and ritual prevention",
+        "OCD psychotherapy",
         "Exposure and Response Prevention (ERP) in psychiatry"
       ],
       "crossLanguageEquivalents": [
@@ -58615,11 +58619,12 @@
         "Psikoterapi & Klinik Terimler"
       ],
       "regionalVariants": [
-        "talking therapies & clinical terms"
+        "talking therapies & clinical terms",
+        "ocd talking therapies"
       ],
       "naturalLanguageQuestions": [
-        "Does experiencing Exposure and Response Prevention (ERP) automatically indicate a single psychiatric diagnosis?",
-        "How are Exposure and Response Prevention (ERP) evaluated by a psychiatrist?"
+        "Does ERP force people into dangerous or unhygienic situations?",
+        "Is reducing anxiety right away the main goal of ERP?"
       ],
       "relatedEntities": [
         "takinti-okb",
@@ -58650,8 +58655,8 @@
         "Diyalektik Davranışçı Terapi (DBT) ilişkili durumlar",
         "Diyalektik Davranışçı Terapi (DBT) değerlendirme",
         "Diyalektik Davranışçı Terapi (DBT) ne zaman doktora başvurulmalı",
-        "Borderline Kişilik Bozukluğu, Kronik Kendine Zarar Verme, Bulimiya/Tıkınırcasına Yeme, Kompleks TSSB",
-        "Diyalektik Davranışçı Terapi (DBT) ve Borderline Kişilik Bozukluğu, Kronik Kendine Zarar Verme, Bulimiya/Tıkınırcasına Yeme, Kompleks TSSB",
+        "Sınırda (Borderline) Kişilik Bozukluğu, Yineleyici Kendine Zarar Verme, Belirgin Duygu Düzenleme Güçlükleri",
+        "Diyalektik Davranışçı Terapi (DBT) ve Sınırda (Borderline) Kişilik Bozukluğu, Yineleyici Kendine Zarar Verme, Belirgin Duygu Düzenleme Güçlükleri",
         "Psikoterapi & Klinik Terimler"
       ],
       "synonyms": [
@@ -58695,17 +58700,17 @@
         "Dialectical Behavior Therapy (DBT) associated conditions",
         "Dialectical Behavior Therapy (DBT) psychiatric evaluation",
         "Dialectical Behavior Therapy (DBT) when to seek help",
-        "Evidence-Based Psychotherapies (CBT, ERP, EMDR, DBT, Schema)",
-        "Clinical Neuromodulation (ECT, rTMS)",
-        "Combined Psychosocial & Medical Care",
-        "Dialectical Behavior Therapy (DBT) in Evidence-Based Psychotherapies (CBT, ERP, EMDR, DBT, Schema)",
-        "Dialectical Behavior Therapy (DBT) in Clinical Neuromodulation (ECT, rTMS)",
-        "Dialectical Behavior Therapy (DBT) in Combined Psychosocial & Medical Care",
+        "Borderline Personality Disorder (BPD)",
+        "Recurrent Self-Harm & Severe Emotion Dysregulation",
+        "Dialectical Behavior Therapy (DBT) in Borderline Personality Disorder (BPD)",
+        "Dialectical Behavior Therapy (DBT) in Recurrent Self-Harm & Severe Emotion Dysregulation",
         "Dialectical Behavior Therapy (DBT) non-pathological variants",
         "Psychotherapy & Clinical Terms"
       ],
       "synonyms": [
-        "Treatment & Clinical Term in Psychiatry",
+        "DBT",
+        "emotion regulation skills therapy",
+        "Marsha Linehan DBT",
         "Dialectical Behavior Therapy (DBT) in psychiatry"
       ],
       "crossLanguageEquivalents": [
@@ -58725,16 +58730,15 @@
         "dialectical behaviour therapy (dbt) associated conditions",
         "dialectical behaviour therapy (dbt) psychiatric evaluation",
         "dialectical behaviour therapy (dbt) when to seek help",
-        "dialectical behaviour therapy (dbt) in evidence-based psychotherapies (cbt, erp, emdr, dbt, schema)",
-        "dialectical behaviour therapy (dbt) in clinical neuromodulation (ect, rtms)",
-        "dialectical behaviour therapy (dbt) in combined psychosocial & medical care",
+        "dialectical behaviour therapy (dbt) in borderline personality disorder (bpd)",
+        "dialectical behaviour therapy (dbt) in recurrent self-harm & severe emotion dysregulation",
         "dialectical behaviour therapy (dbt) non-pathological variants",
         "talking therapies & clinical terms",
         "dialectical behaviour therapy (dbt) in psychiatry"
       ],
       "naturalLanguageQuestions": [
-        "Does experiencing Dialectical Behavior Therapy (DBT) automatically indicate a single psychiatric diagnosis?",
-        "How is Dialectical Behavior Therapy (DBT) evaluated by a psychiatrist?"
+        "Is attending a DBT skills group the same as comprehensive DBT?",
+        "What are the four core DBT skills modules?"
       ],
       "relatedEntities": [
         "duygu-duzenleme-guclugu",
@@ -58765,8 +58769,8 @@
         "Şema Terapi (Erken Dönem Uyumsuz Şemalar) ilişkili durumlar",
         "Şema Terapi (Erken Dönem Uyumsuz Şemalar) değerlendirme",
         "Şema Terapi (Erken Dönem Uyumsuz Şemalar) ne zaman doktora başvurulmalı",
-        "Kişilik Bozuklukları (Borderline, Narsisistik, Çekingen, Bağımlı, OKKB), Kronik Depresyon, Yeme Bozuklukları",
-        "Şema Terapi (Erken Dönem Uyumsuz Şemalar) ve Kişilik Bozuklukları (Borderline, Narsisistik, Çekingen, Bağımlı, OKKB), Kronik Depresyon, Yeme Bozuklukları",
+        "Kişilik Bozuklukları, Kronik Tekrarlayan Örüntüler",
+        "Şema Terapi (Erken Dönem Uyumsuz Şemalar) ve Kişilik Bozuklukları, Kronik Tekrarlayan Örüntüler",
         "Psikoterapi & Klinik Terimler"
       ],
       "synonyms": [
@@ -58809,17 +58813,17 @@
         "Schema Therapy associated conditions",
         "Schema Therapy psychiatric evaluation",
         "Schema Therapy when to seek help",
-        "Evidence-Based Psychotherapies (CBT, ERP, EMDR, DBT, Schema)",
-        "Clinical Neuromodulation (ECT, rTMS)",
-        "Combined Psychosocial & Medical Care",
-        "Schema Therapy in Evidence-Based Psychotherapies (CBT, ERP, EMDR, DBT, Schema)",
-        "Schema Therapy in Clinical Neuromodulation (ECT, rTMS)",
-        "Schema Therapy in Combined Psychosocial & Medical Care",
+        "Personality Disorders",
+        "Chronic, Recurrent Relational & Mood Patterns",
+        "Schema Therapy in Personality Disorders",
+        "Schema Therapy in Chronic, Recurrent Relational & Mood Patterns",
         "Schema Therapy non-pathological variants",
         "Psychotherapy & Clinical Terms"
       ],
       "synonyms": [
-        "Treatment & Clinical Term in Psychiatry",
+        "Early maladaptive schemas",
+        "Schema modes",
+        "Jeffrey Young schema therapy",
         "Schema Therapy in psychiatry"
       ],
       "crossLanguageEquivalents": [
@@ -58831,8 +58835,8 @@
         "talking therapies & clinical terms"
       ],
       "naturalLanguageQuestions": [
-        "Does experiencing Schema Therapy automatically indicate a single psychiatric diagnosis?",
-        "How is Schema Therapy evaluated by a psychiatrist?"
+        "Is schema therapy proven superior to all other psychotherapies?",
+        "Does schema therapy attribute every psychiatric symptom to childhood schemas?"
       ],
       "relatedEntities": [
         "baglanma-bicimleri",
@@ -58862,8 +58866,8 @@
         "Elektrokonvülsif Tedavi (EKT) ilişkili durumlar",
         "Elektrokonvülsif Tedavi (EKT) değerlendirme",
         "Elektrokonvülsif Tedavi (EKT) ne zaman doktora başvurulmalı",
-        "Malign/dirençli Katatoni, Acil Yüksek İntihar Riskli Ağır Depresyon, Tedaviye Dirençli Depresyon/Mani, Klozapine dahi yanıt vermeyen Şizofreni",
-        "Elektrokonvülsif Tedavi (EKT) ve Malign/dirençli Katatoni, Acil Yüksek İntihar Riskli Ağır Depresyon, Tedaviye Dirençli Depresyon/Mani, Klozapine dahi yanıt vermeyen Şizofreni",
+        "Ağır Depresyon, Psikotik Belirtili Depresyon, Katatoni, Seçilmiş Bipolar Depresyon / Ciddi Sendromlar",
+        "Elektrokonvülsif Tedavi (EKT) ve Ağır Depresyon, Psikotik Belirtili Depresyon, Katatoni, Seçilmiş Bipolar Depresyon / Ciddi Sendromlar",
         "Psikoterapi & Klinik Terimler"
       ],
       "synonyms": [
@@ -58908,17 +58912,19 @@
         "Electroconvulsive Therapy (ECT) associated conditions",
         "Electroconvulsive Therapy (ECT) psychiatric evaluation",
         "Electroconvulsive Therapy (ECT) when to seek help",
-        "Evidence-Based Psychotherapies (CBT, ERP, EMDR, DBT, Schema)",
-        "Clinical Neuromodulation (ECT, rTMS)",
-        "Combined Psychosocial & Medical Care",
-        "Electroconvulsive Therapy (ECT) in Evidence-Based Psychotherapies (CBT, ERP, EMDR, DBT, Schema)",
-        "Electroconvulsive Therapy (ECT) in Clinical Neuromodulation (ECT, rTMS)",
-        "Electroconvulsive Therapy (ECT) in Combined Psychosocial & Medical Care",
+        "Severe Major Depression",
+        "Depression with Psychotic Features",
+        "Catatonia and Selected Severe Mood Presentations",
+        "Electroconvulsive Therapy (ECT) in Severe Major Depression",
+        "Electroconvulsive Therapy (ECT) in Depression with Psychotic Features",
+        "Electroconvulsive Therapy (ECT) in Catatonia and Selected Severe Mood Presentations",
         "Electroconvulsive Therapy (ECT) non-pathological variants",
         "Psychotherapy & Clinical Terms"
       ],
       "synonyms": [
-        "Treatment & Clinical Term in Psychiatry",
+        "ECT",
+        "Controlled therapeutic seizure under anesthesia",
+        "Medical neuromodulation",
         "Electroconvulsive Therapy (ECT) in psychiatry"
       ],
       "crossLanguageEquivalents": [
@@ -58927,11 +58933,12 @@
         "Psikoterapi & Klinik Terimler"
       ],
       "regionalVariants": [
-        "talking therapies & clinical terms"
+        "talking therapies & clinical terms",
+        "controlled therapeutic seizure under anaesthesia"
       ],
       "naturalLanguageQuestions": [
-        "Does experiencing Electroconvulsive Therapy (ECT) automatically indicate a single psychiatric diagnosis?",
-        "How is Electroconvulsive Therapy (ECT) evaluated by a psychiatrist?"
+        "Is ECT performed while awake without anesthesia?",
+        "Can ECT affect memory?"
       ],
       "relatedEntities": [
         "tms-nedir",
@@ -58962,8 +58969,8 @@
         "Tekrarlayıcı Transkraniyal Manyetik Uyarım (rTMS / TBS) ilişkili durumlar",
         "Tekrarlayıcı Transkraniyal Manyetik Uyarım (rTMS / TBS) değerlendirme",
         "Tekrarlayıcı Transkraniyal Manyetik Uyarım (rTMS / TBS) ne zaman doktora başvurulmalı",
-        "İlaçlara yanıt vermeyen veya ilaç yan etkisini tolere edemeyen Depresyon ve OKB",
-        "Tekrarlayıcı Transkraniyal Manyetik Uyarım (rTMS / TBS) ve İlaçlara yanıt vermeyen veya ilaç yan etkisini tolere edemeyen Depresyon ve OKB",
+        "Seçilmiş Depresyon Olguları, Cihaz/Protokole Özgü OKB Endikasyonları",
+        "Tekrarlayıcı Transkraniyal Manyetik Uyarım (rTMS / TBS) ve Seçilmiş Depresyon Olguları, Cihaz/Protokole Özgü OKB Endikasyonları",
         "Psikoterapi & Klinik Terimler"
       ],
       "synonyms": [
@@ -59007,17 +59014,17 @@
         "Transcranial Magnetic Stimulation (rTMS) associated conditions",
         "Transcranial Magnetic Stimulation (rTMS) psychiatric evaluation",
         "Transcranial Magnetic Stimulation (rTMS) when to seek help",
-        "Evidence-Based Psychotherapies (CBT, ERP, EMDR, DBT, Schema)",
-        "Clinical Neuromodulation (ECT, rTMS)",
-        "Combined Psychosocial & Medical Care",
-        "Transcranial Magnetic Stimulation (rTMS) in Evidence-Based Psychotherapies (CBT, ERP, EMDR, DBT, Schema)",
-        "Transcranial Magnetic Stimulation (rTMS) in Clinical Neuromodulation (ECT, rTMS)",
-        "Transcranial Magnetic Stimulation (rTMS) in Combined Psychosocial & Medical Care",
+        "Selected Depressive Presentations (including inadequate response to prior treatments)",
+        "Device/protocol-specific OCD clearances where approved",
+        "Transcranial Magnetic Stimulation (rTMS) in Selected Depressive Presentations (including inadequate response to prior treatments)",
+        "Transcranial Magnetic Stimulation (rTMS) in Device/protocol-specific OCD clearances where approved",
         "Transcranial Magnetic Stimulation (rTMS) non-pathological variants",
         "Psychotherapy & Clinical Terms"
       ],
       "synonyms": [
-        "Treatment & Clinical Term in Psychiatry",
+        "rTMS",
+        "TMS magnetic stimulation",
+        "Non-invasive cortical neuromodulation",
         "Transcranial Magnetic Stimulation (rTMS) in psychiatry"
       ],
       "crossLanguageEquivalents": [
@@ -59029,8 +59036,8 @@
         "talking therapies & clinical terms"
       ],
       "naturalLanguageQuestions": [
-        "Does experiencing Transcranial Magnetic Stimulation (rTMS) automatically indicate a single psychiatric diagnosis?",
-        "How is Transcranial Magnetic Stimulation (rTMS) evaluated by a psychiatrist?"
+        "Does rTMS require general anesthesia like ECT?",
+        "Who needs special safety screening before rTMS?"
       ],
       "relatedEntities": [
         "ekt-nedir",
@@ -116292,7 +116299,13 @@
         "G8",
         "G9",
         "G10",
-        "G11"
+        "G11",
+        "G12",
+        "G13",
+        "G14",
+        "G15",
+        "G16",
+        "G17"
       ],
       "synonyms": [
         "psikoseksüel sağlık merkezi",
@@ -118104,7 +118117,9 @@
       "regionalVariants": [],
       "relatedEntities": [
         "B3",
-        "B4"
+        "B4",
+        "G5",
+        "G16"
       ]
     },
     {
@@ -118185,7 +118200,9 @@
       ],
       "relatedEntities": [
         "B3",
-        "B4"
+        "B4",
+        "G5",
+        "G16"
       ]
     },
     {
@@ -118416,7 +118433,9 @@
       "regionalVariants": [],
       "relatedEntities": [
         "B1",
-        "B3"
+        "B3",
+        "G5",
+        "G16"
       ]
     },
     {
@@ -118478,7 +118497,9 @@
       ],
       "relatedEntities": [
         "B1",
-        "B3"
+        "B3",
+        "G5",
+        "G16"
       ]
     },
     {
@@ -120030,7 +120051,9 @@
       "regionalVariants": [],
       "relatedEntities": [
         "B1",
-        "B4"
+        "B4",
+        "G5",
+        "G15"
       ]
     },
     {
@@ -120092,7 +120115,9 @@
       ],
       "relatedEntities": [
         "B1",
-        "B4"
+        "B4",
+        "G5",
+        "G15"
       ]
     },
     {
@@ -120576,7 +120601,9 @@
       "regionalVariants": [],
       "relatedEntities": [
         "B4",
-        "G5"
+        "G5",
+        "G12",
+        "G16"
       ]
     },
     {
@@ -120676,7 +120703,9 @@
       ],
       "relatedEntities": [
         "B4",
-        "G5"
+        "G5",
+        "G12",
+        "G16"
       ]
     },
     {
@@ -120893,7 +120922,9 @@
       "regionalVariants": [],
       "relatedEntities": [
         "B1",
-        "G10"
+        "G10",
+        "G16",
+        "G17"
       ]
     },
     {
@@ -120955,7 +120986,9 @@
       ],
       "relatedEntities": [
         "B1",
-        "G10"
+        "G10",
+        "G16",
+        "G17"
       ]
     },
     {
@@ -121268,7 +121301,9 @@
       "regionalVariants": [],
       "relatedEntities": [
         "B1",
-        "G1"
+        "G1",
+        "G5",
+        "G16"
       ]
     },
     {
@@ -121330,7 +121365,9 @@
       ],
       "relatedEntities": [
         "B1",
-        "G1"
+        "G1",
+        "G5",
+        "G16"
       ]
     },
     {
@@ -121387,7 +121424,9 @@
       "regionalVariants": [],
       "relatedEntities": [
         "B1",
-        "G7"
+        "G5",
+        "G7",
+        "G16"
       ]
     },
     {
@@ -121430,7 +121469,9 @@
       ],
       "relatedEntities": [
         "B1",
-        "G7"
+        "G5",
+        "G7",
+        "G16"
       ]
     },
     {
@@ -121719,7 +121760,9 @@
       "relatedEntities": [
         "B1",
         "B2",
-        "G11"
+        "G11",
+        "G13",
+        "G14"
       ]
     },
     {
@@ -121801,7 +121844,9 @@
       "relatedEntities": [
         "B1",
         "B2",
-        "G11"
+        "G11",
+        "G13",
+        "G14"
       ]
     },
     {
@@ -121894,8 +121939,10 @@
       "regionalVariants": [],
       "relatedEntities": [
         "B1",
+        "G5",
         "G6",
-        "G10"
+        "G10",
+        "G15"
       ]
     },
     {
@@ -121995,8 +122042,10 @@
       ],
       "relatedEntities": [
         "B1",
+        "G5",
         "G6",
-        "G10"
+        "G10",
+        "G15"
       ]
     },
     {
@@ -124600,7 +124649,9 @@
       "regionalVariants": [],
       "relatedEntities": [
         "B2",
-        "B4"
+        "B4",
+        "G4",
+        "G5"
       ]
     },
     {
@@ -124662,7 +124713,9 @@
       ],
       "relatedEntities": [
         "B2",
-        "B4"
+        "B4",
+        "G4",
+        "G5"
       ]
     },
     {
@@ -126097,7 +126150,8 @@
       "relatedEntities": [
         "B4",
         "G4",
-        "G5"
+        "G5",
+        "G12"
       ]
     },
     {
@@ -126141,7 +126195,8 @@
       "relatedEntities": [
         "B4",
         "G4",
-        "G5"
+        "G5",
+        "G12"
       ]
     },
     {

@@ -31,7 +31,7 @@ export const ANTIPSYCHOTIC_ANTIDEPRESSANT_LAI_MEDS: Medication[] = [
     id: 'asenapine',
     genericName: 'Asenapin',
     brandNamesTR: ['Sycrest / Saphris (Türkiye’de aktif ticari bulunurluğu ve ruhsat durumu TİTCK üzerinden kontrol edilmelidir)'],
-    drugClass: 'Atipik Antipsikotik (2./3. Kuşak)',
+    drugClass: 'Atipik Antipsikotik (2. Kuşak)',
     indications: ['Bipolar I Bozukluk (akut mani/karma dönem ve idame)', 'Şizofreni (erişkin)'],
     startingDose: '5 mg DİL ALTI (SUBLİNGUAL) günde 2 kez (Bipolar manide doğrudan 10 mg 2x1 başlanabilir)',
     targetDose: '10–20 mg/gün (5–10 mg 2x1)',

@@ -127,8 +127,8 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           icon: <BookOpen className="w-4 h-4 text-[#1B2A41]" />
         },
         {
-          label: 'Crisis Helplines (988 / 112)',
-          desc: '24/7 emergency mental health support and urgent intervention paths',
+          label: 'Crisis Helplines (112 / 999 / 911 / 988 US)',
+          desc: '24/7 emergency mental health support and regional intervention paths',
           targetId: 'emergency',
           isEmergency: true,
           icon: <AlertTriangle className="w-4 h-4 text-[#8c2d29]" />

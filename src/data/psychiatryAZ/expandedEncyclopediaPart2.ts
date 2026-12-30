@@ -519,8 +519,8 @@ export const EXPANDED_ENCYCLOPEDIA_PART2: ExpandedAZEntry[] = [
     searchEn: ['non suicidal self injury NSSI why DBT treatment'],
     disorderKey: 'borderline',
     relatedSlugs: ['dbt-nedir', 'duygu-duzenleme-guclugu', 'intihar-dusuncesi'],
-    emergencyTr: ['Derin yaralanma, zehirlenme veya ölüm isteği eşlik ediyorsa hemen 112 / 988'],
-    emergencyEn: ['Seek immediate emergency care (988/112) for severe injury or suicidal intent'],
+    emergencyTr: ['Derin yaralanma, zehirlenme veya ölüm isteği eşlik ediyorsa hemen 112 / en yakın acil servis'],
+    emergencyEn: ['Seek immediate emergency care (112 EU/TR, 999 UK, 911 or 988 US/CA) for severe injury or suicidal intent'],
     refs: ['DSM-5-TR Section III (NSSI)', 'NICE Self-Harm Guideline NG225']
   }),
   buildCompactAZEntry({
@@ -553,8 +553,8 @@ export const EXPANDED_ENCYCLOPEDIA_PART2: ExpandedAZEntry[] = [
     searchEn: ['passive suicidal ideation vs active risk assessment'],
     disorderKey: 'depression',
     relatedSlugs: ['intihar-dusuncesi', 'guvenlik-plani-klinik'],
-    emergencyTr: ['Aktif niyet, plan veya umutsuzluk artışı gelişirse hemen 112 / 988 / en yakın acil servise başvurun'],
-    emergencyEn: ['If thoughts turn active or overwhelming, contact 988 / 112 / 999 immediately'],
+    emergencyTr: ['Aktif niyet, plan veya umutsuzluk artışı gelişirse hemen 112 veya en yakın acil servise başvurun'],
+    emergencyEn: ['If thoughts turn active or overwhelming, contact regional emergency/crisis services (112 EU/TR, 999 UK, 911 or 988 US/CA) immediately'],
     refs: ['C-SSRS Columbia Protocol', 'VA/DoD Suicide Risk Guideline']
   }),
   buildCompactAZEntry({
@@ -574,7 +574,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART2: ExpandedAZEntry[] = [
     signsTr: ['6 adım: Uyarı işaretleri -> İçsel baş etme -> Dikkat dağıtıcı insanlar/yerler -> Yardım istenecek yakınlar -> Profesyoneller/112 -> Ortam güvenliği'],
     signsEn: ['6 structured steps prioritizing internal coping through emergency contacts and environment safety'],
     exampleTr: 'Kriz başlamadan önce telefon notuna ilk aranacak iki arkadaş ve 112 numarasını kaydetmek, tehlikeli ilaçları bir yakına emanet etmek.',
-    exampleEn: 'Writing down personal warning signs, calming routines, trusted contacts, and 988/112 in advance.',
+    exampleEn: 'Writing down personal warning signs, calming routines, trusted contacts, and local crisis/emergency numbers (e.g., 112 EU/TR, 999 UK, 988/911 US/CA) in advance.',
     diffTr: 'Ceza/sözleşme değil, krizdeki bilişsel daralma için önceden hazırlanmış can simididir.',
     diffEn: 'Collaborative coping tool rather than a coercive no-suicide contract.',
     psychTr: ['İntihar Krizi Önleme', 'DBT / BDT Kriz Protokolleri'],

@@ -315,7 +315,9 @@ test('AI visibility & production security baseline rules are present', () => {
     serverTs.includes('isExplicitSensitiveDotPath') && serverTs.includes('isProductionOnlyBlockedPath'),
     'server.ts must separate always-blocked secrets from production-only dotfile blocking so Vite /node_modules/.vite/ works in dev'
   );
-  assert.ok(serverTs.includes("res.setHeader('Link', '</llms.txt>; rel=\"describedby\"')"));
+  assert.ok(
+    serverTs.includes("'</llms.txt>; rel=\"describedby\", </.well-known/mcp/server-card.json>; rel=\"service-desc\"'")
+  );
   assert.ok(serverTs.includes("res.setHeader('X-Robots-Tag', 'noindex, follow')"));
 
   const viteCfg = fs.readFileSync(path.resolve(ROOT, 'vite.config.ts'), 'utf-8');

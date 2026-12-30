@@ -2131,9 +2131,21 @@ export default function App() {
                 </nav>
 
                 <div className="pt-0.5 pb-1 border-b border-[#D5DEE7]/70">
-                  <h1 className="font-serif font-semibold text-2xl sm:text-[28px] leading-tight text-[#0F1C2E] tracking-tight">
-                    {sectionMeta[activeSection].title}
-                  </h1>
+                  {(
+                    (activeSection === 'disorders' && Boolean(selectedDisorderId)) ||
+                    (activeSection === 'treatments' && Boolean(selectedMedicationId)) ||
+                    (activeSection === 'scales' && Boolean(selectedScaleId)) ||
+                    (activeSection === 'emergency' && Boolean(selectedEmergencyId)) ||
+                    (activeSection === 'special_areas' && Boolean(selectedSpecialAreaId))
+                  ) ? (
+                    <p className="font-serif font-semibold text-2xl sm:text-[28px] leading-tight text-[#0F1C2E] tracking-tight">
+                      {sectionMeta[activeSection].title}
+                    </p>
+                  ) : (
+                    <h1 className="font-serif font-semibold text-2xl sm:text-[28px] leading-tight text-[#0F1C2E] tracking-tight">
+                      {sectionMeta[activeSection].title}
+                    </h1>
+                  )}
                   <p className="text-xs sm:text-sm text-[#4E616E] mt-1">
                     {sectionMeta[activeSection].subtitle}
                   </p>

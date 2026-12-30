@@ -2770,7 +2770,7 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       catLabel: 'Emergency Protocol',
       title: enTitle,
       sub: (enEm?.quickSummary || enMeta?.desc || em.quickSummary).slice(0, 95),
-      badge: '988 / 112',
+      badge: 'Emergency',
       portal: 'professional',
       section: 'emergency',
       targetId: em.id,

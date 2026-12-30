@@ -605,9 +605,15 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
               <div className="w-11 h-11 rounded-xl bg-white border border-[#D5DEE7] flex items-center justify-center shrink-0 mt-0.5">
                 <MedicationClinicalGlyph drugClass={activeMed.drugClass} size="md" />
               </div>
-              <h2 className="text-2xl sm:text-3xl font-serif font-semibold text-[#0F1C2E] tracking-tight">
-                {getMedName(activeMed)}
-              </h2>
+              {selectedMedicationId ? (
+                <h1 className="text-2xl sm:text-3xl font-serif font-semibold text-[#0F1C2E] tracking-tight">
+                  {getMedName(activeMed)}
+                </h1>
+              ) : (
+                <h2 className="text-2xl sm:text-3xl font-serif font-semibold text-[#0F1C2E] tracking-tight">
+                  {getMedName(activeMed)}
+                </h2>
+              )}
             </div>
 
             {/* Turkish Brand Names */}
@@ -649,10 +655,17 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
             <>
           {/* Dosing Three-Column Card */}
           <div className="p-6 sm:p-7 border-b border-[#D5DEE7] bg-white">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#566A77] mb-3.5 flex items-center gap-1.5 font-mono">
-              <Activity className="w-4 h-4 text-[#1B2A41]" />
-              <span>{isEn ? 'Dosing & Titration Guide' : 'Dozaj ve Titrasyon Kılavuzu'}</span>
-            </h3>
+            {selectedMedicationId ? (
+              <h2 className="text-xs font-bold uppercase tracking-wider text-[#566A77] mb-3.5 flex items-center gap-1.5 font-mono">
+                <Activity className="w-4 h-4 text-[#1B2A41]" />
+                <span>{isEn ? 'Dosing & Titration Guide' : 'Dozaj ve Titrasyon Kılavuzu'}</span>
+              </h2>
+            ) : (
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#566A77] mb-3.5 flex items-center gap-1.5 font-mono">
+                <Activity className="w-4 h-4 text-[#1B2A41]" />
+                <span>{isEn ? 'Dosing & Titration Guide' : 'Dozaj ve Titrasyon Kılavuzu'}</span>
+              </h3>
+            )}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
               <div className="p-4 rounded-xl bg-[#F7F8F6] border border-[#D5DEE7]">
                 <span className="text-[11px] font-semibold text-[#566A77] uppercase tracking-wider font-mono">
@@ -690,10 +703,17 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
           <div className="p-6 sm:p-7 space-y-6">
             {/* Receptor Profile Table */}
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-[#0F1C2E] mb-3 flex items-center gap-1.5 font-mono">
-                <FlaskConical className="w-4 h-4 text-[#1B2A41]" />
-                <span>{isEn ? 'Receptor Binding Profile & Clinical Correlates' : 'Reseptör Bağlanma Profili & Klinik Yansıması'}</span>
-              </h3>
+              {selectedMedicationId ? (
+                <h2 className="text-xs font-bold uppercase tracking-wider text-[#0F1C2E] mb-3 flex items-center gap-1.5 font-mono">
+                  <FlaskConical className="w-4 h-4 text-[#1B2A41]" />
+                  <span>{isEn ? 'Receptor Binding Profile & Clinical Correlates' : 'Reseptör Bağlanma Profili & Klinik Yansıması'}</span>
+                </h2>
+              ) : (
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#0F1C2E] mb-3 flex items-center gap-1.5 font-mono">
+                  <FlaskConical className="w-4 h-4 text-[#1B2A41]" />
+                  <span>{isEn ? 'Receptor Binding Profile & Clinical Correlates' : 'Reseptör Bağlanma Profili & Klinik Yansıması'}</span>
+                </h3>
+              )}
               <div className="overflow-x-auto border border-[#D5DEE7] rounded-xl">
                 <table className="min-w-full text-xs sm:text-[13px] text-left">
                   <thead className="bg-[#E9EEF3] text-[#0F1C2E] font-semibold border-b border-[#D5DEE7] font-mono uppercase text-[11px] tracking-wider">
@@ -748,10 +768,17 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Monitoring Labs */}
               <div className="p-4 sm:p-5 rounded-xl border border-[#D5DEE7] bg-[#F7F8F6]">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-[#0F1C2E] mb-2.5 flex items-center gap-1.5 font-mono">
-                  <Activity className="w-4 h-4 text-[#1B2A41]" />
-                  <span>{isEn ? 'Laboratory & Clinical Monitoring' : 'Laboratuvar & Klinik İzlem'}</span>
-                </h4>
+                {selectedMedicationId ? (
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-[#0F1C2E] mb-2.5 flex items-center gap-1.5 font-mono">
+                    <Activity className="w-4 h-4 text-[#1B2A41]" />
+                    <span>{isEn ? 'Laboratory & Clinical Monitoring' : 'Laboratuvar & Klinik İzlem'}</span>
+                  </h2>
+                ) : (
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#0F1C2E] mb-2.5 flex items-center gap-1.5 font-mono">
+                    <Activity className="w-4 h-4 text-[#1B2A41]" />
+                    <span>{isEn ? 'Laboratory & Clinical Monitoring' : 'Laboratuvar & Klinik İzlem'}</span>
+                  </h4>
+                )}
                 <ul className="space-y-1.5 text-xs sm:text-[13px] text-[#3B4E5C]">
                   {activeMed.monitoringLabs.map((lab, idx) => (
                     <li key={idx} className="flex items-start gap-2">
@@ -764,10 +791,17 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
 
               {/* Common Side Effects */}
               <div className="p-4 sm:p-5 rounded-xl border border-[#D5DEE7] bg-[#F7F8F6]">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-[#0F1C2E] mb-2.5 flex items-center gap-1.5 font-mono">
-                  <AlertTriangle className="w-4 h-4 text-[#724e10]" />
-                  <span>{isEn ? 'Common Adverse Effects' : 'Sık Görülen Yan Etkiler'}</span>
-                </h4>
+                {selectedMedicationId ? (
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-[#0F1C2E] mb-2.5 flex items-center gap-1.5 font-mono">
+                    <AlertTriangle className="w-4 h-4 text-[#724e10]" />
+                    <span>{isEn ? 'Common Adverse Effects' : 'Sık Görülen Yan Etkiler'}</span>
+                  </h2>
+                ) : (
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#0F1C2E] mb-2.5 flex items-center gap-1.5 font-mono">
+                    <AlertTriangle className="w-4 h-4 text-[#724e10]" />
+                    <span>{isEn ? 'Common Adverse Effects' : 'Sık Görülen Yan Etkiler'}</span>
+                  </h4>
+                )}
                 <div className="flex flex-wrap gap-1.5">
                   {activeMed.commonSideEffects.map((eff, idx) => (
                     <span key={idx} className="text-xs px-2.5 py-1 rounded-lg bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E]">
@@ -810,9 +844,15 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
             {/* Clinical Pearls */}
             <div className="space-y-3">
               <div className="p-4 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl">
-                <h4 className="font-serif font-semibold text-base text-[#0F1C2E]">
-                  {isEn ? 'Prescribing Pearls & Clinical Safety Tips' : 'Reçeteleme İncelikleri & Klinik Güvenlik İpuçları'}
-                </h4>
+                {selectedMedicationId ? (
+                  <h2 className="font-serif font-semibold text-base text-[#0F1C2E]">
+                    {isEn ? 'Prescribing Pearls & Clinical Safety Tips' : 'Reçeteleme İncelikleri & Klinik Güvenlik İpuçları'}
+                  </h2>
+                ) : (
+                  <h4 className="font-serif font-semibold text-base text-[#0F1C2E]">
+                    {isEn ? 'Prescribing Pearls & Clinical Safety Tips' : 'Reçeteleme İncelikleri & Klinik Güvenlik İpuçları'}
+                  </h4>
+                )}
                 <p className="text-xs text-[#4E616E] mt-0.5 leading-relaxed">
                   {isEn
                     ? 'Practical physician notes during initiation, titration, and discontinuation phases:'
@@ -917,9 +957,15 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
               if (relatedMedLinks.length === 0) return null;
               return (
                 <div className="p-4 rounded-xl border border-[#D5DEE7] bg-white space-y-3">
-                  <h4 className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#566A77]">
-                    {isEn ? 'Related Prescribing Safety & Lab Monitoring' : 'İlgili Reçeteleme Güvenliği & Laboratuvar İzlemi'}
-                  </h4>
+                  {selectedMedicationId ? (
+                    <h2 className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#566A77]">
+                      {isEn ? 'Related Prescribing Safety & Lab Monitoring' : 'İlgili Reçeteleme Güvenliği & Laboratuvar İzlemi'}
+                    </h2>
+                  ) : (
+                    <h4 className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#566A77]">
+                      {isEn ? 'Related Prescribing Safety & Lab Monitoring' : 'İlgili Reçeteleme Güvenliği & Laboratuvar İzlemi'}
+                    </h4>
+                  )}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {relatedMedLinks.slice(0, 6).map((item) => (
                       <a

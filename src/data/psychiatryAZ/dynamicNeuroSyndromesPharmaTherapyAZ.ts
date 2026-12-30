@@ -1028,21 +1028,21 @@ export const DYNAMIC_NEURO_SYNDROMES_PHARMA_THERAPY_AZ: CommonSymptomTerm[] = [
     laySynonyms: ['bilişsel terapi nasıl çalışır', 'düşünce ve davranış terapisi'],
     seoTitle: 'BDT (Bilişsel Davranışçı Terapi) Nedir? Kimlere Uygulanır? | PSİKİYATRİ',
     seoDescription: 'BDT nedir? Düşünce kalıpları, duygular ve kaçınma davranışları arasındaki döngüyü nasıl değiştirir? Seans süresi ve kanıt düzeyi.',
-    shortAnswer: 'Bilişsel Davranışçı Terapi (BDT); duygusal sıkıntılarımızın yalnızca olayların kendisinden değil, o olayları nasıl yorumladığımızdan (otomatik düşünceler) ve kaygıyı azaltmak için ne yaptığımızdan (kaçınma/güvenlik davranışları) beslendiği ilkesine dayanan, en geniş bilimsel kanıta sahip yapılandırılmış psikoterapidir.',
-    keySigns: ['Aktif işbirliği, seanslar arası pratik egzersizler ve somut hedefler içerir', 'Genellikle 12–20 haftalık zaman sınırlı bir çerçeveyle çalışır', 'Hafif-orta depresyon ve kaygı bozukluklarında ilaç kadar etkilidir'],
+    shortAnswer: 'BDT, düşünceler, duygular, bedensel tepkiler ve davranışlar arasındaki döngüleri ortak bir vaka formülasyonu ile ele alan yapılandırılmış psikoterapiler ailesidir. Terapist ve danışan kaçınma, güvenlik davranışları, davranışsal pekiştireçler ve işlevsiz değerlendirmeler üzerinde birlikte çalışır. Bilişsel yeniden yapılandırma, davranışsal aktivasyon, deneyler ve uygun durumlarda maruziyet, tanıya ve protokole göre seçilir; her BDT aynı tekniklerden oluşmaz.',
+    keySigns: ['Ortak formülasyon ve ölçülebilir hedefler', 'Tanıya özgü teknik seçimi (genellikle 12–20 seanslık yapılandırılmış çerçeve)', 'Davranışsal deney / aktivasyon / bilişsel çalışma', 'Tedavi etkinliği ve güvenliğin düzenli değerlendirmesi'],
     dailyLifeExamples: ['Panik atak korkusuyla otobüsten kaçınan kişinin felaket inançlarını kanıtlarla test edip adım adım yeniden toplu taşımaya binmesi'],
-    clinicalFeatures: ['Uykusuzluk için özel uyarlaması CBT-I, travma için Travma Odaklı BDT, OKB için ERP adını alır'],
+    clinicalFeatures: ['Depresyon ve birçok anksiyete bozukluğunda kanıta dayalı bir seçenektir. OKB için maruz bırakma ve tepki önleme bileşeni özellikle önemlidir; TSSB için travma odaklı, protokole özgü BDT yaklaşımları değerlendirilir. Terapi biçimi, yoğunluğu, eşlik eden durumlar ve hastanın tercihleri ortak kararla belirlenir.', 'Uykusuzluk için özel uyarlaması CBT-I adını alır; hafif-orta tabloların yanında şiddetli olgularda ilaç tedavisiyle birlikte de uygulanabilir.'],
     associatedConditions: {
       psychiatric: ['Depresyon, Panik Bozukluk, Sosyal Fobi, Yaygın Anksiyete, OKB, TSSB, İnsomni, Yeme Bozuklukları'],
       medicalNeuroDrug: ['Kronik ağrı ve sağlık kaygısı yönetiminde de etkilidir']
     },
-    comparisonWithSimilar: 'Psikodinamik terapide erken dönem ilişkiler ve bilinçdışı aktarım odak noktasıyken; BDT daha çok "şimdi ve burada" süren düşünce-davranış döngüsünü değiştirir.',
-    evaluationProcess: 'Başlangıçta bilişsel kavramsallaştırma (formülasyon) yapılarak kişiye özel hedefler belirlenir.',
-    whenToSeekHelp: 'Yetkin, klinik psikolog veya psikiyatri uzmanı BDT uygulayıcısı ile yapılandırılmış terapi süreci başlatılabilir.',
+    comparisonWithSimilar: 'Psikodinamik terapide erken dönem ilişkiler ve bilinçdışı aktarım odak noktasıyken; BDT daha çok "şimdi ve burada" süren düşünce-duygu-davranış döngüsünü ortak formülasyonla değiştirir. EMDR, DBT, EKT veya rTMS ile aynı mekanizmaya sahip değildir.',
+    evaluationProcess: 'Başlangıçta bilişsel kavramsallaştırma (formülasyon) yapılarak kişiye özel ölçülebilir hedefler belirlenir ve süreç düzenli ölçeklerle izlenir.',
+    whenToSeekHelp: 'BDT "olumsuz düşünceyi olumlu düşünceyle değiştirmek" şeklinde indirgenmemelidir. Seans arası uygulama yararlı olabilir ancak zorlayıcı deneyler kişiye göre planlanır. Psikoz, intihar riski veya manide akut güvenlik değerlendirmesi psikoterapi modalitesinden önce gelir.',
     relatedSlugs: ['erp-terapisi', 'felaketlestirme', 'emdr-nedir', 'dbt-nedir'],
     targetDisorderKey: 'anxiety',
     targetLabel: 'Psikoterapi Rehberi',
-    references: ['APA Div 12 Research-Supported Treatments', 'NICE Clinical Guidelines']
+    references: ['WHO mhGAP Brief Structured Psychological Treatment for Depression (2023)', 'NICE Guideline NG222 (Depression in adults)', 'NICE CG31 (OCD)', 'APA Div 12 Research-Supported Treatments']
   },
   {
     slug: 'emdr-nedir',
@@ -1054,21 +1054,21 @@ export const DYNAMIC_NEURO_SYNDROMES_PHARMA_THERAPY_AZ: CommonSymptomTerm[] = [
     laySynonyms: ['göz hareketi terapisi', 'travma silme terapisi doğru mu', 'EMDR nasıl yapılır'],
     seoTitle: 'EMDR Terapisi Nedir? Nasıl Uygulanır ve Neleri Tedavi Eder? | PSİKİYATRİ',
     seoDescription: 'EMDR terapisi nedir? Anıları siler mi, yoksa travmatik anının duygusal yükünü işleyerek normale mi dönüştürür?',
-    shortAnswer: 'EMDR (Göz Hareketleriyle Duyarsızlaştırma ve Yeniden İşleme); travmatik veya çok sarsıcı yaşantıların beyinde donup kalmış ham duygusal ve bedensel yükünü, çift yönlü uyarım (göz hareketleri, dokunsal veya işitsel uyaran) eşliğinde güvenli bir terapi protokolüyle yeniden işleyen bilimsel bir psikoterapidir. Anıyı "silmez"; ancak anıyı hatırladığınızda yaşadığınız dehşet ve alarm tepkisini söndürür.',
-    keySigns: ['8 aşamalı standart klinik protokol ile uygulanır (önce mutlaka stabilizasyon ve kaynak güçlendirme!)', 'DSÖ (WHO), NICE ve APA tarafından TSSB\'de birinci basamak kanıta dayalı tedavi olarak önerilir'],
-    dailyLifeExamples: ['Trafik kazası sonrası her fren sesinde kaskatı kesilen kişinin EMDR sonrası kazayı sadece geçmişte kalmış bir bilgi olarak hatırlayabilmesi'],
-    clinicalFeatures: ['Ağır dissosiyasyon veya aktif kriz durumunda hemen travma işlemeye girilmez; önce güvenli yer ve duygu düzenleme çalışılır'],
+    shortAnswer: 'EMDR, özellikle travma sonrası stres bozukluğu için geliştirilmiş, yapılandırılmış ve aşamalı travma odaklı bir psikoterapidir. Travmatik anıların çağrılması ve yeniden işlenmesi sırasında çift yönlü uyarım uygulanabilir; tam etki mekanizmasına ve çift yönlü uyarımın özgül katkısına ilişkin araştırmalar devam etmektedir. EMDR’yi yalnızca göz hareketlerinden oluşan veya her travma belirtisini tek seansta gideren bir yöntem olarak tanımlamak doğru değildir.',
+    keySigns: ['Travmaya odaklı, aşamalı bir yaklaşım (8 aşamalı klinik protokol)', 'PTSD/TSSB için kılavuz destekli birinci basamak seçeneklerden biri', 'Hazırlık ve güvenlik planı önemli', 'Teknik bileşenler ve mekanizma hakkında ölçülü iddialar'],
+    dailyLifeExamples: ['Trafik kazası sonrası her fren sesinde kaskatı kesilen kişinin EMDR sonrası anıyı silinmeden, geçmişte kalmış bir olay olarak hatırlayabilmesi'],
+    clinicalFeatures: ['TSSB için birçok kılavuzda birinci basamak travma odaklı psikoterapi seçenekleri arasındadır. Tedavi; hazırlık, tolerans penceresi, eşlik eden dissosiyasyon, güvenlik, danışanın tercihi ve terapistin eğitimi dikkate alınarak yürütülür.'],
     associatedConditions: {
-      psychiatric: ['TSSB, Kompleks TSSB, Fobiler, Travmatik Yas, Travma İlişkili Kaygı'],
-      medicalNeuroDrug: ['Aktif psikoz, ağır medikal instabilite veya derin dissosiyasyonda özel modifikasyon gerekir']
+      psychiatric: ['TSSB, Kompleks TSSB, Travma İlişkili Belirtiler'],
+      medicalNeuroDrug: ['Akut tehlike, ağır dissosiyatif belirtiler, ağır madde kullanımı veya eşlik eden tıbbi/psikiyatrik instabilitede tedavi planı yeniden değerlendirilmelidir']
     },
-    comparisonWithSimilar: 'Travma Odaklı BDT ile benzer düzeyde yüksek etkililiğe sahiptir; farkı, olayı saatlerce detaylı sözlü anlatmaya gerek duymadan çift yönlü uyarım ve serbest çağrışımla işlemesidir.',
-    evaluationProcess: 'Akredite uzman tarafından travma ve dissosiyasyon taraması (DES) yapıldıktan sonra planlanır.',
-    whenToSeekHelp: 'Geçmiş sarsıcı bir olay hala kabuslar, flashback veya yoğun beden tepkileriyle bugününüzü bozuyorsa EMDR çok etkilidir.',
+    comparisonWithSimilar: 'Travma Odaklı BDT ile benzer şekilde TSSB için kılavuz destekli bir travma odaklı yaklaşımdır; farkı anıların çağrılması sırasında çift yönlü uyarım kullanılan aşamalı işlemleme protokolüdür. Bilişsel yeniden yapılandırma, DBT beceri eğitimi, EKT veya beyin uyarımı ile karıştırılmamalıdır.',
+    evaluationProcess: 'Eğitimli klinisyen tarafından travma öyküsü, dissosiyasyon ve güvenlik taraması yapıldıktan sonra stabilizasyon ve işleme aşamaları planlanır.',
+    whenToSeekHelp: 'Akut tehlike, dissosiyatif belirtiler, ağır madde kullanımı veya eşlik eden hastalıklar varsa tedavi planı yeniden değerlendirilmelidir. Her tanıda diğer bütün psikoterapilere üstünlük iddia edilmemelidir.',
     relatedSlugs: ['travma-tssb', 'flashback-nedir', 'bdt-nedir'],
     targetDisorderKey: 'ptsd',
     targetLabel: 'Travma & Terapi Rehberi',
-    references: ['Shapiro EMDR Basic Principles', 'WHO & NICE NG116 PTSD Guidelines']
+    references: ['VA National Center for PTSD — EMDR for PTSD', 'VA/DoD 2023 PTSD Clinical Practice Guideline', 'NICE NG116 PTSD Guideline']
   },
   {
     slug: 'erp-terapisi',
@@ -1080,21 +1080,21 @@ export const DYNAMIC_NEURO_SYNDROMES_PHARMA_THERAPY_AZ: CommonSymptomTerm[] = [
     laySynonyms: ['takıntı yüzleştirme terapisi', 'OKB en etkili terapi'],
     seoTitle: 'ERP (Maruz Bırakma ve Tepki Önleme) Terapisi Nedir? | PSİKİYATRİ',
     seoDescription: 'ERP terapisi nedir? OKB tedavisinde neden birinci basamak önerilir? Kaygıyı ritüelsiz atlatarak engelleyici öğrenme süreci.',
-    shortAnswer: 'ERP (Maruz Bırakma ve Tepki Önleme); OKB ve fobilerin tedavisinde uluslararası kılavuzlarda birinci sıra önerilen kanıta dayalı BDT yöntemidir. Kişi korkulan tetikleyiciyle kademeli olarak yüzleşir (Maruz Bırakma) ve ardından rahatlamak için yaptığı yıkama, kontrol veya sayma ritüelini yapmaz (Tepki Önleme).',
-    keySigns: ['Ritüel yapılmadığında kaygının sonsuza dek sürmeyip 20–40 dakika içinde kendiliğinden düştüğünü deneyimleme (alışma / engelleyici öğrenme)', 'Asla kişiyi zorla aşırı korkuya atmak değil; basamaklı hiyerarşiyle birlikte yürütmek'],
-    dailyLifeExamples: ['Kapıyı sadece 1 kez kilitleyip ikinci kez dönmeden evden çıkmak ve kaygı dalgasının kendiliğinden inişini gözlemlemek'],
-    clinicalFeatures: ['İlaçlara ek olarak veya hafif-orta OKB\'de tek başına en yüksek kalıcı iyileşme ve nüks önleme oranına sahiptir'],
+    shortAnswer: 'ERP, OKB tedavisinde kullanılan BDT temelli bir yöntemdir. Kişi, klinik olarak güvenli ve planlanmış koşullarda obsesyonla ilişkili tetikleyicilerle karşılaşırken kompulsiyonları, zihinsel ritüelleri ve etkisizleştirme davranışlarını yapmamayı öğrenir. Amaç yalnızca kaygının hemen düşmesi değildir; belirsizliğe tolerans ve kompulsiyon olmadan öğrenme geliştirmektir.',
+    keySigns: ['Obsesyon tetikleyicileriyle planlı karşılaşma', 'Davranışsal ve zihinsel ritüellere tepki önleme', 'Belirsizliğe tolerans ve yeni öğrenme', 'Rızaya ve güvenliğe dayalı hiyerarşi'],
+    dailyLifeExamples: ['Kapıyı kontrol etme dürtüsü geldiğinde ritüeli erteleyip belirsizlikle kalabilmek ve güvence arama davranışını tekrarlamadan kaygının seyrini gözlemlemek'],
+    clinicalFeatures: ['OKB’de ilk basamak psikolojik tedavilerden biridir. Maruziyet hiyerarşisi, kişinin işlevselliği ve eşlik eden durumları gözetilerek ortak hazırlanır; gizli kompulsiyonlar da değerlendirilir.', 'Şiddete ve hasta tercihine göre tek başına veya SSRI farmakoterapisiyle birlikte uygulanabilir.'],
     associatedConditions: {
-      psychiatric: ['OKB, Beden Dismorfik Bozukluğu, Özgül Fobi, Hastalık Kaygısı, Agorafobi'],
-      medicalNeuroDrug: ['Benzodiazepinlerin yoğun kullanımı ERP sırasında yeni korku sönümlenmesini bozabilir!']
+      psychiatric: ['OKB, Beden Dismorfik Bozukluğu, Özgül Fobi, Sağlık Kaygısı, Agorafobi'],
+      medicalNeuroDrug: ['Benzodiazepinlerin yoğun kullanımı ERP sırasında engelleyici öğrenme sürecini olumsuz etkileyebilir.']
     },
-    comparisonWithSimilar: 'Sıradan konuşma veya yalnızca düşünce tartışma OKB\'de yetersiz kalabilir; beyin ancak kompulsiyonu yapmadığında tehlikenin gerçek olmadığını öğrenir.',
-    evaluationProcess: 'Korkulan durumlar 0–100 arası SUDS (sıkıntı puanı) hiyerarşisine dizilerek orta zorluktan başlanır.',
-    whenToSeekHelp: 'OKB tanısı aldıysanız mutlaka ERP eğitimi olan bir uzmanla çalışmanız iyileşme hızınızı katlar.',
+    comparisonWithSimilar: 'Sıradan konuşma veya yalnızca düşünce tartışma OKB’de yetersiz kalabilir; kişi kompulsiyon veya zihinsel nötrleştirme yapmadan tetikleyiciyle kalmayı öğrendiğinde obsesyon döngüsü zayıflar. EKT veya travma yeniden işleme protokolü değildir.',
+    evaluationProcess: 'Korkulan durumlar ve açık/gizli ritüeller 0–100 arası sıkıntı puanıyla hiyerarşiye dizilerek ortak onaylanan orta düzey basamaklardan başlanır.',
+    whenToSeekHelp: 'ERP gerçek hijyen ve güvenlik gerekliliklerinin ihlali anlamına gelmez. Rızasız, aşağılayıcı veya tehlikeli maruziyetlerden kaçınılmalıdır; OKB ile ilişkisiz her kaygı tablosuna aynı protokol uygulanmamalıdır.',
     relatedSlugs: ['takinti-okb', 'kompulsiyon-nedir', 'guvence-arama', 'bdt-nedir'],
     targetDisorderKey: 'ocd',
     targetLabel: 'OKB & ERP Rehberi',
-    references: ['NICE CG31 OCD Guideline', 'Craske Inhibitory Learning Model']
+    references: ['NICE CG31 OCD and BDD Treatment Guideline', 'CANMAT/ICOCS 2025 International Guideline for OCD']
   },
   {
     slug: 'dbt-nedir',
@@ -1106,21 +1106,21 @@ export const DYNAMIC_NEURO_SYNDROMES_PHARMA_THERAPY_AZ: CommonSymptomTerm[] = [
     laySynonyms: ['duygu düzenleme terapisi', 'borderline ve kendine zarar için en etkili terapi'],
     seoTitle: 'DBT (Diyalektik Davranışçı Terapi) Nedir? | PSİKİYATRİ',
     seoDescription: 'DBT nedir? Marsha Linehan tarafından geliştirilen kabul ve değişim dengesi ile 4 temel beceri modülü.',
-    shortAnswer: 'Diyalektik Davranışçı Terapi (DBT); Marsha Linehan tarafından özellikle yoğun duygusal fırtına, kendine zarar verme ve dürtüsel krizler yaşayan bireyler için geliştirilmiş, bireysel terapi ile beceri eğitimini birleştiren kanıta dayalı bir BDT modelidir. Temeli "kendini olduğun gibi kabul etme" ile "davranışını değiştirme" dengesine dayanır.',
-    keySigns: ['4 temel beceri modülü: Farkındalık (Mindfulness), Sıkıntıya Dayanma (Distress Tolerance), Duygu Düzenleme ve Kişilerarası Etkinlik', 'Kriz anında acıyı daha az zararlı yollarla yönetme becerisi kazandırır'],
-    dailyLifeExamples: ['Yoğun terk edilme paniği veya öfke anında kendine zarar vermek yerine TIPP becerisiyle (soğuk su/nefes) sinir sistemini dakikalar içinde yatıştırmak'],
-    clinicalFeatures: ['Borderline Kişilik Bozukluğunda intihar girişimi ve hastane yatışlarını azalttığı en güçlü kanıtlanmış psikoterapidir'],
+    shortAnswer: 'DBT; kabul ve değişimi dengeleyen, davranışsal analiz, farkındalık ve beceri öğretimine dayanan yapılandırılmış bir psikoterapidir. Temel beceri alanları farkındalık, sıkıntıya dayanma, duygu düzenleme ve kişilerarası etkililiktir. Kapsamlı modelde bireysel terapi, beceri eğitimi ve klinisyen ekip desteği gibi birden çok bileşen bulunabilir.',
+    keySigns: ['Kabul ve değişim diyalektiği', 'Dört temel beceri alanı (Farkındalık, Sıkıntıya Dayanma, Duygu Düzenleme, Kişilerarası Etkililik)', 'Davranış zinciri analizi ve hedef hiyerarşisi', 'Kapsamlı program ile tekil beceri eğitimi farklıdır'],
+    dailyLifeExamples: ['Yoğun duygusal kriz anında kendine zarar vermek yerine zincir analizi yapıp sıkıntıya dayanma ve duygu düzenleme becerilerini kullanabilmek'],
+    clinicalFeatures: ['Sınırda kişilik bozukluğu, yineleyici kendine zarar verme ve belirgin duygu düzenleme güçlükleri gibi alanlarda kanıtı vardır; diğer klinik alanlardaki destek düzeyi farklılık gösterir. Hedefler arasında hayatı tehdit eden davranışların azaltılması, terapiyi bozan etkenlerin yönetimi ve yaşam kalitesinin iyileştirilmesi yer alabilir.'],
     associatedConditions: {
-      psychiatric: ['Borderline Kişilik Bozukluğu, Kronik Kendine Zarar Verme, Bulimiya/Tıkınırcasına Yeme, Kompleks TSSB'],
-      medicalNeuroDrug: ['Belirgin değil']
+      psychiatric: ['Sınırda (Borderline) Kişilik Bozukluğu, Yineleyici Kendine Zarar Verme, Belirgin Duygu Düzenleme Güçlükleri'],
+      medicalNeuroDrug: ['İntihar riski yüksek durumlarda bireyselleştirilmiş güvenlik planı ve acil klinik destek gerektirir']
     },
-    comparisonWithSimilar: 'Klasik BDT bazen aşırı duygu yüklü hastalara "duygularım geçersiz sayılıyor" gibi gelebilir; DBT önce yoğun duyguyu onaylar (validasyon), sonra beceri öğretir.',
-    evaluationProcess: 'Kriz güvenliği, beceri grubu ve bireysel terapi birlikte planlanır.',
-    whenToSeekHelp: 'Duygu patlamaları ve ilişkisel krizlerle baş etmekte zorlanıyorsanız DBT becerileri somut araçlar sunar.',
+    comparisonWithSimilar: 'Klasik BDT ağırlıklı bilişsel değişime odaklanırken DBT önce duygusal deneyimi geçerleyip kabul ve değişim diyalektiğini kurar; yalnızca tekil beceri dersleri kapsamlı DBT programıyla eşdeğer değildir. Beyin uyarımı, EKT veya genel travma işleme yöntemi değildir.',
+    evaluationProcess: 'Kriz güvenliği, hedef hiyerarşisi, beceri eğitimi ve bireysel terapi bileşenleri birlikte planlanır.',
+    whenToSeekHelp: 'DBT yalnızca "nefes egzersizi" ya da yalnızca grup beceri eğitimi olarak düşünülmemelidir. İntihar riski yüksek kişide bireyselleştirilmiş risk yönetimi ve kriz hizmetlerine erişim gerekir.',
     relatedSlugs: ['duygu-duzenleme-guclugu', 'bolme-splitting', 'terk-edilme-korkusu', 'bdt-nedir'],
     targetDisorderKey: 'borderline',
     targetLabel: 'Borderline & Terapi Rehberi',
-    references: ['Linehan Cognitive-Behavioral Treatment of BPD', 'NICE CG78']
+    references: ['APA 2024 Practice Guideline for Patients with Borderline Personality Disorder', 'Systematic Review of Psychotherapies for BPD (2024) · PMID: 37902689', 'NICE CG78']
   },
   {
     slug: 'sema-terapi',
@@ -1132,21 +1132,21 @@ export const DYNAMIC_NEURO_SYNDROMES_PHARMA_THERAPY_AZ: CommonSymptomTerm[] = [
     laySynonyms: ['çocukluk şemaları terapisi', 'kusurluluk ve terk edilme şeması'],
     seoTitle: 'Şema Terapi Nedir? Erken Dönem Şemaları ve Modlar | PSİKİYATRİ',
     seoDescription: 'Şema terapi nedir? Jeffrey Young modeliyle çocukluktan gelen köklü yaşam tuzaklarını (şemaları) ve baş etme modlarını dönüştürme.',
-    shortAnswer: 'Şema Terapi (Jeffrey Young); BDT, bağlanma kuramı, Gestalt ve psikodinamik unsurları birleştiren; çocuklukta karşılanmamış temel duygusal ihtiyaçlardan doğan köklü "hayat tuzaklarını" (Terk Edilme, Kusurluluk, Duygusal Yoksunluk, Yüksek Standartlar vb.) ve bu tuzaklar tetiklendiğinde girdiğimiz "modları" (Öfkeli Çocuk, Kopuk Korungan, Cezalandırıcı Ebeveyn) iyileştirmeyi hedefler.',
-    keySigns: ['Köklü kişilik örüntülerinde klasik BDT\'nin yetmediği noktalarda derin duygusal ve imgeleme çalışmaları kullanır', '"Sınırlı yeniden ebeveynlik" ile sağlıklı yetişkin modunu büyütür'],
-    dailyLifeExamples: ['Her başarının ardından kendini acımasızca eleştiren "Cezalandırıcı İç Ses" modunu fark edip Şefkatli Sağlıklı Yetişkin ile sınır koymak'],
-    clinicalFeatures: ['Kişilik bozuklukları ve kronik tekrarlayan depresyon/ilişki sorunlarında klinik etkinliği gösterilmiştir'],
+    shortAnswer: 'Şema terapi; erken dönem uyumsuz şemaları, baş etme örüntülerini ve "mod" olarak adlandırılan duygusal-davranışsal durumları ele alan bütünleştirici bir psikoterapidir. Bilişsel, yaşantısal, davranışsal ve ilişki odaklı müdahaleler birlikte kullanılabilir. Amaç yalnızca düşünceleri olumluya çevirmek değil, kalıcı örüntüleri ve ihtiyaçlarla ilişkiyi değiştirmektir.',
+    keySigns: ['Şemalar, baş etme biçimleri, modlar', 'Bilişsel, yaşantısal ve davranışsal müdahaleler', 'İlişki bağlamına duyarlılık ("sınırlı yeniden ebeveynlik")', 'Kanıtın uygulama alanına göre değerlendirilmesi'],
+    dailyLifeExamples: ['Sürekli tekrarlayan terk edilme veya kusurluluk şeması tetiklendiğinde kopuk veya cezalandırıcı mod yerine sağlıklı yetişkin tepkisini güçlendirmek'],
+    clinicalFeatures: ['Özellikle kişilik bozuklukları ve kronik, yineleyici örüntüler bağlamında araştırılmıştır. Tedavinin süre ve yoğunluğu sorunun karmaşıklığına bağlıdır; diğer yapılandırılmış psikoterapilere genel üstünlük iddia edilemez.'],
     associatedConditions: {
-      psychiatric: ['Kişilik Bozuklukları (Borderline, Narsisistik, Çekingen, Bağımlı, OKKB), Kronik Depresyon, Yeme Bozuklukları'],
-      medicalNeuroDrug: ['Belirgin değil']
+      psychiatric: ['Kişilik Bozuklukları, Kronik Tekrarlayan Örüntüler'],
+      medicalNeuroDrug: ['Travma öyküsü olan olgularda yaşantısal tekniklerin temposu ve güvenliği yakından izlenmelidir']
     },
-    comparisonWithSimilar: 'Kısa süreli BDT güncel belirtiyi söndürmeye odaklanır; Şema Terapi ise çocukluktan beri tekrar eden kişilik ve ilişki kalıplarına daha uzun vadede çalışır.',
-    evaluationProcess: 'Young Şema Ölçeği ve yaşam öyküsü üzerinden aktif şema ve mod haritası çıkarılır.',
-    whenToSeekHelp: 'Yıllardır değişmeyen özdeğer yaraları veya hep aynı tip mutsuz ilişkiler sürüyorsa Şema Terapi uygun bir seçenektir.',
+    comparisonWithSimilar: 'Şema terapi, BDT, DBT, EMDR veya nöromodülasyon yöntemleriyle birebir aynı değildir; diğer kanıta dayalı psikoterapilere genel bir üstünlük iddiası taşımaz.',
+    evaluationProcess: 'Yaşam öyküsü, şema envanterleri ve ilişkisel mod haritası üzerinden uzunlamasına formülasyon yapılır.',
+    whenToSeekHelp: 'Yaşantısal teknikler travma öyküsü olan kişilerde uygun tempo ve güvenlikle uygulanmalıdır. Her belirtiyi "çocukluk şemasına" indirgemekten kaçınılmalı ve tıbbi bakım gerektiren durumlar dışlanmalıdır.',
     relatedSlugs: ['baglanma-bicimleri', 'terk-edilme-korkusu', 'bdt-nedir'],
     targetDisorderKey: 'borderline',
     targetLabel: 'Psikoterapi Yaklaşımları',
-    references: ['Young, Klosko & Weishaar: Schema Therapy', 'Giesen-Bloo et al. Archives of General Psychiatry']
+    references: ['APA 2024 Practice Guideline for Patients with Borderline Personality Disorder', 'Systematic Review of Psychotherapies for BPD (2024) · PMID: 37902689', 'Young, Klosko & Weishaar: Schema Therapy']
   },
   {
     slug: 'ekt-nedir',
@@ -1157,22 +1157,22 @@ export const DYNAMIC_NEURO_SYNDROMES_PHARMA_THERAPY_AZ: CommonSymptomTerm[] = [
     entryType: 'treatment',
     laySynonyms: ['elektroşok tedavisi güvenli mi', 'uyutularak yapılan EKT', 'ağır depresyonda EKT'],
     seoTitle: 'EKT (Elektrokonvülsif Tedavi) Nedir? Modern Uygulama & Güvenlik | PSİKİYATRİ',
-    seoDescription: 'EKT nedir? Filmlerdeki yanlış algının aksine genel anestezi ve kas gevşetici altında ağrısız uygulanışı, endikasyonları ve hafıza yan etkileri.',
-    shortAnswer: 'Elektrokonvülsif Tedavi (EKT); genel anestezi ve kas gevşetici altında beyinde saniyeler süren kontrollü nöronal aktivite oluşturarak seçilmiş ağır depresyon, malign katatoni ve dirençli duygudurum/psikoz tablolarında uygulanan tıbbi bir tedavidir. Olası geçici konfüzyon, kısa süreli veya nadiren otobiyografik bellek etkileri ve anestezi riskleri yarar-zarar dengesi içinde bireysel değerlendirme ve bilgilendirilmiş onam gerektirir.',
-    keySigns: ['Ağır depresyonda ve katatonide hızlı klinik yanıt sağlayabilir', 'Gebelikte ağır depresyon/psikoz veya katatonide yarar-zarar dengesi kadın-doğum, anestezi ve psikiyatri ekibince değerlendirilir', 'Olası yan etkiler: Seans çevresi baş ağrısı, geçici konfüzyon, kısa süreli bellek etkileri ve bazı bireylerde otobiyografik bellek boşlukları'],
-    dailyLifeExamples: ['Yemek yemeyi ve konuşmayı tamamen kesmiş ağır katatonik veya intihar riski yüksek depresyon hastasının 3–4 EKT seansı sonrası hayata dönmesi'],
-    clinicalFeatures: ['Yapısal beyin hasarı oluşturmaz; nörogenez ve nörotrofik sinyal değişiklikleri araştırılmaktadır'],
+    seoDescription: 'EKT nedir? Genel anestezi ve kas gevşetici altında kontrollü terapötik nöbet oluşturulması, klinik kullanım alanları ve bellek/anestezi güvenliği.',
+    shortAnswer: 'EKT, anestezi ve kas gevşetici altında verilen kontrollü elektriksel uyaranla terapötik nöbet oluşturulan tıbbi bir nöromodülasyon tedavisidir. BDT, EMDR ya da maruziyet terapisi değildir. Uygulama öncesinde endikasyon, anestezi riski, eşlik eden hastalıklar, ilaç etkileşimleri ve onam değerlendirilir; nöbet ve fizyolojik parametreler klinik ekip tarafından izlenir.',
+    keySigns: ['Kontrollü nöbet, genel anestezi ve kas gevşetici', 'Ağır depresyon ve katatoni gibi endikasyonlar', 'Bellek/anestezi güvenliği ve bilgilendirilmiş onam', 'Yinelemeyi önlemeye yönelik devam planı'],
+    dailyLifeExamples: ['Yemek yemeyi ve konuşmayı tamamen kesmiş ağır katatonik veya intihar riski yüksek depresyon hastasında hızlı klinik yanıt gereksiniminde hastane koşullarında değerlendirilmesi'],
+    clinicalFeatures: ['Ağır depresyon, psikotik belirtili depresyon ve katatoni gibi durumlarda özellikle hızlı yanıtın klinik önem taşıdığı senaryolarda değerlendirilebilir; bipolar depresyon veya bazı ciddi sendromlarda da uzman kararı gerekebilir. Tedavi sonrası yinelemeyi önleyici farmakoterapi/psikoterapi veya idame EKT seçenekleri hastaya göre planlanır.'],
     associatedConditions: {
-      psychiatric: ['Malign/dirençli Katatoni, Acil Yüksek İntihar Riskli Ağır Depresyon, Tedaviye Dirençli Depresyon/Mani, Klozapine dahi yanıt vermeyen Şizofreni'],
-      medicalNeuroDrug: ['Kafa içi basınç artışı (KİBAS) ve yüksek anestezi riskleri tedavi öncesi anestezi ve kardiyoloji değerlendirmesi gerektirir']
+      psychiatric: ['Ağır Depresyon, Psikotik Belirtili Depresyon, Katatoni, Seçilmiş Bipolar Depresyon / Ciddi Sendromlar'],
+      medicalNeuroDrug: ['Anestezi riski, kardiyak durum, intrakraniyal patolojiler ve eşlik eden ilaç etkileşimleri işlem öncesi ayrıntılı değerlendirilir']
     },
-    comparisonWithSimilar: 'rTMS anestezi gerektirmeyen daha hafif manyetik uyarımken; EKT acil, hayatı tehdit eden ve ağır dirençli durumlarda benzersiz güçtedir.',
-    evaluationProcess: 'Anestezi konsültasyonu, kan tetkikleri, EKG ve hastadan/yakınından bilgilendirilmiş onam alınarak hastane ortamında uygulanır.',
-    whenToSeekHelp: 'Hekiminiz ağır depresyon veya katatoni için EKT önerdiğinde, korkutucu şehir efsaneleri yerine modern anestezi altındaki tıbbi gerçekleri doktorunuzla konuşun.',
+    comparisonWithSimilar: 'EKT, genel anestezi altında terapötik nöbet oluşturan tıbbi bir beyin uyarım tedavisidir; rTMS uyanık/anestezisiz uygulanır ve bilişsel yeniden yapılandırma, travma işleme ya da maruziyet psikoterapileriyle karıştırılmamalıdır.',
+    evaluationProcess: 'Anestezi ve tıbbi ön değerlendirme, ilaç etkileşim kontrolü, bellek/anestezi risklerinin açıklanması ve bilgilendirilmiş onam sonrası hastane ortamında uygulanır.',
+    whenToSeekHelp: 'Geçici konfüzyon, anterograd/retrograd bellek yakınmaları ve anestezi riskleri açıkça anlatılmalıdır. Bellek etkilerinin kişiden kişiye farklılaşabildiği kabul edilmeli; "tamamen risksiz" veya "belleği hiç etkilemez" denmemelidir.',
     relatedSlugs: ['tms-nedir', 'katatoni-nedir', 'melankoli-nedir', 'tedavi-direnci'],
     targetDisorderKey: 'depression',
     targetLabel: 'Depresyon & İleri Tedaviler',
-    references: ['American Psychiatric Association (APA) ECT Resource & Task Force', 'NICE Guideline NG222 (Depression in adults, §1.13 ECT)', 'NICE TA59 ECT Guidance', 'TPD EKT Kılavuzu']
+    references: ['American Psychiatric Association (APA) — What is Electroconvulsive Therapy?', 'NIMH — Brain Stimulation Therapies', 'NICE Guideline NG222 (Depression in adults, §1.13 ECT)', 'TPD EKT Kılavuzu']
   },
   {
     slug: 'tms-nedir',
@@ -1183,21 +1183,21 @@ export const DYNAMIC_NEURO_SYNDROMES_PHARMA_THERAPY_AZ: CommonSymptomTerm[] = [
     entryType: 'treatment',
     laySynonyms: ['manyetik uyarım tedavisi', 'ilaçsız depresyon cihazı', 'beyne mıknatıs tedavisi'],
     seoTitle: 'TMS (Transkraniyal Manyetik Uyarım) Tedavisi Nedir? | PSİKİYATRİ',
-    seoDescription: 'rTMS nedir? Anestezi gerektirmeden odaklanmış manyetik darbelerle depresyon ve OKB tedavisindeki yeri, yan etkileri ve kontrendikasyonları.',
-    shortAnswer: 'TMS (rTMS); ameliyat, anestezi veya elektrik akımı olmadan, kafa derisinin üzerine yerleştirilen bir bobin aracılığıyla odaklanmış manyetik darbeler göndererek duygu düzenlemeden sorumlu prefrontal beyin bölgelerinin (en sık sol DLPFC) uyarılabilirliğini yeniden düzenleyen modern, FDA/EMA onaylı bir nöromodülasyon tedavisidir.',
-    keySigns: ['Seans sırasında kişi tamamen uyanıktır, bellek kaybı yapmaz ve hemen günlük işine/araba kullanmaya dönebilir', 'Hafif tıklama sesi ve uygulama yerinde hafif kafa derisi hassasiyeti olabilir; çok nadiren (<%0.1) nöbet riski taşır', 'Kafada/boyunda ferromanyetik metal implant veya koklear implant varsa UYGULANMAZ!'],
-    dailyLifeExamples: ['İki farklı antidepresana yan etki nedeniyle devam edemeyen depresyon hastasının 4–6 haftalık ayaktan günlük rTMS seanslarıyla düzelmesi'],
-    clinicalFeatures: ['FDA onaylı ana endikasyonları: Majör Depresyon, Anksiyeteli Depresyon, OKB (derin TMS / H7 bobin) ve Sigara Bırakma (bağımlılık protokolleri)'],
+    seoDescription: 'rTMS nedir? Genellikle uyanık ve anestezisiz manyetik darbelerle kortikal devre modülasyonu, seçilmiş kullanım alanları ve nöbet/implant güvenlik taraması.',
+    shortAnswer: 'rTMS, saçlı deri üzerindeki bobinden verilen tekrarlayıcı manyetik darbelerle beyin korteksinde elektriksel akımlar indükleyerek nöronal devre etkinliğini modüle etmeyi amaçlayan noninvaziv nöromodülasyon yöntemidir. Standart depresyon protokollerinde genellikle hasta uyanıktır, rutin genel anestezi ve terapötik nöbet oluşturma hedeflenmez; bu yönüyle EKT’den farklıdır.',
+    keySigns: ['Manyetik darbelerle kortikal devre modülasyonu', 'Genellikle uyanık, anestezisiz uygulama', 'Depresyonda kılavuz destekli seçilmiş kullanım', 'Nöbet, implant ve mani riski taraması'],
+    dailyLifeExamples: ['Önceki tedavilere yanıtı yetersiz kalan seçilmiş depresyon hastasında ayaktan değerlendirilen noninvaziv kortikal uyarım protokolleri'],
+    clinicalFeatures: ['Özellikle bazı depresyon olgularında, önceki tedavilere yanıt yetersizliğinde değerlendirilebilir. Uygulama hedefi, protokol, seans sayısı ve resmî endikasyon ülkeye ve cihaza göre değişebilir; OKB için bazı cihaz/protokollerin ayrı düzenleyici onayları bulunmaktadır.'],
     associatedConditions: {
-      psychiatric: ['İlaçlara yanıt vermeyen veya ilaç yan etkisini tolere edemeyen Depresyon ve OKB'],
-      medicalNeuroDrug: ['Epilepsi öyküsü veya kafa içi metal klips/anevrizma klipsi olanlarda risk değerlendirilir']
+      psychiatric: ['Seçilmiş Depresyon Olguları, Cihaz/Protokole Özgü OKB Endikasyonları'],
+      medicalNeuroDrug: ['Epilepsi veya nöbet öyküsü, bipolar mani/hipomani riski ve baş-boyun bölgesindeki metalik/elektronik implantlar işlem öncesi mutlaka taranır']
     },
-    comparisonWithSimilar: 'EKT kadar ağır/acil tablolarda güçlü değildir ama anestezisiz oluşu, sistemik yan etki (kilo, cinsel yan etki) ve hafıza kaybı yapmaması en büyük avantajıdır.',
-    evaluationProcess: 'Uygun hedef bölge, motor eşik (MT) ölçümü ve nöbet/metal implant güvenlik taraması yapılır.',
-    whenToSeekHelp: 'Antidepresanlardan yeterli yarar görmediyseniz veya yan etkiler nedeniyle kullanamıyorsanız rTMS seçeneğini psikiyatristinize sorabilirsiniz.',
+    comparisonWithSimilar: 'rTMS manyetik darbelerle kortikal uyarılabilirliği düzenlerken genel anestezi veya terapötik nöbet oluşturmaz; bu yönüyle EKT’den ve travma odaklı psikoterapilerden ayrılır.',
+    evaluationProcess: 'Hedef kortikal bölge, motor eşik ölçümü, nöbet/mani öyküsü ve baş-boyun metal/elektronik implant güvenlik taraması yapılır.',
+    whenToSeekHelp: 'Sık yan etkiler baş ağrısı ve uygulama bölgesi rahatsızlığıdır. Nadir nöbet riski, mani/hipomani tetiklenmesi olasılığı, baş-boyun bölgesindeki metal/elektronik implantlar ve nöbet öyküsü yönünden tarama gerekir. Kanıt gücü ve kalıcı yanıt tüm endikasyonlar için eşit değildir.',
     relatedSlugs: ['ekt-nedir', 'tedavi-direnci', 'depresyon-nedir'],
     targetDisorderKey: 'depression',
     targetLabel: 'Depresyon & Nöromodülasyon',
-    references: ['FDA Clearance rTMS (NeuroStar / BrainsWay)', 'CANMAT Neurostimulation Guidelines']
+    references: ['NIMH — Brain Stimulation Therapies', 'NICE IPG542 — Repetitive transcranial magnetic stimulation for depression']
   }
 ];

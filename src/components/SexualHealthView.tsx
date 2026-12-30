@@ -830,6 +830,36 @@ export const SexualHealthView: React.FC<SexualHealthViewProps> = ({
                   ))}
                 </div>
 
+                {/* Source-Grounded Clinical Sections */}
+                {(isEn ? activeTopic.sectionsEn : activeTopic.sectionsTr)?.map((sec, sIdx) => (
+                  <section
+                    key={`${activeTopic.id}-sec-${sIdx}`}
+                    className="bg-[#FAF8F6] border border-[#E2D9DF] rounded-2xl p-5 space-y-3"
+                  >
+                    <h2 className="font-serif font-semibold text-base sm:text-lg text-[#292333]">
+                      {sec.heading}
+                    </h2>
+                    <div className="space-y-2.5 text-[14.5px] leading-[1.7] text-[#292333]">
+                      {sec.paragraphs.map((p, pIdx) => (
+                        <p key={pIdx}>{p}</p>
+                      ))}
+                    </div>
+                  </section>
+                ))}
+
+                {(isEn ? activeTopic.limitationsEn : activeTopic.limitationsTr)?.length ? (
+                  <div className="bg-[#F7F5F2] border border-[#E2D9DF] rounded-xl px-4 py-3 text-xs text-[#514156] space-y-1">
+                    <div className="font-mono uppercase tracking-[0.08em] text-[#80677E]">
+                      {isEn ? 'CLINICAL BOUNDARIES' : 'KLİNİK SINIRLAR'}
+                    </div>
+                    <ul className="list-disc pl-4 space-y-1">
+                      {(isEn ? activeTopic.limitationsEn : activeTopic.limitationsTr)!.map((lim, lIdx) => (
+                        <li key={lIdx}>{lim}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+
                 {/* Discreet Evidence-Development Notice (Only for shorter developing articles) */}
                 {activeTopic.contentStatus === 'developing' && (
                   <div className="bg-[#F7F5F2] border border-[#E2D9DF] rounded-xl px-4 py-3 text-xs text-[#514156] leading-relaxed">

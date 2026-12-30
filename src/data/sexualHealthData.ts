@@ -58,6 +58,10 @@ export interface SexualHealthTopic {
   titleEn: string;
   paragraphsTr: string[];
   paragraphsEn: string[];
+  sectionsTr?: Array<{ heading: string; paragraphs: string[] }>;
+  sectionsEn?: Array<{ heading: string; paragraphs: string[] }>;
+  limitationsTr?: string[];
+  limitationsEn?: string[];
   bulletsTr?: string[];
   bulletsEn?: string[];
   table?: SexualHealthStructuredTable;
@@ -227,6 +231,66 @@ export const SEXUAL_HEALTH_GUIDELINES: SexualHealthBibliographyItem[] = [
     scopeTr: 'Cinsel sağlığın bütüncül tanımı, insan hakları, rıza, güvenlik ve damgalanmasız sağlık hizmeti.',
     scopeEn: 'Holistic definition of sexual health emphasizing physical, emotional, mental, and social well-being, safety, and autonomy.',
     url: 'https://www.who.int/health-topics/sexual-health'
+  },
+  {
+    id: 'G12',
+    kind: 'guideline',
+    code: 'G12',
+    citationTr: 'NICE NG23 — Menopause: Identification and Management.',
+    citationEn: 'NICE NG23 — Menopause: Identification and Management.',
+    scopeTr: 'Menopozda genitoüriner semptomlar, lokal vajinal östrojen ve bireysel kontrendikasyonların değerlendirilmesi.',
+    scopeEn: 'Clinical guidance on menopause symptoms, genitourinary syndrome, local vaginal estrogen, and individualized contraindications.',
+    url: 'https://www.nice.org.uk/guidance/ng23'
+  },
+  {
+    id: 'G13',
+    kind: 'guideline',
+    code: 'G13',
+    citationTr: 'VA/DoD 2023 PTSD Clinical Practice Guideline — Overview of Psychotherapies.',
+    citationEn: 'VA/DoD 2023 PTSD Clinical Practice Guideline — Overview of Psychotherapies.',
+    scopeTr: 'TSSB tedavisinde travma odaklı psikoterapiler, güvenlik ve klinik planlama çerçevesi.',
+    scopeEn: 'Trauma-focused psychotherapies, safety planning, and clinical management for PTSD.',
+    url: 'https://www.ptsd.va.gov/professional/treat/txessentials/overview_therapy.asp'
+  },
+  {
+    id: 'G14',
+    kind: 'guideline',
+    code: 'G14',
+    citationTr: 'VA National Center for PTSD — EMDR for PTSD.',
+    citationEn: 'VA National Center for PTSD — EMDR for PTSD.',
+    scopeTr: 'TSSB tedavisinde aşamalı EMDR yaklaşımı, hazırlık ve stabilizasyon ilkeleri.',
+    scopeEn: 'Phased EMDR clinical considerations, preparation, and safety in PTSD.',
+    url: 'https://www.ptsd.va.gov/professional/treat/txessentials/emdr_pro.asp'
+  },
+  {
+    id: 'G15',
+    kind: 'guideline',
+    code: 'G15',
+    citationTr: 'Mayo Clinic — Anorgasmia: Symptoms, Causes and Treatment.',
+    citationEn: 'Mayo Clinic — Anorgasmia: Symptoms, Causes and Treatment.',
+    scopeTr: 'Orgazm güçlüğünde tıbbi, farmakolojik ve psikoseksüel nedenlerin ayırıcı değerlendirmesi.',
+    scopeEn: 'Differential clinical resource on medical, medication-related, and psychosexual contributors to anorgasmia.',
+    url: 'https://www.mayoclinic.org/diseases-conditions/anorgasmia/symptoms-causes/syc-20369422'
+  },
+  {
+    id: 'G16',
+    kind: 'guideline',
+    code: 'G16',
+    citationTr: 'Mayo Clinic — Female Sexual Dysfunction: Symptoms and Causes.',
+    citationEn: 'Mayo Clinic — Female Sexual Dysfunction: Symptoms and Causes.',
+    scopeTr: 'Kadın cinsel işlev güçlüklerinde hormonal, nörolojik, ağrı, ilaç ve ilişkisel etkenler.',
+    scopeEn: 'Clinical overview of hormonal, medical, medication-linked, pain, and relational contributors in female sexual health.',
+    url: 'https://www.mayoclinic.org/diseases-conditions/female-sexual-dysfunction/symptoms-causes/syc-20372549'
+  },
+  {
+    id: 'G17',
+    kind: 'guideline',
+    code: 'G17',
+    citationTr: 'WHO mhGAP — Brief Structured Psychological Treatment for Depression (2023).',
+    citationEn: 'WHO mhGAP — Brief Structured Psychological Treatment for Depression (2023).',
+    scopeTr: 'Depresyon yönetiminde kanıta dayalı yapılandırılmış psikolojik müdahaleler ve tedavi planlaması.',
+    scopeEn: 'Evidence-based structured psychological management and shared treatment planning in depression.',
+    url: 'https://www.who.int/teams/mental-health-and-substance-use/treatment-care/mental-health-gap-action-programme/evidence-centre/depression/brief-structured-psychological-treatment'
   }
 ];
 
@@ -341,7 +405,25 @@ export const SEXUAL_HEALTH_TOPICS: SexualHealthTopic[] = [
     paragraphsEn: [
       'Sexual arousal involves both subjective and physiological components, which do not always occur simultaneously or at the same intensity.'
     ],
-    references: ['B3', 'B4'],
+    sectionsTr: [
+      {
+        heading: 'Öznel ve bedensel uyarılma',
+        paragraphs: [
+          'Cinsel uyarılmanın öznel deneyimi ile genital fizyolojik yanıt birebir eşzamanlı veya aynı şiddette olmak zorunda değildir. Arzu, uyarılma, rahatlık ve rıza birbirinden ayrılmalıdır. İstenmeyen bir fizyolojik tepkinin rıza anlamına gelmediği özellikle açık yazılmalıdır.',
+          'Uyku, stres, ilaçlar, hormonal durum, ilişkisel güvenlik ve ağrı etkileşim içindedir. Şikâyet sürekli, sıkıntı verici veya ağrıyla birlikteyse uygun tıbbi değerlendirme ve psikoseksüel destek seçenekleri açıklanmalıdır.'
+        ]
+      }
+    ],
+    sectionsEn: [
+      {
+        heading: 'Subjective and genital arousal',
+        paragraphs: [
+          'Subjective sexual excitement and genital physiological arousal do not necessarily occur at the same time or intensity. Desire, arousal, comfort and consent are distinct; an involuntary physiological response does not imply consent.',
+          'Sleep, stress, medications, hormones, pain and relational safety can all affect the experience. Persistent or distressing change deserves individualized assessment rather than a simplistic hormone or psychological explanation.'
+        ]
+      }
+    ],
+    references: ['B3', 'B4', 'G5', 'G16'],
     contentStatus: 'developing',
     clinicalReviewStatus: 'pending_review',
     searchAliasesTr: ['cinsel uyarılma', 'öznel uyarılma', 'genital uyarılma'],
@@ -381,7 +463,25 @@ export const SEXUAL_HEALTH_TOPICS: SexualHealthTopic[] = [
     paragraphsEn: [
       'Dopamine, serotonin, norepinephrine, endocrine signaling, and the autonomic nervous system relate to different aspects of sexual response; sexual functioning cannot be reduced to any single neurotransmitter.'
     ],
-    references: ['B1', 'B3'],
+    sectionsTr: [
+      {
+        heading: 'Nörobiyolojik modelin sınırları',
+        paragraphs: [
+          'Cinsel yanıt merkezi ve periferik sinir sistemi, vasküler yanıt, endokrin etkenler, dikkat, ödül, beklenti ve ilişkisel bağlamın etkileşimiyle oluşur. Tek bir nörotransmiter veya hormon üzerinden deterministik “libido formülü” kurulamaz.',
+          'Nörobiyolojik modeller klinik değerlendirmeye yardımcı olabilir; fakat uyarılma, arzu ve rıza özdeş değildir. Kişisel değişkenlik, bağlam ve deneyim önemlidir.'
+        ]
+      }
+    ],
+    sectionsEn: [
+      {
+        heading: 'Limits of neurobiological models',
+        paragraphs: [
+          'Sexual response emerges from interacting central and peripheral neural, vascular, endocrine, motivational, attentional and relational processes. No single neurotransmitter or hormone supplies a deterministic libido formula.',
+          'Neurobiological models inform clinical understanding but cannot replace individual history or consent-focused care. Desire, arousal and consent are distinct.'
+        ]
+      }
+    ],
+    references: ['B1', 'B3', 'G5', 'G16'],
     contentStatus: 'developing',
     clinicalReviewStatus: 'pending_review',
     searchAliasesTr: ['cinsel yanıt nörobiyolojisi', 'dopamin serotonin cinsellik'],
@@ -657,7 +757,27 @@ export const SEXUAL_HEALTH_TOPICS: SexualHealthTopic[] = [
     paragraphsEn: [
       'Anorgasmia is a clinical term describing the absence of orgasm; it may be lifelong or acquired and requires combined evaluation of medical, pharmacological, and psychosocial factors.'
     ],
-    references: ['B1', 'B4'],
+    sectionsTr: [
+      {
+        heading: 'Klinik değerlendirme ve yaklaşım',
+        paragraphs: [
+          'Orgazm güçlüğünün her durumda psikiyatrik bozukluk anlamına gelmediği belirtilmelidir. Sorunun yaşam boyu mu sonradan mı başladığı, her bağlamda mı yoksa belirli durumlarda mı görüldüğü ve kişide belirgin sıkıntı oluşturup oluşturmadığı değerlendirilir. Partnerli ve bireysel uyarım koşulları, yeterli uyarılma süresi ve ağrı da görüşmede ele alınır.',
+          'Antidepresanlar (özellikle bazı SSRI/SNRI ajanları), antipsikotikler ve diğer ilaçlar, menopozla ilişkili değişiklikler, nörolojik/endokrin durumlar ve ilişki-etkileşim bağlamı olası katkılardır. Tedavide eğitim, iletişim, cinsel terapi ve altta yatan nedenin yönetimi bireyselleştirilir; ilaç değişikliği hekim denetimi olmadan önerilmez.'
+        ]
+      }
+    ],
+    sectionsEn: [
+      {
+        heading: 'Clinical assessment and approach',
+        paragraphs: [
+          'Difficulty reaching orgasm is not automatically a psychiatric disorder. Distinguish lifelong from acquired problems, generalized from situational patterns, and whether the person experiences clinically significant distress. Review pain, adequacy and type of stimulation, context and relationship factors without assuming a single cause.',
+          'Potential contributors include SSRIs/SNRIs and other medicines, hormonal or menopausal change, neurological and endocrine conditions, and psychological or relational factors. Management may involve education, communication, specialist psychosexual care or targeted evaluation; never recommend unsupervised medication changes.'
+        ]
+      }
+    ],
+    limitationsTr: ['Yalnızca orgazm sıklığına bakılarak tanı konulmamalıdır.'],
+    limitationsEn: ['Avoid diagnosis from orgasm frequency alone.'],
+    references: ['B1', 'B4', 'G5', 'G15'],
     contentStatus: 'developing',
     clinicalReviewStatus: 'pending_review',
     searchAliasesTr: ['anorgazmi', 'orgazm olamama'],
@@ -739,7 +859,25 @@ export const SEXUAL_HEALTH_TOPICS: SexualHealthTopic[] = [
       'Dyspareunia refers to pain associated with sexual activity, whereas vulvodynia denotes chronic vulvar pain lacking an identifiable specific cause and meeting established duration criteria.',
       'These terms are not synonymous, and gynecological as well as multidisciplinary evaluation may be required.'
     ],
-    references: ['B4', 'G5'],
+    sectionsTr: [
+      {
+        heading: 'Ağrının biyopsikososyal değerlendirilmesi',
+        paragraphs: [
+          'Cinsel ilişkide ağrı tek bir nedene indirgenmemelidir. Lokalizasyon, başlangıç, temas/penetrasyonla ilişkisi, cilt-mukoza bulguları, enfeksiyon veya inflamasyon olasılığı, hormonal değişiklikler ve pelvik taban kas işlevi değerlendirilir. Vulvodini tanısında başka açıklayıcı nedenlerin dışlanması ve kronik ağrının özelliklerinin tanımlanması önemlidir.',
+          'Pelvik taban fizyoterapisi, jinekolojik veya ürolojik değerlendirme ve psikoseksüel destek gerektiğinde birlikte planlanabilir. Kişi ağrılı etkinliğe zorlanmamalı; yalnızca psikolojik olduğu iddia edilmemelidir.'
+        ]
+      }
+    ],
+    sectionsEn: [
+      {
+        heading: 'Biopsychosocial assessment of sexual pain',
+        paragraphs: [
+          'Sexual pain requires a biopsychosocial differential rather than a single psychological attribution. Consider pain site and onset, contact or penetration triggers, dermatologic/inflammatory or infectious conditions, genitourinary change and pelvic-floor function.',
+          'When indicated, coordinate gynecologic/urologic assessment, pelvic-floor physical therapy and psychosexual support. Never normalize coercion, advise persisting through pain or label symptoms imaginary.'
+        ]
+      }
+    ],
+    references: ['B4', 'G5', 'G12', 'G16'],
     contentStatus: 'developing',
     clinicalReviewStatus: 'pending_review',
     searchAliasesTr: ['disparoni', 'vulvodini', 'cinsel ağrı'],
@@ -797,7 +935,25 @@ export const SEXUAL_HEALTH_TOPICS: SexualHealthTopic[] = [
     paragraphsEn: [
       'Depression can affect sexual desire, hedonic capacity, energy, and relational closeness; clinical effects of the depressive episode should be distinguished from potential treatment-related sexual side effects.'
     ],
-    references: ['B1', 'G10'],
+    sectionsTr: [
+      {
+        heading: 'Depresyon, tedavi ve cinsel işlev',
+        paragraphs: [
+          'Depresyon cinsel ilgi, motivasyon, enerji, haz alma ve ilişki yakınlığını etkileyebilir. Cinsel belirtiler hastalığın kendisine, antidepresanların istenmeyen etkilerine, eşlik eden anksiyete veya bedensel durumlara bağlı olabilir. Yakınmanın ilaç öncesi başlangıcı ve tedavi sırasındaki seyri ayrıştırılmalıdır.',
+          'Tedavi planında depresyonun şiddeti ve yineleme riski gözetilir. Cinsel yan etki ortaya çıktığında seçenekler hekimle tartışılır; ilacın aniden kesilmesi uygun değildir.'
+        ]
+      }
+    ],
+    sectionsEn: [
+      {
+        heading: 'Depression, treatment and sexual function',
+        paragraphs: [
+          'Depression can alter desire, reward, energy and relationship intimacy. Sexual symptoms may reflect the disorder itself, medication adverse effects, anxiety or medical comorbidity. Establish onset relative to episodes and medication changes.',
+          'Treatment decisions balance symptom control, relapse risk and sexual wellbeing. Discuss adverse effects with the prescriber rather than abruptly stopping antidepressants.'
+        ]
+      }
+    ],
+    references: ['B1', 'G10', 'G16', 'G17'],
     contentStatus: 'developing',
     clinicalReviewStatus: 'pending_review',
     searchAliasesTr: ['depresyon ve cinsellik', 'depresyon ve libido azalması'],
@@ -874,7 +1030,27 @@ export const SEXUAL_HEALTH_TOPICS: SexualHealthTopic[] = [
     paragraphsEn: [
       'During manic or hypomanic episodes, some individuals experience increased sexual drive or impulsive sexual behaviour, whereas depressive episodes may reduce desire; these patterns do not apply universally to every patient.'
     ],
-    references: ['B1', 'G1'],
+    sectionsTr: [
+      {
+        heading: 'Duygudurum dönemleri ve güvenlik',
+        paragraphs: [
+          'Mani veya hipomani dönemlerinde dürtüsellik, artmış cinsel etkinlik ve riskli kararlar görülebilir; ancak yalnızca cinsel istekte artış bipolar bozukluk tanısı koydurmaz. Depresif dönemlerde ilgi, enerji ve haz azalabilir.',
+          'Duygudurum stabilizasyonu, ilaçların cinsel yan etkileri, rıza ve güvenlik, gebelikten korunma ve cinsel yolla bulaşan enfeksiyonlardan korunma gibi konular damgalamadan değerlendirilmelidir.'
+        ]
+      }
+    ],
+    sectionsEn: [
+      {
+        heading: 'Mood episodes and safety',
+        paragraphs: [
+          'Manic or hypomanic episodes may involve impulsivity and changes in sexual behavior, but heightened desire alone is not diagnostic of bipolar disorder. Depressive episodes can reduce pleasure, energy and interest.',
+          'Assessment should consider mood stability, medication side effects, consent, safety and sexual health without moralizing or assuming risky behavior is universal.'
+        ]
+      }
+    ],
+    limitationsTr: ['Tek başına cinsel istek artışı mani ile özdeşleştirilmemelidir.'],
+    limitationsEn: ['Do not conflate sexual desire alone with mania.'],
+    references: ['B1', 'G1', 'G5', 'G16'],
     contentStatus: 'developing',
     clinicalReviewStatus: 'pending_review',
     searchAliasesTr: ['bipolar bozukluk ve cinsellik', 'mani hiperseksüalite'],
@@ -897,7 +1073,27 @@ export const SEXUAL_HEALTH_TOPICS: SexualHealthTopic[] = [
     paragraphsEn: [
       'In schizophrenia, sexual health intersects with psychiatric symptoms, antipsychotic side effects, medical comorbidities, and social circumstances; intimacy needs and expectations should be addressed individually.'
     ],
-    references: ['B1', 'G7'],
+    sectionsTr: [
+      {
+        heading: 'Psikoz, tedavi ve yaşam kalitesi',
+        paragraphs: [
+          'Şizofreniyle yaşayan kişilerin cinsel sağlık, yakın ilişki ve üreme sağlığı gereksinimleri vardır; bunlar yalnızca psikotik belirtilere indirgenemez. Negatif belirtiler, depresyon, sosyal dışlanma ve eşlik eden somatik durumlar cinsel işlevi etkileyebilir.',
+          'Antipsikotiklerin hiperprolaktinemi, sedasyon ve metabolik yan etkileri önemli olabilir. Gerektiğinde prolaktin ve endokrin değerlendirme yapılır; tedavi değişikliği psikotik alevlenme riski gözetilerek uzmanla planlanır.'
+        ]
+      }
+    ],
+    sectionsEn: [
+      {
+        heading: 'Psychosis, treatment and quality of life',
+        paragraphs: [
+          'People living with schizophrenia have sexual, relational and reproductive health needs that should not be reduced to psychotic symptoms. Negative symptoms, depression, stigma and medical conditions may affect sexual functioning.',
+          'Antipsychotics can contribute through hyperprolactinemia, sedation and metabolic effects. Consider appropriate clinical evaluation and balance any medication changes against relapse risk under specialist supervision.'
+        ]
+      }
+    ],
+    limitationsTr: ['Rıza ehliyeti hakkında genelleştirici yetersizlik varsayımı yapılmamalıdır.'],
+    limitationsEn: ['No blanket claims of incapacity for consent.'],
+    references: ['B1', 'G5', 'G7', 'G16'],
     contentStatus: 'developing',
     clinicalReviewStatus: 'pending_review',
     searchAliasesTr: ['şizofreni ve cinsel sağlık', 'psikoz cinsellik'],
@@ -956,7 +1152,25 @@ export const SEXUAL_HEALTH_TOPICS: SexualHealthTopic[] = [
     paragraphsEn: [
       'Post-traumatic symptoms and dissociative experiences can affect perceived safety, bodily awareness, and emotional closeness; clinical care must be trauma-informed and respectful of personal boundaries and preferences.'
     ],
-    references: ['B1', 'B2', 'G11'],
+    sectionsTr: [
+      {
+        heading: 'Travma sonrası yakınlık ve sınırlar',
+        paragraphs: [
+          'TSSB’de kaçınma, aşırı uyarılmışlık, olumsuz bilişler, uyku sorunları ve bazen dissosiyasyon yakın ilişki güvenliğini ve cinsel yaşantıyı etkileyebilir. Her travma yaşamış kişinin cinsel işlev sorunu geliştireceği varsayılmamalıdır.',
+          'Travma duyarlı değerlendirmede rıza, tetikleyiciler, bedensel güvenlik, kişinin kontrol hissi ve terapötik tempo ön plandadır. TSSB için kanıta dayalı travma odaklı psikoterapi gerekirken cinsel yakınlığa ilişkin desteğin ayrıca bireyselleştirilmesi yararlı olabilir.'
+        ]
+      }
+    ],
+    sectionsEn: [
+      {
+        heading: 'Post-trauma intimacy and boundaries',
+        paragraphs: [
+          'PTSD-related avoidance, hyperarousal, negative cognitions, sleep disruption and sometimes dissociation may affect intimacy. Not every trauma survivor develops sexual difficulties.',
+          'Trauma-informed care respects consent, bodily safety, triggers and personal pacing. Evidence-based PTSD therapies can address trauma symptoms while sexual and relational difficulties may require tailored support.'
+        ]
+      }
+    ],
+    references: ['B1', 'B2', 'G11', 'G13', 'G14'],
     contentStatus: 'developing',
     clinicalReviewStatus: 'pending_review',
     searchAliasesTr: ['TSSB dissosiyasyon yakınlık', 'travma cinsellik'],
@@ -990,7 +1204,25 @@ export const SEXUAL_HEALTH_TOPICS: SexualHealthTopic[] = [
       'Baseline sexual functioning, longitudinal medication history, psychiatric symptom course, and medical contributors are essential to clarify causality.',
       'Dose adjustments, switching, or adjunctive strategies require individualized benefit-risk decision-making with the treating clinician.'
     ],
-    references: ['B1', 'G6', 'G10'],
+    sectionsTr: [
+      {
+        heading: 'İlaç ilişkili cinsel yan etkilerin yönetimi',
+        paragraphs: [
+          'SSRI ve SNRI ilaçlarla libido azalması, uyarılma değişiklikleri, gecikmiş orgazm ve ejakülasyon sorunları görülebilir; risk ve şiddet ajana, doza ve kişisel etkenlere göre değişir. Antidepresan başlanmadan önceki cinsel işlev düzeyinin kaydı yan etki ile depresyon belirtisini ayırmaya yardımcıdır.',
+          'Seçenekler altta yatan bozukluğun seyrine göre tedaviyi gözden geçirme, doz/ajan değerlendirmesi ve destekleyici yaklaşımlar olabilir. “İlaç tatili” veya kontrolsüz kesme önerilmemeli, kalıcı belirtilerle ilgili belirsizlikler abartılmadan aktarılmalıdır.'
+        ]
+      }
+    ],
+    sectionsEn: [
+      {
+        heading: 'Managing medication-associated sexual effects',
+        paragraphs: [
+          'SSRIs and SNRIs can be associated with reduced desire, altered arousal, delayed orgasm and ejaculation difficulties; susceptibility varies with drug, dose and individual context. Document pre-treatment sexual functioning when possible.',
+          'Management should be clinician-led and take depression relapse risk into account. Do not recommend abrupt cessation or routine drug holidays; discuss persistent symptoms with appropriate acknowledgment of evidence limitations.'
+        ]
+      }
+    ],
+    references: ['B1', 'G5', 'G6', 'G10', 'G15'],
     contentStatus: 'substantive',
     clinicalReviewStatus: 'pending_review',
     searchAliasesTr: ['SSRI cinsel yan etkileri', 'SNRI cinsel yan etkileri', 'antidepresanların orgazm üzerindeki etkileri'],
@@ -1478,7 +1710,25 @@ export const SEXUAL_HEALTH_TOPICS: SexualHealthTopic[] = [
     paragraphsEn: [
       'Differences in sexual desire between partners are not inherently pathological; clinical evaluation focuses on distress, communication, mutual consent, and shared expectations.'
     ],
-    references: ['B2', 'B4'],
+    sectionsTr: [
+      {
+        heading: 'İstek uyumsuzluğu bir tanı değildir',
+        paragraphs: [
+          'İlişkide partnerlerin cinsel istek düzeylerinin farklı olması tek başına hastalık değildir. Değerlendirmede kişinin sıkıntısı, rızası, ilişki bağlamı, baskı ve güvenlik, stres, ilaçlar, uyku, hormonal ve bedensel etkenler ayrıştırılır.',
+          'İletişim ve karşılıklı sınırlar, her iki tarafın gereksinimlerinin baskısız konuşulması için önemlidir. Hedef, bir partneri diğerinin sıklık beklentisine uydurmak değil, tatmin ve özerkliği koruyan sürdürülebilir seçenekler bulmaktır.'
+        ]
+      }
+    ],
+    sectionsEn: [
+      {
+        heading: 'Desire discrepancy is not itself a diagnosis',
+        paragraphs: [
+          'Differences in sexual desire between partners are not inherently pathological. Assess distress, consent, relational context, coercion or safety, fatigue, medication effects, hormonal and medical contributors.',
+          'Care may focus on communication and mutual boundaries rather than making one partner conform to a prescribed frequency. Respect autonomy, avoid pressure, and assess any coexisting disorder separately.'
+        ]
+      }
+    ],
+    references: ['B2', 'B4', 'G4', 'G5'],
     contentStatus: 'developing',
     clinicalReviewStatus: 'pending_review',
     searchAliasesTr: ['cinsel istek farklılıkları', 'partnerler arası libido farkı'],
@@ -1740,7 +1990,25 @@ export const SEXUAL_HEALTH_TOPICS: SexualHealthTopic[] = [
     paragraphsEn: [
       'During the menopausal transition, endocrine shifts, genitourinary symptoms, and psychosocial context can influence sexual experience; assessment should reflect individual symptoms and medical status.'
     ],
-    references: ['B4', 'G4', 'G5'],
+    sectionsTr: [
+      {
+        heading: 'Menopozda cinsel sağlığın bütüncül değerlendirmesi',
+        paragraphs: [
+          'Menopoz çevresinde genitoüriner sendrom, vajinal kuruluk ve ağrı cinsel yaşantıyı etkileyebilir; ancak tüm yakınmaların hormonal olduğu varsayılmamalıdır. İlişki bağlamı, uyku, depresyon, ilaçlar ve diğer tıbbi nedenler değerlendirilir.',
+          'Genitoüriner semptomlar için NICE kılavuzunda yerel vajinal östrojen ve diğer seçenekler klinik duruma göre ele alınır. Hormon kullanımı kişisel riskler ve kontrendikasyonlar değerlendirilmeden önerilmemelidir.'
+        ]
+      }
+    ],
+    sectionsEn: [
+      {
+        heading: 'Comprehensive menopause sexual health care',
+        paragraphs: [
+          'Genitourinary symptoms, dryness and pain can affect sexuality around menopause, but sexual concerns should not automatically be attributed to hormones. Sleep, mood, medications, relationships and medical context matter.',
+          'NICE guidance discusses vaginal estrogen and alternatives for genitourinary symptoms according to clinical context. Individual risks, preferences and contraindications must be considered before hormonal treatments.'
+        ]
+      }
+    ],
+    references: ['B4', 'G4', 'G5', 'G12'],
     contentStatus: 'developing',
     clinicalReviewStatus: 'pending_review',
     searchAliasesTr: ['menopoz ve cinsellik', 'menopoz cinsel sağlık'],

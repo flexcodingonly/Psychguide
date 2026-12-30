@@ -1,0 +1,3437 @@
+{
+  "generatedAt": "2026-12-30",
+  "measurementBasis": "Rendered semantic <article> word count from scripts/seoHtmlRenderer.mjs on regenerated public/seo-routes.json (2,722 indexable routes).",
+  "totalIndexableRoutes": 2722,
+  "under150ArticleWordsTotal": 405,
+  "countsByCategory": {
+    "remaining_constraints": 24,
+    "already_sufficient_rendered": 39,
+    "PENDING_EDITORIAL_VERIFICATION": 342
+  },
+  "countsByCluster": {
+    "platform_explore": 2,
+    "brand_authority": 8,
+    "evidence_hub": 2,
+    "patient_hub": 2,
+    "crisis_help": 2,
+    "clinical_hub": 2,
+    "clinical_emergency_hub": 2,
+    "clinical_special_areas_hub": 2,
+    "experimental_3d_lab": 18,
+    "sexual_health_topic_pending": 53,
+    "clinical_medcalc_pending": 21,
+    "curiosity_merak_pending": 222,
+    "psychopedia_hub": 2,
+    "phenomena_concept": 67
+  },
+  "enrichedRoutesSummary": {
+    "sexual_health_11_pairs": [
+      {
+        "path": "/cinsellik-ve-psikoloji/cinsel-uyarilma",
+        "articleWords": 200
+      },
+      {
+        "path": "/en/sexuality-and-psychology/sexual-arousal",
+        "articleWords": 210
+      },
+      {
+        "path": "/cinsellik-ve-psikoloji/cinsel-yanitin-norobiyolojisi",
+        "articleWords": 180
+      },
+      {
+        "path": "/en/sexuality-and-psychology/neurobiology-of-sexual-response",
+        "articleWords": 193
+      },
+      {
+        "path": "/cinsellik-ve-psikoloji/anorgazmi",
+        "articleWords": 227
+      },
+      {
+        "path": "/en/sexuality-and-psychology/anorgasmia",
+        "articleWords": 240
+      },
+      {
+        "path": "/cinsellik-ve-psikoloji/disparoni-ve-vulvodini",
+        "articleWords": 215
+      },
+      {
+        "path": "/en/sexuality-and-psychology/dyspareunia-and-vulvodynia",
+        "articleWords": 221
+      },
+      {
+        "path": "/cinsellik-ve-psikoloji/depresyon-ve-cinsellik",
+        "articleWords": 195
+      },
+      {
+        "path": "/en/sexuality-and-psychology/depression-and-sexuality",
+        "articleWords": 203
+      },
+      {
+        "path": "/cinsellik-ve-psikoloji/bipolar-bozukluk-ve-cinsellik",
+        "articleWords": 201
+      },
+      {
+        "path": "/en/sexuality-and-psychology/bipolar-disorder-and-sexuality",
+        "articleWords": 221
+      },
+      {
+        "path": "/cinsellik-ve-psikoloji/sizofreni-ve-cinsel-saglik",
+        "articleWords": 202
+      },
+      {
+        "path": "/en/sexuality-and-psychology/schizophrenia-and-sexual-health",
+        "articleWords": 210
+      },
+      {
+        "path": "/cinsellik-ve-psikoloji/tssb-dissosiyasyon-ve-yakinlik",
+        "articleWords": 219
+      },
+      {
+        "path": "/en/sexuality-and-psychology/ptsd-dissociation-and-intimacy",
+        "articleWords": 212
+      },
+      {
+        "path": "/cinsellik-ve-psikoloji/ssri-ve-snri-iliskili-cinsel-yan-etkiler",
+        "articleWords": 259
+      },
+      {
+        "path": "/en/sexuality-and-psychology/ssri-and-snri-sexual-side-effects",
+        "articleWords": 264
+      },
+      {
+        "path": "/cinsellik-ve-psikoloji/cinsel-istek-farkliliklari",
+        "articleWords": 218
+      },
+      {
+        "path": "/en/sexuality-and-psychology/sexual-desire-discrepancies",
+        "articleWords": 228
+      },
+      {
+        "path": "/cinsellik-ve-psikoloji/menopoz-ve-cinsel-saglik",
+        "articleWords": 211
+      },
+      {
+        "path": "/en/sexuality-and-psychology/menopause-and-sexual-health",
+        "articleWords": 223
+      }
+    ],
+    "clinical_special_area_all_18": [
+      {
+        "path": "/cocuk-ergen-psikiyatrisi",
+        "articleWords": 220
+      },
+      {
+        "path": "/en/child-adolescent-psychiatry",
+        "articleWords": 207
+      },
+      {
+        "path": "/klinik/ozel-alanlar/clp-medicine",
+        "articleWords": 310
+      },
+      {
+        "path": "/en/clinical/special-areas/clp-medicine",
+        "articleWords": 336
+      },
+      {
+        "path": "/klinik/ozel-alanlar/addiction-psychiatry",
+        "articleWords": 296
+      },
+      {
+        "path": "/en/clinical/special-areas/addiction-psychiatry",
+        "articleWords": 338
+      },
+      {
+        "path": "/klinik/ozel-alanlar/child-adolescent",
+        "articleWords": 310
+      },
+      {
+        "path": "/en/clinical/special-areas/child-adolescent",
+        "articleWords": 310
+      },
+      {
+        "path": "/klinik/ozel-alanlar/geriatric-psychiatry",
+        "articleWords": 315
+      },
+      {
+        "path": "/en/clinical/special-areas/geriatric-psychiatry",
+        "articleWords": 322
+      },
+      {
+        "path": "/klinik/ozel-alanlar/perinatal-pregnancy",
+        "articleWords": 461
+      },
+      {
+        "path": "/en/clinical/special-areas/perinatal-pregnancy",
+        "articleWords": 382
+      },
+      {
+        "path": "/klinik/ozel-alanlar/sleep-disorders",
+        "articleWords": 361
+      },
+      {
+        "path": "/en/clinical/special-areas/sleep-disorders",
+        "articleWords": 351
+      },
+      {
+        "path": "/klinik/ozel-alanlar/neuropsychiatry",
+        "articleWords": 344
+      },
+      {
+        "path": "/en/clinical/special-areas/neuropsychiatry",
+        "articleWords": 321
+      },
+      {
+        "path": "/klinik/ozel-alanlar/forensic-psychiatry",
+        "articleWords": 392
+      },
+      {
+        "path": "/en/clinical/special-areas/forensic-psychiatry",
+        "articleWords": 396
+      }
+    ],
+    "clinical_lab_atlas_detail_count": 100,
+    "clinical_lab_atlas_under_150_article_words": 0
+  },
+  "routesUnder150Words": [
+    {
+      "path": "/kesfet",
+      "lang": "tr",
+      "cluster": "platform_explore",
+      "articleWords": 93,
+      "category": "remaining_constraints",
+      "reason": "Concise portal, navigation hub, or institutional authority index route linking to deeper standalone clinical pages."
+    },
+    {
+      "path": "/en/explore",
+      "lang": "en",
+      "cluster": "platform_explore",
+      "articleWords": 93,
+      "category": "remaining_constraints",
+      "reason": "Concise portal, navigation hub, or institutional authority index route linking to deeper standalone clinical pages."
+    },
+    {
+      "path": "/hakkinda",
+      "lang": "tr",
+      "cluster": "brand_authority",
+      "articleWords": 105,
+      "category": "remaining_constraints",
+      "reason": "Concise portal, navigation hub, or institutional authority index route linking to deeper standalone clinical pages."
+    },
+    {
+      "path": "/en/about",
+      "lang": "en",
+      "cluster": "brand_authority",
+      "articleWords": 112,
+      "category": "remaining_constraints",
+      "reason": "Concise portal, navigation hub, or institutional authority index route linking to deeper standalone clinical pages."
+    },
+    {
+      "path": "/hikayemiz",
+      "lang": "tr",
+      "cluster": "brand_authority",
+      "articleWords": 78,
+      "category": "remaining_constraints",
+      "reason": "Concise portal, navigation hub, or institutional authority index route linking to deeper standalone clinical pages."
+    },
+    {
+      "path": "/en/journey",
+      "lang": "en",
+      "cluster": "brand_authority",
+      "articleWords": 84,
+      "category": "remaining_constraints",
+      "reason": "Concise portal, navigation hub, or institutional authority index route linking to deeper standalone clinical pages."
+    },
+    {
+      "path": "/iletisim",
+      "lang": "tr",
+      "cluster": "brand_authority",
+      "articleWords": 108,
+      "category": "remaining_constraints",
+      "reason": "Concise portal, navigation hub, or institutional authority index route linking to deeper standalone clinical pages."
+    },
+    {
+      "path": "/en/contact",
+      "lang": "en",
+      "cluster": "brand_authority",
+      "articleWords": 105,
+      "category": "remaining_constraints",
+      "reason": "Concise portal, navigation hub, or institutional authority index route linking to deeper standalone clinical pages."
+    },
+    {
+      "path": "/kullanim-kosullari",
+      "lang": "tr",
+      "cluster": "brand_authority",
+      "articleWords": 92,
+      "category": "remaining_constraints",
+      "reason": "Concise portal, navigation hub, or institutional authority index route linking to deeper standalone clinical pages."
+    },
+    {
+      "path": "/en/terms",
+      "lang": "en",
+      "cluster": "brand_authority",
+      "articleWords": 90,
+      "category": "remaining_constraints",
+      "reason": "Concise portal, navigation hub, or institutional authority index route linking to deeper standalone clinical pages."
+    },
+    {
+      "path": "/kanit-agi",
+      "lang": "tr",
+      "cluster": "evidence_hub",
+      "articleWords": 141,
+      "category": "remaining_constraints",
+      "reason": "Concise portal, navigation hub, or institutional authority index route linking to deeper standalone clinical pages."
+    },
+    {
+      "path": "/en/evidence-constellation",
+      "lang": "en",
+      "cluster": "evidence_hub",
+      "articleWords": 135,
+      "category": "remaining_constraints",
+      "reason": "Concise portal, navigation hub, or institutional authority index route linking to deeper standalone clinical pages."
+    },
+    {
+      "path": "/bireysel",
+      "lang": "tr",
+      "cluster": "patient_hub",
+      "articleWords": 127,
+      "category": "remaining_constraints",
+      "reason": "Concise portal, navigation hub, or institutional authority index route linking to deeper standalone clinical pages."
+    },
+    {
+      "path": "/en/everyone",
+      "lang": "en",
+      "cluster": "patient_hub",
+      "articleWords": 116,
+      "category": "remaining_constraints",
+      "reason": "Concise portal, navigation hub, or institutional authority index route linking to deeper standalone clinical pages."
+    },
+    {
+      "path": "/bireysel/acil-durumlar",
+      "lang": "tr",
+      "cluster": "crisis_help",
+      "articleWords": 88,
+      "category": "remaining_constraints",
+      "reason": "Concise portal, navigation hub, or institutional authority index route linking to deeper standalone clinical pages."
+    },
+    {
+      "path": "/en/everyone/emergency",
+      "lang": "en",
+      "cluster": "crisis_help",
+      "articleWords": 91,
+      "category": "remaining_constraints",
+      "reason": "Concise portal, navigation hub, or institutional authority index route linking to deeper standalone clinical pages."
+    },
+    {
+      "path": "/klinik",
+      "lang": "tr",
+      "cluster": "clinical_hub",
+      "articleWords": 129,
+      "category": "remaining_constraints",
+      "reason": "Concise portal, navigation hub, or institutional authority index route linking to deeper standalone clinical pages."
+    },
+    {
+      "path": "/en/clinical",
+      "lang": "en",
+      "cluster": "clinical_hub",
+      "articleWords": 126,
+      "category": "remaining_constraints",
+      "reason": "Concise portal, navigation hub, or institutional authority index route linking to deeper standalone clinical pages."
+    },
+    {
+      "path": "/klinik/acil",
+      "lang": "tr",
+      "cluster": "clinical_emergency_hub",
+      "articleWords": 107,
+      "category": "remaining_constraints",
+      "reason": "Concise portal, navigation hub, or institutional authority index route linking to deeper standalone clinical pages."
+    },
+    {
+      "path": "/en/clinical/emergency",
+      "lang": "en",
+      "cluster": "clinical_emergency_hub",
+      "articleWords": 90,
+      "category": "remaining_constraints",
+      "reason": "Concise portal, navigation hub, or institutional authority index route linking to deeper standalone clinical pages."
+    },
+    {
+      "path": "/klinik/ozel-alanlar",
+      "lang": "tr",
+      "cluster": "clinical_special_areas_hub",
+      "articleWords": 91,
+      "category": "remaining_constraints",
+      "reason": "Concise portal, navigation hub, or institutional authority index route linking to deeper standalone clinical pages."
+    },
+    {
+      "path": "/en/clinical/special-areas",
+      "lang": "en",
+      "cluster": "clinical_special_areas_hub",
+      "articleWords": 79,
+      "category": "remaining_constraints",
+      "reason": "Concise portal, navigation hub, or institutional authority index route linking to deeper standalone clinical pages."
+    },
+    {
+      "path": "/deneysel/ilac-etkilesimi",
+      "lang": "tr",
+      "cluster": "experimental_3d_lab",
+      "articleWords": 145,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/en/experimental/drug-interactions",
+      "lang": "en",
+      "cluster": "experimental_3d_lab",
+      "articleWords": 138,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/deneysel/sinaps",
+      "lang": "tr",
+      "cluster": "experimental_3d_lab",
+      "articleWords": 146,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/en/experimental/synapse",
+      "lang": "en",
+      "cluster": "experimental_3d_lab",
+      "articleWords": 136,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/deneysel/farmakokinetik",
+      "lang": "tr",
+      "cluster": "experimental_3d_lab",
+      "articleWords": 148,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/en/experimental/pharmacokinetics",
+      "lang": "en",
+      "cluster": "experimental_3d_lab",
+      "articleWords": 139,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/deneysel/beyin-devreleri",
+      "lang": "tr",
+      "cluster": "experimental_3d_lab",
+      "articleWords": 143,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/en/experimental/brain-circuits",
+      "lang": "en",
+      "cluster": "experimental_3d_lab",
+      "articleWords": 141,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/deneysel/uyku-mimarisi",
+      "lang": "tr",
+      "cluster": "experimental_3d_lab",
+      "articleWords": 145,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/en/experimental/sleep-architecture",
+      "lang": "en",
+      "cluster": "experimental_3d_lab",
+      "articleWords": 139,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/deneysel/hpa-stres",
+      "lang": "tr",
+      "cluster": "experimental_3d_lab",
+      "articleWords": 147,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/en/experimental/hpa-stress",
+      "lang": "en",
+      "cluster": "experimental_3d_lab",
+      "articleWords": 132,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/deneysel/otonom-vagus",
+      "lang": "tr",
+      "cluster": "experimental_3d_lab",
+      "articleWords": 143,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/en/experimental/autonomic-vagus",
+      "lang": "en",
+      "cluster": "experimental_3d_lab",
+      "articleWords": 132,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/en/experimental/neuromodulation",
+      "lang": "en",
+      "cluster": "experimental_3d_lab",
+      "articleWords": 149,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/deneysel/zihin-haritasi",
+      "lang": "tr",
+      "cluster": "experimental_3d_lab",
+      "articleWords": 139,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/en/experimental/mind-map",
+      "lang": "en",
+      "cluster": "experimental_3d_lab",
+      "articleWords": 137,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/en/experimental/defense-mechanisms",
+      "lang": "en",
+      "cluster": "experimental_3d_lab",
+      "articleWords": 142,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/orgazm-fizyolojisi-ve-psikolojisi",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 117,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/sexuality-and-psychology/physiology-and-psychology-of-orgasm",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 132,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/psikoseksuel-gelisim",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 118,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/sexuality-and-psychology/psychosexual-development",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 129,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/beden-algisi-ve-cinsellik",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 131,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/sexuality-and-psychology/body-image-and-sexuality",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 145,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/gec-bosalma",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 137,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/erkekte-hipoaktif-cinsel-istek",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 137,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/sexuality-and-psychology/male-hypoactive-sexual-desire",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 149,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/anksiyete-ve-cinsel-islev",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 117,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/sexuality-and-psychology/anxiety-and-sexual-function",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 125,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/cinsel-performans-anksiyetesi",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 147,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/antipsikotikler-ve-cinsel-islev",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 131,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/sexuality-and-psychology/antipsychotics-and-sexual-function",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 131,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/duygudurum-dengeleyiciler-ve-cinsellik",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 110,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/sexuality-and-psychology/mood-stabilizers-and-sexuality",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 119,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/hormonlar-ve-cinsel-islev",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 135,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/dopamin-agonistleri-ve-durtu-kontrol-sorunlari",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 117,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/sexuality-and-psychology/dopamine-agonists-and-impulse-control",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 132,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/psikoegitim-ve-cinsel-mitler",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 111,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/sexuality-and-psychology/psychoeducation-and-sexual-myths",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 118,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/sensate-focus-yaklasimi",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 139,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/bilissel-davranisci-cinsel-terapi",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 118,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/sexuality-and-psychology/cognitive-behavioral-sex-therapy",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 114,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/cift-temelli-cinsel-terapi",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 105,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/sexuality-and-psychology/couple-based-sex-therapy",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 107,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/farkindalik-temelli-cinsel-mudahaleler",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 133,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/sexuality-and-psychology/mindfulness-based-interventions",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 133,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/travma-duyarli-cinsel-terapi",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 103,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/sexuality-and-psychology/trauma-informed-sex-therapy",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 109,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/multidisipliner-pelvik-taban-yaklasimi",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 119,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/sexuality-and-psychology/multidisciplinary-pelvic-floor-approach",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 131,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/baglanma-oruntuleri-ve-cinsel-yakinlik",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 114,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/sexuality-and-psychology/attachment-patterns-and-sexual-intimacy",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 129,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/duygusal-yakinlik-ve-iletisim",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 108,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/sexuality-and-psychology/emotional-intimacy-and-communication",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 120,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/reddedilme-hassasiyeti-ve-cinsel-ozsaygi",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 115,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/sexuality-and-psychology/rejection-sensitivity-and-sexual-self-esteem",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 127,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/iliski-catismasi-ve-cinsel-islev",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 115,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/sexuality-and-psychology/relationship-conflict-and-sexual-function",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 130,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/cinsel-doyum-ve-yasam-kalitesi",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 112,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/sexuality-and-psychology/sexual-satisfaction-and-quality-of-life",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 126,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/cinsel-yonelim-ve-ruh-sagligi",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 130,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/sexuality-and-psychology/sexual-orientation-and-mental-health",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 139,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/cinsiyet-kimligi-ve-ruh-sagligi",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 124,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/sexuality-and-psychology/gender-identity-and-mental-health",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 148,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/riza-sinirlar-ve-guvenlik",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 110,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/sexuality-and-psychology/consent-boundaries-and-safety",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 121,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/perinatal-donem-ve-cinsel-saglik",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 142,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/sexuality-and-psychology/perinatal-period-and-sexual-health",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 146,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/kronik-hastaliklar-ve-cinsel-islev",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 120,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/sexuality-and-psychology/chronic-illness-and-sexual-function",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 126,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/multidisipliner-yonlendirme-ve-tedavi-planlamasi",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "articleWords": 141,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/klinik/hesaplayicilar/vucut-yuzey-alani-mosteller",
+      "lang": "tr",
+      "cluster": "clinical_medcalc_pending",
+      "articleWords": 127,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/en/clinical/medcalc/body-surface-area-mosteller",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "articleWords": 123,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/en/clinical/medcalc/absolute-deindexed-egfr",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "articleWords": 140,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/en/clinical/medcalc/urine-albumin-creatinine-ratio",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "articleWords": 142,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/en/clinical/medcalc/fib-4-index",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "articleWords": 146,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/klinik/hesaplayicilar/apri-skoru",
+      "lang": "tr",
+      "cluster": "clinical_medcalc_pending",
+      "articleWords": 140,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/en/clinical/medcalc/apri-score",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "articleWords": 130,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/klinik/hesaplayicilar/ast-alt-orani",
+      "lang": "tr",
+      "cluster": "clinical_medcalc_pending",
+      "articleWords": 140,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/en/clinical/medcalc/ast-alt-ratio",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "articleWords": 128,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/klinik/hesaplayicilar/ortalama-arter-basinci",
+      "lang": "tr",
+      "cluster": "clinical_medcalc_pending",
+      "articleWords": 123,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/en/clinical/medcalc/mean-arterial-pressure",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "articleWords": 112,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/en/clinical/medcalc/homa-ir",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "articleWords": 140,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/klinik/hesaplayicilar/homa-b",
+      "lang": "tr",
+      "cluster": "clinical_medcalc_pending",
+      "articleWords": 134,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/en/clinical/medcalc/homa-b",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "articleWords": 121,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/klinik/hesaplayicilar/non-hdl-kolesterol",
+      "lang": "tr",
+      "cluster": "clinical_medcalc_pending",
+      "articleWords": 118,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/en/clinical/medcalc/non-hdl-cholesterol",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "articleWords": 114,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/en/clinical/medcalc/hba1c-estimated-average-glucose",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "articleWords": 138,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/klinik/hesaplayicilar/duzeltilmis-kalsiyum",
+      "lang": "tr",
+      "cluster": "clinical_medcalc_pending",
+      "articleWords": 138,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/en/clinical/medcalc/albumin-corrected-calcium",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "articleWords": 129,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/en/clinical/medcalc/calculated-serum-osmolality",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "articleWords": 149,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/en/clinical/medcalc/smoking-pack-years",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "articleWords": 140,
+      "category": "already_sufficient_rendered",
+      "reason": "Interactive clinical calculator or 3D WebGL neuroscience simulation; primary utility is runtime interactive computation/rendering."
+    },
+    {
+      "path": "/merak/arsiv/sayfa/9",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 140,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/archive/page/9",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 145,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/mitomani",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 114,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/mythomania",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 111,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/piromani",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 111,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/pyromania",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 104,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/kleptomani",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 110,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/kleptomania",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 106,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/trikotillomani",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 125,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/trichotillomania",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 121,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/deri-yolma-bozuklugu",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 126,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/excoriation",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 119,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/onikofaji",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 114,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/onychophagia",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 108,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/dermatofaji",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 116,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/dermatophagia",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 108,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/dudak-ve-yanak-isirma",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 117,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/lip-cheek-biting",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 114,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/pika",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 110,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/pica",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 100,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/yapay-bozukluk",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 109,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/factitious-disorder",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 101,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/capgras-sendromu",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 116,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/capgras",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 113,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/fregoli-sendromu",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 104,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/fregoli",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 95,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/intermetamorfoz",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 105,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/intermetamorphosis",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 95,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/subjektif-ciftler-sendromu",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 104,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/subjective-doubles",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 96,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/reduplikatif-paramnezi",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 118,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/reduplicative-paramnesia",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 111,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/aynada-kendini-yanlis-tanima",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 110,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/mirror-sign",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 105,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/hayali-ev-sakini-sendromu",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 103,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/phantom-boarder",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 97,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/televizyon-yanlis-tanima-fenomeni",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 100,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/television-sign",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 96,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/benligin-klonal-cogalmasi",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 111,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/clonal-pluralization",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 104,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/cotard-sendromu",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 118,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/cotard",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 113,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/othello-sendromu",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 106,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/othello",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 103,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/de-clerambault-sendromu",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 111,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/clerambault",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 110,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/folie-a-deux",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 129,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/folie-a-deux",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 127,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/klinik-likantropi",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 103,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/clinical-lycanthropy",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 95,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/klinik-teriantropi",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 108,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/clinical-therianthropy",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 104,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/sanrisal-enfestasyon",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 108,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/delusional-infestation",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 103,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/gebelik-sanrisi",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 103,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/delusion-of-pregnancy",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 100,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/dusunce-sokulmasi",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 111,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/thought-insertion",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 113,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/dusunce-cekilmesi",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 109,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/thought-withdrawal",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 106,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/dusunce-yayinlanmasi",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 106,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/thought-broadcasting",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 105,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/kriptomnezi",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 102,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/cryptomnesia",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 99,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/konfabulasyon",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 102,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/confabulation",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 98,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/jamais-vu",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 117,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/jamais-vu",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 113,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/deja-vu",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 113,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/deja-vu",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 108,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/deja-vecu",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 110,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/deja-vecu",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 109,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/deja-reve",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 105,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/deja-reve",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 101,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/hipermnezi",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 96,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/hypermnesia",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 90,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/dilimin-ucunda-fenomeni",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 97,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/tip-of-tongue",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 93,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/kaynak-amnezisi",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 94,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/source-amnesia",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 91,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/yanlis-ani",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 104,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/false-memory",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 98,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/alice-harikalar-diyarinda-sendromu",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 105,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/alice-in-wonderland",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 100,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/mikropsi",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 104,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/micropsia",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 101,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/makropsi",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 102,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/macropsia",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 101,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/teleopsi",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 88,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/teleopsia",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 86,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/pelopsi",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 88,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/pelopsia",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 85,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/metamorfopsi",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 95,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/metamorphopsia",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 93,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/palinopsi",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 96,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/palinopsia",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 94,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/pareidoli",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 97,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/pareidolia",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 94,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/afantazi",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 95,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/aphantasia",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 87,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/hiperfantazi",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 91,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/hyperphantasia",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 83,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/otoskopik-halusinasyon",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 119,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/autoscopic-hallucination",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 114,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/heotoskopi",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 126,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/heautoscopy",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 119,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/beden-disi-deneyim",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 119,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/out-of-body",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 115,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/varlik-hissi",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 103,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/felt-presence",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 93,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/somatoparafreni",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 119,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/somatoparaphrenia",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 116,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/yabanci-el-sendromu",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 104,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/alien-hand",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 97,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/anosognozi",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 107,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/anosognosia",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 103,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/prosopagnozi",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 88,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/prosopagnosia",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 85,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/akinetopsi",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 91,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/akinetopsia",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 87,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/ototopagnozi",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 92,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/autotopagnosia",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 85,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/palilali",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 92,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/palilalia",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 87,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/ekolali",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 127,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/echolalia",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 122,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/verbigerasyon",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 112,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/verbigeration",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 110,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/neolojizm",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 112,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/neologism",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 111,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/klang-cagrisimi",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 113,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/clang-association",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 114,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/derayman",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 114,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/derailment",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 111,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/tanjansiyalite",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 97,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/tangentiality",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 98,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/cevresellik",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 89,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/circumstantiality",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 85,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/dusunce-blokaji",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 97,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/thought-blocking",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 95,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/perseverasyon",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 123,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/perseveration",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 121,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/ekopraksi",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 112,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/echopraxia",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 106,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/katalepsi",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 89,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/catalepsy",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 87,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/balmumu-esnekligi",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 96,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/waxy-flexibility",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 91,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/postur-alma",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 90,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/posturing",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 89,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/negativizm",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 117,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/negativism",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 111,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/manyerizm",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 114,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/mannerism",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 108,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/stereotipi",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 115,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/stereotypy",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 112,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/mutizm",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 95,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/mutism",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 93,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/otomatik-itaat",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 110,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/automatic-obedience",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 100,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/mitgehen",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 112,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/mitgehen",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 111,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/patlayan-kafa-sendromu",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 107,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/exploding-head",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 98,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/uyku-paralizisi",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 93,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/sleep-paralysis",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 88,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/hipnagojik-halusinasyon",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 100,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/hypnagogic-hallucination",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 94,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/hipnopompik-halusinasyon",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 97,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/hypnopompic-hallucination",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 89,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/konfuzyonel-uyanma",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 110,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/confusional-arousal",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 101,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/seksomni",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 115,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/sexsomnia",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 107,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/uykuyla-iliskili-yeme-bozuklugu",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 112,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/sleep-related-eating",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 104,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/uyku-teroru",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 109,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/sleep-terror",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 103,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/somnambulizm",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 112,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/sleepwalking",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 105,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/rem-uykusu-davranis-bozuklugu",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 101,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/rem-behavior-disorder",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 98,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/koro",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 128,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/koro",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 120,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/dhat-sendromu",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 119,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/dhat",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 113,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/latah",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 107,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/latah",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 103,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/ataque-de-nervios",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 118,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/ataque-de-nervios",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 115,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/taijin-kyofusho",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 113,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/taijin-kyofusho",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 113,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/khyal-cap",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 102,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/khyal-cap",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 100,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/susto",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 123,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/susto",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 120,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/amok",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 107,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/amok",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 99,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/islev-bozucu-hayal-kurma",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 105,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/maladaptive-daydreaming",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 96,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/merak/mizofoni",
+      "lang": "tr",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 102,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/misophonia",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 98,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/ai-companion-attachment",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 149,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/avoidant-attachment",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 138,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/fearful-avoidant-attachment",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 133,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/anxious-avoidant-cycle",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 131,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/emotional-flooding",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 139,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/high-functioning-anxiety",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 140,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/hyperfixation",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 135,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/pathological-demand-avoidance",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 149,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/highly-sensitive-person",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 146,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/trypophobia",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 136,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/thalassophobia",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 134,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/nomophobia",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 147,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/orthosomnia",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 143,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/revenge-bedtime-procrastination",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 135,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/misokinesia",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 132,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/asmr",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 137,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/frisson",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 135,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/digital-hoarding",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 133,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/emotional-permanence",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 141,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/curiosity/compulsive-reassurance-seeking",
+      "lang": "en",
+      "cluster": "curiosity_merak_pending",
+      "articleWords": 128,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/psychopedia",
+      "lang": "tr",
+      "cluster": "psychopedia_hub",
+      "articleWords": 69,
+      "category": "remaining_constraints",
+      "reason": "Concise portal, navigation hub, or institutional authority index route linking to deeper standalone clinical pages."
+    },
+    {
+      "path": "/en/psychopedia",
+      "lang": "en",
+      "cluster": "psychopedia_hub",
+      "articleWords": 68,
+      "category": "remaining_constraints",
+      "reason": "Concise portal, navigation hub, or institutional authority index route linking to deeper standalone clinical pages."
+    },
+    {
+      "path": "/phenomena/ipseity-disturbance",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 110,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/phenomena/ipseity-disturbance",
+      "lang": "en",
+      "cluster": "phenomena_concept",
+      "articleWords": 130,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/cenesthesia",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 102,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/phenomena/cenesthesia",
+      "lang": "en",
+      "cluster": "phenomena_concept",
+      "articleWords": 115,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/transitivism",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 111,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/phenomena/transitivism",
+      "lang": "en",
+      "cluster": "phenomena_concept",
+      "articleWords": 120,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/loss-of-natural-self-evidence",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 100,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/phenomena/loss-of-natural-self-evidence",
+      "lang": "en",
+      "cluster": "phenomena_concept",
+      "articleWords": 118,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/anosognosia",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 95,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/phenomena/anosognosia",
+      "lang": "en",
+      "cluster": "phenomena_concept",
+      "articleWords": 111,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/utilization-behavior",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 91,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/phenomena/utilization-behavior",
+      "lang": "en",
+      "cluster": "phenomena_concept",
+      "articleWords": 109,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/echopraxia-echolalia",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 105,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/phenomena/echopraxia-echolalia",
+      "lang": "en",
+      "cluster": "phenomena_concept",
+      "articleWords": 128,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/dopamine-supersensitivity",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 115,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/phenomena/dopamine-supersensitivity",
+      "lang": "en",
+      "cluster": "phenomena_concept",
+      "articleWords": 131,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/ssri-emotional-blunting",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 101,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/phenomena/ssri-emotional-blunting",
+      "lang": "en",
+      "cluster": "phenomena_concept",
+      "articleWords": 120,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/tardive-dysphoria",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 110,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/phenomena/tardive-dysphoria",
+      "lang": "en",
+      "cluster": "phenomena_concept",
+      "articleWords": 129,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/antidepressant-tachyphylaxis",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 103,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/phenomena/antidepressant-tachyphylaxis",
+      "lang": "en",
+      "cluster": "phenomena_concept",
+      "articleWords": 112,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/paradoxical-disinhibition",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 110,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/phenomena/paradoxical-disinhibition",
+      "lang": "en",
+      "cluster": "phenomena_concept",
+      "articleWords": 132,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/neuroleptic-induced-deficit",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 99,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/phenomena/neuroleptic-induced-deficit",
+      "lang": "en",
+      "cluster": "phenomena_concept",
+      "articleWords": 117,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/psychotropic-rebound",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 103,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/phenomena/psychotropic-rebound",
+      "lang": "en",
+      "cluster": "phenomena_concept",
+      "articleWords": 116,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/ssri-activation-syndrome",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 104,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/phenomena/ssri-activation-syndrome",
+      "lang": "en",
+      "cluster": "phenomena_concept",
+      "articleWords": 122,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/lithium-fine-tremor",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 106,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/phenomena/lithium-fine-tremor",
+      "lang": "en",
+      "cluster": "phenomena_concept",
+      "articleWords": 123,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/pharmacodynamic-kindling",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 108,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/phenomena/pharmacodynamic-kindling",
+      "lang": "en",
+      "cluster": "phenomena_concept",
+      "articleWords": 127,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/pareidolia",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 92,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/phenomena/pareidolia",
+      "lang": "en",
+      "cluster": "phenomena_concept",
+      "articleWords": 113,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/eidetic-imagery",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 89,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/phenomena/eidetic-imagery",
+      "lang": "en",
+      "cluster": "phenomena_concept",
+      "articleWords": 121,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/synesthesia",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 97,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/phenomena/synesthesia",
+      "lang": "en",
+      "cluster": "phenomena_concept",
+      "articleWords": 108,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/sensory-gating-deficit",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 93,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/phenomena/sensory-gating-deficit",
+      "lang": "en",
+      "cluster": "phenomena_concept",
+      "articleWords": 109,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/presque-vu",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 109,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/phenomena/presque-vu",
+      "lang": "en",
+      "cluster": "phenomena_concept",
+      "articleWords": 114,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/pgad",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 148,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/sexual-anhedonia",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 100,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/phenomena/sexual-anhedonia",
+      "lang": "en",
+      "cluster": "phenomena_concept",
+      "articleWords": 113,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/spectatoring",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 96,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/phenomena/spectatoring",
+      "lang": "en",
+      "cluster": "phenomena_concept",
+      "articleWords": 110,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/dual-control-model",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 110,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/phenomena/dual-control-model",
+      "lang": "en",
+      "cluster": "phenomena_concept",
+      "articleWords": 131,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/erotic-plasticity",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 104,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/phenomena/erotic-plasticity",
+      "lang": "en",
+      "cluster": "phenomena_concept",
+      "articleWords": 131,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/courtship-disorder-model",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 102,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/phenomena/courtship-disorder-model",
+      "lang": "en",
+      "cluster": "phenomena_concept",
+      "articleWords": 123,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/rem-dream-enactment",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 115,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/phenomena/rem-dream-enactment",
+      "lang": "en",
+      "cluster": "phenomena_concept",
+      "articleWords": 118,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/confusional-arousal",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 105,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/phenomena/confusional-arousal",
+      "lang": "en",
+      "cluster": "phenomena_concept",
+      "articleWords": 113,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/hikikomori",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 97,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/phenomena/hikikomori",
+      "lang": "en",
+      "cluster": "phenomena_concept",
+      "articleWords": 123,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/delusional-mood-vs-panic",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 128,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/obsessional-doubt-vs-delusion",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 129,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/phenomena/obsessional-doubt-vs-delusion",
+      "lang": "en",
+      "cluster": "phenomena_concept",
+      "articleWords": 147,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/pseudohallucination-vs-hallucination",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 131,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/phenomena/cultural-idiom-vs-syndrome",
+      "lang": "tr",
+      "cluster": "phenomena_concept",
+      "articleWords": 120,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    },
+    {
+      "path": "/en/phenomena/cultural-idiom-vs-syndrome",
+      "lang": "en",
+      "cluster": "phenomena_concept",
+      "articleWords": 139,
+      "category": "PENDING_EDITORIAL_VERIFICATION",
+      "reason": "Sparse editorial concept/topic awaiting verified human clinical expansion; kept honest without synthetic LLM filler."
+    }
+  ]
+}

@@ -497,7 +497,11 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between border-b border-[#D5DEE7] pb-5 gap-3">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-xl sm:text-2xl font-bold text-[#0F1C2E] font-serif">{getScaleTitle(activeScale)}</h2>
+                {selectedScaleId ? (
+                  <h1 className="text-xl sm:text-2xl font-bold text-[#0F1C2E] font-serif">{getScaleTitle(activeScale)}</h1>
+                ) : (
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#0F1C2E] font-serif">{getScaleTitle(activeScale)}</h2>
+                )}
                 <span className="text-xs font-mono font-bold px-2.5 py-0.5 bg-[#E9EEF3] text-[#1B2A41] border border-[#D5DEE7] rounded-md">
                   {activeScale.code}
                 </span>
@@ -720,11 +724,19 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
               </div>
 
               <div className="p-4 bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl space-y-3">
-                <h3 className="text-xs font-mono font-bold uppercase text-[#1B2A41]">
-                  {isEn
-                    ? 'Scale Structure & Domain Overview (Non-Scored Reference)'
-                    : 'Ölçek Yapısı & Alan Özeti (Puanlanmaz Bilgilendirme)'}
-                </h3>
+                {selectedScaleId ? (
+                  <h2 className="text-xs font-mono font-bold uppercase text-[#1B2A41]">
+                    {isEn
+                      ? 'Scale Structure & Domain Overview (Non-Scored Reference)'
+                      : 'Ölçek Yapısı & Alan Özeti (Puanlanmaz Bilgilendirme)'}
+                  </h2>
+                ) : (
+                  <h3 className="text-xs font-mono font-bold uppercase text-[#1B2A41]">
+                    {isEn
+                      ? 'Scale Structure & Domain Overview (Non-Scored Reference)'
+                      : 'Ölçek Yapısı & Alan Özeti (Puanlanmaz Bilgilendirme)'}
+                  </h3>
+                )}
                 <div className="space-y-2">
                   {activeScale.questions.map((q) => (
                     <div key={q.id} className="p-3 bg-white border border-[#D5DEE7] rounded-xl text-xs text-[#3B4E5C]">
@@ -968,9 +980,15 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
             </div>
 
             <div className="space-y-1.5">
-              <h3 className="text-base font-bold text-[#0F1C2E] font-serif">
-                {isEn ? 'Reset Scale Responses?' : 'Ölçeği Sıfırlamak İstiyor Musunuz?'}
-              </h3>
+              {selectedScaleId ? (
+                <h2 className="text-base font-bold text-[#0F1C2E] font-serif">
+                  {isEn ? 'Reset Scale Responses?' : 'Ölçeği Sıfırlamak İstiyor Musunuz?'}
+                </h2>
+              ) : (
+                <h3 className="text-base font-bold text-[#0F1C2E] font-serif">
+                  {isEn ? 'Reset Scale Responses?' : 'Ölçeği Sıfırlamak İstiyor Musunuz?'}
+                </h3>
+              )}
               <p className="text-xs text-[#3B4E5C] leading-relaxed">
                 {isEn
                   ? 'All answers selected for this scale will be cleared so you can start over.'

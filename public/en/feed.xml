@@ -6,12 +6,12 @@
     <atom:link href="https://trpsikiyatri.com/en/feed.xml" rel="self" type="application/rss+xml" />
     <description>Physician-led DSM-5-TR/ICD-11 clinical monographs, psychotropic pharmacology updates, and evidence-based mental health guides.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 29 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 09:00:00 GMT</lastBuildDate>
     <item>
       <title>Psychiatrist vs Psychologist: Key Differences</title>
       <link>https://trpsikiyatri.com/en/everyone/symptoms/psychiatrist-vs-psychologist</link>
       <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/psychiatrist-vs-psychologist</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
       <category>pillar psychiatry</category>
       <description>A psychiatrist is a medical doctor (MD/DO) specialized in psychiatry who can perform medical evaluations, order diagnostic tests, prescribe medications, and deliver psychotherapy.</description>
     </item>
@@ -19,7 +19,7 @@
       <title>What Conditions Does Psychiatry Treat?</title>
       <link>https://trpsikiyatri.com/en/everyone/symptoms/what-does-psychiatry-treat</link>
       <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/what-does-psychiatry-treat</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
       <category>pillar psychiatry</category>
       <description>Psychiatry evaluates and treats mood and anxiety disorders, OCD, PTSD, psychosis, ADHD, sleep, eating, substance use, somatic symptom disorders, delirium, and dementia.</description>
     </item>
@@ -27,7 +27,7 @@
       <title>What is a Psychiatrist and What Do They Do?</title>
       <link>https://trpsikiyatri.com/en/everyone/symptoms/what-is-a-psychiatrist</link>
       <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/what-is-a-psychiatrist</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
       <category>pillar psychiatry</category>
       <description>A psychiatrist is a licensed medical doctor (MD/DO) who completes medical school followed by specialized residency training in psychiatry.</description>
     </item>
@@ -35,31 +35,247 @@
       <title>What is Psychiatry?</title>
       <link>https://trpsikiyatri.com/en/everyone/symptoms/what-is-psychiatry</link>
       <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/what-is-psychiatry</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
       <category>pillar psychiatry</category>
       <description>Psychiatry is the medical specialty devoted to the prevention, diagnosis, differential evaluation, and evidence-based treatment of mental, emotional, and behavioral disorders.</description>
+    </item>
+    <item>
+      <title>What Is a Panic Attack? Symptoms &amp; How It Differs from Cardiac Events</title>
+      <link>https://trpsikiyatri.com/en/everyone/condition/panic</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/condition/panic</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>patient condition</category>
+      <description>Panic attacks peak within minutes with pounding heartbeat and chest tightness; new, unusual, or severe chest pain, breathlessness, or fainting requires urgent medical evaluation.</description>
+    </item>
+    <item>
+      <title>Amisulpride (Atypical Antipsychotic (2nd Gen))</title>
+      <link>https://trpsikiyatri.com/en/clinical/medications/amisulpride</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/medications/amisulpride</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Amisulpride (Solian): Atypical Antipsychotic (2nd Gen) dosing, predominantly unchanged renal elimination (minimal hepatic metabolism, 12h half-life); renal dosing, QTc prolongation and prolactin monitoring.</description>
+    </item>
+    <item>
+      <title>Aripiprazole (Atypical Antipsychotic (3rd Gen / Partial Agonist))</title>
+      <link>https://trpsikiyatri.com/en/clinical/medications/aripiprazole</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/medications/aripiprazole</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Aripiprazole has CYP2D6/3A4 metabolism and long elimination: parent ~75h, active dehydroaripiprazole ~94h. Review interactions and akathisia risk.</description>
+    </item>
+    <item>
+      <title>Asenapine (Atypical Antipsychotic (2nd Gen))</title>
+      <link>https://trpsikiyatri.com/en/clinical/medications/asenapine</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/medications/asenapine</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Asenapine (Sycrest, Saphris): Atypical Antipsychotic (2nd Gen) dosing, direct UGT1A4 glucuronidation and CYP1A2 (24h half-life; fluvoxamine raises levels); sublingual administration, EPS and metabolic monitoring.</description>
+    </item>
+    <item>
+      <title>Brexpiprazole (Atypical Antipsychotic (3rd Gen / Partial Agonist))</title>
+      <link>https://trpsikiyatri.com/en/clinical/medications/brexpiprazole</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/medications/brexpiprazole</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Brexpiprazole (Rexulti): Atypical Antipsychotic (3rd Gen / Partial Agonist) dosing, half-life (~91 hours), CYP3A4/CYP2D6 metabolism and safety monitoring.</description>
+    </item>
+    <item>
+      <title>Cariprazine (Atypical Antipsychotic (3rd Gen / Partial Agonist))</title>
+      <link>https://trpsikiyatri.com/en/clinical/medications/cariprazine</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/medications/cariprazine</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Cariprazine has long-lived active metabolites including didesmethylcariprazine (weeks); clinical effects of dose changes may be delayed. Check CYP3A4 interactions.</description>
+    </item>
+    <item>
+      <title>Clozapine (Atypical Antipsychotic (2nd Gen))</title>
+      <link>https://trpsikiyatri.com/en/clinical/medications/clozapine</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/medications/clozapine</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Clozapine (Leponex, Clonex): Atypical Antipsychotic (2nd Gen) dosing, CYP1A2 (primary; smoking/fluvoxamine alter levels) and CYP3A4/CYP2D6 metabolism; ANC, myocarditis, ileus and plasma-level monitoring.</description>
+    </item>
+    <item>
+      <title>Iloperidone (Atypical Antipsychotic (2nd Gen))</title>
+      <link>https://trpsikiyatri.com/en/clinical/medications/iloperidone</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/medications/iloperidone</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Iloperidone (Fanapt): Atypical Antipsychotic (2nd Gen) dosing, half-life (18 hours), CYP2D6/CYP3A4 metabolism and safety monitoring.</description>
+    </item>
+    <item>
+      <title>Lumateperone (Atypical Antipsychotic (2nd Gen))</title>
+      <link>https://trpsikiyatri.com/en/clinical/medications/lumateperone</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/medications/lumateperone</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Lumateperone (Caplyta): Atypical Antipsychotic (2nd Gen) dosing, half-life (~18 hours), CYP3A4/CYP2C8/CYP1A2 metabolism and safety monitoring.</description>
+    </item>
+    <item>
+      <title>Lurasidone (Atypical Antipsychotic (2nd Gen))</title>
+      <link>https://trpsikiyatri.com/en/clinical/medications/lurasidone</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/medications/lurasidone</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Lurasidone (Latuda): Atypical Antipsychotic (2nd Gen) dosing, half-life (18 - 40 hours), CYP3A4 metabolism and safety monitoring.</description>
+    </item>
+    <item>
+      <title>Olanzapine (Atypical Antipsychotic (2nd Gen))</title>
+      <link>https://trpsikiyatri.com/en/clinical/medications/olanzapine</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/medications/olanzapine</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Olanzapine (Zyprexa, Rexapin): Atypical Antipsychotic (2nd Gen) dosing, UGT1A4 glucuronidation and CYP1A2 (smoking/fluvoxamine alter levels, 21–54h half-life); weight, glucose, lipid and sedation monitoring.</description>
+    </item>
+    <item>
+      <title>Olanzapine / Samidorphan (Atypical Antipsychotic (2nd Gen))</title>
+      <link>https://trpsikiyatri.com/en/clinical/medications/olanzapine_samidorphan</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/medications/olanzapine_samidorphan</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Olanzapine / Samidorphan (Lybalvi): Atypical Antipsychotic (2nd Gen) dosing, CYP1A2/UGT1A4 (olanzapine) and CYP3A4 (samidorphan) clearance; opioid-free initiation, metabolic weight/glucose/lipid and sedation monitoring.</description>
+    </item>
+    <item>
+      <title>Paliperidone (Atypical Antipsychotic (2nd Gen))</title>
+      <link>https://trpsikiyatri.com/en/clinical/medications/paliperidone</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/medications/paliperidone</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Paliperidone (Invega, Xeplion): Atypical Antipsychotic (2nd Gen) dosing, minimal hepatic metabolism (~59% unchanged renal excretion; minor CYP2D6/3A4, 23h oral half-life); renal dosing, metabolic and prolactin monitoring.</description>
+    </item>
+    <item>
+      <title>Pimavanserin (Atypical Antipsychotic (Selective 5-HT2A Inverse Agonist))</title>
+      <link>https://trpsikiyatri.com/en/clinical/medications/pimavanserin</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/medications/pimavanserin</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Pimavanserin has CYP3A4/3A5 metabolism with parent half-life ~57h and a longer-lived active metabolite. Review QT prolongation and country-specific approvals.</description>
+    </item>
+    <item>
+      <title>Quetiapine (Atypical Antipsychotic (2nd Gen))</title>
+      <link>https://trpsikiyatri.com/en/clinical/medications/quetiapine</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/medications/quetiapine</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Quetiapine undergoes CYP3A4 metabolism; parent half-life ~6–7h and norquetiapine ~12h. Monitor sedation, orthostasis and metabolic adverse effects.</description>
+    </item>
+    <item>
+      <title>Risperidone (Atypical Antipsychotic (2nd Gen))</title>
+      <link>https://trpsikiyatri.com/en/clinical/medications/risperidone</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/medications/risperidone</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Risperidone is converted by CYP2D6 to active paliperidone: parent ~3h in extensive metabolizers, metabolite ~21–24h. Monitor prolactin and extrapyramidal effects.</description>
+    </item>
+    <item>
+      <title>Sertindole (Atypical Antipsychotic (2nd Gen))</title>
+      <link>https://trpsikiyatri.com/en/clinical/medications/sertindole</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/medications/sertindole</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Sertindole (Serdolect): Atypical Antipsychotic (2nd Gen) dosing, half-life (~3 days), CYP2D6/CYP3A4 metabolism and safety monitoring.</description>
+    </item>
+    <item>
+      <title>Sulpiride (Atypical Antipsychotic (2nd Gen))</title>
+      <link>https://trpsikiyatri.com/en/clinical/medications/sulpiride</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/medications/sulpiride</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Sulpiride (Dogmatil, Sulpir): Atypical Antipsychotic (2nd Gen) dosing, predominantly unchanged renal elimination (minimal hepatic metabolism, 6–8h half-life); renal dosing, prolactin and QTc safety monitoring.</description>
+    </item>
+    <item>
+      <title>Xanomeline / Trospium (Atypical Antipsychotic (Muscarinic M1/M4 Agonist))</title>
+      <link>https://trpsikiyatri.com/en/clinical/medications/xanomeline_trospium</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/medications/xanomeline_trospium</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Xanomeline / Trospium: Atypical Antipsychotic (Muscarinic M1/M4 Agonist) dosing, CYP2D6/FMO (xanomeline ~5h) and unchanged renal tubular secretion (trospium ~6h); fasted dosing, GI/anticholinergic and renal/LFT monitoring.</description>
+    </item>
+    <item>
+      <title>Ziprasidone (Atypical Antipsychotic (2nd Gen))</title>
+      <link>https://trpsikiyatri.com/en/clinical/medications/ziprasidone</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/medications/ziprasidone</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical medication</category>
+      <description>Ziprasidone (Zeldox): Atypical Antipsychotic (2nd Gen) dosing, aldehyde oxidase (~2/3) and CYP3A4 (~1/3) metabolism (7h oral half-life); &gt;=500 kcal meal absorption, QTc and electrolyte monitoring.</description>
+    </item>
+    <item>
+      <title>Addiction Psychiatry &amp; Dual Diagnosis</title>
+      <link>https://trpsikiyatri.com/en/clinical/special-areas/addiction-psychiatry</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/special-areas/addiction-psychiatry</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical special area</category>
+      <description>Medical detoxification, opioid/alcohol maintenance therapies, and co-occurring psychiatric care.</description>
+    </item>
+    <item>
+      <title>Child &amp; Adolescent Psychiatry</title>
+      <link>https://trpsikiyatri.com/en/clinical/special-areas/child-adolescent</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/special-areas/child-adolescent</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical special area</category>
+      <description>Developmental assessment, pediatric mood/anxiety/ADHD dosing, and family-centered safety protocols.</description>
+    </item>
+    <item>
+      <title>Consultation-Liaison Psychiatry (CLP)</title>
+      <link>https://trpsikiyatri.com/en/clinical/special-areas/clp-medicine</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/special-areas/clp-medicine</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical special area</category>
+      <description>Psychiatric care across cardiology, oncology, renal/hepatic insufficiency, and medical-surgical inpatient wards.</description>
+    </item>
+    <item>
+      <title>Forensic Psychiatry &amp; Capacity Evaluation</title>
+      <link>https://trpsikiyatri.com/en/clinical/special-areas/forensic-psychiatry</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/special-areas/forensic-psychiatry</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical special area</category>
+      <description>Decision-making capacity, involuntary safety thresholds, and structured medicolegal documentation standards.</description>
+    </item>
+    <item>
+      <title>Geriatric Psychiatry</title>
+      <link>https://trpsikiyatri.com/en/clinical/special-areas/geriatric-psychiatry</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/special-areas/geriatric-psychiatry</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical special area</category>
+      <description>Neurocognitive differential, late-life depression, anticholinergic burden minimization, and start-low-go-slow dosing.</description>
+    </item>
+    <item>
+      <title>Neuropsychiatry &amp; Movement-Brain Interface</title>
+      <link>https://trpsikiyatri.com/en/clinical/special-areas/neuropsychiatry</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/special-areas/neuropsychiatry</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical special area</category>
+      <description>Epilepsy, Parkinson’s psychosis, autoimmune encephalitis differential, and post-stroke mood care.</description>
+    </item>
+    <item>
+      <title>Perinatal &amp; Lactation Psychiatry</title>
+      <link>https://trpsikiyatri.com/en/clinical/special-areas/perinatal-pregnancy</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/special-areas/perinatal-pregnancy</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical special area</category>
+      <description>Risk-benefit counseling for pregnancy/breastfeeding, postpartum mood/psychosis, and safety hierarchies.</description>
+    </item>
+    <item>
+      <title>Sleep Medicine &amp; Circadian Psychiatry</title>
+      <link>https://trpsikiyatri.com/en/clinical/special-areas/sleep-disorders</link>
+      <guid isPermaLink="true">https://trpsikiyatri.com/en/clinical/special-areas/sleep-disorders</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <category>clinical special area</category>
+      <description>Chronic insomnia (CBT-I), circadian rhythm disorders, parasomnias, and restless legs evaluation.</description>
     </item>
     <item>
       <title>What is Abulia?</title>
       <link>https://trpsikiyatri.com/en/everyone/symptoms/abulia</link>
       <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/abulia</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
       <category>psychiatry az</category>
       <description>Abulia is a severe neuropsychiatric reduction in spontaneous decision-making, speech initiation, and purposeful movement despite preserved consciousness and motor strength—bridging apathy and akinetic mutism.</description>
-    </item>
-    <item>
-      <title>What is Acute Dystonia?</title>
-      <link>https://trpsikiyatri.com/en/everyone/symptoms/acute-dystonia</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/acute-dystonia</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
-      <category>psychiatry az</category>
-      <description>Acute dystonia is sudden, painful, involuntary muscle spasm of the neck, jaw, tongue, or eyes (oculogyric crisis) hours to days after starting antipsychotics or metoclopramide.</description>
     </item>
     <item>
       <title>What is Addiction / Substance Use Disorder?</title>
       <link>https://trpsikiyatri.com/en/everyone/symptoms/addiction</link>
       <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/addiction</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
       <category>psychiatry az</category>
       <description>Addiction is a treatable neurobiological condition affecting reward and impulse-control circuits, marked by craving and continued alcohol, drug, or gambling use despite clear harm.</description>
     </item>
@@ -67,7 +283,7 @@
       <title>What is Affective Lability?</title>
       <link>https://trpsikiyatri.com/en/everyone/symptoms/affective-lability</link>
       <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/affective-lability</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
       <category>psychiatry az</category>
       <description>Affective lability is rapid, excessive fluctuation in outward emotional expression—shifting within minutes or hours from tears to anger or laughter—either spontaneously or in response to minor interpersonal triggers.</description>
     </item>
@@ -75,31 +291,15 @@
       <title>What is Agoraphobia?</title>
       <link>https://trpsikiyatri.com/en/everyone/symptoms/agoraphobia</link>
       <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/agoraphobia</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
       <category>psychiatry az</category>
       <description>Agoraphobia is intense fear and avoidance of places where escape might be difficult or help unavailable if panic-like or embarrassing symptoms occur—such as public transit, bridges, shopping malls, theaters, or being outside home alone.</description>
-    </item>
-    <item>
-      <title>What is Alexithymia?</title>
-      <link>https://trpsikiyatri.com/en/everyone/symptoms/alexithymia</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/alexithymia</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
-      <category>psychiatry az</category>
-      <description>Alexithymia is a cognitive-emotional trait involving difficulty identifying, distinguishing, and verbally describing internal emotions—distinct from emotional coldness or a standalone DSM diagnosis.</description>
-    </item>
-    <item>
-      <title>What is Alice in Wonderland Syndrome (AIWS)?</title>
-      <link>https://trpsikiyatri.com/en/everyone/symptoms/alice-in-wonderland-syndrome</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/alice-in-wonderland-syndrome</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
-      <category>psychiatry az</category>
-      <description>Alice in Wonderland syndrome (AIWS) causes transient perceptual distortions of body size, object scale (micropsia/macropsia), distance, or time—most commonly linked to migraine aura and pediatric viral infections (EBV) rather than psychosis.</description>
     </item>
     <item>
       <title>What is Alien Hand Syndrome?</title>
       <link>https://trpsikiyatri.com/en/everyone/symptoms/alien-hand-syndrome</link>
       <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/alien-hand-syndrome</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
       <category>psychiatry az</category>
       <description>Alien hand syndrome is a neurological—not psychotic—disconnection disorder after corpus callosum or frontoparietal damage in which one hand performs complex, purposeful movements independent of conscious will.</description>
     </item>
@@ -107,7 +307,7 @@
       <title>What is Ambivalence?</title>
       <link>https://trpsikiyatri.com/en/everyone/symptoms/ambivalence</link>
       <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/ambivalence</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
       <category>psychiatry az</category>
       <description>Ambivalence is experiencing two intense, opposing emotions (such as deep love and intense anger) or conflicting action urges simultaneously toward the same person, decision, or object.</description>
     </item>
@@ -115,7 +315,7 @@
       <title>What is Anosognosia?</title>
       <link>https://trpsikiyatri.com/en/everyone/symptoms/anosognosia</link>
       <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/anosognosia</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
       <category>psychiatry az</category>
       <description>Anosognosia is neurological unawareness of one’s own illness or deficit due to dysfunction in right-hemisphere or frontoparietal self-monitoring networks—seen in stroke, dementia, and severe psychosis, never mere denial or stubbornness.</description>
     </item>
@@ -123,209 +323,9 @@
       <title>Anterograde vs. Retrograde Amnesia</title>
       <link>https://trpsikiyatri.com/en/everyone/symptoms/anterograde-retrograde-amnesia</link>
       <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/anterograde-retrograde-amnesia</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
       <category>psychiatry az</category>
       <description>Anterograde amnesia prevents encoding new memories after an event or injury, whereas retrograde amnesia erases recall of memories formed prior to onset—key distinctions in delirium, head trauma, Wernicke-Korsakoff, and dementia.</description>
-    </item>
-    <item>
-      <title>What is Anticipatory Anxiety?</title>
-      <link>https://trpsikiyatri.com/en/everyone/symptoms/anticipatory-anxiety</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/anticipatory-anxiety</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
-      <category>psychiatry az</category>
-      <description>Anticipatory anxiety is intense dread developing days or weeks before a feared situation (&quot;What if I panic there?&quot;)—often restricting daily travel and independence far more than the event itself.</description>
-    </item>
-    <item>
-      <title>Antidepressant Discontinuation Syndrome</title>
-      <link>https://trpsikiyatri.com/en/everyone/symptoms/antidepressant-discontinuation-syndrome</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/antidepressant-discontinuation-syndrome</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
-      <category>psychiatry az</category>
-      <description>Abruptly stopping antidepressants (especially short-half-life SSRIs/SNRIs like venlafaxine or paroxetine) can trigger dizziness, flu-like malaise, insomnia, and brief brain zaps within days.</description>
-    </item>
-    <item>
-      <title>What are Antipsychotic Medications?</title>
-      <link>https://trpsikiyatri.com/en/everyone/symptoms/antipsychotic-medications</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/antipsychotic-medications</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
-      <category>psychiatry az</category>
-      <description>Antipsychotics modulate D2 dopamine and 5-HT2A serotonin pathways to resolve delusions, hallucinations, and acute mania—and are also evidence-based in bipolar maintenance, depression augmentation, treatment-resistant OCD, and tic disorders.</description>
-    </item>
-    <item>
-      <title>What is Anxiety?</title>
-      <link>https://trpsikiyatri.com/en/everyone/symptoms/anxiety</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/anxiety</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
-      <category>psychiatry az</category>
-      <description>Anxiety is an internal state of restlessness and bodily arousal triggered by anticipating future threat or danger.</description>
-    </item>
-    <item>
-      <title>What is Apathy?</title>
-      <link>https://trpsikiyatri.com/en/everyone/symptoms/apathy</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/apathy</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
-      <category>psychiatry az</category>
-      <description>Apathy is a primary deficit in goal-directed behavior, interest, and emotional responsiveness marked by indifference and inability to initiate action—without the prominent sadness, guilt, or emotional pain typical of depression.</description>
-    </item>
-    <item>
-      <title>Apathy vs. Depression Differentiation</title>
-      <link>https://trpsikiyatri.com/en/everyone/symptoms/apathy-vs-depression-differentiation</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/apathy-vs-depression-differentiation</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
-      <category>psychiatry az</category>
-      <description>Both apathy and depression cause withdrawal and inactivity, yet depression brings sadness and guilt while pure apathy is emotionally neutral—a key distinction in dementia and stroke.</description>
-    </item>
-    <item>
-      <title>Appetite &amp; Weight Changes in Psychiatry</title>
-      <link>https://trpsikiyatri.com/en/everyone/symptoms/appetite-weight-changes-in-psychiatry</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/appetite-weight-changes-in-psychiatry</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
-      <category>psychiatry az</category>
-      <description>Appetite and weight changes reflect hypothalamic regulation across mood and eating disorders—from melancholic loss to atypical craving or H1/5-HT2C-mediated psychotropic weight gain.</description>
-    </item>
-    <item>
-      <title>What are Apraxia and Agnosia?</title>
-      <link>https://trpsikiyatri.com/en/everyone/symptoms/apraxia-agnosia</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/apraxia-agnosia</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
-      <category>psychiatry az</category>
-      <description>Apraxia is the inability to sequence learned motor acts (buttoning, brushing teeth) despite intact strength, whereas agnosia is inability to recognize familiar objects, sounds, or faces despite intact vision and hearing.</description>
-    </item>
-    <item>
-      <title>What are Attachment Styles?</title>
-      <link>https://trpsikiyatri.com/en/everyone/symptoms/attachment-styles</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/attachment-styles</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
-      <category>psychiatry az</category>
-      <description>Attachment styles (Bowlby &amp; Ainsworth) are relational patterns learned through early caregiver trust—shaping adult intimacy, emotional distance, and help-seeking under stress.</description>
-    </item>
-    <item>
-      <title>What is Augmentation Therapy?</title>
-      <link>https://trpsikiyatri.com/en/everyone/symptoms/augmentation-therapy</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/augmentation-therapy</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
-      <category>psychiatry az</category>
-      <description>Augmentation adds a second agent with a complementary mechanism—such as low-dose atypical antipsychotic, lithium, bupropion, thyroid hormone, or CBT—when a first-line antidepressant yields partial but incomplete remission.</description>
-    </item>
-    <item>
-      <title>Autoimmune Encephalitis (e.g., Anti-NMDAR)</title>
-      <link>https://trpsikiyatri.com/en/everyone/symptoms/autoimmune-encephalitis</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/autoimmune-encephalitis</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
-      <category>psychiatry az</category>
-      <description>Autoimmune encephalitis (such as anti-NMDA receptor encephalitis) causes rapid-onset psychosis, catatonia, memory loss, seizures, and autonomic instability treatable with early immunotherapy.</description>
-    </item>
-    <item>
-      <title>Autoscopy &amp; Out-of-Body Experiences</title>
-      <link>https://trpsikiyatri.com/en/everyone/symptoms/autoscopy</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/autoscopy</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
-      <category>psychiatry az</category>
-      <description>Autoscopic phenomena include seeing one’s own body from the outside as a double (autoscopy) or experiencing consciousness as detached above one’s physical body—linked to dissociation, severe panic, or temporoparietal/migraine neurology.</description>
-    </item>
-    <item>
-      <title>What is Avoidance Behavior?</title>
-      <link>https://trpsikiyatri.com/en/everyone/symptoms/avoidance-behavior</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/avoidance-behavior</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
-      <category>psychiatry az</category>
-      <description>Avoidance behavior is deliberately steering clear of places, people, objects, or conversations expected to trigger panic, shame, or trauma memories—relieving anxiety briefly while reinforcing long-term threat learning.</description>
-    </item>
-    <item>
-      <title>What is Avolition?</title>
-      <link>https://trpsikiyatri.com/en/everyone/symptoms/avolition</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/avolition</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
-      <category>psychiatry az</category>
-      <description>Avolition is a neurobiological impairment of motivation-reward circuits in which a person cannot initiate or sustain everyday purposeful tasks like bathing, preparing meals, or attending work despite wanting to—never mere laziness.</description>
-    </item>
-    <item>
-      <title>Behavioral &amp; Psychological Symptoms of Dementia (BPSD)</title>
-      <link>https://trpsikiyatri.com/en/everyone/symptoms/behavioral-and-psychological-symptoms-of-dementia</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/behavioral-and-psychological-symptoms-of-dementia</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
-      <category>psychiatry az</category>
-      <description>Behavioral and Psychological Symptoms of Dementia (BPSD) include agitation, evening confusion (sundowning), wandering, delusions, sleep reversal, and mood shifts in dementia.</description>
-    </item>
-    <item>
-      <title>What is Blunted Affect?</title>
-      <link>https://trpsikiyatri.com/en/everyone/symptoms/blunted-affect</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/blunted-affect</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
-      <category>psychiatry az</category>
-      <description>Blunted affect is a marked reduction in the outward intensity of emotional expression—facial movement, gestures, and vocal inflection—seen as a negative symptom of schizophrenia, severe depression, or excessive antipsychotic dosing.</description>
-    </item>
-    <item>
-      <title>What is Bradyphrenia?</title>
-      <link>https://trpsikiyatri.com/en/everyone/symptoms/bradyphrenia</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/bradyphrenia</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
-      <category>psychiatry az</category>
-      <description>Bradyphrenia is marked slowing of thought flow and cognitive processing speed, forcing a person to exert unusual effort and time for simple replies—seen in severe depression, hypothyroidism, Parkinson disease, and subcortical dementia.</description>
-    </item>
-    <item>
-      <title>What is Brain Fog?</title>
-      <link>https://trpsikiyatri.com/en/everyone/symptoms/brain-fog</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/brain-fog</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
-      <category>psychiatry az</category>
-      <description>&quot;Brain fog&quot; is a non-diagnostic everyday term describing slowed, cloudy, unfocused thinking—commonly linked to sleep deprivation, burnout, depression, anxiety, sleep apnea, iron/B12/thyroid deficits, or post-infectious states.</description>
-    </item>
-    <item>
-      <title>What is Burnout?</title>
-      <link>https://trpsikiyatri.com/en/everyone/symptoms/burnout</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/burnout</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
-      <category>psychiatry az</category>
-      <description>Classified in ICD-11 as an occupational phenomenon from chronic workplace stress, burnout brings energy depletion, cynicism, and reduced efficacy—requiring differentiation from depression.</description>
-    </item>
-    <item>
-      <title>What is Capgras Syndrome?</title>
-      <link>https://trpsikiyatri.com/en/everyone/symptoms/capgras-delusion</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/capgras-delusion</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
-      <category>psychiatry az</category>
-      <description>Capgras delusion is the fixed false belief that a spouse, parent, or close loved one has been replaced by an identical-looking impostor or double—arising in paranoid schizophrenia as well as Alzheimer, Lewy body dementia, and brain injury.</description>
-    </item>
-    <item>
-      <title>What are Catalepsy and Posturing?</title>
-      <link>https://trpsikiyatri.com/en/everyone/symptoms/catalepsy</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/catalepsy</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
-      <category>psychiatry az</category>
-      <description>Catalepsy is passive maintenance of an externally imposed uncomfortable posture, whereas posturing is spontaneous adoption of bizarre or anti-gravity positions (such as the &quot;psychological pillow&quot;) for prolonged periods in catatonia.</description>
-    </item>
-    <item>
-      <title>What is Catastrophizing?</title>
-      <link>https://trpsikiyatri.com/en/everyone/symptoms/catastrophizing</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/catastrophizing</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
-      <category>psychiatry az</category>
-      <description>Catastrophizing is the automatic cognitive habit of equating minor or ambiguous events with the worst possible outcome—such as interpreting brief palpitations as a fatal heart attack or a minor slip as total ruin.</description>
-    </item>
-    <item>
-      <title>What is Circadian Rhythm Disruption?</title>
-      <link>https://trpsikiyatri.com/en/everyone/symptoms/circadian-rhythm-disruption</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/circadian-rhythm-disruption</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
-      <category>psychiatry az</category>
-      <description>Circadian rhythm disruption occurs when the brain’s master biological clock (SCN) falls out of sync with the 24-hour light-dark cycle—shifting sleep windows late and directly destabilizing depression, ADHD, and bipolar mood episodes.</description>
-    </item>
-    <item>
-      <title>What is Circumstantiality?</title>
-      <link>https://trpsikiyatri.com/en/everyone/symptoms/circumstantiality</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/circumstantiality</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
-      <category>psychiatry az</category>
-      <description>Circumstantiality is overly detailed, winding speech filled with unnecessary digressions before the speaker finally arrives back at the original answer—seen in hypomania, anxiety, OCPD, autism, or mild cognitive decline.</description>
-    </item>
-    <item>
-      <title>What is Cognitive Behavioral Therapy (CBT)?</title>
-      <link>https://trpsikiyatri.com/en/everyone/symptoms/cognitive-behavioral-therapy</link>
-      <guid isPermaLink="true">https://trpsikiyatri.com/en/everyone/symptoms/cognitive-behavioral-therapy</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
-      <category>psychiatry az</category>
-      <description>Cognitive Behavioral Therapy (CBT) is a structured, heavily researched psychotherapy targeting how automatic thoughts and avoidance/safety behaviors sustain distress across depression, panic, GAD, social anxiety, OCD, PTSD, and insomnia.</description>
     </item>
   </channel>
 </rss>

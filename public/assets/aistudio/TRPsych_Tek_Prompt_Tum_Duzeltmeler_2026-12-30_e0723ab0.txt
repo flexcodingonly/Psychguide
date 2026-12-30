@@ -1,0 +1,76 @@
+# TRPSYCH LABS — TEK SEFERDE KOD + KLİNİK İÇERİK ONARIMI
+
+Repository: flexcodingonly/Psychguide
+Data file: TRPsych_Bilimsel_Icerik_ve_Onarim_Data_2026-12-30.json (in this bundle)
+
+ROLE: Staff engineer + senior technical SEO infrastructure engineer + psychiatry clinical editor, medical safety reviewer + accessibility engineer.
+
+DO THE WORK IN CURRENT HEAD. Do not produce another audit-only response. The bundled JSON is prepared input; read all keys and treat reference URLs as evidence to verify, not as permission to copy source text. No keyword research, no competitor research, no ranking strategy, no backlinks, no new SEO campaign. This task is repairs + medically grounded content expansion only.
+
+## HARD LOCK — EXACT ZERO LOSS
+- Before any edits snapshot: every canonical URL, 2,722 indexed-route identities if still present, every TR/EN pair, hreflang, meta title, meta description, keyword mapping, internal links, medical doses, citations, site maps, 3D UI, scripts, styles and existing authored text.
+- Never shrink, remove, mass rewrite, relabel or redirect existing routes. No blanket noindex, no global redirect for psikiyatri.io, no search-index keyword deletions.
+- Keep primary canonical trpsikiyatri.com and accessible secondary psikiyatri.io (HTTP 200); identical content on secondary may be canonicalized to primary and will not reliably index separately. This is the chosen policy; do NOT change primary domain or invent a self-canonical strategy that would split duplicate search signals.
+- Do not restore the invalid Content-Signal robots.txt rule. Preserve all existing robots.txt, sitemaps, and public AI documents except for verified technical corrections required here.
+- When generator output is changed, modify its ORIGINAL authored data or generation template, not only generated public/seo-routes.json. Re-generate and verify output without churn on unrelated URLs. Count any unrelated changes and block if unexplained.
+
+## P0.1 — SEVEN REAL SCIENTIFIC CONTENT FIXES (TR + EN)
+Input: data.sevenTreatmentBilingualFixes — 7 records / 14 existing URL paths.
+Known root bug: src/i18n/enSymptomsData.ts has a shared 'psychotherapy' treatment template with text 'Defined clinical mechanism—cognitive restructuring, graded exposure, trauma reprocessing, DBT skills, schema healing, or cortical modulation'; this generic mechanism is incorrectly inserted into CBT, EMDR, ERP, DBT, schema therapy, ECT and rTMS pages.
+
+Implement exact treatment-specific distinctions from the JSON:
+1 CBT: collaborative formulation, individualized cognitive/behavioral methods, disorder-specific techniques.
+2 EMDR: phased PTSD trauma-focused psychotherapy, bilateral stimulation; avoid mechanistic certainty.
+3 ERP: OCD trigger exposure with response prevention; no coercion or unsafe exposure.
+4 DBT: acceptance/change and four skills modules; full DBT ≠ skills-only.
+5 Schema: early maladaptive schemas/coping modes and integrated interventions; avoid overstated superiority.
+6 ECT: electrically induced therapeutic seizure under general anesthesia and muscle relaxant; NEVER CBT, trauma processing, DBT or exposure.
+7 rTMS: repetitive magnetic pulses modulating cortical circuits, no intentional ECT-like therapeutic seizure in typical protocol.
+
+Replace wrong shared-template claims, examples, clinical features, contraindication conflations and indiscriminate indication lists ONLY where inaccurate. Preserve correct existing warnings, bibliography, citations, article body. Use prepared bilingual paragraphs to improve existing authored data and actual rendered content, NOT solely SEO snapshots. Validate any updated clinical statement against the referenceLibrary and source text, with explicit evidence grading. Avoid copying long reference passages and avoid false evidence labels or 'physician reviewed' status. Ensure both Turkish and English pages receive consistent corrections. Search entire repo and generated output for the identical erroneous phrases, then correct every unintended use; do not remove a phrase that is appropriate in a different context.
+
+Also check the class heading 'Atipik Antipsikotik (2./3. Kuşak)' for unrelated agents such as paliperidone. Make a source-checked targeted correction to misleading collective terminology WITHOUT changing correct doses, approvals or label-specific safety information.
+
+## P0.2 — SEMANTIC H1 / DOM CONSISTENCY (ALL RELEVANT DETAIL PAGES)
+Known files: src/components/PatientGuideView.tsx (generic H1 'Mental Health Information Portal' / 'Ruh Sağlığı Bilgilendirme Portalı' and disease/term actual heading lower down), App.tsx, clinical detail components, scripts/seoHtmlRenderer.mjs, navigation SEO synchronization.
+
+On every detail route use EXACTLY one visible page-topic H1 in the React-rendered DOM and exactly one relevant H1 in source HTML. The generic portal heading becomes a styled label or non-H1 when a detail is active; move the subject title to H1 (not just change the metadata). Preserve visual CSS, bookmark anchors, accessibility, text content and heading hierarchy. Hub pages retain their appropriate hub H1. Correct clinical monograph details as well as patient A–Z. Do not delete the SSR/pre-rendering system or blindly replace createRoot with hydrateRoot; only change rendering strategy with full parity tests if separately justified.
+
+Add regression tests of BOTH source HTML and rendered DOM (real browser when available) for: ECT, serotonin syndrome, FND, ruminasyon, paliperidone, English clinical disorders, home and contact in both languages. Verify no duplicate H1 or semantic H2->H4 skips in the affected components.
+
+## P0.3 — EMERGENCY / MEDICAL SAFETY
+File src/components/ContactView.tsx and all public-facing 'Crisis / Helpline' UI. Current English button tel:988 is unsafe for users not in US/Canada. Show region-labeled 112 Turkey/EU, 999 UK, 911 US/Canada for immediate life-threatening emergency; 988 USA/Canada for suicide/mental-health crisis counseling, explicitly NOT identical to emergency dispatch. Do not guess region based on language, and do not create a universal English tel:988 link. No personal medical advice or form for emergency consultations; preserve privacy disclaimer.
+
+## P1.1 — CANONICAL / DOMAIN POLICY: APPLY, NOT RESEARCH
+The domain decision has already been made: trpsikiyatri.com is the ONLY primary canonical and sitemap host. psikiyatri.io stays independently accessible at HTTP 200 for human visitors, no blanket noindex/redirect. In all raw HTML, rendered JS metadata, OG urls, hreflang and structured data ensure canonical and identity consistently point to the PRIMARY route's URL. www variants redirect to their correct apex; http upgrades to https. .org and .online aliases should redirect to primary once DNS/TLS hosting is actually provisioned, preserving path+query. DO NOT try to separately force indexing of identical .io content and DO NOT invent 'Google will index both' promises.
+
+Compare Apache static, Express and script/set-domain configurations, ensuring no canonical flip after JS. No new self-canonical .io or sameAs-as-canonical confusion. Change only if a real current inconsistency exists; if already correct, retain it and report VERIFIED_NO_CHANGE.
+
+## P1.2 — HTTP 429 / CRAWLER SAFETY
+AtomSEO produced many HTTP 429 statuses under bulk crawling, but independently tested medical URLs returned 200. Do NOT rewrite 429 as 404. Inspect app limiter (only /mcp intended), hosting/CDN/WAF edge configurations if accessible. Fix any proven accidental app-level 429 on public article paths. DO NOT disable security globally, do not whitelist a user agent string without verified crawler provenance, do not promise that a GitHub code patch fixes external WAF behavior.
+
+If Hostinger WAF/LiteSpeed is outside repository and no logs or access are provided: make a clear HOSTING_ACTION_REQUIRED report specifying requests to inspect 15–30 Dec 2026 HTTP 429/503 by path, timestamp, verified Googlebot IP/UA, applied rule and Retry-After. Add a safe READ-ONLY optional log summarizer (with privacy redaction), not a crawler bypass. No host access = NOT VERIFIED; finish remaining code fixes anyway.
+
+## P1.3 — SCIENTIFIC CONTENT EXPANSION OF EXISTING SHORT PAGES
+Input: data.sourceGroundedExpansionSeeds (eleven bilingual topic pairs) and data.shortContentRemediation.
+Integrate ALL prepared content additions as new, non-duplicate TR/EN sections in the ORIGINAL authored modules and all corresponding prerendered pages. No removals of existing explanations, sources, safety warnings or authoring metadata. Keep data status honest: prepared source-backed draft is NOT physician-approved merely because source IDs exist.
+
+Next, process EVERY existing short route from CURRENT HEAD; prior audit counted ~587 under 150 words in generated route fields but this is NOT a list of 587 proven thin live pages. For each candidate, check actual rendered body and existing authored content before adding. For genuinely sparse topic pages, produce individual evidence-based sections on definition, clinical context, differential, evaluation, safety and limits WHERE appropriate; do not add boilerplate, fabricate sources, exceed relevant scope or turn medical drafts into unsupported finished guides. Add clear source links and source-specific references verified for the claims. If a topic has insufficient source support or pending physician approval, keep existing page intact, mark it PENDING_EDITORIAL_VERIFICATION and include a complete remaining-URL queue; do not claim 587 fully expanded when they are not. No blanket noindex, no mass deletion.
+
+The target is quality, not arbitrary word count. Report number enriched, number already sufficient, number pending review and number with remaining constraints. Avoid page-wide unrelated meta and keyword regeneration; preserve sitemap identities and compare diffs.
+
+## P2 — SMALL TARGETED TECHNICAL FIXES
+- Apache public/.htaccess and Express server.ts: preserve current llms.txt 'describedby' Link header; if actual MCP card URL exists and is valid public JSON, expose a valid RFC 8631 service-desc Link pointing to /.well-known/mcp/server-card.json. No duplicate headers, no invented api-catalog or fake services. GET and HEAD tests for canonical HTML in both serving paths.
+- Alias trpsikiyatri.org appeared unreachable in an independent check. Code redirect if and only if alias DNS/TLS exists; if not, mark HOSTINGER_DNS_TLS_REQUIRED with instructions for domain records/certificate and safe 301. Never falsely claim fixed.
+- Contact form: it currently PREPARES & COPIES a message; it does NOT send an email. Keep UX honest and avoid any success-of-delivery claim. Support graceful copy failures and provide explicit mailto alternative if missing. Never send personal health data to analytics.
+- Preserve baseline CLS and PageSpeed optimizations, accessibility, keyboard and reduced-motion behaviors.
+
+## EXECUTION / NO ANALYSIS-ONLY RESPONSE
+1 Snapshot baseline via machine-readable manifest of routes/content metadata/tests and save for diff comparison.
+2 Implement actual fixes in AUTHORED source components plus compiler/generator, patch only targeted fields and references. Use the supplied JSON as data input and cite exact sources in resulting editorial records.
+3 Rebuild all: npm run lint; npm test; npm run seo:validate; npm run build; npm run build:cpanel (where supported). Do not delete or skip broken tests. Add 7 treatment-specific assertions, bilingual H1 DOM tests, domain-canonical tests, and crisis line tests.
+4 Detect unexpected changes to unrelated meta descriptions, keyword registry, medication doses, routes, UI and internal links. Roll back unrelated diffs before commit.
+5 Produce ONE reversible commit with a concise file list. Return counts: 14 treatment pages corrected; 22 prepared short-page expansions applied or granular reason if not; remaining sparse-content queue; H1 pages fixed; 429 application findings vs HOSTING_ACTION_REQUIRED; aliases status; Link header GET/HEAD status; exact tests and commit SHA.
+6 Never state 'all Google issues fixed' without first-party external proof. Do not pause to ask for confirmation; perform everything technically possible now. If a blocker prevents editing one subsystem, finish independent fixes and report only the blocked remainder.
+
+NO SEO RESEARCH, NO NEW KEYWORDS, NO BACKLINKS, NO RANK-TRACKING, NO CLAIM THAT INDEXATION OR TRAFFIC HAS RECOVERED. This is a technical + clinical application patch with expansion data only.
