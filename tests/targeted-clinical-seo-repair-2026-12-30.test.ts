@@ -27,6 +27,7 @@ import { DisordersView } from '../src/components/DisordersView';
 import { ScalesView } from '../src/components/ScalesView';
 import { EmergencyPsychiatryView } from '../src/components/EmergencyPsychiatryView';
 import { SpecialAreasView } from '../src/components/SpecialAreasView';
+import { SexualHealthView } from '../src/components/SexualHealthView';
 
 const ROOT = process.cwd();
 
@@ -44,6 +45,12 @@ function assertValidHeadingStructure(html: string, label: string, expectedH1Coun
   const levels = extractHeadings(html);
   const h1Count = levels.filter((l) => l === 1).length;
   assert.equal(h1Count, expectedH1Count, `${label}: expected ${expectedH1Count} <h1>, got ${h1Count} (headings: ${levels.join(',')})`);
+  if (expectedH1Count === 1) {
+    assert.equal(levels[0], 1, `${label}: first heading must be <h1> (headings: ${levels.join(',')})`);
+    const h1Match = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
+    const h1Text = (h1Match?.[1] || '').replace(/<[^>]+>/g, '').trim();
+    assert.ok(h1Text.length > 0, `${label}: <h1> text must not be empty`);
+  }
   for (let i = 1; i < levels.length; i += 1) {
     assert.ok(
       levels[i] <= levels[i - 1] + 1,
@@ -138,10 +145,36 @@ test('P1.3a: 11 expanded sexual health pairs keep pending_review status and sync
   }
 });
 
-test('P0.2: Static SSR routes and React views keep single H1, valid heading hierarchy, and zero nested <main>', () => {
+test('P0.2: Static SSR routes and React views keep single H1, valid heading hierarchy, and zero nested <main> on hubs and article details', () => {
   const templateHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const seoRoutes = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/seo-routes.json'), 'utf8'));
-  for (const samplePath of ['/', '/en', '/klinik/tanilar/mdd', '/en/clinical/medications/paliperidone', '/bireysel/belirtiler/ekt-nedir', '/en/everyone/symptoms/electroconvulsive-therapy']) {
+  const ssrSamples = [
+    '/',
+    '/en',
+    '/bireysel',
+    '/en/everyone',
+    '/bireysel/hastaliklar',
+    '/en/everyone/conditions',
+    '/bireysel/belirtiler',
+    '/en/everyone/symptoms',
+    '/bireysel/terapiler',
+    '/en/everyone/therapies',
+    '/bireysel/ilaclar-sss',
+    '/en/everyone/medications-faq',
+    '/bireysel/yaklasimlar-ve-bilgiler',
+    '/en/everyone/facts-myths',
+    '/bireysel/hastalik/depresyon',
+    '/en/everyone/condition/depression',
+    '/cinsellik-ve-psikoloji',
+    '/en/sexuality-and-psychology',
+    '/cinsellik-ve-psikoloji/cinsel-uyarilma',
+    '/en/sexuality-and-psychology/sexual-arousal',
+    '/klinik/tanilar/mdd',
+    '/en/clinical/medications/paliperidone',
+    '/bireysel/belirtiler/ekt-nedir',
+    '/en/everyone/symptoms/electroconvulsive-therapy'
+  ];
+  for (const samplePath of ssrSamples) {
     const route = seoRoutes.routes[samplePath];
     assert.ok(route, `Missing route ${samplePath}`);
     const staticHtml = renderStaticRouteHtml(templateHtml, route, seoRoutes.primaryDomain);
@@ -160,22 +193,41 @@ test('P0.2: Static SSR routes and React views keep single H1, valid heading hier
   }
 
   const noop = () => {};
-  const viewSamples: Array<[string, React.ReactElement]> = [
-    ['ContactView (EN)', React.createElement(ContactView, { onNavigatePortal: noop, onNavigateHome: noop })],
-    ['PatientGuideView symptom detail (ekt-nedir)', React.createElement(PatientGuideView, { onSwitchToProfessional: noop, initialTarget: 'belirtiler/ekt-nedir' })],
-    ['PatientGuideView symptom detail (serotonin-sendromu)', React.createElement(PatientGuideView, { onSwitchToProfessional: noop, initialTarget: 'belirtiler/serotonin-sendromu' })],
-    ['PatientGuideView symptom detail (ruminasyon-nedir)', React.createElement(PatientGuideView, { onSwitchToProfessional: noop, initialTarget: 'belirtiler/ruminasyon-nedir' })],
-    ['PatientGuideView disorder detail (depresyon)', React.createElement(PatientGuideView, { onSwitchToProfessional: noop, initialTarget: 'depresyon' })],
-    ['MedicationsView (paliperidone)', React.createElement(MedicationsView, { selectedMedicationId: 'paliperidone' })],
-    ['DisordersView (mdd)', React.createElement(DisordersView, { selectedDisorderId: DISORDERS_DATA[0].id })],
-    ['ScalesView (first scale)', React.createElement(ScalesView, { selectedScaleId: SCALES_DATA[0].id })],
-    ['EmergencyPsychiatryView', React.createElement(EmergencyPsychiatryView, { selectedTopicId: EMERGENCY_TOPICS_DATA[0].id, onSelectTopic: noop })],
-    ['SpecialAreasView', React.createElement(SpecialAreasView, { selectedAreaId: SPECIAL_AREAS_DATA[0].id, onSelectArea: noop })]
+  const viewSamples: Array<[string, 'tr' | 'en', React.ReactElement]> = [
+    ['ContactView (EN)', 'en', React.createElement(ContactView, { onNavigatePortal: noop, onNavigateHome: noop })],
+    ['PatientGuideView hub (TR)', 'tr', React.createElement(PatientGuideView, { onSwitchToProfessional: noop })],
+    ['PatientGuideView hub (EN)', 'en', React.createElement(PatientGuideView, { onSwitchToProfessional: noop })],
+    ['PatientGuideView hub hastaliklar (TR)', 'tr', React.createElement(PatientGuideView, { onSwitchToProfessional: noop, initialTarget: 'hastaliklar' })],
+    ['PatientGuideView hub conditions (EN)', 'en', React.createElement(PatientGuideView, { onSwitchToProfessional: noop, initialTarget: 'conditions' })],
+    ['PatientGuideView hub belirtiler (TR)', 'tr', React.createElement(PatientGuideView, { onSwitchToProfessional: noop, initialTarget: 'belirtiler' })],
+    ['PatientGuideView hub symptoms (EN)', 'en', React.createElement(PatientGuideView, { onSwitchToProfessional: noop, initialTarget: 'symptoms' })],
+    ['PatientGuideView hub terapiler (TR)', 'tr', React.createElement(PatientGuideView, { onSwitchToProfessional: noop, initialTarget: 'terapiler' })],
+    ['PatientGuideView hub therapies (EN)', 'en', React.createElement(PatientGuideView, { onSwitchToProfessional: noop, initialTarget: 'therapies' })],
+    ['PatientGuideView hub ilaclar (TR)', 'tr', React.createElement(PatientGuideView, { onSwitchToProfessional: noop, initialTarget: 'ilaclar' })],
+    ['PatientGuideView hub medications (EN)', 'en', React.createElement(PatientGuideView, { onSwitchToProfessional: noop, initialTarget: 'medications' })],
+    ['PatientGuideView hub mitler (TR)', 'tr', React.createElement(PatientGuideView, { onSwitchToProfessional: noop, initialTarget: 'mitler' })],
+    ['PatientGuideView hub myths (EN)', 'en', React.createElement(PatientGuideView, { onSwitchToProfessional: noop, initialTarget: 'myths' })],
+    ['PatientGuideView symptom detail (ekt-nedir, TR)', 'tr', React.createElement(PatientGuideView, { onSwitchToProfessional: noop, initialTarget: 'belirtiler/ekt-nedir' })],
+    ['PatientGuideView symptom detail (ekt-nedir, EN)', 'en', React.createElement(PatientGuideView, { onSwitchToProfessional: noop, initialTarget: 'belirtiler/ekt-nedir' })],
+    ['PatientGuideView expanded symptom detail (aleksitimi, TR)', 'tr', React.createElement(PatientGuideView, { onSwitchToProfessional: noop, initialTarget: 'belirtiler/aleksitimi' })],
+    ['PatientGuideView symptom detail (serotonin-sendromu, EN)', 'en', React.createElement(PatientGuideView, { onSwitchToProfessional: noop, initialTarget: 'belirtiler/serotonin-sendromu' })],
+    ['PatientGuideView symptom detail (ruminasyon-nedir, EN)', 'en', React.createElement(PatientGuideView, { onSwitchToProfessional: noop, initialTarget: 'belirtiler/ruminasyon-nedir' })],
+    ['PatientGuideView disorder detail (depresyon, TR)', 'tr', React.createElement(PatientGuideView, { onSwitchToProfessional: noop, initialTarget: 'depresyon' })],
+    ['PatientGuideView disorder detail (depresyon, EN)', 'en', React.createElement(PatientGuideView, { onSwitchToProfessional: noop, initialTarget: 'depresyon' })],
+    ['SexualHealthView hub (TR)', 'tr', React.createElement(SexualHealthView, { onNavigateHome: noop })],
+    ['SexualHealthView hub (EN)', 'en', React.createElement(SexualHealthView, { onNavigateHome: noop })],
+    ['SexualHealthView detail (TR)', 'tr', React.createElement(SexualHealthView, { onNavigateHome: noop, initialSlug: 'cinsel-uyarilma' })],
+    ['SexualHealthView detail (EN)', 'en', React.createElement(SexualHealthView, { onNavigateHome: noop, initialSlug: 'sexual-arousal' })],
+    ['MedicationsView (paliperidone)', 'en', React.createElement(MedicationsView, { selectedMedicationId: 'paliperidone' })],
+    ['DisordersView (mdd)', 'en', React.createElement(DisordersView, { selectedDisorderId: DISORDERS_DATA[0].id })],
+    ['ScalesView (first scale)', 'en', React.createElement(ScalesView, { selectedScaleId: SCALES_DATA[0].id })],
+    ['EmergencyPsychiatryView', 'en', React.createElement(EmergencyPsychiatryView, { selectedTopicId: EMERGENCY_TOPICS_DATA[0].id, onSelectTopic: noop })],
+    ['SpecialAreasView', 'en', React.createElement(SpecialAreasView, { selectedAreaId: SPECIAL_AREAS_DATA[0].id, onSelectArea: noop })]
   ];
 
-  for (const [label, element] of viewSamples) {
+  for (const [label, lang, element] of viewSamples) {
     const html = renderToStaticMarkup(
-      React.createElement(LanguageProvider, { lang: 'en', setLanguage: noop }, element)
+      React.createElement(LanguageProvider, { lang, setLanguage: noop }, element)
     );
     assertValidHeadingStructure(html, `React ${label}`, 1);
   }
